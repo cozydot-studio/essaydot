@@ -1,0 +1,175 @@
+{
+  "lang": "en",
+  "createdAt": "2026-12-29",
+  "packId": "ielts-t2",
+  "packName": "IELTS Writing Task 2 (Band 9)",
+  "examPrompt": "Some people think governments should spend more money on public transportation rather than building new roads. To what extent do you agree or disagree?",
+  "originalText": "In many big cities around the world, traffic jam have become a very serious problem for daily commuters. Some people argue that governments should invest more public budget into buses and subways instead of constructing new highways. I strongly agree with this view because better transit reduces congestion and protects the environment.\n\nFirst of all, expanding public transportation moves far more passengers than widening roads. Many studies shows that when a city builds a new highway, more residents simply buy cars, so the traffic returns within a few years. By contrast, a reliable subway line can carry thousands of people every hour without taking up extra urban space. In addition, public transit gives a useful information and predictable schedule to office workers who do not want to waste time looking for parking. Affordable transit passes also help students and lower-income families travel across the city safely every single day.\n\nSecond, prioritizing public transport is much more better for air quality and public health. Private vehicles release large amounts of carbon emissions, which makes urban pollution worse during rush hour. When cities improve electric buses and safe bike lanes around train stations, citizens are more willing to leave their cars at home. Although building new roads can help rural towns where train tracks are too expensive, most dense cities benefit far more from efficient transit networks.\n\nIn conclusion, while road maintenance remains necessary in remote regions, governments should put the largest share of transport funding into public transit. Doing so not only eases daily traffic pressure but also creates cleaner and healthier cities for future generations.",
+  "score": 6.5,
+  "maxScore": 9,
+  "scoreReason": "This 264-word essay clearly meets the 250-word requirement and presents a well-structured position with a balanced concession. However, recurring grammar slips (subject-verb agreement, uncountable nouns, and double comparatives) and occasional informal phrasing keep Grammatical Range and Accuracy and Lexical Resource at Band 6.0 to 6.5.",
+  "dimensions": [
+    { "name": "Task Response", "score": 7.0, "max": 9, "note": "Clear thesis, relevant examples, and a balanced concession for rural regions." },
+    { "name": "Coherence & Cohesion", "score": 7.0, "max": 9, "note": "Logical 4-paragraph flow with smooth transitions between ideas." },
+    { "name": "Lexical Resource", "score": 6.5, "max": 9, "note": "Accurate topic vocabulary, though a few collocations remain basic or slightly imprecise." },
+    { "name": "Grammatical Range & Accuracy", "score": 6.0, "max": 9, "note": "Good mix of complex clauses, held back by avoidable agreement and noun-count errors." }
+  ],
+  "howToImprove": [
+    "Check subject-verb agreement carefully with plural subjects ('traffic jams have', 'Many studies show').",
+    "Watch uncountable nouns like 'information' (never pair with 'a') and avoid double comparatives ('much more better').",
+    "Replace repetitive intensifiers ('very serious', 'far more') with precise collocations ('chronic congestion', 'substantially higher capacity')."
+  ],
+  "issues": [
+    {
+      "original": "traffic jam have become",
+      "fix": "traffic jams have become",
+      "category": "Subject-Verb Agreement",
+      "shortTag": "plural",
+      "reason": "The verb 'have' requires the plural subject 'traffic jams' (or 'traffic congestion has')."
+    },
+    {
+      "original": "Many studies shows",
+      "fix": "Many studies show",
+      "category": "Subject-Verb Agreement",
+      "shortTag": "verb -s",
+      "reason": "Plural subject 'Many studies' takes the base verb 'show', not 'shows'."
+    },
+    {
+      "original": "a useful information",
+      "fix": "useful information",
+      "category": "Uncountable Noun",
+      "shortTag": "no 'a'",
+      "reason": "'Information' is uncountable in English and cannot take the indefinite article 'a'."
+    },
+    {
+      "original": "predictable schedule",
+      "fix": "predictable schedules",
+      "category": "Countable Singular",
+      "shortTag": "plural",
+      "reason": "Singular countable 'schedule' needs an article ('a predictable schedule') or plural form ('predictable schedules')."
+    },
+    {
+      "original": "much more better",
+      "fix": "much better",
+      "category": "Double Comparative",
+      "shortTag": "no 'more'",
+      "reason": "'Better' is already comparative; adding 'more' creates a double comparative error."
+    }
+  ],
+  "upgrades": [
+    {
+      "original": "a very serious problem for daily commuters",
+      "upgraded": "a chronic burden for daily commuters",
+      "category": "Lexical Precision",
+      "shortTag": "precision",
+      "reason": "Your original phrase is grammatically fine, but 'chronic burden' sounds sharper and replaces the generic 'very serious'."
+    },
+    {
+      "original": "so the traffic returns within a few years",
+      "upgraded": "causing congestion to rebound within a few years",
+      "category": "Clause Variety",
+      "shortTag": "participle",
+      "reason": "Using a result participle clause ('causing ... to rebound') tightens sentence flow and lifts grammatical range."
+    },
+    {
+      "original": "makes urban pollution worse during rush hour",
+      "upgraded": "exacerbates urban air pollution during peak commuting hours",
+      "category": "Academic Collocation",
+      "shortTag": "collocation",
+      "reason": "'Exacerbates ... during peak commuting hours' is an idiomatic Band 7.5+ academic collocation."
+    }
+  ],
+  "minimalFixText": "In many big cities around the world, traffic jams have become a very serious problem for daily commuters. Some people argue that governments should invest more public budget into buses and subways instead of constructing new highways. I strongly agree with this view because better transit reduces congestion and protects the environment.\n\nFirst of all, expanding public transportation moves far more passengers than widening roads. Many studies show that when a city builds a new highway, more residents simply buy cars, so the traffic returns within a few years. By contrast, a reliable subway line can carry thousands of people every hour without taking up extra urban space. In addition, public transit gives useful information and predictable schedules to office workers who do not want to waste time looking for parking. Affordable transit passes also help students and lower-income families travel across the city safely every single day.\n\nSecond, prioritizing public transport is much better for air quality and public health. Private vehicles release large amounts of carbon emissions, which makes urban pollution worse during rush hour. When cities improve electric buses and safe bike lanes around train stations, citizens are more willing to leave their cars at home. Although building new roads can help rural towns where train tracks are too expensive, most dense cities benefit far more from efficient transit networks.\n\nIn conclusion, while road maintenance remains necessary in remote regions, governments should put the largest share of transport funding into public transit. Doing so not only eases daily traffic pressure but also creates cleaner and healthier cities for future generations.",
+  "upgradedText": "In major cities worldwide, traffic congestion has become a chronic burden for daily commuters. Many argue that governments should direct a larger share of transport budgets toward buses and rail systems rather than building new highways. I strongly agree with this view because dependable public transit eases bottlenecks and protects urban air quality.\n\nFirst, expanding public transit moves far more passengers per square meter than widening roads. Urban transport research consistently shows that opening new highways encourages more residents to buy private cars, causing congestion to rebound within a few years. By contrast, a single rail line can transport tens of thousands of commuters each hour without consuming scarce urban land. Moreover, real-time arrival updates and dependable schedules free office workers from the stress of hunting for parking, while affordable transit passes give students and lower-income families safe, reliable mobility across the city.\n\nSecond, prioritizing public transportation brings measurable gains for air quality and public health. Private cars generate heavy tailpipe emissions, which exacerbates urban air pollution during peak commuting hours. When municipalities pair electric bus fleets with safe cycling paths around stations, residents become far more willing to leave their vehicles at home. While new roads remain sensible in sparsely populated rural regions where rail lines are financially impractical, densely populated cities gain far more from connected transit networks.\n\nIn conclusion, although targeted road upkeep is still needed outside urban centers, governments should allocate the majority of transport funding to public transit. Doing so relieves daily congestion while building cleaner, healthier cities for future generations.",
+  "highlights": [
+    { "phrase": "a chronic burden for daily commuters", "note": "Replaces 'very serious problem' with crisp, natural academic phrasing." },
+    { "phrase": "causing congestion to rebound within a few years", "note": "Concise participle result clause showing Band 7.5+ sentence control." },
+    { "phrase": "exacerbates urban air pollution during peak commuting hours", "note": "Strong natural academic collocation." }
+  ],
+  "modelPack": {
+    "modelTitle": "Same-Topic Band 8.0 Model Essay (278 words)",
+    "modelText": "Across rapidly growing cities, worsening gridlock has forced policymakers to rethink how transport budgets are spent. While some still favor expanding highway networks, I strongly agree that governments should allocate the majority of transport funding to public transit because it delivers far higher capacity and lower environmental costs.\n\nThe primary advantage of mass transit is spatial efficiency. Widening roads often triggers induced demand: once a new lane eases delays, more residents decide to drive, and congestion quickly returns to previous levels. Rail corridors and dedicated bus lanes avoid this trap by moving thousands of commuters along a narrow footprint. In cities such as Tokyo and Taipei, punctual subway networks allow millions of residents to cross metropolitan areas reliably without needing a private car or urban parking space.\n\nEqually important is the long-term impact on public health and municipal finances. Private vehicles are a leading source of fine particulate pollution and greenhouse gases, imposing heavy healthcare costs on urban populations. Shifting commuters onto electric buses and metro lines cuts emissions per passenger sharply and makes streetscapes safer for pedestrians and cyclists. Admittedly, rural areas with scattered settlements still rely on well-maintained roads because rail construction cannot be justified there. Even so, the bulk of national commuting demand is concentrated in metropolitan corridors where public transit provides the highest social return.\n\nIn short, although targeted road upkeep remains essential in remote communities, prioritizing public transportation is the more sustainable choice. Investing in fast, affordable transit relieves daily bottlenecks and creates healthier cities over the long term.",
+    "highlights": [
+      { "phrase": "triggers induced demand", "note": "Accurate domain concept explained naturally in the next clause." },
+      { "phrase": "moving thousands of commuters along a narrow footprint", "note": "Concrete, visual contrast against wide highways." },
+      { "phrase": "Admittedly, rural areas with scattered settlements still rely on well-maintained roads", "note": "Natural, concise Band 8 concession without clunky templates." }
+    ],
+    "structureMap": [
+      { "part": "Introduction", "role": "Context + Clear Thesis", "quote": "I strongly agree that governments should allocate the majority of transport funding to public transit", "note": "Answers 'to what extent' directly and previews both body arguments in one sentence." },
+      { "part": "Body Paragraph 1", "role": "Mechanism + Real-World Proof", "quote": "Widening roads often triggers induced demand", "note": "Explains WHY new roads fail instead of only repeating 'cars cause traffic', then backs it up with Tokyo and Taipei." },
+      { "part": "Body Paragraph 2", "role": "Second Reason + Measured Concession", "quote": "Admittedly, rural areas with scattered settlements still rely on well-maintained roads", "note": "Acknowledges the exception briefly and pivots back smoothly with 'Even so'." }
+    ],
+    "gapChecks": [
+      "Your draft mentions that traffic returns, whereas the Band 8 model names the exact mechanism ('induced demand') and adds concrete city examples.",
+      "Your draft repeats 'far more' three times; the model varies phrasing ('higher capacity', 'sharply', 'the highest social return').",
+      "Your draft has 5 avoidable agreement and article slips; proofreading plural nouns and uncountable nouns alone pushes accuracy toward Band 7.0."
+    ],
+    "patterns": [
+      {
+        "name": "Cause -> Participle Result Clause",
+        "modelSentence": "Opening new highways encourages more residents to drive, causing congestion to rebound within a few years.",
+        "whyForYou": "Replaces repetitive 'so ...' clauses in your Body 1 and demonstrates smoother Band 7+ complex grammar."
+      },
+      {
+        "name": "Measured Concession + Pivot ('Admittedly ... Even so ...')",
+        "modelSentence": "Admittedly, rural towns still depend on well-maintained roads. Even so, dense cities gain far more from connected rail networks.",
+        "whyForYou": "Gives your rural-road counterargument sharper rhetorical balance without sounding like a memorized template."
+      },
+      {
+        "name": "Concrete Metric Contrast ('per passenger' / 'along a narrow footprint')",
+        "modelSentence": "Shifting commuters onto electric buses and metro lines cuts emissions per passenger sharply.",
+        "whyForYou": "Replaces vague phrases like 'much better' with measurable comparisons that score higher in Task Response and Lexical Resource."
+      }
+    ]
+  },
+  "practiceQuestions": [
+    {
+      "focus": "Subject-Verb Agreement",
+      "prompt": "Choose the grammatically correct sentence for your opening paragraph:",
+      "options": [
+        "Traffic jam have become a chronic burden for daily commuters.",
+        "Traffic jams have become a chronic burden for daily commuters.",
+        "Traffic jams has become a chronic burden for daily commuters.",
+        "Traffic jam are becoming a chronic burden for daily commuters."
+      ],
+      "answerIndex": 1,
+      "explain": "Plural subject 'Traffic jams' pairs with plural auxiliary 'have' (or use uncountable 'Traffic congestion has')."
+    },
+    {
+      "focus": "Uncountable Nouns",
+      "prompt": "Which sentence uses 'information' correctly?",
+      "options": [
+        "Public transit gives a useful information to office workers.",
+        "Public transit gives many useful informations to office workers.",
+        "Public transit provides useful information to office workers.",
+        "Public transit provides an useful information to office workers."
+      ],
+      "answerIndex": 2,
+      "explain": "'Information' is uncountable: never use 'a/an' or add '-s'."
+    },
+    {
+      "focus": "Comparatives",
+      "prompt": "Fix the double comparative error in Body Paragraph 2:",
+      "options": [
+        "Prioritizing public transport is much more better for air quality.",
+        "Prioritizing public transport is more better for air quality.",
+        "Prioritizing public transport is much better for air quality.",
+        "Prioritizing public transport is very better for air quality."
+      ],
+      "answerIndex": 2,
+      "explain": "'Better' is already comparative; modify it with 'much' or 'far', never 'more' or 'very'."
+    },
+    {
+      "focus": "Subject-Verb Agreement",
+      "prompt": "Complete the sentence accurately: 'Many urban transport studies ____ that widening roads rarely solves gridlock.'",
+      "options": [
+        "shows",
+        "is showing",
+        "show",
+        "showing"
+      ],
+      "answerIndex": 2,
+      "explain": "'Many urban transport studies' is plural and requires the plural verb 'show'."
+    }
+  ]
+}

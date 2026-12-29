@@ -1,0 +1,60 @@
+{
+  "id": "eiken-jp",
+  "frameworkVersion": "EssayDot Open Rubric v2026.1",
+  "name": "日本英檢 Eiken Writing（2024 新制）",
+  "shortName": "日本英檢 (16分)",
+  "maxScore": 16,
+  "unit": "点",
+  "audience": "日本英檢 3級〜1級（意見論述・2級以上要約問題・準2/3級 Email 問題）",
+  "referenceOrg": "公益財團法人日本英語檢定協會（Eiken）",
+  "referenceUrl": "https://www.eiken.or.jp/eiken/",
+  "verifiedYear": "2024 改制 4 觀點採點（意見論述・要約・Email）",
+  "disclaimer": "Independent open-source scoring guide synthesized from publicly available exam criteria. Not affiliated with or endorsed by CEEC, IELTS (British Council/IDP/Cambridge), ETS, LTTC, or the Eiken Foundation. See referenceUrl for official source documents.",
+  "scaleSummary": "4 觀點（内容・構成・語彙・文法）各 0–4 分＝16 分再換算 CSE；2024 起 2 級以上新增「要約問題（嚴禁照抄原文、必須 Paraphrase）」",
+  "hardChecks": {
+    "minWords": 45,
+    "minParagraphs": 1,
+    "wordPenaltyNote": "Eiken 各級有嚴格語數目安（2級要約 45–55 字、準1級要約 60–70 字、2級意見 80–100 字），過短或大幅超標會扣分"
+  },
+  "dimensions": [
+    {
+      "key": "content",
+      "label": "内容 Content",
+      "max": 4
+    },
+    {
+      "key": "structure",
+      "label": "構成 Structure",
+      "max": 4
+    },
+    {
+      "key": "vocabulary",
+      "label": "語彙 Vocabulary",
+      "max": 4
+    },
+    {
+      "key": "grammar",
+      "label": "文法 Grammar",
+      "max": 4
+    }
+  ],
+  "bandAnchors": [
+    {
+      "band": "14–16 点",
+      "desc": "四觀點（内容・構成・語彙・文法）全面穩定，要約題精準改寫不照抄"
+    },
+    {
+      "band": "10–13 点",
+      "desc": "任務大致達成但語彙／文法有小錯或部分改寫幅度不足"
+    },
+    {
+      "band": "9 点↓",
+      "desc": "偏題、漏點、嚴重照抄原文或字數明顯偏離目安"
+    }
+  ],
+  "calibrationRules": [
+    "【公開基準參考：日本英檢 2024 改制 4 觀點】内容・構成・語彙・文法 各 0–4 分（滿分 16 分）。",
+    "若為「要約問題（Summary）」：嚴格檢查是否涵蓋原段落核心重點、不摻入個人意見、並確實用自己的話改寫（Paraphrase，不得整句照抄原文）！",
+    "若為「意見論述」：保留考生原本立場與理由數量，不可擅自刪改論點，只強化結構銜接與文法準確度。"
+  ]
+}

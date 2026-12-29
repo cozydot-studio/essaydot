@@ -1,0 +1,60 @@
+{
+  "id": "gre-en",
+  "frameworkVersion": "EssayDot Open Rubric v2026.1",
+  "name": "GRE Analytical Writing（Analyze an Issue）",
+  "shortName": "GRE AWA (6分制)",
+  "maxScore": 6,
+  "unit": "分",
+  "audience": "研究所／商學院申請（註：GMAT Focus 已取消作文，改用 GRE Issue 0–6 分標準）",
+  "referenceOrg": "ETS GRE General Test Official",
+  "referenceUrl": "https://www.ets.org/gre/test-takers/general-test/scores/score-descriptors.html",
+  "verifiedYear": "Analyze an Issue（1 題 30 分鐘 · 0–6 分制）",
+  "disclaimer": "Independent open-source scoring guide synthesized from publicly available exam criteria. Not affiliated with or endorsed by CEEC, IELTS (British Council/IDP/Cambridge), ETS, LTTC, or the Eiken Foundation. See referenceUrl for official source documents.",
+  "scaleSummary": "現行 GRE 僅考 1 題 Analyze an Issue（30 分鐘），0–6 分（0.5 遞增）；4.0–4.5 為多數研究所具競爭力門檻",
+  "hardChecks": {
+    "recommendedWords": 300,
+    "recommendedParagraphs": 4,
+    "wordPenaltyNote": "GRE Issue 無硬性字數下限，但 4.5+ 分論述通常需 350–500 words 才能深入展開正反讓步與具體例證"
+  },
+  "dimensions": [
+    {
+      "key": "insight",
+      "label": "批判思考與立場深度",
+      "max": 6
+    },
+    {
+      "key": "reasoning",
+      "label": "推論嚴密性與具體例證",
+      "max": 6
+    },
+    {
+      "key": "organization",
+      "label": "長篇論證結構與讓步段",
+      "max": 6
+    },
+    {
+      "key": "language",
+      "label": "學術英文駕馭度",
+      "max": 6
+    }
+  ],
+  "bandAnchors": [
+    {
+      "band": "5.5–6.0",
+      "desc": "深刻批判分析、具備反方讓步與界定前提、高階學術英文駕馭度"
+    },
+    {
+      "band": "4.0–4.5",
+      "desc": "立場清楚、論據具說服力、句構穩健（多數研究所具競爭力門檻）"
+    },
+    {
+      "band": "3.0↓",
+      "desc": "論點扁平或語言錯誤干擾複雜思考表達"
+    }
+  ],
+  "calibrationRules": [
+    "【公開基準參考：ETS GRE Analyze an Issue 0–6 整體評分】6.0/5.5 須展現細膩多面向批判（含反方讓步與界定前提條件）；4.0/4.5 為立場清楚、例證適切的穩健論證；3.0 以下為論點扁平或語言錯誤干擾思考表達。",
+    "特別提醒：因 GMAT Focus Edition 已全面取消 AWA 作文，本模式正式採用現行 GRE Issue 評分標準。",
+    "第二段 upgrades 專注強化讓步轉折、刪除贅字與精準學術動詞。"
+  ]
+}

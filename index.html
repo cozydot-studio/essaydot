@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>EssayDot. — 紅筆英文寫作教練 (v9.6)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C8372D'/%3E%3Crect x='9' y='9' width='46' height='46' rx='9' fill='%23FCFBF8'/%3E%3Cpath d='M18 35 L29 45 L47 21' fill='none' stroke='%23C8372D' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='45' r='5' fill='%232A7B6F'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=9.6" />
+</head>
+<body>
+  <!-- ACT 1: Archival Library Card Lobby (Option B — Pick Exam Goal First!) -->
+  <section id="lobbyScreen" class="lobby-screen" aria-label="選擇考試目標與玄關入口">
+    <header class="lobby-nav">
+      <div class="brand-group">
+        <span class="brand-wordmark">EssayDot<span style="color:var(--red-pen);">.</span></span>
+        <span style="font-size:0.7rem;font-family:var(--font-mono);color:var(--ink-muted);margin-left:4px;font-weight:600;">v9.6</span>
+      </div>
+      <div class="lobby-nav-right" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="lobbyHowToBtn" class="howto-nav-btn">❓ 不會用請教我</button>
+        <select id="lobbyLangSelect" class="lang-select" aria-label="介面與 AI 解說語言">
+          <option value="zh-TW">🌐 繁中</option>
+          <option value="en">🌐 EN</option>
+          <option value="ja">🌐 日本語</option>
+          <option value="ko">🌐 한국어</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="lobby-main">
+      <div class="lobby-hero-head">
+        <div>
+          <div class="lobby-kicker" id="lobbyKicker">BYO FREE AI · OPEN RUBRIC</div>
+          <h1 class="lobby-title" id="lobbyTitle">選一張考試卡，開始紅筆批改。</h1>
+        </div>
+        <p class="lobby-desc" id="lobbyDesc">用你自己的免費 AI，照各考試公開評分標準批改英文。</p>
+      </div>
+
+      <!-- 4-Card Library Index Accordion (Pure Exam Picker — Buttons Pulled Out Below!) -->
+      <div class="library-accordion" id="libraryAccordion" role="tablist" aria-label="選擇考試索引卡"></div>
+
+      <!-- 4-Card Primary Action Deck (2x2 Grid: Sample / Try Copy-Paste / Install in My AI / GitHub) -->
+      <div class="lobby-action-deck" aria-label="開始動作">
+        <button type="button" class="lobby-big-action sample" id="lobbySampleBigBtn">
+          <div class="lobby-big-kicker" id="lobbySampleKicker">01 · SAMPLE</div>
+          <div class="lobby-big-title" id="lobbySampleTitle">👀 先看範例</div>
+          <div class="lobby-big-sub" id="lobbySampleSub">看看「學測英文 (20分)」的紅筆批改示範</div>
+        </button>
+
+        <button type="button" class="lobby-big-action grade" id="lobbyGradeBigBtn">
+          <div class="lobby-big-kicker" id="lobbyGradeKicker">02 · TRY NOW</div>
+          <div class="lobby-big-title" id="lobbyGradeTitle">📋 免安裝，複製貼上直接玩</div>
+          <div class="lobby-big-sub" id="lobbyGradeSub">不想安裝？複製「學測英文 (20分)」指令貼給免費 AI 馬上試玩</div>
+        </button>
+
+        <button type="button" class="lobby-big-action install" id="lobbyInstallBigBtn">
+          <div class="lobby-big-kicker" id="lobbyInstallKicker">03 · INSTALL SKILL</div>
+          <div class="lobby-big-title" id="lobbyInstallTitle">📦 裝進我自己的 AI</div>
+          <div class="lobby-big-sub" id="lobbyInstallSub">30 秒教我裝進 Gemini / Claude / ChatGPT（另支援進階工具）</div>
+        </button>
+
+        <a href="https://github.com/cozydot-studio/essaydot" target="_blank" rel="noopener" class="lobby-big-action github" id="lobbyGithubBigBtn" style="text-decoration:none;">
+          <div class="lobby-big-kicker" id="lobbyGithubKicker">04 · OPEN SOURCE</div>
+          <div class="lobby-big-title" id="lobbyGithubTitle">⭐ GitHub</div>
+          <div class="lobby-big-sub" id="lobbyGithubSub">免費 MIT 開源碼與 9 種 2026 評分標準 ↗</div>
+        </a>
+      </div>
+
+      <div class="lobby-foot-bar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span id="lobbyFootNote">🔒 本機優先 · 不收費</span>
+          <button type="button" class="btn btn-sm btn-ghost" id="lobbyAboutBtn" style="color:var(--accent-teal);font-weight:700;padding:0 6px;">說明與隱私</button>
+          <a href="https://github.com/cozydot-studio/essaydot" target="_blank" rel="noopener" id="lobbyStarFootLink" class="lobby-star-pill">⭐ 給我星星請按這裡 ↗</a>
+        </div>
+        <button type="button" class="btn btn-sm btn-ghost" id="lobbyAllPacksBtn" style="color:var(--ink-primary);font-weight:700;flex-shrink:0;">全部 9 種考試 ↗</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 2: Kyoto Manuscript Writing Desk -->
+  <div id="deskShell" style="display:none;">
+  <header class="topbar">
+    <div class="brand-group">
+      <button type="button" class="back-home-chip" id="backToLobbyBtn" title="回首頁切換考試">
+        <span class="back-arrow" aria-hidden="true">←</span>
+        <span class="brand-wordmark">EssayDot<span style="color:var(--red-pen);">.</span></span>
+        <span style="font-size:0.65rem;font-family:var(--font-mono);color:var(--ink-muted);margin-left:2px;">v9.6</span>
+      </button>
+      <button type="button" class="top-context-pill" id="openGoalBtn" title="切換考試標準與查看公開評分原則">
+        <span>🎯 <strong id="activePackLabel">學測英文 (20分)</strong></span>
+      </button>
+      <button type="button" class="top-context-pill ai-pill" id="openSettingsBtn" title="下載 Full Skill Set 或前往 GitHub 開源版">
+        <span>📦 <span id="activeAiBadge" style="color:var(--accent-teal);font-weight:700;">Full Skill / GitHub</span></span>
+      </button>
+    </div>
+
+    <div class="topbar-controls">
+      <button type="button" id="deskHowToBtn" class="howto-nav-btn">❓ 不會用請教我</button>
+      <select id="deskLangSelect" class="lang-select" aria-label="切換介面與 AI 解說語言">
+        <option value="zh-TW">🌐 繁中</option>
+        <option value="en">🌐 EN</option>
+        <option value="ja">🌐 日本語</option>
+        <option value="ko">🌐 한국어</option>
+      </select>
+      <button type="button" class="btn btn-red" id="openIntakeBtn">＋ 拍考卷 / 寫一篇</button>
+
+      <!-- Clean Overflow Menu for Secondary Tools -->
+      <div class="more-menu-wrap" id="moreMenuWrap">
+        <button type="button" class="btn" id="moreMenuBtn" aria-haspopup="true" aria-expanded="false">⋯ 更多</button>
+        <div class="more-menu-pop" id="moreMenuPop" style="display:none;" role="menu">
+          <button type="button" class="more-menu-item" id="menuBackLobbyBtn" role="menuitem">🗂️ 回到索引卡玄關切換考試</button>
+          <button type="button" class="more-menu-item" id="openRubricBtn" role="menuitem">📜 查看公開評分標準與框架來源</button>
+          <button type="button" class="more-menu-item" id="openExportBtn" role="menuitem">📄 輸出評分單（PDF / Word / 筆記）</button>
+          <a href="./essaydot-skill.zip" download="essaydot-skill.zip" class="more-menu-item" style="text-decoration:none;color:inherit;" role="menuitem">📦 下載開源 Skill 包 (.zip)</a>
+          <button type="button" class="more-menu-item" id="openAboutBtn" role="menuitem">ℹ️ 說明與隱私</button>
+          <div class="more-menu-sep" style="display:none;"></div>
+          <button type="button" class="more-menu-item" id="toggleTeacherBetaBtn" role="menuitem" style="display:none;">
+            <span id="teacherBetaLabel">🧪 老師批次測試模式（Beta：關）</span>
+          </button>
+          <button type="button" class="more-menu-item" id="openTemplateBtn" role="menuitem" style="display:none;">📑 匯入學校／補習班批改格式</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hidden by default in Personal Mode; appears cleanly when Teacher Beta Mode is enabled -->
+  <section class="batch-strip" id="batchStrip" style="display:none;" aria-label="考卷批次編號列">
+    <span class="batch-label">Exam ×N</span>
+    <div class="exam-pills" id="examPills"></div>
+  </section>
+
+  <!-- Ultra-Clean Single-Language Sticky Underline Tabs directly beneath Topbar -->
+  <div class="desk-tabs-sticky" id="stickyTabsBar">
+    <nav class="desk-tabs" role="tablist" aria-label="五大主工作分頁">
+      <button type="button" class="desk-tab-btn active" data-desk-tab="analysis" role="tab" aria-selected="true">
+        <span id="tabLblAnalysis">紅筆分析</span>
+      </button>
+      <button type="button" class="desk-tab-btn" data-desk-tab="models" role="tab" aria-selected="false">
+        <span id="tabLblModels">範文句型</span> <span class="desk-tab-count" id="patternsTabCount">3</span>
+      </button>
+      <button type="button" class="desk-tab-btn" data-desk-tab="practice" role="tab" aria-selected="false">
+        <span id="tabLblPractice">對症練習</span> <span class="desk-tab-count" id="practiceTabCount">4</span>
+      </button>
+      <button type="button" class="desk-tab-btn" data-desk-tab="comment" role="tab" aria-selected="false">
+        <span id="tabLblComment">總評建議</span>
+      </button>
+      <button type="button" class="desk-tab-btn" data-desk-tab="history" role="tab" aria-selected="false">
+        <span id="tabLblHistory">歷史紀錄</span> <span class="desk-tab-count" id="historyTabCount">4</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Main Workspace (Full Width Single Column) -->
+  <main class="workspace">
+    <div class="main-desk">
+
+      <!-- TAB 1: EXAM ANALYSIS -->
+      <div id="tabPanelAnalysis" style="display:flex;flex-direction:column;gap:16px;">
+      <!-- Benchmark 3-Tier Quick Switcher (Visible on sample essays; hidden on user's own graded essays) -->
+      <section id="benchmarkSwitchBar" class="benchmark-switch-bar" style="display:none;" aria-label="範例題目與高／中／低分三階對照"></section>
+      <!-- ① # Report Card -->
+      <section class="card report-card" aria-label="批改總評報告">
+        <div class="report-header">
+          <div class="report-meta">
+            <div class="student-map-row">
+              <span class="exam-badge" id="activeExamNum">#1</span>
+              <label for="studentNameInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">對應學生名字</label>
+              <input id="studentNameInput" class="student-input" type="text" placeholder="對應姓名 (選填)" title="可為編號 #1–#10 綁定學生姓名" />
+              <span class="pack-pill" id="reportPackBadge">台灣學測英文作文</span>
+              <span style="font-size:0.78rem;color:var(--ink-muted);" id="reportWordCount"></span>
+            </div>
+            <div id="reportPromptText" style="font-size:0.84rem;color:var(--ink-secondary);line-height:1.5;"></div>
+          </div>
+
+          <div class="score-box">
+            <span class="score-num" id="scoreNum">--</span>
+            <span class="score-max" id="scoreMax">/ 20</span>
+          </div>
+        </div>
+
+        <!-- Slim 1-Line Hard Checks + Rubric Button -->
+        <div class="rubric-strip" id="officialRubricStrip"></div>
+
+        <div class="report-body">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <h3 class="section-kicker" id="scoreReasonHeading" style="margin:0;">各項得分</h3>
+              <button type="button" class="btn btn-sm btn-ghost" id="toggleReportDetailsBtn" style="height:24px;padding:0 8px;font-size:0.75rem;color:var(--accent-teal);font-weight:600;">展開評語與細節 ▾</button>
+            </div>
+            <div class="dim-grid" id="dimGrid"></div>
+            <div class="report-details-drawer" id="reportDetailsDrawer" style="display:none;">
+              <p class="score-reason" id="scoreReason"></p>
+              <div class="dim-notes-list" id="dimNotesList"></div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="section-kicker" id="howToImproveHeading">優先改善</h3>
+            <ol class="improve-list" id="improveList"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ② Modified Advice v.s. Comparison (Original) — Decluttered Single Toolbar! -->
+      <section class="card" aria-label="紅筆逐句對照工作區">
+        <div class="compare-toolbar">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label class="tier-pill basic on" id="basicPill" title="開關第一段：文法、單複數、時態等必改紅筆">
+              <input type="checkbox" id="toggleBasic" checked />
+              <span id="basicTierLabel">🔴 語法必改</span>
+            </label>
+            <label class="tier-pill advanced on" id="advancedPill" title="開關第二段：文法沒錯，但有更道地／高分的改寫說法">
+              <input type="checkbox" id="toggleAdvanced" checked />
+              <span id="advTierLabel">🟢 進階說法</span>
+            </label>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-action" id="teacherDrawerBtn">⚙️ 改寫風格與要求</button>
+            <button type="button" class="btn btn-action" id="pencilToggleBtn">✏️ 畫筆</button>
+            <div class="pencil-bar" id="pencilToolsGroup" style="display:none;">
+              <button type="button" class="swatch-btn active" data-pen="red" style="background:#d92d20;color:#fff;" title="紅筆">紅</button>
+              <button type="button" class="swatch-btn" data-pen="yellow" style="background:#facc15;color:#18181b;" title="黃色螢光筆">黃</button>
+              <button type="button" class="swatch-btn" data-pen="blue" style="background:#1d4ed8;color:#fff;" title="藍筆">藍</button>
+              <button type="button" class="swatch-btn" data-pen="eraser" style="background:#f4f4f5;border:1px solid #a1a1aa;" title="橡皮擦">擦</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="clearInkBtn">清除</button>
+              <label style="display:inline-flex;align-items:center;gap:4px;font-size:0.75rem;color:var(--ink-muted);cursor:pointer;" title="開啟後僅感應 Apple Pencil">
+                <input type="checkbox" id="penOnlyToggle" />
+                僅 Pencil
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Settings & Directives Drawer (Hidden by default to keep reading desk ultra-clean!) -->
+        <div class="teacher-drawer" id="teacherDrawer">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span id="directiveDrawerTitle" style="font-size:0.84rem;font-weight:700;color:#854d0e;">⚙️ 進階改寫方式、自改闖關與個人要求</span>
+            <button type="button" class="btn btn-sm btn-ghost" id="closeTeacherDrawerBtn">收合 ▲</button>
+          </div>
+
+          <div class="advanced-subbar" id="advancedSubbar" style="border-radius:10px;border:1px solid var(--border-hair);padding:8px 12px;background:#fff;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:0.78rem;font-weight:700;color:var(--accent-teal);">🟢 進階呈現：</span>
+              <div class="seg-group" role="tablist" aria-label="進階改寫模式">
+                <button type="button" class="seg-btn active" data-upgrade-mode="sentences">a. 精選 3–5 句升級</button>
+                <button type="button" class="seg-btn" data-upgrade-mode="full">b. 整篇風格改寫</button>
+              </div>
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.79rem;color:var(--ink-secondary);cursor:pointer;margin-left:8px;">
+                <input type="checkbox" id="selfQuizToggle" />
+                🙈 自改闖關（隱藏答案）
+              </label>
+            </div>
+
+            <div class="style-select-wrap" id="styleSelectWrap" style="display:none;">
+              <label for="rewriteStyleSelect" style="font-size:0.78rem;font-weight:600;color:var(--accent-teal);">風格：</label>
+              <select id="rewriteStyleSelect" class="control-select" style="height:30px;font-size:0.8rem;"></select>
+              <input type="text" id="customStyleInput" placeholder="輸入自訂風格（如：TED演講風）" style="display:none;height:30px;padding:0 9px;border-radius:7px;border:1px solid var(--border-strong);font-size:0.8rem;width:210px;background:#fff;" />
+              <button type="button" class="btn btn-sm btn-accent" id="generateStyleBtn">✨ 依此風格生成</button>
+            </div>
+          </div>
+
+          <div class="directive-grid">
+            <!-- Part 1: Dynamic issues detected in THIS essay -->
+            <div class="directive-box from-essay">
+              <div class="directive-box-title" style="color:var(--red-pen);">
+                <span>① 這篇文章看到的問題（對症加強）</span>
+                <span style="font-size:0.71rem;font-weight:500;color:var(--ink-muted);">依本篇自動抓出</span>
+              </div>
+              <div class="focus-chips" id="essayIssueChips"></div>
+            </div>
+
+            <!-- Part 2: Proactive self-improvement / upgrade goals -->
+            <div class="directive-box self-boost">
+              <div class="directive-box-title" style="color:var(--accent-teal);">
+                <span>② 想要自己再提升的方向（主動進階）</span>
+                <span style="font-size:0.71rem;font-weight:500;color:var(--ink-muted);">自選想練的技巧</span>
+              </div>
+              <div class="focus-chips" id="teacherFocusChips"></div>
+            </div>
+          </div>
+
+          <div class="teacher-input-row">
+            <button type="button" class="btn btn-sm" id="teacherMicBtn" title="用講的補充改善要求">🎤 用講的</button>
+            <input type="text" id="teacherNoteInput" class="voice-input" style="height:32px;font-size:0.83rem;" placeholder="自由補充一句要求（例：這週剛學完關係代名詞，進階改寫優先示範 which / who；把結尾寫得更有共鳴）…" />
+            <button type="button" class="btn btn-sm btn-accent" id="applyDirectiveBtn">✨ 依這兩類要求更新建議</button>
+          </div>
+        </div>
+
+        <div class="compare-stage" id="compareStage">
+          <canvas id="pencilCanvas" aria-label="Apple Pencil 手寫註記圖層"></canvas>
+
+          <div class="compare-grid">
+            <!-- Left: Comparison (Original with Red Highlight + Blue Strike) -->
+            <div class="compare-pane">
+              <div class="pane-head">
+                <div class="pane-title">
+                  <span class="pane-dot red"></span>
+                  <span id="origPaneTitle">原文紅筆</span>
+                </div>
+                <div class="pane-actions">
+                  <button type="button" class="btn btn-action" id="togglePhotoBtn" style="display:none;">🖼️ 看原卷</button>
+                  <button type="button" class="btn btn-action" id="editOcrBtn" title="一邊對照手寫考卷照片、一邊微調 OCR 錯字">✏️ 校對文字</button>
+                </div>
+              </div>
+              <img id="examPhotoPreview" class="photo-preview" alt="上傳的考卷照片" style="display:none;" />
+              <div id="ocrEditorBox" style="display:none;margin-bottom:12px;padding:10px;border-radius:10px;background:#fffdf2;border:1px solid #eab308;">
+                <div style="font-size:0.78rem;font-weight:700;color:#854d0e;margin-bottom:6px;">✏️ 快速校對 OCR 手寫辨識原文（發現漏字或錯認直接改，按儲存立刻套用）</div>
+                <textarea id="ocrEditorTextarea" rows="6" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border-strong);font-size:0.86rem;line-height:1.6;"></textarea>
+                <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:6px;">
+                  <button type="button" class="btn btn-sm" id="cancelOcrEditBtn">取消</button>
+                  <button type="button" class="btn btn-sm btn-accent" id="saveOcrEditBtn">儲存校正原文</button>
+                </div>
+              </div>
+              <div class="essay-prose" id="originalProse"></div>
+            </div>
+
+            <!-- Right: Modified Advice (Yellow Highlighter + Green Upgrades) -->
+            <div class="compare-pane">
+              <div class="pane-head">
+                <div class="pane-title">
+                  <span class="pane-dot yellow"></span>
+                  <span id="leftPaneTitle">修改建議</span>
+                </div>
+              </div>
+
+              <div class="essay-prose" id="modifiedProse"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full Grammar & Advanced Upgrade List (Expandable per ① & A1 badge!) -->
+        <div class="grammar-section" id="grammarSection">
+          <div class="grammar-head">
+            <div class="grammar-head-title">
+              <span id="grammarHeadTitle">📝 逐項文法與進階解析</span>
+              <span class="mini-score" id="grammarCountBadge" style="background:rgba(217,45,32,0.12);color:var(--red-pen);font-family:var(--font-mono);font-size:0.74rem;padding:2px 8px;border-radius:999px;">0</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button type="button" class="btn btn-action" id="expandAllGrammarBtn">全部展開</button>
+              <button type="button" class="btn btn-action" id="collapseAllGrammarBtn">全部收合</button>
+            </div>
+          </div>
+          <div class="grammar-list" id="grammarList"></div>
+          <div id="grammarBottomBar" style="display:none;padding:10px 18px;border-top:1px solid var(--border-hair);background:#fff8f7;justify-content:flex-end;">
+            <button type="button" class="btn btn-action" id="collapseAllBottomBtn">▲ 全部收合</button>
+          </div>
+        </div>
+      </section>
+      </div><!-- /tabPanelAnalysis -->
+
+      <!-- TAB 2: SAME-TOPIC MODEL ESSAY & AI-SUGGESTED SENTENCE PATTERNS -->
+      <div id="tabPanelModels" style="display:none;flex-direction:column;gap:16px;">
+        <!-- Part A: Same-Topic Model Essay & Clean Action 1 / Action 2 Generator -->
+        <section class="card models-card" id="modelXrayCard" aria-label="同主題範文與句型">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border-hair);padding-bottom:12px;">
+            <div>
+              <h2 style="margin:0;font-size:1.05rem;" id="modelCardHeading">📖 同主題高分範文與專屬句型</h2>
+              <div id="modelSubhead" style="display:none;"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <select id="modelLibrarySelect" class="control-select" style="height:32px;font-size:0.82rem;max-width:260px;display:none;" aria-label="切換已存範文"></select>
+              <button type="button" class="btn btn-action" id="reopenModelFlowBtn" style="display:none;">✨ 請 AI 重寫同主題範文</button>
+              <button type="button" class="btn btn-action" id="toggleSavedPatternsTopBtn" style="display:none;">⭐ 我的萬用句型本</button>
+            </div>
+          </div>
+
+          <!-- Clean Action 1 / Action 2 Flow (Shown automatically when THIS essay has no model essay yet!) -->
+          <div id="modelImportDrawer" style="display:flex;flex-direction:column;gap:12px;">
+            <!-- ACTION 1 -->
+            <div style="padding:14px 15px;border-radius:11px;background:#f0fdfa;border:1.5px solid var(--accent-teal-border);display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:var(--accent-teal);color:#fff;font-size:0.84rem;font-weight:800;flex-shrink:0;">1</span>
+                  <strong id="modelAct1Title" style="font-size:0.96rem;color:var(--ink-primary);">複製指令，請你的 AI 依本篇主題寫「高分範文 ＋ 3 個專屬提分句型」</strong>
+                </div>
+                <button type="button" class="btn btn-sm btn-ghost" id="closeModelImportBtn" style="display:none;">收合 ▲</button>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn-accent" id="genTopicModelBtn" style="font-weight:700;height:38px;padding:0 16px;font-size:0.88rem;">📋 複製同主題範文與句型指令</button>
+                <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="btn" style="text-decoration:none;height:38px;font-size:0.84rem;">Gemini ↗</a>
+                <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="btn" style="text-decoration:none;height:38px;font-size:0.84rem;">ChatGPT ↗</a>
+                <a href="https://claude.ai/" target="_blank" rel="noopener" class="btn" style="text-decoration:none;height:38px;font-size:0.84rem;">Claude ↗</a>
+              </div>
+              <div id="modelPromptPreviewWrap" style="display:none;flex-direction:column;gap:5px;">
+                <div id="modelCopyStatus" style="font-size:0.77rem;font-weight:700;color:#0f766e;"></div>
+                <textarea id="modelPromptPreviewBox" rows="3" inputmode="none" style="width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--border-strong);font-family:var(--font-mono);font-size:12px;background:#fff;"></textarea>
+              </div>
+            </div>
+
+            <!-- ACTION 2 -->
+            <div id="modelJsonPasteBox" style="border:1.5px solid var(--red-pen-border);border-radius:11px;padding:14px 15px;background:#fffafa;display:flex;flex-direction:column;gap:9px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:var(--red-pen);color:#fff;font-size:0.84rem;font-weight:800;flex-shrink:0;">2</span>
+                <strong id="modelAct2Title" style="font-size:0.96rem;color:var(--ink-primary);">把 AI 回覆貼回這裡，展開同主題範文與專屬句型</strong>
+              </div>
+              <textarea id="modelJsonInput" rows="4" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border-strong);font-family:var(--font-mono);font-size:0.8rem;background:#fff;" placeholder="把 Gemini / ChatGPT / Claude 回覆的整段結果貼在這裡…"></textarea>
+              <div id="modelJsonStatus" style="display:none;padding:8px 10px;border-radius:8px;font-size:0.78rem;line-height:1.45;"></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.76rem;color:var(--ink-secondary);cursor:pointer;">
+                  <input type="checkbox" id="saveToModelLibraryToggle" checked />
+                  <span id="modelSaveLibLbl">同步存入我的範文庫</span>
+                </label>
+                <button type="button" class="btn btn-red" id="applyModelJsonBtn" style="font-weight:700;height:38px;padding:0 16px;font-size:0.88rem;">✨ 展開同主題範文與專屬句型</button>
+              </div>
+            </div>
+
+            <!-- Collapsible Secondary Option: Paste Your Own Handout Model Essay -->
+            <details id="ownModelDetails" style="border:1px solid var(--border-hair);border-radius:10px;padding:8px 12px;background:var(--bg-subtle);">
+              <summary id="modelOwnSummary" style="font-size:0.8rem;font-weight:600;color:var(--ink-secondary);cursor:pointer;user-select:none;">
+                📥 手上有老師或講義範文？改貼自己的範文請 AI 拆解
+              </summary>
+              <div id="modelManualFields" style="display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px;">
+                <input type="file" id="modelPhotoInput" accept="image/*" style="display:none;" />
+                <input type="file" id="modelFileInput" accept=".txt,.md,text/plain" style="display:none;" />
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <input type="text" id="modelTitleInput" class="voice-input" style="height:34px;font-size:0.84rem;flex:1;min-width:180px;" placeholder="範文標題（選填，例：補習班 18 分範文）" />
+                  <button type="button" class="btn btn-sm" id="pickModelFileBtn">📂 上傳 .txt/.md</button>
+                </div>
+                <div id="modelPhotoStatus" style="display:none;font-size:0.8rem;color:var(--accent-teal);font-weight:600;"></div>
+                <textarea id="modelTextInput" rows="4" style="width:100%;padding:9px;border-radius:8px;border:1px solid var(--border-strong);font-size:0.85rem;line-height:1.55;background:#fff;" placeholder="貼上你手上的英文範文全文…"></textarea>
+                <div style="display:flex;justify-content:flex-end;">
+                  <button type="button" class="btn btn-sm btn-accent" id="runModelImportBtn" style="font-weight:700;">📋 複製「拆解這篇範文」指令（再貼回上方步驟 2）</button>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- X-Ray Result Display (Shown once THIS essay has a same-topic model essay!) -->
+          <div class="model-xray-grid" id="modelXrayGrid" style="display:none;">
+            <div class="model-essay-pane">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+                <strong id="activeModelTitle" style="font-size:0.9rem;color:var(--ink-primary);">範文原文標色解析</strong>
+              </div>
+              <div class="essay-prose model-prose" id="modelEssayAnnotated"></div>
+              <div id="modelHighlightLegend" class="model-legend-list"></div>
+            </div>
+
+            <div class="model-analysis-pane">
+              <div>
+                <h3 class="section-kicker" style="color:var(--accent-teal);">🗺️ 段落骨架地圖（學範文怎麼排結構）</h3>
+                <div id="modelStructureMap" class="structure-map-list"></div>
+              </div>
+              <div>
+                <h3 class="section-kicker" style="color:var(--red-pen);">⚖️ 與你這篇的落差對照（Gap Check）</h3>
+                <ul id="modelGapList" class="gap-check-list"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Part B: Same-Topic AI-Suggested Sentence Patterns (Shown once generated or on demo essays!) -->
+        <section class="card models-card" id="patternForgeCard" style="display:none;" aria-label="本篇主題專屬提分句型">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border-hair);padding-bottom:12px;">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                <h2 style="margin:0;font-size:1.08rem;">🧩 同主題專屬提分句型（照樣造句）</h2>
+                <span id="proficiencyTierBadge" class="tier-level-badge"></span>
+              </div>
+              <div id="proficiencyTierDesc" style="font-size:0.83rem;color:var(--ink-secondary);"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-action" id="toggleSavedPatternsBtn">⭐ 我的萬用句型本 (<span id="savedPatternsCount">0</span>)</button>
+            </div>
+          </div>
+
+          <div id="savedPatternsDrawer" class="saved-patterns-drawer" style="display:none;"></div>
+
+          <div id="patternCardsList" style="display:flex;flex-direction:column;gap:14px;"></div>
+        </section>
+      </div><!-- /tabPanelModels -->
+
+      <!-- TAB 3: GRAMMAR PRACTICE (AI-Generated 4-Choice Targeted Drills from THIS Exam's Errors!) -->
+      <section class="card practice-card" id="tabPanelPractice" style="display:none;" aria-label="對症文法練習">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border-hair);padding-bottom:12px;">
+          <div>
+            <h2 id="practiceHeading" style="margin:0;font-size:1.05rem;">✍️ 對症練習</h2>
+            <div id="practiceSubhead" style="display:none;"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span id="practiceScoreBadge" class="pack-pill" style="display:none;"></span>
+            <button type="button" class="btn btn-action" id="resetPracticeBtn" style="display:none;">🔄 重新作答</button>
+            <button type="button" class="btn btn-action" id="reopenPracticeFlowBtn" style="display:none;">✨ 請 AI 再出 4 題新題</button>
+          </div>
+        </div>
+
+        <!-- Clean Action 1 / Action 2 AI Quiz Generator (Shown automatically when no AI quiz is loaded yet!) -->
+        <div id="practiceAiDrawer" style="display:flex;flex-direction:column;gap:12px;">
+          <!-- ACTION 1 -->
+          <div style="padding:14px 15px;border-radius:11px;background:#f0fdfa;border:1.5px solid var(--accent-teal-border);display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:var(--accent-teal);color:#fff;font-size:0.84rem;font-weight:800;flex-shrink:0;">1</span>
+                <strong id="practiceAct1Title" style="font-size:0.96rem;color:var(--ink-primary);">複製指令，請你的 AI 針對這篇盲點出 4 題全新四選一</strong>
+              </div>
+              <button type="button" class="btn btn-sm btn-ghost" id="closePracticeAiDrawerBtn" style="display:none;">收合 ▲</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="btn btn-accent" id="genMorePracticeBtn" style="font-weight:700;height:38px;padding:0 16px;font-size:0.88rem;">📋 複製對症出題指令</button>
+              <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="btn" style="text-decoration:none;height:38px;font-size:0.84rem;">Gemini ↗</a>
+              <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="btn" style="text-decoration:none;height:38px;font-size:0.84rem;">ChatGPT ↗</a>
+              <a href="https://claude.ai/" target="_blank" rel="noopener" class="btn" style="text-decoration:none;height:38px;font-size:0.84rem;">Claude ↗</a>
+            </div>
+            <div id="practicePromptPreviewWrap" style="display:none;flex-direction:column;gap:5px;">
+              <div id="practiceCopyStatus" style="font-size:0.77rem;font-weight:700;color:#0f766e;"></div>
+              <textarea id="practicePromptPreviewBox" rows="2" inputmode="none" style="width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--border-strong);font-family:var(--font-mono);font-size:12px;background:#fff;"></textarea>
+            </div>
+          </div>
+
+          <!-- ACTION 2 -->
+          <div style="border:1.5px solid var(--red-pen-border);border-radius:11px;padding:14px 15px;background:#fffafa;display:flex;flex-direction:column;gap:9px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:var(--red-pen);color:#fff;font-size:0.84rem;font-weight:800;flex-shrink:0;">2</span>
+              <strong id="practiceAct2Title" style="font-size:0.96rem;color:var(--ink-primary);">把 AI 回覆貼回這裡，開始作答與核對</strong>
+            </div>
+            <textarea id="practiceJsonInput" rows="3" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border-strong);font-family:var(--font-mono);font-size:0.8rem;background:#fff;" placeholder="把 Gemini / ChatGPT / Claude 回覆的 4 題四選一結果貼在這裡…"></textarea>
+            <div id="practiceJsonStatus" style="display:none;padding:7px 9px;border-radius:7px;font-size:0.77rem;"></div>
+            <div style="display:flex;justify-content:flex-end;">
+              <button type="button" class="btn btn-red" id="applyPracticeJsonBtn" style="font-weight:700;height:38px;padding:0 16px;font-size:0.88rem;">✨ 展開 4 題對症練習</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="practiceList" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+        <div id="practiceSubmitRow" style="display:none;justify-content:flex-end;gap:10px;padding-top:6px;">
+          <button type="button" class="btn btn-red" id="checkPracticeBtn">✅ 交卷核對答案</button>
+        </div>
+      </section>
+
+      <!-- TAB 4: IMPROVEMENT COMMENT -->
+      <section class="card comment-card" id="tabPanelComment" style="display:none;" aria-label="改善回饋評語">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border-hair);padding-bottom:12px;">
+          <div>
+            <h2 id="commentHeading" style="margin:0;font-size:1.05rem;">💬 總評建議</h2>
+            <div id="commentSubhead" style="display:none;"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-action" id="copyCommentBtn">📋 複製評語</button>
+            <button type="button" class="btn btn-accent" id="regenCommentBtn">📋 複製提示詞請 AI 重寫</button>
+          </div>
+        </div>
+        <div id="commentCopyStatus" style="display:none;padding:8px 10px;border-radius:8px;background:#f0fdfa;border:1px solid #99f6e4;color:#0f766e;font-size:0.78rem;font-weight:600;"></div>
+
+        <div>
+          <div id="commentToneHeading" style="font-size:0.8rem;font-weight:700;color:var(--ink-secondary);margin-bottom:8px;">選擇評語對象與語氣：</div>
+          <div class="tone-pills" id="commentTonePills">
+            <button type="button" class="tone-pill active" data-comment-tone="student">🧑‍🏫 給學生看（鼓勵＋具體行動）</button>
+            <button type="button" class="tone-pill" data-comment-tone="strict">🔥 考場衝刺版（直白點出提分關鍵）</button>
+            <button type="button" class="tone-pill" data-comment-tone="parent">👨‍👩‍👧 給家長看（好懂＋回家怎麼幫）</button>
+            <button type="button" class="tone-pill" data-comment-tone="self">📝 給自己的學習筆記</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="commentEditor" style="display:flex;justify-content:space-between;align-items:center;">
+            <span id="commentEditorLabel">評語內容</span>
+            <button type="button" class="btn btn-action" id="commentMicBtn" style="height:28px;font-size:0.76rem;">🎤 口述補充</button>
+          </label>
+          <textarea id="commentEditor" class="comment-textarea" placeholder="在此編輯給學生、家長或自己的改善回饋評語…"></textarea>
+        </div>
+
+        <div id="commentActionChips" style="display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;border-radius:10px;background:#fffdf2;border:1px solid #f2e8b3;font-size:0.82rem;color:#713f12;"></div>
+      </section>
+      <!-- TAB 5: HISTORICAL RECORD + LOCAL / CLOUD BACKUP & FOLDER SYNC -->
+      <section class="card history-panel" id="tabPanelHistory" style="display:none;" aria-label="歷史紀錄與常錯追蹤">
+        <div class="history-title">
+          <div>
+            <h2 id="histHeading">📚 Historical Record（我的歷次作文與雲端備份）</h2>
+            <div id="histSubtext" style="font-size:0.82rem;color:var(--ink-secondary);margin-top:3px;">點任一篇即可回到原稿紙書桌查看；資料預設存在瀏覽器本機，隨時可另存到 iCloud / Google Drive 或綁定電腦同步資料夾。</div>
+          </div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+            <input type="file" id="importDataInput" accept=".json,.essaydot.json,application/json" style="display:none;" />
+            <button type="button" class="btn btn-action" id="exportDataBtn" title="另存全部歷史紀錄、範文庫與句型本（iPad 可直接存進 iCloud / Google Drive）">💾 另存紀錄檔 (.essaydot.json)</button>
+            <button type="button" class="btn btn-action" id="importDataBtn" title="從 iCloud / Google Drive / 電腦載入紀錄檔並智慧合併">📂 匯入 / 合併紀錄檔</button>
+            <button type="button" class="btn btn-accent btn-sm" id="linkSyncFolderBtn" title="電腦版 Chrome/Edge 可綁定 Google Drive / iCloud / Dropbox / Obsidian 同步資料夾，每次批改完自動存檔！">📁 綁定雲端同步資料夾</button>
+          </div>
+        </div>
+        <div id="syncFolderStatus" style="display:none;padding:8px 12px;border-radius:8px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-size:0.8rem;font-weight:600;"></div>
+
+        <div class="history-grid">
+          <div class="history-summary-col">
+            <div class="seg-group" id="histModeSegGroup" style="width:100%;display:none;" role="tablist">
+              <button type="button" class="seg-btn active" style="flex:1;" data-hist="all">全部紀錄</button>
+              <button type="button" class="seg-btn" style="flex:1;" data-hist="person">依學生</button>
+            </div>
+
+            <select id="personFilterSelect" class="person-filter" style="display:none;" aria-label="選擇學生"></select>
+
+            <div class="weakness-box" id="weaknessBox"></div>
+          </div>
+
+          <div class="history-list-col">
+            <div class="section-kicker" style="margin-bottom:8px;">考卷歷史清單（點擊切換批改報告）</div>
+            <div class="history-list" id="historyList"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  </div><!-- /deskShell -->
+
+  <!-- Modal 1: Goal / Skill Pack Picker (Onboarding) -->
+  <dialog id="goalDialog" class="muse-dialog">
+    <div class="dialog-head">
+      <h3>🎯 選擇你的寫作目標（EssayDot Skill Packs）</h3>
+      <button type="button" class="btn btn-sm btn-ghost" data-close>✕</button>
+    </div>
+    <div class="dialog-body">
+      <p style="margin:0;font-size:0.86rem;color:var(--ink-secondary);line-height:1.55;">
+        EssayDot 不是幫你代寫的機器，而是幫你<strong>看見盲點、自己真正變強</strong>的紅筆教練（聚焦 <strong>3,000 字以內短文</strong>）。先選你這次的目標：
+      </p>
+      <div id="goalPackCards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;"></div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-primary" data-close>開始使用</button>
+    </div>
+  </dialog>
+
+  <dialog id="intakeDialog" class="muse-dialog" style="width:min(580px, 94vw);">
+    <div class="dialog-head">
+      <h3 id="intakeDialogTitle">✍️ 批改一篇新作文（免填 API Key）</h3>
+      <button type="button" class="btn btn-sm btn-ghost" data-close>✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="field">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <label id="intakePackLabel" for="intakePackSelect" style="margin:0;">🎯 批改標準（2026 公開評分原則）</label>
+        </div>
+        <select id="intakePackSelect" class="control-select" style="width:100%;"></select>
+      </div>
+
+      <details id="intakeOptionalDetails" style="border:1px solid var(--border-hair);border-radius:10px;padding:8px 12px;background:var(--bg-subtle);">
+        <summary id="intakeOptSummary" style="font-size:0.81rem;font-weight:600;color:var(--ink-secondary);cursor:pointer;user-select:none;">
+          ⚙️ 更多選填（填寫題目 / 指定改寫風格 / 特別要求）
+        </summary>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
+          <div class="field">
+            <label for="intakePrompt">題目說明（選填，有助檢查是否離題）</label>
+            <input type="text" id="intakePrompt" placeholder="例：請分兩段說明青少年睡前滑手機的影響與做法" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field">
+              <label for="intakeStyleSelect">進階改寫風格</label>
+              <select id="intakeStyleSelect" class="control-select" style="width:100%;"></select>
+            </div>
+            <div class="field">
+              <label for="intakeTeacherNote">特別要求（選填）</label>
+              <input type="text" id="intakeTeacherNote" placeholder="例：先救過去式、不要用冷僻字" />
+            </div>
+          </div>
+          <div class="field" id="intakeCustomStyleField" style="display:none;">
+            <label for="intakeCustomStyleInput">✏️ 自訂改寫風格說明</label>
+            <input type="text" id="intakeCustomStyleInput" placeholder="例：簡潔商務 Email 風、日劇溫暖獨白風、高一單字自然風" />
+          </div>
+          <div class="field" id="intakeStudentNameField" style="display:none;">
+            <label for="intakeStudentNames">姓名備註（選填）</label>
+            <input type="text" id="intakeStudentNames" placeholder="留空則自動編號" />
+          </div>
+        </div>
+      </details>
+
+      <!-- Clean Action 1 / Action 2 Flow -->
+      <div class="flow-c-box" id="intakeAiFlowBox">
+        <div id="flowCopyPanel" style="display:flex;flex-direction:column;gap:12px;">
+          <!-- ACTION 1 -->
+          <div style="padding:13px 14px;border-radius:11px;background:#f0fdfa;border:1.5px solid var(--accent-teal-border);display:flex;flex-direction:column;gap:9px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:var(--accent-teal);color:#fff;font-size:0.84rem;font-weight:800;flex-shrink:0;">1</span>
+              <strong id="intakeAct1Title" style="font-size:0.96rem;color:var(--ink-primary);">複製提示詞，貼去你的 AI 拍考卷／貼作文</strong>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-accent" id="copyPlainSelfAiBtn" style="font-weight:700;height:38px;padding:0 16px;font-size:0.88rem;">📋 複製批改提示詞</button>
+              <button type="button" class="btn" id="downloadPromptTxtBtn" style="font-weight:700;height:38px;padding:0 12px;font-size:0.84rem;">⬇️ 下載 .txt</button>
+            </div>
+            <label style="display:flex;align-items:center;gap:6px;font-size:0.76rem;color:var(--ink-secondary);cursor:pointer;">
+              <input type="checkbox" id="includeWorkbenchJsonChk" checked />
+              <span id="intakeIncludeJsonLbl">附紅筆書桌碼（才能貼回下方步驟 2 展開左右對照）</span>
+            </label>
+          </div>
+
+          <div id="plainSelfAiBox" style="display:none;">
+            <div id="plainSelfAiStatus" style="font-size:0.74rem;font-weight:600;color:#854d0e;margin-bottom:4px;"></div>
+            <textarea id="plainSelfAiTextarea" rows="3" inputmode="none" style="width:100%;padding:7px;border-radius:7px;border:1px solid var(--border-strong);font-family:var(--font-mono);font-size:13px;background:#fff;"></textarea>
+          </div>
+
+          <!-- ACTION 2 -->
+          <div id="pasteBackDetails" style="border:1.5px solid var(--red-pen-border);border-radius:11px;padding:13px 14px;background:#fffafa;display:flex;flex-direction:column;gap:9px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:var(--red-pen);color:#fff;font-size:0.84rem;font-weight:800;flex-shrink:0;">2</span>
+              <strong id="intakeAct2Title" style="font-size:0.96rem;color:var(--ink-primary);">把 AI 回覆貼回這裡，展開紅筆書桌</strong>
+              <span id="intakeOptBadge" style="font-size:0.72rem;font-weight:600;color:var(--ink-muted);background:#fff;border:1px solid var(--border-hair);padding:1px 7px;border-radius:999px;">選填</span>
+            </div>
+            <textarea id="pasteBackInput" rows="3" placeholder="把 Gemini / ChatGPT / Claude 的整段回覆貼在這裡…" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border-strong);font-size:0.83rem;line-height:1.5;background:#fff;"></textarea>
+            <div id="pasteBackStatus" style="display:none;padding:8px 10px;border-radius:8px;font-size:0.78rem;line-height:1.5;"></div>
+            <div style="display:flex;justify-content:flex-end;">
+              <button type="button" class="btn btn-red" id="applyPasteBackBtn" style="font-weight:700;height:38px;padding:0 16px;font-size:0.88rem;">✨ 展開 Before / After 紅筆書桌</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full Edition Strip -->
+        <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border-strong);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:0.77rem;color:var(--ink-secondary);">
+          <span id="intakeFullHint">📦 想要 Full 完整版（Skill Set 支援全部 AI ＋ GitHub）？</span>
+          <button type="button" class="btn btn-sm" id="intakeOpenSkillHubBtn" style="font-weight:700;color:var(--ink-primary);">📦 下載 Skill / GitHub ↗</button>
+        </div>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="intakeCloseFootBtn" data-close>關閉</button>
+    </div>
+  </dialog>
+
+  <!-- Modal 3: Install EssayDot into Your Own AI (1-Pick, Zero Clutter) -->
+  <dialog id="settingsDialog" class="muse-dialog" style="width:min(580px, 94vw);">
+    <div class="dialog-head">
+      <h3 id="settingsDialogTitle">📦 裝進你的 AI（裝好後免回官網）</h3>
+      <button type="button" class="btn btn-sm btn-ghost" data-close>✕</button>
+    </div>
+    <div class="dialog-body" style="gap:12px;">
+      <div id="settingsGuideTitle" style="font-size:0.84rem;font-weight:700;color:var(--ink-primary);">
+        ① 先選你平常在用的 AI：
+      </div>
+
+      <!-- Step 1: Pick Your AI (Clean Single Selector) -->
+      <div style="display:flex;gap:6px;flex-wrap:wrap;" id="skillGuideTabs">
+        <button type="button" class="btn btn-sm btn-primary" data-guide-tab="geminiWeb">Gemini</button>
+        <button type="button" class="btn btn-sm" data-guide-tab="claudeWeb">Claude</button>
+        <button type="button" class="btn btn-sm" data-guide-tab="chatgpt">ChatGPT</button>
+        <button type="button" class="btn btn-sm" data-guide-tab="manus">Meta Muse / Manus</button>
+        <button type="button" class="btn btn-sm" data-guide-tab="dev">Antigravity / Claude Code / Cursor</button>
+      </div>
+
+      <!-- Step 2: Dedicated Action Buttons + 3 Clean Steps ONLY for the Selected AI -->
+      <div style="padding:14px 16px;border-radius:12px;background:#f8faf9;border:1.5px solid var(--accent-teal-border);display:flex;flex-direction:column;gap:12px;">
+        <div id="settingsActiveHint" style="font-size:0.8rem;font-weight:700;color:var(--accent-teal);">
+          ② 先按這裡準備檔案：
+        </div>
+        <div id="skillActionRow" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <a id="settingsDlSkillMdLink" href="./SKILL.md" download="SKILL.md" class="btn btn-sm btn-accent" style="font-weight:700;text-decoration:none;">📄 下載 SKILL.md</a>
+          <button type="button" class="btn btn-sm btn-accent" id="copySkillInstructionsBtn" style="font-weight:700;display:none;">📋 複製 AI 老師指令</button>
+          <a id="settingsDlTxtLink" href="./essaydot-all-rubrics.txt" download="essaydot-all-rubrics.txt" class="btn btn-sm btn-primary" style="font-weight:700;text-decoration:none;">📄 下載 9 考試標準 (.txt)</a>
+          <a id="settingsDlZipLink" href="./essaydot-skill.zip" download="essaydot-skill.zip" class="btn btn-sm btn-accent" style="font-weight:700;text-decoration:none;display:none;">⬇️ 下載完整包 (.zip)</a>
+          <a id="settingsGhLink" href="https://github.com/cozydot-studio/essaydot" target="_blank" rel="noopener" class="btn btn-sm btn-primary" style="text-decoration:none;display:none;">⭐ GitHub 原始碼 ↗</a>
+        </div>
+        <div id="skillCopyStatus" style="display:none;font-size:0.76rem;font-weight:700;color:#0f766e;line-height:1.5;"></div>
+
+        <ol id="skillGuideStepsList" style="margin:0;padding-left:20px;font-size:0.82rem;color:var(--ink-primary);line-height:1.7;display:flex;flex-direction:column;gap:8px;white-space:pre-line;border-top:1px dashed var(--accent-teal-border);padding-top:10px;"></ol>
+
+        <div id="skillNoticeBox" style="padding:9px 12px;border-radius:9px;background:#fffdf2;border:1.2px solid #e6c656;font-size:0.78rem;color:#78350f;line-height:1.55;"></div>
+      </div>
+
+      <!-- Quiet Footer Line (Privacy + Optional Single-Exam Download) -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:0.75rem;color:var(--ink-muted);">
+        <span id="settingsPrivacyBox">🔒 零金鑰、不收費，考卷與紀錄絕不經過我們伺服器。</span>
+        <button type="button" class="btn btn-sm btn-ghost" id="downloadCustomSkillBtn" style="font-size:0.74rem;padding:3px 8px;">📝 只下載單科 (.md)</button>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="resetDemoBtn">重置示範考卷</button>
+      <button type="button" class="btn btn-primary" id="settingsCloseFootBtn" data-close>關閉</button>
+    </div>
+  </dialog>
+
+  <!-- Modal 5: Import Output Format Template (③ 匯入格式，依照格式輸出) -->
+  <dialog id="templateDialog" class="muse-dialog">
+    <div class="dialog-head">
+      <h3>📑 匯入輸出格式範本（依照指定格式輸出批改單）</h3>
+      <button type="button" class="btn btn-sm btn-ghost" data-close>✕</button>
+    </div>
+    <div class="dialog-body">
+      <p style="margin:0;font-size:0.83rem;color:var(--ink-secondary);line-height:1.55;">
+        老師或自學者可以上傳／貼上自己的評量表格式（<code>.txt</code> / <code>.md</code> / <code>.html</code>），EssayDot 輸出 PDF、Word 或文字時就會嚴格套用這份格式！
+      </p>
+
+      <div class="field">
+        <label>快速套用內建格式範本：</label>
+        <div class="template-preset-row">
+          <button type="button" class="btn btn-sm" data-tpl-preset="school">🏫 學校／補習班評量單（含簽名欄）</button>
+          <button type="button" class="btn btn-sm" data-tpl-preset="obsidian">📝 個人學習筆記（Obsidian / Notion）</button>
+          <button type="button" class="btn btn-sm" data-tpl-preset="parent">💬 家長 LINE 回報精簡版</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="uploadTemplateFileBtn">📂 上傳本機範本檔</button>
+          <input type="file" id="templateFileInput" accept=".txt,.md,.html,.htm" style="display:none;" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="customTemplateName">目前範本名稱</label>
+        <input type="text" id="customTemplateName" placeholder="例：高二英文週考批改回饋單" />
+      </div>
+
+      <div class="field">
+        <label for="customTemplateBody">格式範本內容（支援自動代入變數，或直接貼任意空白格式）</label>
+        <textarea id="customTemplateBody" rows="8" style="font-family:var(--font-mono);font-size:0.8rem;" placeholder="貼上你的格式，可使用變數：{{studentName}} {{examNum}} {{packName}} {{date}} {{score}} {{maxScore}} {{scoreReason}} {{dimensions}} {{howToImprove}} {{originalText}} {{modifiedText}} {{issuesList}} {{upgradesList}}"></textarea>
+        <div style="font-size:0.74rem;color:var(--ink-muted);line-height:1.5;">
+          可用變數：<code>{{studentName}}</code> <code>{{examNum}}</code> <code>{{packName}}</code> <code>{{date}}</code> <code>{{score}}</code> <code>{{maxScore}}</code> <code>{{scoreReason}}</code> <code>{{dimensions}}</code> <code>{{howToImprove}}</code> <code>{{originalText}}</code> <code>{{modifiedText}}</code> <code>{{issuesList}}</code> <code>{{upgradesList}}</code>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>即時套用預覽（目前考卷）：</label>
+        <div class="preview-sheet" id="templateLivePreview"></div>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="copyFormatAiPromptBtn" title="若貼的是沒寫變數的任意文字表格，請 AI 照該格式重排">🤖 請 AI 照此格式排版</button>
+      <button type="button" class="btn btn-primary" id="saveTemplateBtn">儲存格式並前往匯出</button>
+    </div>
+  </dialog>
+
+  <!-- Modal 6: ② PDF Export & Format Output -->
+  <dialog id="exportDialog" class="muse-dialog">
+    <div class="dialog-head">
+      <h3>📄 PDF Export 與依格式輸出</h3>
+      <button type="button" class="btn btn-sm btn-ghost" data-close>✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="field">
+        <label for="exportFormatSelect">選擇輸出排版格式</label>
+        <select id="exportFormatSelect" class="control-select" style="width:100%;">
+          <option value="redpen-visual">🔴 EssayDot 視覺紅筆批改單（保留紅底藍槓＋青綠標記＋分數報告）</option>
+          <option value="custom-template">📑 依照已匯入的自訂格式範本輸出</option>
+        </select>
+      </div>
+
+      <div id="visualExportOptions" style="display:flex;flex-wrap:wrap;gap:12px;padding:10px 12px;background:var(--bg-subtle);border-radius:10px;border:1px solid var(--border-hair);font-size:0.82rem;">
+        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="expIncludeReport" checked /> 分數與總評</label>
+        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="expIncludeCompare" checked /> 左右對照文章</label>
+        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="expIncludeBasic" checked /> 基本語法清單</label>
+        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="expIncludeAdv" checked /> 進階升級清單</label>
+        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="expIncludeInk" checked /> Apple Pencil 筆跡</label>
+      </div>
+
+      <div id="customExportPreviewBox" style="display:none;flex-direction:column;gap:6px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:0.8rem;font-weight:600;color:var(--accent-teal);" id="activeTemplateNameHint">目前範本：學校／補習班評量單</span>
+          <button type="button" class="btn btn-sm btn-ghost" id="jumpEditTemplateBtn">✏️ 修改匯入格式</button>
+        </div>
+        <div class="preview-sheet" id="exportTemplatePreview"></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px;">
+        <button type="button" class="btn btn-red" id="doPdfExportBtn" style="height:42px;">📄 匯出 PDF / 列印</button>
+        <button type="button" class="btn btn-accent" id="doWordExportBtn" style="height:42px;">📘 下載 Word (.doc)</button>
+        <button type="button" class="btn" id="doCopyTextExportBtn" style="height:42px;">📋 複製文字 / MD</button>
+      </div>
+      <div style="font-size:0.76rem;color:var(--ink-muted);line-height:1.5;">
+        💡 在 iPad Safari 點「匯出 PDF / 列印」後，雙指張開列印預覽即可一鍵「儲存到檔案（PDF）」或 AirDrop 給學生／家長！
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" data-close>關閉</button>
+    </div>
+  </dialog>
+
+  <!-- Modal 4: Zero-Key Style / Teacher Re-Upgrade (Copy Prompt -> Paste Back JSON) -->
+  <dialog id="styleBridgeDialog" class="muse-dialog">
+    <div class="dialog-head">
+      <h3>✨ 進階改寫 / 風格重寫（免填 Key）</h3>
+      <button type="button" class="btn btn-sm btn-ghost" data-close>✕</button>
+    </div>
+    <div class="dialog-body" style="gap:10px;">
+      <div style="font-size:0.82rem;color:var(--ink-secondary);line-height:1.55;">
+        <strong>步驟 1：</strong>複製下方「風格重寫提示詞」貼給你的 Gemini / ChatGPT / Claude（記得不要貼到舊的 JSON！）。
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm btn-primary" id="reCopyStylePromptBtn">📋 複製風格重寫指令</button>
+        <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="btn btn-sm" style="text-decoration:none;">開 Gemini ↗</a>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="btn btn-sm" style="text-decoration:none;">開 ChatGPT ↗</a>
+        <a href="https://claude.ai/" target="_blank" rel="noopener" class="btn btn-sm" style="text-decoration:none;">開 Claude ↗</a>
+      </div>
+      <div id="styleBridgeCopyStatus" style="font-size:0.75rem;font-weight:600;color:#0f766e;"></div>
+      <textarea id="styleBridgePromptBox" rows="3" inputmode="none" style="width:100%;padding:7px;border-radius:7px;border:1px solid var(--border-strong);font-family:var(--font-mono);font-size:12.5px;background:var(--bg-subtle);"></textarea>
+      <div style="font-size:0.82rem;color:var(--ink-secondary);line-height:1.5;padding-top:4px;border-top:1px dashed var(--border-strong);">
+        <strong>步驟 2：</strong>把 AI 回覆的結果貼回下方框，按「套用到目前考卷」即可更新右欄風格！
+      </div>
+      <textarea id="styleBridgeJsonInput" rows="5" placeholder="把 AI 回覆的風格改寫結果（含 JSON）貼到這裡…"></textarea>
+      <div id="styleBridgeApplyStatus" style="display:none;padding:7px 10px;border-radius:8px;font-size:0.77rem;line-height:1.45;"></div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" data-close>取消</button>
+      <button type="button" class="btn btn-accent" id="applyStyleBridgeBtn">✨ 套用到目前考卷</button>
+    </div>
+  </dialog>
+
+  <!-- Modal 7: Safe Web-AI Launch Helper (Never Blocked by iPad Safari Popup Blocker!) -->
+  <dialog id="webAiLaunchDialog" class="muse-dialog" style="width:min(520px, 94vw);">
+    <div class="dialog-head">
+      <h3 id="webAiLaunchTitle">🚀 已準備好指令，立刻前往你的 AI</h3>
+      <button type="button" class="btn btn-sm btn-ghost" data-close>✕</button>
+    </div>
+    <div class="dialog-body">
+      <div id="webAiLaunchDesc" style="font-size:0.84rem;color:var(--ink-secondary);line-height:1.55;"></div>
+      <a id="webAiLaunchAnchor" href="https://gemini.google.com/app" target="_blank" rel="noopener" class="btn btn-red" style="text-decoration:none;height:44px;font-size:0.95rem;width:100%;">
+        🚀 點此立刻打開你的 AI ↗
+      </a>
+      <textarea id="webAiLaunchPromptBox" rows="4" readonly inputmode="none" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border-strong);font-family:var(--font-mono);font-size:0.76rem;background:var(--bg-subtle);"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" id="webAiReCopyBtn">📋 再複製一次指令</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="webAiChangeBtn">更換其他 AI ↗</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal 8: Open Public Rubric & Source Framework Inspector -->
+  <dialog id="rubricFrameworkDialog" class="muse-dialog" style="width:min(660px, 94vw);">
+    <div class="dialog-head">
+      <h3 id="rubricModalTitle">📜 EssayDot 公開評分標準與來源框架</h3>
+      <button type="button" class="btn btn-sm btn-ghost" data-close>✕</button>
+    </div>
+    <div class="dialog-body">
+      <div style="padding:11px 13px;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4;font-size:0.82rem;color:#0f766e;line-height:1.55;">
+        <strong>🔍 公開透明的評分依據</strong><br />
+        每種考試皆依據各考試單位公開的評分標準、各級分數對照表與字數／分段原則整理（非官方附屬工具），也可直接複製整份規則貼給其他 AI 使用。
+      </div>
+
+      <div id="rubricSourceBox" style="padding:12px 14px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border-hair);font-size:0.83rem;line-height:1.6;"></div>
+
+      <div>
+        <div style="font-size:0.82rem;font-weight:700;color:var(--ink-primary);margin-bottom:6px;">📏 各級分數對照表</div>
+        <div id="rubricAnchorsList" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+
+      <div>
+        <div style="font-size:0.82rem;font-weight:700;color:var(--ink-primary);margin-bottom:6px;">🧭 核心校準規則（會隨考卷自動餵給你的 AI）</div>
+        <ol id="rubricRulesList" style="margin:0;padding-left:20px;font-size:0.81rem;color:var(--ink-secondary);line-height:1.6;display:flex;flex-direction:column;gap:4px;"></ol>
+      </div>
+
+      <!-- Visible Copyable Framework Box (100% iPad Safari proof even on HTTP LAN!) -->
+      <div id="rubricFrameworkBox" style="display:none;padding:10px 12px;border-radius:10px;background:#fffdf4;border:1.5px solid #e6d78a;">
+        <div id="rubricCopyStatus" style="font-size:0.79rem;font-weight:600;color:#854d0e;margin-bottom:6px;"></div>
+        <textarea id="rubricFrameworkTextarea" rows="5" inputmode="none" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border-strong);font-family:var(--font-mono);font-size:14px;line-height:1.5;background:#ffffff;color:var(--ink-primary);"></textarea>
+      </div>
+    </div>
+    <div class="dialog-foot" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn btn-accent" id="copyFrameworkSpecBtn">📋 複製完整框架</button>
+        <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="btn" id="openGeminiFromRubricLink" style="text-decoration:none;">🚀 開啟 Gemini 貼上 ↗</a>
+      </div>
+      <button type="button" class="btn" data-close>關閉</button>
+    </div>
+  </dialog>
+
+  <!-- Modal 9: Guide, Privacy & BYO-AI Disclaimer (4-Language Localized) -->
+  <dialog id="aboutPrivacyDialog" class="muse-dialog" style="width:min(580px, 94vw);">
+    <div class="dialog-head">
+      <h3 id="aboutDialogTitle">ℹ️ EssayDot 說明、隱私與 AI 額度</h3>
+      <button type="button" class="btn btn-sm btn-ghost" data-close>✕</button>
+    </div>
+    <div class="dialog-body" id="aboutDialogBody" style="gap:10px;">
+      <div style="padding:11px 13px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border-hair);font-size:0.83rem;line-height:1.6;">
+        <strong>🤖 用你自己的 AI（0 月費、不代寫）</strong><br />
+        EssayDot 提供依據各考試公開評分原則整理的開源框架與紅筆對照介面，所有批改都在你自己的 AI 裡完成（免費版 Gemini / Claude / ChatGPT，或進階代理工具），消耗的是你自己的免費或付費額度。
+      </div>
+      <div style="padding:11px 13px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border-hair);font-size:0.83rem;line-height:1.6;">
+        <strong>🔒 零金鑰、零伺服器、100% 純靜態本機工具</strong><br />
+        • <strong>永遠不會叫你在官網輸入任何 API Key</strong>，沒有後端伺服器、也沒有資料庫。<br />
+        • <strong>路線 A（最快，約 10 秒）</strong>：複製標準提示詞貼去你的免費 AI，貼回官網立刻展開左右紅筆書桌與本機紀錄。<br />
+        • <strong>路線 B（免回官網）</strong>：30 秒把 Skill 裝進 Gemini / Claude / ChatGPT 或進階工具，以後拍考卷直接出紅筆書桌。
+      </div>
+      <div style="padding:11px 13px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border-hair);font-size:0.83rem;line-height:1.6;">
+        <strong>📜 2026 公開評分標準整理（獨立開源）</strong><br />
+        涵蓋台灣學測英文、IELTS Task 1/2、TOEFL 2026、GRE Issue、GEPT 全民英檢、日本英檢 Eiken 2024 與自我精進短文。本工具為獨立開源專案，與上述考試主辦單位無官方隸屬關係。
+      </div>
+      <div style="padding:11px 13px;border-radius:10px;background:#fff8f7;border:1px solid var(--red-pen-border);font-size:0.8rem;line-height:1.55;color:var(--ink-secondary);">
+        <strong>⚠️ 隱私提醒</strong>：送出考卷照片給各 AI 廠商前，建議遮蓋學生真實姓名（改用 #1–#10 編號）。
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-primary" id="aboutDialogCloseBtn" data-close>我知道了</button>
+    </div>
+  </dialog>
+
+  <!-- Modal 9.5: Visual Illustrated Beginner Guide ("不會用請教我") -->
+  <dialog id="howToGuideDialog" class="muse-dialog" style="width:min(700px, 95vw);">
+    <div class="dialog-head">
+      <h3 id="howToDialogTitle">❓ 30 秒圖解：EssayDot 怎麼用？</h3>
+      <button type="button" class="btn btn-sm btn-ghost" data-close>✕</button>
+    </div>
+    <div class="dialog-body" style="gap:14px;">
+      <div id="howToIntroBox" style="padding:11px 14px;border-radius:10px;background:#fffdf4;border:1.5px solid #e6d78a;font-size:0.84rem;color:var(--ink-primary);line-height:1.6;">
+        <strong>一句話看懂：</strong>EssayDot 是免費的「AI 紅筆作文老師框架」——<strong>不用付月費、不用貼 API Key</strong>，直接用你自己的免費 AI（Gemini / Claude / ChatGPT 等）批改英文作文，整理出左右紅筆對照、同主題範文與 4 題練習！
+      </div>
+
+      <!-- Track A: Copy & Paste (No Install) -->
+      <div class="howto-track">
+        <div class="howto-track-head">
+          <span class="howto-badge track-a" id="howToTrackABadge">路線 A · 不想安裝</span>
+          <strong id="howToTrackATitle">複製貼上，立刻試玩（3 步驟）</strong>
+        </div>
+        <div class="howto-steps-grid">
+          <div class="howto-step-card">
+            <svg class="howto-svg" viewBox="0 0 180 86" aria-hidden="true">
+              <rect x="6" y="6" width="168" height="74" rx="8" fill="#FCFBF8" stroke="#1B365D" stroke-width="1.6"/>
+              <rect x="16" y="16" width="70" height="10" rx="3" fill="#E6DFD3"/>
+              <rect x="16" y="32" width="110" height="8" rx="3" fill="#EFECE6"/>
+              <rect x="16" y="48" width="96" height="22" rx="6" fill="#C8372D"/>
+              <text id="svgCopyPrompt" x="64" y="63" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="sans-serif">📋 複製指令</text>
+              <circle cx="148" cy="56" r="14" fill="#FEF9C3" stroke="#D97706" stroke-width="1.4"/>
+              <text x="148" y="60" text-anchor="middle" fill="#92400E" font-size="11" font-weight="700" font-family="sans-serif">1</text>
+            </svg>
+            <div class="howto-step-title" id="howToA1Title">① 選考試＋複製指令</div>
+            <div class="howto-step-desc" id="howToA1Desc">選學測／IELTS 等考試卡，點「免安裝直接玩」一鍵複製標準指令。</div>
+          </div>
+
+          <div class="howto-step-card">
+            <svg class="howto-svg" viewBox="0 0 180 86" aria-hidden="true">
+              <rect x="6" y="6" width="168" height="74" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.6"/>
+              <rect x="18" y="15" width="46" height="32" rx="5" fill="#F6F2E8" stroke="#1B365D" stroke-width="1.2"/>
+              <line x1="24" y1="24" x2="56" y2="24" stroke="#94A3B8" stroke-width="2"/>
+              <line x1="24" y1="31" x2="52" y2="31" stroke="#94A3B8" stroke-width="2"/>
+              <line x1="24" y1="38" x2="46" y2="38" stroke="#C8372D" stroke-width="2"/>
+              <text x="76" y="34" fill="#1B6B61" font-size="13" font-weight="700" font-family="sans-serif">＋</text>
+              <rect x="94" y="17" width="68" height="28" rx="6" fill="#F0FDFA" stroke="#1B6B61" stroke-width="1.2"/>
+              <text x="128" y="34" text-anchor="middle" fill="#1B6B61" font-size="9.5" font-weight="700" font-family="sans-serif">Gemini / GPT</text>
+              <rect x="18" y="55" width="144" height="16" rx="8" fill="#1B365D"/>
+              <text id="svgPasteSend" x="90" y="66" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700" font-family="sans-serif">貼上指令 ＋ 拍考卷送出 ↗</text>
+            </svg>
+            <div class="howto-step-title" id="howToA2Title">② 貼給你的免費 AI</div>
+            <div class="howto-step-desc" id="howToA2Desc">打開你自己的 Gemini / ChatGPT / Claude，貼上指令並拍考卷送出。</div>
+          </div>
+
+          <div class="howto-step-card">
+            <svg class="howto-svg" viewBox="0 0 180 86" aria-hidden="true">
+              <rect x="6" y="6" width="168" height="74" rx="8" fill="#FCFBF8" stroke="#1B365D" stroke-width="1.6"/>
+              <rect x="14" y="14" width="72" height="58" rx="5" fill="#FFF8F7" stroke="#C8372D" stroke-width="1.3"/>
+              <line x1="22" y1="27" x2="74" y2="27" stroke="#1B365D" stroke-width="2"/>
+              <line x1="22" y1="38" x2="66" y2="38" stroke="#C8372D" stroke-width="2.4"/>
+              <line x1="22" y1="49" x2="72" y2="49" stroke="#1B365D" stroke-width="2"/>
+              <text id="svgOrigRed" x="50" y="65" text-anchor="middle" fill="#C8372D" font-size="8.5" font-weight="700" font-family="sans-serif">原文紅筆</text>
+              <rect x="94" y="14" width="72" height="58" rx="5" fill="#F0FDFA" stroke="#1B6B61" stroke-width="1.3"/>
+              <line x1="102" y1="27" x2="154" y2="27" stroke="#1B6B61" stroke-width="2"/>
+              <line x1="102" y1="38" x2="150" y2="38" stroke="#1B6B61" stroke-width="2"/>
+              <line x1="102" y1="49" x2="146" y2="49" stroke="#1B6B61" stroke-width="2"/>
+              <text id="svgUpgrade" x="130" y="65" text-anchor="middle" fill="#1B6B61" font-size="8.5" font-weight="700" font-family="sans-serif">升級改寫</text>
+            </svg>
+            <div class="howto-step-title" id="howToA3Title">③ 貼回展開紅筆書桌</div>
+            <div class="howto-step-desc" id="howToA3Desc">把 AI 回覆貼回官網，立刻看左右紅筆對照、同主題範文與 4 題測驗！</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Track B: Install into Your Own AI (Zero Return to Website) -->
+      <div class="howto-track">
+        <div class="howto-track-head">
+          <span class="howto-badge track-b" id="howToTrackBBadge">路線 B · 最推薦</span>
+          <strong id="howToTrackBTitle">裝進你自己的 AI，以後完全免回官網（3 步驟）</strong>
+        </div>
+        <div class="howto-steps-grid">
+          <div class="howto-step-card">
+            <svg class="howto-svg" viewBox="0 0 180 86" aria-hidden="true">
+              <rect x="6" y="6" width="168" height="74" rx="8" fill="#F0FDFA" stroke="#1B6B61" stroke-width="1.6"/>
+              <rect x="16" y="16" width="44" height="20" rx="5" fill="#1B365D"/>
+              <text x="38" y="29" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700" font-family="sans-serif">Gemini</text>
+              <rect x="66" y="16" width="44" height="20" rx="5" fill="#FFFFFF" stroke="#1B6B61" stroke-width="1.2"/>
+              <text x="88" y="29" text-anchor="middle" fill="#1B365D" font-size="8.5" font-weight="700" font-family="sans-serif">Claude</text>
+              <rect x="116" y="16" width="48" height="20" rx="5" fill="#FFFFFF" stroke="#1B6B61" stroke-width="1.2"/>
+              <text x="140" y="29" text-anchor="middle" fill="#1B365D" font-size="8.5" font-weight="700" font-family="sans-serif">ChatGPT</text>
+              <rect x="26" y="46" width="128" height="22" rx="6" fill="#1B6B61"/>
+              <text id="svgGetFiles" x="90" y="61" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700" font-family="sans-serif">⬇️ 取得專屬檔案一次</text>
+            </svg>
+            <div class="howto-step-title" id="howToB1Title">① 選你用的 AI 拿檔案</div>
+            <div class="howto-step-desc" id="howToB1Desc">點首頁綠色「裝進我自己的 AI」，選你的 AI 就會只出現要下載的檔案。</div>
+          </div>
+
+          <div class="howto-step-card">
+            <svg class="howto-svg" viewBox="0 0 180 86" aria-hidden="true">
+              <rect x="6" y="6" width="168" height="74" rx="8" fill="#FFFFFF" stroke="#1B6B61" stroke-width="1.6"/>
+              <rect x="20" y="18" width="52" height="50" rx="6" fill="#FCFBF8" stroke="#1B365D" stroke-width="1.3" stroke-dasharray="4 2"/>
+              <text x="46" y="40" text-anchor="middle" fill="#1B365D" font-size="8.5" font-weight="700" font-family="sans-serif">SKILL.md</text>
+              <text x="46" y="54" text-anchor="middle" fill="#1B6B61" font-size="8" font-weight="700" font-family="sans-serif">+ .txt / .zip</text>
+              <path d="M78 43 L98 43 M93 38 L98 43 L93 48" stroke="#C8372D" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <rect x="104" y="18" width="58" height="50" rx="6" fill="#F0FDFA" stroke="#1B6B61" stroke-width="1.5"/>
+              <text id="svgSkillProj" x="133" y="40" text-anchor="middle" fill="#1B6B61" font-size="9" font-weight="700" font-family="sans-serif">技能 / 專案</text>
+              <text id="svgOnceOnly" x="133" y="55" text-anchor="middle" fill="#1B365D" font-size="8" font-family="sans-serif">只需設定一次</text>
+            </svg>
+            <div class="howto-step-title" id="howToB2Title">② 裝進你的 AI 一次</div>
+            <div class="howto-step-desc" id="howToB2Desc">照 3 步上傳進 Gemini 技能、Claude／ChatGPT 專案或 Muse／Antigravity。</div>
+          </div>
+
+          <div class="howto-step-card">
+            <svg class="howto-svg" viewBox="0 0 180 86" aria-hidden="true">
+              <rect x="6" y="6" width="168" height="74" rx="8" fill="#FCFBF8" stroke="#1B6B61" stroke-width="1.6"/>
+              <rect x="16" y="18" width="44" height="50" rx="6" fill="#1E293B"/>
+              <rect x="21" y="25" width="34" height="32" rx="3" fill="#FCFBF8"/>
+              <text x="38" y="45" text-anchor="middle" fill="#C8372D" font-size="14">📷</text>
+              <path d="M66 43 L84 43 M79 38 L84 43 L79 48" stroke="#1B6B61" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <rect x="90" y="15" width="74" height="56" rx="6" fill="#FFFFFF" stroke="#C8372D" stroke-width="1.5"/>
+              <rect x="96" y="21" width="62" height="10" rx="3" fill="#FEF9C3"/>
+              <rect x="96" y="36" width="28" height="28" rx="3" fill="#FFF8F7" stroke="#C8372D" stroke-width="1"/>
+              <rect x="130" y="36" width="28" height="28" rx="3" fill="#F0FDFA" stroke="#1B6B61" stroke-width="1"/>
+            </svg>
+            <div class="howto-step-title" id="howToB3Title">③ 拍考卷直接出紅筆桌</div>
+            <div class="howto-step-desc" id="howToB3Desc">以後拍考卷直接丟給你的 AI，就能在 AI 裡展開完整紅筆書桌、免回官網！</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Action Shortcuts -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding-top:4px;">
+        <button type="button" class="btn btn-sm" id="howToGoSampleBtn" style="font-weight:700;">👀 先看範例長怎樣</button>
+        <button type="button" class="btn btn-sm btn-red" id="howToGoTryBtn" style="font-weight:700;">📋 走路線 A：免安裝試玩</button>
+        <button type="button" class="btn btn-sm btn-accent" id="howToGoInstallBtn" style="font-weight:700;">📦 走路線 B：教我裝進 AI</button>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-primary" id="howToCloseFootBtn" data-close>懂了，開始用！</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js?v=9.6"></script>
+</body>
+</html>

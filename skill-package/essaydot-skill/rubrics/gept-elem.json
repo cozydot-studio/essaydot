@@ -1,0 +1,55 @@
+{
+  "id": "gept-elem",
+  "frameworkVersion": "EssayDot Open Rubric v2026.1",
+  "name": "全民英檢 GEPT 初級寫作（看圖寫作）",
+  "shortName": "GEPT 初級 (5級)",
+  "maxScore": 5,
+  "unit": "級分",
+  "audience": "LTTC 全民英檢初級（約 50 字短篇看圖寫作）・通過標準 70 分",
+  "referenceOrg": "財團法人語言訓練測驗中心（LTTC GEPT 初級）",
+  "referenceUrl": "https://www.gept.org.tw/",
+  "verifiedYear": "初級看圖寫作 0–5 級分（通過線 70 分）",
+  "disclaimer": "Independent open-source scoring guide synthesized from publicly available exam criteria. Not affiliated with or endorsed by CEEC, IELTS (British Council/IDP/Cambridge), ETS, LTTC, or the Eiken Foundation. See referenceUrl for official source documents.",
+  "scaleSummary": "初級寫作通過標準為 70 分（滿分 100 分，約達 3.5–4 級分）；著重基本句型正確與清楚描述圖片情節",
+  "hardChecks": {
+    "minWords": 50,
+    "minParagraphs": 1,
+    "wordPenaltyNote": "GEPT 初級看圖寫作要求約 50 字，須完整交代圖片人物與事件經過"
+  },
+  "dimensions": [
+    {
+      "key": "task",
+      "label": "圖片情節完整度",
+      "max": 5
+    },
+    {
+      "key": "coherence",
+      "label": "故事連貫度",
+      "max": 5
+    },
+    {
+      "key": "grammar",
+      "label": "基礎文法（時態/三單）",
+      "max": 5
+    },
+    {
+      "key": "wording",
+      "label": "基礎字彙與拼字",
+      "max": 5
+    }
+  ],
+  "bandAnchors": [
+    {
+      "band": "4–5 級分",
+      "desc": "完整描述圖片情節、基礎時態與單複數穩定、拼字正確"
+    },
+    {
+      "band": "3 級分↓",
+      "desc": "遺漏圖片重點或基礎 be 動詞／時態錯誤影響理解"
+    }
+  ],
+  "calibrationRules": [
+    "【公開基準參考：LTTC GEPT 初級】著重基本語意清楚、過去式／現在進行式時態穩定、名詞單複數與拼字正確，不要求艱深詞彙。",
+    "第一段 issues 聚焦國中小核心錯誤（be 動詞重複、三單 -s、過去式、漏主詞）；第二段 upgrades 僅用基礎 2,000 字範圍內示範更順暢的簡單句與連接詞。"
+  ]
+}

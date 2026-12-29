@@ -1,0 +1,60 @@
+{
+  "id": "daily-en",
+  "frameworkVersion": "EssayDot Open Rubric v2026.1",
+  "name": "自己學英文・日常短文與日記（≤ 3,000字）",
+  "shortName": "自我精進寫作 (10分)",
+  "maxScore": 10,
+  "unit": "分",
+  "audience": "不想只靠 AI 代寫、想真正養成英文表達力的自學者",
+  "referenceOrg": "EssayDot 自我精進寫作框架（CozyDot Studio）",
+  "referenceUrl": "https://cozydot.app/",
+  "verifiedYear": "Open Framework v2026.1",
+  "disclaimer": "Independent open-source scoring guide synthesized from publicly available exam criteria. Not affiliated with or endorsed by CEEC, IELTS (British Council/IDP/Cambridge), ETS, LTTC, or the Eiken Foundation. See referenceUrl for official source documents.",
+  "scaleSummary": "無僵硬考試格式限制，重點看「是否自然像真人、文法不卡頓、戒掉中式直譯與偷懶詞」",
+  "hardChecks": {
+    "minWords": 30,
+    "minParagraphs": 1,
+    "checkWeakWords": true
+  },
+  "dimensions": [
+    {
+      "key": "naturalness",
+      "label": "道地自然度",
+      "max": 3
+    },
+    {
+      "key": "grammar",
+      "label": "文法正確度",
+      "max": 3
+    },
+    {
+      "key": "clarity",
+      "label": "語意與節奏",
+      "max": 2
+    },
+    {
+      "key": "vocabulary",
+      "label": "用字精準度",
+      "max": 2
+    }
+  ],
+  "bandAnchors": [
+    {
+      "band": "9–10 分",
+      "desc": "自然像真實母語者、語氣鮮明、幾乎無文法或中式直譯痕跡"
+    },
+    {
+      "band": "7–8 分",
+      "desc": "語意清楚流暢，僅少數時態／搭配詞可升級得更道地"
+    },
+    {
+      "band": "5–6 分",
+      "desc": "可理解想法，但基礎文法錯誤或平淡中式直譯較明顯"
+    }
+  ],
+  "calibrationRules": [
+    "核心理念：使用者不是要你幫他代寫成 AI 公版文章，而是想保留自己的語氣並學會更道地的英文表達。",
+    "第一段 issues 只抓真正卡頓或文法錯誤的地方；第二段 upgrades 挑選 3–5 句「文法全對，但母語者會說得更自然有感」做逐句示範，禁用僵硬考試模板詞與 AI 浮誇腔。",
+    "若文章夾雜中文詞（寫到一半卡住），幫忙補上最道地的英文說法並說明生活使用情境。"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "ielts-t2",
+  "frameworkVersion": "EssayDot Open Rubric v2026.1",
+  "name": "IELTS Writing Task 2（議論文）",
+  "shortName": "IELTS Task 2 (Band 9)",
+  "maxScore": 9,
+  "unit": "Band",
+  "audience": "雅思學術／一般組 Task 2（≥250 字）・依公開四項標準整理",
+  "referenceOrg": "IELTS Partners（British Council / IDP / Cambridge）",
+  "referenceUrl": "https://ielts.org/organisations/ielts-for-organisations/ielts-scoring-in-detail",
+  "verifiedYear": "Public Band Descriptors（2023+ 現行）",
+  "disclaimer": "Independent open-source scoring guide synthesized from publicly available exam criteria. Not affiliated with or endorsed by CEEC, IELTS (British Council/IDP/Cambridge), ETS, LTTC, or the Eiken Foundation. See referenceUrl for official source documents.",
+  "scaleSummary": "四項標準等權（各 25%，依 IELTS 評分慣例採 0.5 Band 級距）；建議達 250 字以上並妥善分段",
+  "hardChecks": {
+    "minWords": 250,
+    "recommendedParagraphs": 3,
+    "wordPenaltyNote": "IELTS Task 2 要求至少 250 words，字數不足會影響論點展開並壓低 Task Response 分數",
+    "paraPenaltyNote": "建議分 3–4 段（引言／主體段／結論，為寫作建議而非強制段數上限），分段不清會影響 Coherence & Cohesion"
+  },
+  "dimensions": [
+    {
+      "key": "tr",
+      "label": "Task Response",
+      "max": 9
+    },
+    {
+      "key": "cc",
+      "label": "Coherence & Cohesion",
+      "max": 9
+    },
+    {
+      "key": "lr",
+      "label": "Lexical Resource",
+      "max": 9
+    },
+    {
+      "key": "gra",
+      "label": "Grammatical Range & Accuracy",
+      "max": 9
+    }
+  ],
+  "bandAnchors": [
+    {
+      "band": "Band 8.0+",
+      "desc": "全面深入回應各子題、少見詞彙搭配精準、絕大多數句子 error-free"
+    },
+    {
+      "band": "Band 7.0",
+      "desc": "立場明確且延伸完整、頻繁出現 error-free sentences，僅偶發小瑕疵"
+    },
+    {
+      "band": "Band 6.0",
+      "desc": "回應題目但論點展開不均、轉折略顯機械、有明顯文法／用字錯但不阻礙理解"
+    },
+    {
+      "band": "Band 5.0↓",
+      "desc": "子題遺漏、重複背誦模板或頻繁中式直譯干擾溝通；未滿 250 字嚴重受限"
+    }
+  ],
+  "calibrationRules": [
+    "【評分依據：依 IELTS Public Band Descriptors (Task 2) 公開說明整理】四項等權（各 25%），總分依 IELTS 評分慣例以 0.5 Band 級距呈現。",
+    "【Band 分數說明（不隨意給高分）】Band 8+：立場完全展開、少見詞彙搭配精準、絕大多數句子無錯；Band 7：回應所有子題、邏輯清楚、多數句子正確（偶有小錯）；Band 6：立場大致清楚但延伸不均、轉折略顯機械、有明顯文法／用字錯但不阻礙溝通；Band 5 以下：子題漏答、中式直譯或頻繁文法錯干擾理解。",
+    "嚴懲「考場萬用背誦模板」與空泛開場（如 Nowadays, with the rapid development of society...），並在第二層 upgrades 示範高一個 Band（如 6.0 → 7.0）的自然學術搭配。"
+  ]
+}

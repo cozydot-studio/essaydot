@@ -1,0 +1,60 @@
+{
+  "id": "gept-inter",
+  "frameworkVersion": "EssayDot Open Rubric v2026.1",
+  "name": "全民英檢 GEPT 中級／中高級寫作",
+  "shortName": "GEPT 中/中高級 (5級)",
+  "maxScore": 5,
+  "unit": "級分",
+  "audience": "LTTC 全民英檢中級（約 120 字）／中高級（150–180 字）引導寫作",
+  "referenceOrg": "財團法人語言訓練測驗中心（LTTC GEPT）",
+  "referenceUrl": "https://www.gept.org.tw/",
+  "verifiedYear": "0–5 級分雙閱制（通過線 80 分 ≈ 4 級分）",
+  "disclaimer": "Independent open-source scoring guide synthesized from publicly available exam criteria. Not affiliated with or endorsed by CEEC, IELTS (British Council/IDP/Cambridge), ETS, LTTC, or the Eiken Foundation. See referenceUrl for official source documents.",
+  "scaleSummary": "人工雙閱給 0–5 級分再換算 100 分；中級／中高級複試寫作通過標準為 80 分（約達 4 級分以上）",
+  "hardChecks": {
+    "minWords": 120,
+    "minParagraphs": 1,
+    "wordPenaltyNote": "GEPT 中級引導寫作建議約 120 字（中高級約 150–180 字），過短不易達 4 級分通過門檻"
+  },
+  "dimensions": [
+    {
+      "key": "task",
+      "label": "切題與內容完整",
+      "max": 5
+    },
+    {
+      "key": "coherence",
+      "label": "結構與連貫性",
+      "max": 5
+    },
+    {
+      "key": "grammar",
+      "label": "文法與句構穩定度",
+      "max": 5
+    },
+    {
+      "key": "wording",
+      "label": "用字與拼寫準確度",
+      "max": 5
+    }
+  ],
+  "bandAnchors": [
+    {
+      "band": "5 級分",
+      "desc": "內容切題完整、結構流暢、用字精準且幾乎無文法拼字錯誤"
+    },
+    {
+      "band": "4 級分（通過）",
+      "desc": "良好完成任務，偶有小瑕疵但不影響整體溝通（約對應 80 分通過門檻）"
+    },
+    {
+      "band": "3 級分↓",
+      "desc": "文法／用字錯誤偏多造成閱讀障礙，或字數內容不足"
+    }
+  ],
+  "calibrationRules": [
+    "【公開基準參考：LTTC GEPT 0–5 級分】5 級分＝切題完整、語意自然、幾乎無誤；4 級分（多數通過 80 分水準）＝良好完成任務、偶有小瑕疵但不影響溝通；3 級分＝勉強可懂但文法／用字錯誤偏多；2 級分以下＝不及格。",
+    "註：台灣國中教育會考不考英文作文，本模式依照 LTTC 全民英檢中級／中高級標準評分。",
+    "第二段 upgrades 示範高中／大學日常學得會的實用句型，不堆砌冷僻字。"
+  ]
+}

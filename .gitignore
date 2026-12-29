@@ -1,0 +1,13 @@
+# OS & editor junk
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.wrangler/
+
+# Local development & retired prototype files (not part of the static release)
+server.py
+worker.js
+wrangler.essaydot.jsonc
+mobile-scan.html
+qrcode.js

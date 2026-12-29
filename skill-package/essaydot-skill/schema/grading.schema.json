@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EssayDot Grading Result (v9.6)",
+  "type": "object",
+  "required": ["originalText", "score", "maxScore", "scoreReason", "issues", "minimalFixText"],
+  "properties": {
+    "lang": {
+      "type": "string",
+      "enum": ["zh-TW", "en", "ja", "ko"],
+      "description": "UI & feedback language for the rendered report"
+    },
+    "packId": {
+      "type": "string",
+      "enum": ["ielts-t2", "ielts-t1", "toefl-en", "gre-en", "gsat-en", "gept-inter", "gept-elem", "eiken-jp", "daily-en"]
+    },
+    "packName": { "type": "string" },
+    "examPrompt": { "type": "string" },
+    "originalText": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Verbatim student essay preserving spelling and grammar errors"
+    },
+    "score": { "type": "number" },
+    "maxScore": { "type": "number" },
+    "scoreReason": { "type": "string", "minLength": 1 },
+    "createdAt": { "type": "string" },
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["score"],
+        "anyOf": [
+          { "required": ["name"] },
+          { "required": ["label"] }
+        ],
+        "properties": {
+          "key": { "type": "string" },
+          "name": { "type": "string" },
+          "label": { "type": "string" },
+          "score": { "type": "number" },
+          "max": { "type": "number" },
+          "maxScore": { "type": "number" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "howToImprove": { "type": "array", "items": { "type": "string" } },
+    "issues": {
+      "type": "array",
+      "description": "Tier 1: objective grammar, spelling, tense, plural, article, or literal-translation errors",
+      "items": {
+        "type": "object",
+        "required": ["original", "fix", "reason"],
+        "properties": {
+          "original": { "type": "string", "description": "Exact substring appearing verbatim in originalText" },
+          "fix": { "type": "string" },
+          "category": { "type": "string" },
+          "shortTag": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "upgrades": {
+      "type": "array",
+      "description": "Tier 2: grammatically correct sentences upgraded to sound more natural or higher-scoring",
+      "items": {
+        "type": "object",
+        "required": ["original", "upgraded", "reason"],
+        "properties": {
+          "original": { "type": "string" },
+          "upgraded": { "type": "string" },
+          "shortTag": { "type": "string" },
+          "category": { "type": "string" },
+          "reason": { "type": "string" },
+          "tip": { "type": "string" }
+        }
+      }
+    },
+    "minimalFixText": { "type": "string", "minLength": 1 },
+    "upgradedText": { "type": "string" },
+    "highlights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["phrase", "note"],
+        "properties": {
+          "phrase": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "modelPack": {
+      "type": "object",
+      "required": ["modelTitle", "modelText"],
+      "properties": {
+        "modelTitle": { "type": "string" },
+        "modelText": { "type": "string" },
+        "structureMap": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["part", "role", "note"],
+            "properties": {
+              "part": { "type": "string" },
+              "role": { "type": "string" },
+              "quote": { "type": "string" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "highlights": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["phrase", "note"],
+            "properties": {
+              "phrase": { "type": "string" },
+              "tag": { "type": "string" },
+              "color": { "type": "string", "enum": ["teal", "amber", "blue"] },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "gapChecks": { "type": "array", "items": { "type": "string" } },
+        "patterns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "modelSentence", "whyForYou"],
+            "properties": {
+              "id": { "type": "string" },
+              "level": { "type": "string", "enum": ["foundation", "intermediate", "advanced"] },
+              "name": { "type": "string" },
+              "whyForYou": { "type": "string" },
+              "yourWeakSentence": { "type": "string" },
+              "modelSentence": { "type": "string" },
+              "templateParts": { "type": "array", "items": { "type": "object" } },
+              "sampleAnswers": { "type": "object" }
+            }
+          }
+        }
+      }
+    },
+    "practiceQuestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["prompt", "options", "answerIndex", "explain"],
+        "properties": {
+          "focus": { "type": "string" },
+          "prompt": { "type": "string" },
+          "options": { "type": "array", "items": { "type": "string" }, "minItems": 4, "maxItems": 4 },
+          "answerIndex": { "type": "integer", "minimum": 0, "maximum": 3 },
+          "explain": { "type": "string" }
+        }
+      }
+    }
+  }
+}

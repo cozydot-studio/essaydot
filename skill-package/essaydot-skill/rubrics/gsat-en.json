@@ -1,0 +1,71 @@
+{
+  "id": "gsat-en",
+  "frameworkVersion": "EssayDot Open Rubric v2026.1",
+  "name": "台灣學測英文作文",
+  "shortName": "學測英文 (20分)",
+  "maxScore": 20,
+  "unit": "分",
+  "audience": "台灣高中生・依大考中心 CEEC 108 課綱公開評分原則整理（20 分整體式評分）",
+  "referenceOrg": "財團法人大學入學考試中心（CEEC）",
+  "referenceUrl": "https://www.ceec.edu.tw/",
+  "verifiedYear": "108 課綱現行制（2026 核實）",
+  "disclaimer": "Independent open-source scoring guide synthesized from publicly available exam criteria. Not affiliated with or endorsed by CEEC, IELTS (British Council/IDP/Cambridge), ETS, LTTC, or the Eiken Foundation. See referenceUrl for official source documents.",
+  "scaleSummary": "整體式 20 分（五等第：特優 19–20｜優 15–18｜可 10–14｜差 5–9｜劣 0–4）；未達題目要求之 120 字或未依規定分兩段各扣總分 1 分；四項各 5 分為 EssayDot 診斷拆分",
+  "hardChecks": {
+    "minWords": 120,
+    "minParagraphs": 2,
+    "wordPenaltyNote": "依大考中心公開評分說明，未達題目要求之 120 單詞扣總分 1 分",
+    "paraPenaltyNote": "依大考中心公開評分說明，未依題目要求分兩段扣總分 1 分"
+  },
+  "dimensions": [
+    {
+      "key": "content",
+      "label": "內容 (Content・診斷參考)",
+      "max": 5
+    },
+    {
+      "key": "organization",
+      "label": "組織 (Organization・診斷參考)",
+      "max": 5
+    },
+    {
+      "key": "grammar",
+      "label": "文法句構 (Grammar・診斷參考)",
+      "max": 5
+    },
+    {
+      "key": "vocabulary",
+      "label": "字彙拼字 (Vocabulary・診斷參考)",
+      "max": 5
+    }
+  ],
+  "bandAnchors": [
+    {
+      "band": "特優 19–20",
+      "desc": "完全切題且細節充實、結構脈絡流暢、句構多變、幾乎無文法拼字錯誤（全國頂尖範文）"
+    },
+    {
+      "band": "優 15–18",
+      "desc": "切題完整、分段清楚、句型有變化、僅極少數微瑕不影響整體閱讀"
+    },
+    {
+      "band": "可 10–14",
+      "desc": "大致切題但細節偏薄、句型略單調，或有明顯文法／拼字錯誤干擾流暢度"
+    },
+    {
+      "band": "差 5–9",
+      "desc": "內容殘缺、語意不清或基本文法錯誤頻仍影響理解"
+    },
+    {
+      "band": "劣 0–4",
+      "desc": "離題、零碎不成句或空白；未滿 120 字或未分兩段各扣總分 1 分"
+    }
+  ],
+  "calibrationRules": [
+    "【評分依據：依大考中心 CEEC 108 課綱公開評分原則整理】採「20 分整體式評分為主」，四大項目各 5 分為 EssayDot 教學診斷拆分（非 CEEC 獨立配分），總分須嚴格依五等第評定：",
+    "【五等第分數說明（不隨意給高分）】特優 19–20（切題充實、脈絡流暢、句構多變、幾乎無誤，屬全國頂尖範文）；優 15–18（切題完整、分段明確、僅少數微瑕不影響理解）；可 10–14（大致切題但細節偏薄、句型單調或出現明顯文法／拼字錯誤干擾流暢度）；差 5–9（內容殘缺或錯誤頻仍影響理解）；劣 0–4（離題、零碎句子或空白）。",
+    "【字數與分段扣分規則】若文章未達題目要求之 120 單詞或未依規定分兩段，須於總分與評語明確扣 1 分。",
+    "【兩層式批改分離】嚴格區分「第一層 issues（文法錯、單複數、時態、拼字等必改錯誤）」與「第二層 upgrades（文法其實沒錯，但有更道地／更高分的改寫說法）」，兩者盡量標註在不重疊的原文片段。",
+    "若輸入為手寫考卷照片，先忠實辨識原文（保留學生拼字錯，不偷偷修正），再進行批改。"
+  ]
+}

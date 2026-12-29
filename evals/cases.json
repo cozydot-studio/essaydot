@@ -1,0 +1,34 @@
+{
+  "version": "9.6",
+  "purpose": "Lightweight grading regression benchmark cases for EssayDot hard redlines (two-tier separation, verbatim substring match, deterministic word/paragraph penalties, zero em dashes, zero AI cliches, valid 4-option MCQs).",
+  "cases": [
+    {
+      "id": "gsat-short-and-grammar",
+      "packId": "gsat-en",
+      "expectedMaxWords": 119,
+      "mustTriggerUnderLength": true,
+      "mustTriggerSingleParagraph": true,
+      "expectedTraps": ["scenerio", "peoples'", "have became"],
+      "prompt": "Write a two-paragraph Taiwan GSAT English essay (at least 120 words) comparing how modern families treat pets compared to the past, and explain why this shift happened.",
+      "studentEssay": "In recent years, keeping pets have became very popular in Taiwan. In this scenerio, many young couples treat dogs like their own children instead of guard animals. You can see big smiles on peoples' face when they walk their puppies in the park on weekends. Because living costs are high and work hours are long, pets give people warm company after a tired day without the heavy pressure of raising kids."
+    },
+    {
+      "id": "ielts-t2-band-6-5",
+      "packId": "ielts-t2",
+      "expectedMinWords": 250,
+      "mustTriggerUnderLength": false,
+      "expectedTraps": ["make people buy", "more easier", "informations"],
+      "prompt": "Some people think advertising encourages consumers to buy things they do not really need. Others believe advertisements provide helpful information about new products. Discuss both views and give your own opinion.",
+      "studentEssay": "Advertising is everywhere in modern life, from bus stops to short videos on our phones. Some people argue that commercials make people buy unnecessary things, while others believe ads help consumers learn about useful new products. I think advertising offers practical benefits, although strict rules are needed to stop misleading claims.\n\nOn the one hand, critics point out that targeted ads often push impulse purchases. Social media platforms track what users search and show similar products repeatedly until people give in. As a result, many shoppers spend money on gadgets or clothes that sit unused at home. Young buyers in particular can struggle to tell the difference between honest personal reviews and paid influencer posts. In addition, flashy promotions make it more easier for companies to hide weak quality behind celebrity endorsements.\n\nOn the other hand, advertising plays a practical role in helping people compare options before spending money. When a small business launches an affordable study tool or a safer household appliance, ads allow buyers to discover alternatives they would never see otherwise. Without paid outreach, only giant retail chains would remain visible to ordinary shoppers. Useful informations about price, size, and warranty save families time and encourage healthy competition among brands.\n\nIn conclusion, advertising can certainly fuel wasteful spending when companies rely on pressure tactics, yet it also informs buyers and supports fair market choices. Rather than banning ads completely, governments should require clear labeling for sponsored posts and honest pricing so consumers can make calm and informed everyday decisions."
+    },
+    {
+      "id": "toefl-2026-academic-discussion",
+      "packId": "toefl-en",
+      "expectedMinWords": 100,
+      "mustTriggerUnderLength": false,
+      "expectedTraps": ["a good advices", "depends on how students uses"],
+      "prompt": "Your professor asks whether universities should replace large lecture classes with smaller seminar discussions. Write a response contributing to the academic discussion (at least 100 words).",
+      "studentEssay": "I agree with Maya that smaller seminars help students think more deeply, though I do not think universities should cancel large lectures completely. In a small room, students feel comfortable asking follow-up questions and receiving a good advices from both the professor and classmates. However, introductory courses often cover basic definitions and history that are efficiently explained in a well-structured lecture. Ultimately, the quality of learning depends on how students uses both formats: lectures can build a shared foundation each week, while smaller follow-up labs let students debate real examples, practice speaking clearly, and test their understanding before major exams."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "toefl-en",
+  "frameworkVersion": "EssayDot Open Rubric v2026.1",
+  "name": "TOEFL iBT Writing（2026 新制）",
+  "shortName": "TOEFL 2026 (0-5分)",
+  "maxScore": 5,
+  "unit": "分",
+  "audience": "ETS 2026 新制 Write an Email / Write for an Academic Discussion",
+  "referenceOrg": "ETS TOEFL iBT Official",
+  "referenceUrl": "https://www.ets.org/toefl/test-takers/ibt/scores/understand-scores.html",
+  "verifiedYear": "2026 新制（Email / Academic Discussion · 單題 0–5 分）",
+  "disclaimer": "Independent open-source scoring guide synthesized from publicly available exam criteria. Not affiliated with or endorsed by CEEC, IELTS (British Council/IDP/Cambridge), ETS, LTTC, or the Eiken Foundation. See referenceUrl for official source documents.",
+  "scaleSummary": "2026 新制取消舊版 Independent / Integrated 長文，改為 Write an Email（約 7 分鐘）與 Academic Discussion（約 10 分鐘），單題依 0–5 分評分",
+  "hardChecks": {
+    "minWords": 100,
+    "minParagraphs": 1,
+    "wordPenaltyNote": "Academic Discussion 公開建議至少 100 words（Write an Email 須完整涵蓋所有交辦要點並掌握正式／半正式禮貌語氣）"
+  },
+  "dimensions": [
+    {
+      "key": "relevance",
+      "label": "任務達成與觀點展開",
+      "max": 5
+    },
+    {
+      "key": "register",
+      "label": "互動銜接與語氣（Email禮儀/討論回應）",
+      "max": 5
+    },
+    {
+      "key": "language",
+      "label": "句型多樣與詞彙精準",
+      "max": 5
+    },
+    {
+      "key": "accuracy",
+      "label": "文法與拼寫控制度",
+      "max": 5
+    }
+  ],
+  "bandAnchors": [
+    {
+      "band": "5 分（約 Band 5.5–6）",
+      "desc": "精準達成任務與語氣禮儀、觀點鮮明且句型多樣，幾無阻礙理解之錯誤"
+    },
+    {
+      "band": "4 分",
+      "desc": "清楚切題但展開略淺，偶有語言小錯但不影響流暢溝通"
+    },
+    {
+      "band": "3 分↓",
+      "desc": "過度依賴罐頭模板、照抄題目，或句構詞彙受限"
+    }
+  ],
+  "calibrationRules": [
+    "【公開基準參考：ETS TOEFL iBT 2026 新制】自動辨識本篇為「Write an Email（商務／校園實用書信）」或「Write for an Academic Discussion（線上課堂討論）」，單題依公開 0–5 分規準評分（並於評語換算對照 2026 新制 1–6 CEFR Band）。",
+    "【高分 5 分關鍵】Email 題必須精準掌握收件人稱呼、禮貌語氣（register）與所有任務要求；Academic Discussion 必須提出鮮明新觀點並自然呼應討論串，嚴懲照抄題目或冗長罐頭模板。",
+    "對限時作答的極少數輕微筆誤（first-draft typos）依 ETS 公開評分精神合理寬容，但不容忍阻礙理解的句構錯誤。"
+  ]
+}

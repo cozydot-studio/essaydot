@@ -1,0 +1,61 @@
+{
+  "id": "ielts-t1",
+  "frameworkVersion": "EssayDot Open Rubric v2026.1",
+  "name": "IELTS Writing Task 1（圖表／書信）",
+  "shortName": "IELTS Task 1 (Band 9)",
+  "maxScore": 9,
+  "unit": "Band",
+  "audience": "雅思學術圖表描述 / 一般組書信（≥150 字）・Task Achievement 標準",
+  "referenceOrg": "IELTS Partners（British Council / IDP / Cambridge）",
+  "referenceUrl": "https://ielts.org/organisations/ielts-for-organisations/ielts-scoring-in-detail",
+  "verifiedYear": "Task 1 Public Band Descriptors（現行）",
+  "disclaimer": "Independent open-source scoring guide synthesized from publicly available exam criteria. Not affiliated with or endorsed by CEEC, IELTS (British Council/IDP/Cambridge), ETS, LTTC, or the Eiken Foundation. See referenceUrl for official source documents.",
+  "scaleSummary": "四項標準各佔 25%；Academic 必須有清楚 Overview（總覽趨勢）且禁主觀推測，至少 150 字",
+  "hardChecks": {
+    "minWords": 150,
+    "minParagraphs": 2,
+    "wordPenaltyNote": "IELTS Task 1 規定至少 150 words，字數不足會壓低 Task Achievement",
+    "paraPenaltyNote": "建議明確分段（改寫題目＋Overview 總覽＋細節數據比較）"
+  },
+  "dimensions": [
+    {
+      "key": "ta",
+      "label": "Task Achievement",
+      "max": 9
+    },
+    {
+      "key": "cc",
+      "label": "Coherence & Cohesion",
+      "max": 9
+    },
+    {
+      "key": "lr",
+      "label": "Lexical Resource",
+      "max": 9
+    },
+    {
+      "key": "gra",
+      "label": "Grammatical Range & Accuracy",
+      "max": 9
+    }
+  ],
+  "bandAnchors": [
+    {
+      "band": "Band 7.0+",
+      "desc": "具備清晰 Overview（總覽趨勢）、精準挑選關鍵數據比較、無主觀臆測"
+    },
+    {
+      "band": "Band 6.0",
+      "desc": "有 Overview 但細節略漏或數據描述略顯流水帳、語言偶有小錯"
+    },
+    {
+      "band": "Band 5.0↓",
+      "desc": "缺少 Overview、數據錯誤或未滿 150 字，Task Achievement 受限"
+    }
+  ],
+  "calibrationRules": [
+    "【公開基準參考：IELTS Task 1 Band Descriptors】第一項為 Task Achievement（非 Task Response）：學術組必須給出清晰 Overview（主要趨勢／最高最低比較），不可對圖表背後原因做主觀推測。",
+    "【Band 分水嶺】沒有明確 Overview 時 Task Achievement 通常無法上 Band 7；數據引用錯誤或只是流水帳列數字扣分明顯。",
+    "第二段 upgrades 重點示範精準趨勢動詞（surge / plateau / overtake / account for）與對比句構。"
+  ]
+}
