@@ -1,5 +1,5 @@
 // EssayDot v9.6 — Open 2026 Exam Scoring Criteria + Deterministic Checks + 4-Language AI Instruction
-import { getAiLanguageInstruction } from './i18n.js?v=9.6';
+import { getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.7';
 
 export const MAX_SHORT_ESSAY_WORDS = 3000;
 
@@ -772,14 +772,14 @@ ${
 注意：請嚴格遵守上方【輸出語言要求】；評分項目為 ${dimSpec}。`;
 }
 
-export function buildStyleRewritePrompt(exam, styleMeta, teacherTags = [], teacherNote = '', essayIssueTags = []) {
+export function buildStyleRewritePrompt(exam, styleMeta, teacherTags = [], teacherNote = '', essayIssueTags = [], lang = 'zh-TW') {
   const pack = SKILL_PACKS[exam.packId] || SKILL_PACKS['gsat-en'];
   const directives = [];
   if (essayIssueTags.length > 0) directives.push(`- ① 針對本篇文章看到的問題特別加強練習：${essayIssueTags.join('、')}`);
   if (teacherTags.length > 0) directives.push(`- ② 想要自己再提升的進階方向：${teacherTags.join('、')}`);
   if (teacherNote.trim()) directives.push(`- ③ 補充特別要求：「${teacherNote.trim()}」`);
 
-  return `你是「EssayDot 紅筆英文寫作教練」。請針對這篇已批改過的【${pack.name}】作文，重新產出「第二段：進階更好的說法（3–5 句精選升級）」與「整篇【${styleMeta.shortLabel}】風格改寫」。
+  return localizePrompt(`你是「EssayDot 紅筆英文寫作教練」。請針對這篇已批改過的【${pack.name}】作文，重新產出「第二段：進階更好的說法（3–5 句精選升級）」與「整篇【${styleMeta.shortLabel}】風格改寫」。
 
 【目標風格】
 ${styleMeta.shortLabel}：${styleMeta.desc}
@@ -809,11 +809,11 @@ ${exam.result.minimalFixText || exam.result.originalText}
       "note": "台灣繁體中文解說這句的修辭或高分亮點"
     }
   ]
-}`;
+}`, lang, [exam.result.minimalFixText, exam.result.originalText, teacherNote.trim(), styleMeta.shortLabel]);
 }
 
-export function buildFollowUpPrompt(exam, spokenQuestion) {
-  return `我們正在討論編號 #${exam.number}（${exam.studentName || '未命名學生'}）的【${(SKILL_PACKS[exam.packId] || SKILL_PACKS['gsat-en']).name}】批改結果。
+export function buildFollowUpPrompt(exam, spokenQuestion, lang = 'zh-TW') {
+  return localizePrompt(`我們正在討論編號 #${exam.number}（${exam.studentName || '未命名學生'}）的【${(SKILL_PACKS[exam.packId] || SKILL_PACKS['gsat-en']).name}】批改結果。
 
 【學生原文】
 ${exam.result.originalText}
@@ -822,7 +822,7 @@ ${exam.result.originalText}
 【使用者語音提問】
 「${spokenQuestion}」
 
-請用台灣繁體中文、像親切清楚的家教老師一樣直接回答（3–5 句內講重點，若需要舉例請給 1–2 個自然英文例句，不要寫長篇官腔）。`;
+請用台灣繁體中文、像親切清楚的家教老師一樣直接回答（3–5 句內講重點，若需要舉例請給 1–2 個自然英文例句，不要寫長篇官腔）。`, lang, [exam.result.originalText, spokenQuestion]);
 }
 
 export const PRACTICE_BANKS = {
@@ -860,7 +860,7 @@ export function getDefaultPracticeQuestions(exam) {
   return [];
 }
 
-export function buildDefaultComment(exam, tone = 'student') {
+function buildChineseComment(exam, tone) {
   const pack = SKILL_PACKS[exam.packId] || SKILL_PACKS['gsat-en'];
   const r = exam.result || {};
   const name = exam.studentName || `編號 #${exam.number}`;
@@ -880,12 +880,61 @@ export function buildDefaultComment(exam, tone = 'student') {
   return `${name} 同學你好：\n\n這次【${pack.name}】拿到 ${r.score} / ${r.maxScore} ${pack.unit}！\n${r.scoreReason}\n\n老師特別建議你先集中火力修好這幾個地方（${topIssues || '細節潤飾'}）：\n${tips}\n\n你已經有很好的內容想法了！請先切到「Grammar Practice」把專屬的對症小測驗做完，再把右欄的進階升級句大聲唸順兩遍，下一篇一定會進步超有感！`;
 }
 
-export function buildGrammarPracticePrompt(exam) {
+const COMMENT_TEXT = {
+  en: {
+    list: ', ',
+    tag: (c, s) => `${c} (${s})`,
+    essay: (n) => `Essay #${n}`,
+    strict: (c) => `[${c.packShort} score check | ${c.score}]\n${c.reason}\n\nMistakes that cost the most points: ${c.issues || 'none, the basics are steady'}.\n\nThree things to check before your next essay:\n${c.tips}\n\nGoal: clear the basic grammar mistakes first, then work two or three of the upgraded sentences into your next essay.`,
+    parent: (c) => `Dear parent,\n\nHere is the ${c.pack} feedback for ${c.name} (score: ${c.score}).\n\nHow this essay went:\n${c.reason}\n\nThe most useful practice at home (10 minutes a day is enough):\n${c.tips}\n\nThere is no need to rush into difficult vocabulary. Start with the four Practice questions, then read the corrected version aloud twice.`,
+    self: (c) => `📝 My English writing notes (${c.date} | ${c.score})\n\nOverall:\n${c.reason}\n\nWhere I slipped most: ${c.issues || 'no major grammar mistakes'}.\n\nCheck before the next essay:\n${c.tips}\n\nSentences worth remembering:\n${c.upgrades || '• Review the best sentences in this essay'}`,
+    student: (c) => `Hi, here is the feedback for ${c.name}.\n\nYou scored ${c.score} on ${c.pack}.\n${c.reason}\n\nFix these first (${c.issues || 'small polish only'}):\n${c.tips}\n\nYour ideas are already good. Do the short quiz in the Practice tab, then read the upgraded sentences aloud twice. That will help your next essay.`
+  },
+  ja: {
+    list: '、',
+    tag: (c, s) => `${c}（${s}）`,
+    essay: (n) => `答案 #${n}`,
+    strict: (c) => `【${c.packShort} 得点アップ診断｜${c.score}】\n${c.reason}\n\n今回、失点に直結したミス：${c.issues || '基礎は安定しています'}。\n\n次に書く前に確認したい3点：\n${c.tips}\n\n目標：まず基本の文法ミスをなくし、そのうえで表現アップの文を2〜3文取り入れましょう。`,
+    parent: (c) => `保護者の方へ\n\n${c.name} の【${c.pack}】添削結果をお知らせします（得点：${c.score}）。\n\n今回の様子と要点：\n${c.reason}\n\nご家庭でおすすめの練習（1日10分で十分です）：\n${c.tips}\n\n難しい単語を急いで覚える必要はありません。まず「弱点練習」の4問に取り組み、修正版の英文を2回音読してみてください。`,
+    self: (c) => `📝 英作文ノート（${c.date}｜${c.score}）\n\n総評：\n${c.reason}\n\n今回多かったミス：${c.issues || '大きな文法ミスなし'}。\n\n次に書く前に確認すること：\n${c.tips}\n\n覚えておきたい表現：\n${c.upgrades || '• この答案の良い文を復習する'}`,
+    student: (c) => `${c.name} の講評です。\n\n今回の【${c.pack}】は ${c.score} でした。\n${c.reason}\n\nまずは次の点から直しましょう（${c.issues || '細かな仕上げ'}）：\n${c.tips}\n\n内容のアイデアはもう十分に良いです。「弱点練習」の小テストを解いてから、表現アップの文を2回音読してみてください。次の答案につながります。`
+  },
+  ko: {
+    list: ', ',
+    tag: (c, s) => `${c}(${s})`,
+    essay: (n) => `답안 #${n}`,
+    strict: (c) => `[${c.packShort} 점수 올리기 진단 | ${c.score}]\n${c.reason}\n\n이번에 점수를 가장 많이 깎은 실수: ${c.issues || '기본기는 안정적이에요'}\n\n다음 글을 쓰기 전에 확인할 3가지:\n${c.tips}\n\n목표: 기본 문법 실수부터 없앤 다음, 업그레이드 문장을 2~3개 활용해 보세요.`,
+    parent: (c) => `학부모님, 안녕하세요.\n\n${c.name}의 [${c.pack}] 첨삭 결과를 전해 드려요(점수: ${c.score}).\n\n이번 글의 결과와 핵심:\n${c.reason}\n\n집에서 하면 좋은 연습(하루 10분이면 충분해요):\n${c.tips}\n\n어려운 단어를 서둘러 외울 필요는 없어요. 먼저 맞춤 연습 4문제를 풀고, 수정한 글을 두 번 소리 내어 읽게 해 주세요.`,
+    self: (c) => `📝 나의 영어 글쓰기 노트 (${c.date} | ${c.score})\n\n총평:\n${c.reason}\n\n이번에 자주 틀린 부분: ${c.issues || '큰 문법 실수 없음'}\n\n다음 글을 쓰기 전에 확인할 것:\n${c.tips}\n\n기억해 둘 표현:\n${c.upgrades || '• 이번 글의 좋은 문장 복습하기'}`,
+    student: (c) => `안녕하세요! ${c.name}에 대한 총평이에요.\n\n이번 [${c.pack}] 점수는 ${c.score}예요.\n${c.reason}\n\n먼저 이 부분부터 고쳐 보세요(${c.issues || '세부 다듬기'}):\n${c.tips}\n\n내용 아이디어는 이미 좋아요. 맞춤 연습 퀴즈를 푼 다음, 업그레이드 문장을 두 번 소리 내어 읽어 보세요. 다음 글에 도움이 될 거예요.`
+  }
+};
+
+// `exam` must already be in `lang` for built-in samples; `translate` localizes exam names and units.
+export function buildDefaultComment(exam, tone = 'student', lang = 'zh-TW', translate = (s) => s) {
+  const text = COMMENT_TEXT[lang];
+  if (!text) return buildChineseComment(exam, tone);
+  const pack = SKILL_PACKS[exam.packId] || SKILL_PACKS['gsat-en'];
+  const r = exam.result || {};
+  return (text[tone] || text.student)({
+    pack: translate(pack.name),
+    packShort: translate(pack.shortName),
+    name: exam.studentName || text.essay(exam.number),
+    date: exam.createdAt,
+    score: `${r.score} / ${r.maxScore}`,
+    reason: r.scoreReason || '',
+    issues: (r.issues || []).slice(0, 3).map((i) => text.tag(i.category, i.shortTag || i.original)).join(text.list),
+    tips: (r.howToImprove || []).map((tip, i) => `${i + 1}. ${tip}`).join('\n'),
+    upgrades: (r.upgrades || []).map((u) => `• ${u.upgraded}`).join('\n')
+  });
+}
+
+export function buildGrammarPracticePrompt(exam, lang = 'zh-TW') {
   const pack = SKILL_PACKS[exam.packId] || SKILL_PACKS['gsat-en'];
   const issueSummary = (exam.result?.issues || [])
     .map((iss, i) => `${i + 1}. [${iss.category}] 原錯：${iss.original} → 正確：${iss.fix}`)
     .join('\n');
-  return `你是「EssayDot 英文對症練習出題老師」。請針對這位學生在【${pack.name}】剛犯下的錯誤，設計 4 題「全新情境（不要照抄原句）、四選一、超有感的對症文法選擇題」。
+  return localizePrompt(`你是「EssayDot 英文對症練習出題老師」。請針對這位學生在【${pack.name}】剛犯下的錯誤，設計 4 題「全新情境（不要照抄原句）、四選一、超有感的對症文法選擇題」。
 
 【學生本篇犯下的錯誤】
 ${issueSummary || '（本篇基礎文法穩定，請針對進階字彙搭配與句型變化出題）'}
@@ -901,17 +950,17 @@ ${issueSummary || '（本篇基礎文法穩定，請針對進階字彙搭配與�
       "explain": "台灣繁體中文白話解析為什麼選這個答案"
     }
   ]
-}`;
+}`, lang, (exam.result?.issues || []).flatMap((i) => [i.original, i.fix]));
 }
 
-export function buildImprovementCommentPrompt(exam, tone = 'student') {
+export function buildImprovementCommentPrompt(exam, tone = 'student', lang = 'zh-TW') {
   const toneDesc = {
     student: '給學生看的溫暖鼓勵＋具體行動評語（親切有溫度、不說教）',
     strict: '給考場衝刺生的直白提分建議（不客套、直指主要扣分原因與具體練習步驟）',
     parent: '給家長看的清楚易懂回報（肯定優點、誠實說明現況、給具體居家 10 分鐘協助法）',
     self: '第一人稱的個人學習筆記（像寫給自己的英文寫作重點與下次提醒）'
   };
-  return `請根據以下英文作文批改結果，撰寫一段【${toneDesc[tone] || toneDesc.student}】（台灣繁體中文，約 150–250 字，分段清爽好讀，不要用官腔）：
+  return localizePrompt(`請根據以下英文作文批改結果，撰寫一段【${toneDesc[tone] || toneDesc.student}】（台灣繁體中文，約 150–250 字，分段清爽好讀，不要用官腔）：
 
 - 考試模式：${(SKILL_PACKS[exam.packId] || SKILL_PACKS['gsat-en']).name}
 - 得分：${exam.result.score} / ${exam.result.maxScore}
@@ -919,7 +968,7 @@ export function buildImprovementCommentPrompt(exam, tone = 'student') {
 - 本次錯誤：${(exam.result.issues || []).map((i) => `${i.category}(${i.original}→${i.fix})`).join('；')}
 - 優先改善：${(exam.result.howToImprove || []).join('；')}
 
-請直接輸出評語純文字即可（不要 JSON）。`;
+請直接輸出評語純文字即可（不要 JSON）。`, lang, [exam.result.scoreReason, ...(exam.result.howToImprove || [])]);
 }
 
 export {
@@ -931,4 +980,4 @@ export {
   getBenchmarkSetForExam,
   getBenchmarkSetsForPack,
   getAllBenchmarkExams
-} from './sample-benchmarks.js?v=9.6';
+} from './sample-benchmarks.js?v=9.7';

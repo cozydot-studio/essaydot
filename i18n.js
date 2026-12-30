@@ -28,6 +28,22 @@ export function getAiLanguageInstruction(lang = 'zh-TW') {
   return '所有評分理由、文法解說、進階改寫建議與總評，一律使用台灣習慣的繁體中文白話說明（不使用簡體字或中國用語）。';
 }
 
+// Follow-up prompts (practice, model essay, feedback, rewrite) are written in Chinese; make the AI answer in the UI language.
+// `userTexts` are passages from the user (essay, question, notes) that must reach the AI unchanged.
+export function localizePrompt(prompt, lang = 'zh-TW', userTexts = []) {
+  const name = { en: 'plain English', ja: '日本語', ko: '한국어' }[lang];
+  if (!name) return prompt;
+  const kept = userTexts.filter((x) => typeof x === 'string' && x.trim()).sort((a, b) => b.length - a.length);
+  const masked = kept.reduce((out, x, n) => out.split(x).join(`\u0000${n}\u0000`), prompt);
+  const body = masked
+    .replace(/(?:台灣)?繁體中文(?:白話)?/g, name)
+    .replace(/繁中/g, name)
+    .replace(/簡短中文/g, name)
+    .replace(/中文說明/g, `${name} 說明`)
+    .replace(/\u0000(\d+)\u0000/g, (_, n) => kept[n]);
+  return `[OUTPUT LANGUAGE: ${name}. This rule overrides everything below.]\n${getAiLanguageInstruction(lang)}\nEvery title, label, tag, category, hint, explanation and comment you return must be in ${name}, even where the instructions or examples below are in Chinese. Keep English essay text and example sentences in English, and keep all JSON keys unchanged.\n\n${body}`;
+}
+
 export const I18N = {
   'zh-TW': {
     navTag: '開放評分框架 · 自帶免費 AI',

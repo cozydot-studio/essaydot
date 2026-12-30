@@ -27,7 +27,7 @@ import {
   buildDefaultComment,
   buildGrammarPracticePrompt,
   buildImprovementCommentPrompt
-} from './skill-packs.js?v=9.6';
+} from './skill-packs.js?v=9.7';
 
 import {
   DEFAULT_MODEL_LIBRARY,
@@ -38,9 +38,10 @@ import {
   buildSameTopicModelPrompt,
   buildPatternCheckPrompt,
   assemblePatternSentence
-} from './model-patterns.js?v=9.6';
+} from './model-patterns.js?v=9.7';
 
-import { I18N, LOCALE_CARD_ORDER, getAiLanguageInstruction } from './i18n.js?v=9.6';
+import { I18N, LOCALE_CARD_ORDER, getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.7';
+import { tr, trDeep, trHtml, translateTree, setTranslateLang, watchTranslations } from './translate.js?v=9.7';
 
 const STORAGE_KEY = 'muse_v05_real_exams';
 const SETTINGS_KEY = 'muse_v01_settings';
@@ -309,6 +310,20 @@ function saveState() {
   }
 }
 
+// Built-in samples are stored in Chinese and shown in the chosen language; the user's own essays pass through untouched.
+function localizeExam(exam) {
+  return exam && getBenchmarkSetForExam(exam) ? trDeep(exam, state.lang) : exam;
+}
+
+// Default feedback follows the current language. Only text the user edited (or their AI wrote) is kept as saved.
+function getComment(exam) {
+  const tone = state.commentTone;
+  const saved = exam.commentsByTone?.[tone];
+  const buildFor = (lang) => buildDefaultComment(getBenchmarkSetForExam(exam) ? trDeep(exam, lang) : exam, tone, lang, (s) => tr(s, lang));
+  const isDefault = !saved || Object.keys(I18N).some((lang) => buildFor(lang) === saved);
+  return isDefault ? buildFor(state.lang) : saved;
+}
+
 function getActiveExam() {
   return state.exams.find((x) => x.id === state.activeExamId) || state.exams[0];
 }
@@ -497,8 +512,16 @@ function enterDesk(packId = null, skipPush = false, preferSample = false) {
       if (benchSets.length > 0) {
         selectBenchmarkExam(benchSets[0].groupId, 'mid', true);
       } else {
-        const fallbackMatch = validExams.find((e) => resolvePack(e.packId).id === targetPid) || validExams[0];
-        if (fallbackMatch) state.activeExamId = fallbackMatch.id;
+        // No sample for this exam yet: show the user's own essay, or a sample that makes sense outside Taiwan.
+        const ownMatch = validExams.find((e) => resolvePack(e.packId).id === targetPid);
+        if (ownMatch) state.activeExamId = ownMatch.id;
+        else {
+          const groupId = state.lang === 'zh-TW' ? 'gsat-115-pets' : 'ielts-remote';
+          const opened = state.exams.find((e) => e.benchmarkGroupId === groupId);
+          if (opened) state.activeExamId = opened.id;
+          else selectBenchmarkExam(groupId, 'mid', true);
+          state.activePackId = packId;
+        }
       }
     } else {
       const matchExam = validExams.find((e) => resolvePack(e.packId).id === targetPid) || validExams[0];
@@ -574,7 +597,14 @@ function showLobby(skipPush = false) {
 
 function applyLanguageUI() {
   const t = getT();
+  setTranslateLang(state.lang);
   document.documentElement.lang = state.lang;
+  document.title = {
+    'zh-TW': 'EssayDot. — 紅筆英文寫作教練 (v9.6)',
+    en: 'EssayDot — Red-Pen English Essay Coach (v9.6)',
+    ja: 'EssayDot — 赤ペン英作文コーチ (v9.6)',
+    ko: 'EssayDot — 빨간펜 영어 글쓰기 코치 (v9.6)'
+  }[state.lang];
   if ($('lobbyLangSelect')) $('lobbyLangSelect').value = state.lang;
   if ($('deskLangSelect')) $('deskLangSelect').value = state.lang;
 
@@ -839,7 +869,7 @@ function openRubricFrameworkModal(packId) {
   const l1 = document.createElement('div');
   l1.innerHTML = `<strong>參考考試主辦單位：</strong>${escapeHtml(meta.org)}`;
   const l2 = document.createElement('div');
-  l2.innerHTML = `<strong>核實考制版本：</strong>${escapeHtml(meta.verifiedYear)}（框架版本：<code>${RUBRIC_FRAMEWORK_VERSION}</code>）`;
+  l2.innerHTML = `<strong>核實考制版本：</strong>${escapeHtml(meta.verifiedYear)}（框架版本：<code>${RUBRIC_FRAMEWORK_VERSION}</code>${state.lang === 'zh-TW' || state.lang === 'ja' ? '）' : ')'}`;
   const l3 = document.createElement('div');
   const a = document.createElement('a');
   a.href = meta.url;
@@ -895,7 +925,7 @@ function renderEssayIssueChips(exam) {
   }
   const seen = new Set();
   issues.forEach((iss) => {
-    const label = iss.shortTag ? `${iss.category}（${iss.shortTag}）` : iss.category || '文法重點';
+    const label = iss.shortTag ? (state.lang === 'zh-TW' ? `${iss.category}（${iss.shortTag}）` : `${tr(iss.category)} (${tr(iss.shortTag)})`) : iss.category || '文法重點';
     if (seen.has(label)) return;
     seen.add(label);
     const btn = document.createElement('button');
@@ -1114,7 +1144,7 @@ function renderAnnotatedModelEssay(text, highlights = []) {
     row.className = 'model-legend-item';
     const b = document.createElement('strong');
     b.style.color = 'var(--ink-primary)';
-    b.textContent = `【${h.tag || '亮點'}】${h.phrase}：`;
+    b.textContent = state.lang === 'zh-TW' ? `【${h.tag || '亮點'}】${h.phrase}：` : `[${tr(h.tag || '亮點')}] ${h.phrase}: `;
     row.append(b, document.createTextNode(h.note || ''));
     legend.appendChild(row);
   });
@@ -1172,7 +1202,7 @@ function renderModelsTab(exam) {
   state.modelLibrary.forEach((m) => {
     const opt = document.createElement('option');
     opt.value = m.id;
-    opt.textContent = `📂 ${m.title}`;
+    opt.textContent = `📂 ${tr(m.title)}`;
     libSel.appendChild(opt);
   });
   if (mp.modelId && state.modelLibrary.some((m) => m.id === mp.modelId)) {
@@ -1206,7 +1236,7 @@ function renderModelsTab(exam) {
     box.className = 'structure-step';
     const top = document.createElement('div');
     top.style.cssText = 'font-weight:700;color:var(--ink-primary);margin-bottom:2px;';
-    top.textContent = `${st.part} — ${st.role}`;
+    top.textContent = `${tr(st.part)} — ${tr(st.role)}`;
     const q = document.createElement('div');
     q.style.cssText = 'font-style:italic;color:var(--accent-teal);font-size:0.8rem;margin-bottom:3px;';
     q.textContent = `“${st.quote}”`;
@@ -1515,7 +1545,7 @@ function renderModelsTab(exam) {
         return;
       }
       const built = assemblePatternSentence(pat, draft);
-      const prompt = buildPatternCheckPrompt(exam, pat, built);
+      const prompt = buildPatternCheckPrompt(exam, pat, built, state.lang);
       if (!state.extBridge.connected && (state.settings.provider === 'bridge' || !state.settings.apiKey)) {
         const ok = copyTextSyncFallback(prompt);
         pasteWrap.style.display = 'flex';
@@ -1647,11 +1677,7 @@ function renderCommentTab(exam) {
   document.querySelectorAll('[data-comment-tone]').forEach((b) => {
     b.classList.toggle('active', b.dataset.commentTone === state.commentTone);
   });
-  exam.commentsByTone = exam.commentsByTone || {};
-  if (!exam.commentsByTone[state.commentTone]) {
-    exam.commentsByTone[state.commentTone] = buildDefaultComment(exam, state.commentTone);
-  }
-  $('commentEditor').value = exam.commentsByTone[state.commentTone];
+  $('commentEditor').value = getComment(exam);
 
   const chips = $('commentActionChips');
   chips.replaceChildren();
@@ -1796,12 +1822,21 @@ function renderBenchmarkSwitchBar(exam) {
     btn.type = 'button';
     btn.className = `bench-tier-btn ${cls}${activeTier === key ? ' active' : ''}`;
     btn.dataset.benchTier = key;
-    btn.textContent = `${icon} ${tObj.tierLabel}`;
+    btn.textContent = `${icon} ${tr(tObj.tierLabel)}`;
     btn.addEventListener('click', () => selectBenchmarkExam(set.groupId, key));
     right.appendChild(btn);
   });
 
   bar.append(left, right);
+
+  const wanted = resolvePack(state.activePackId);
+  if (wanted.id !== resolvePack(set.packId).id && getBenchmarkSetsForPack(wanted.id).length === 0) {
+    const short = (p) => getT().packShort?.[p.id] || p.shortName;
+    const note = document.createElement('div');
+    note.style.cssText = 'flex-basis:100%;font-size:0.8rem;color:var(--ink-secondary);';
+    note.textContent = `「${short(wanted)}」還沒有專屬範例，先用「${short(resolvePack(set.packId))}」示範批改方式。`;
+    bar.appendChild(note);
+  }
 }
 
 function renderPromptBankList(packId) {
@@ -1857,7 +1892,7 @@ function renderPromptBankList(packId) {
     writeBtn.addEventListener('click', () => {
       $('promptBankDialog')?.close();
       if (typeof window.openIntakeDialogForPack === 'function') {
-        window.openIntakeDialogForPack(packId, item.prompt);
+        window.openIntakeDialogForPack(packId, tr(item.prompt));
       }
     });
     actions.appendChild(writeBtn);
@@ -1881,10 +1916,10 @@ function renderReport(exam) {
   const pack = resolvePack(exam.packId);
   const t = getT();
   $('activeExamNum').textContent = `#${exam.number}`;
-  $('studentNameInput').value = exam.studentName || '';
+  $('studentNameInput').value = localizeExam(exam).studentName || '';
   $('reportPackBadge').textContent = (t.packShort && t.packShort[pack.id]) || pack.name;
   $('reportWordCount').textContent = `${countWords(exam.result.originalText)} words · ${exam.createdAt}`;
-  $('reportPromptText').textContent = exam.examPrompt ? `${t.promptPrefix}${exam.examPrompt}` : t.freeWritingLabel;
+  $('reportPromptText').textContent = exam.examPrompt ? `${t.promptPrefix}${tr(exam.examPrompt)}` : t.freeWritingLabel;
 
   $('scoreNum').textContent = exam.result.score;
   $('scoreMax').textContent = state.lang === 'zh-TW' ? `/ ${exam.result.maxScore} ${pack.unit}` : `/ ${exam.result.maxScore}`;
@@ -2056,7 +2091,7 @@ function renderHighlightedText(container, text, ranges, onClickItem) {
     if (m.data.gloss) {
       const gl = document.createElement('span');
       gl.className = 'pen-gloss';
-      gl.textContent = `(${m.data.gloss})`;
+      gl.textContent = `(${tr(m.data.gloss)})`;
       wrap.appendChild(gl);
     }
 
@@ -2433,7 +2468,7 @@ function renderGrammarList(exam, styleHighlights = []) {
             buildInlineAskBox(
               exam,
               keyId,
-              `關於基本第 ${i + 1} 點（${iss.original} → ${iss.fix}），可以再給我兩個類似的錯誤對比讓我練習嗎？`
+              tr(`關於基本第 ${i + 1} 點（${iss.original} → ${iss.fix}），可以再給我兩個類似的錯誤對比讓我練習嗎？`)
             )
           );
         }
@@ -2595,7 +2630,7 @@ function renderGrammarList(exam, styleHighlights = []) {
           buildInlineAskBox(
             exam,
             keyId,
-            `針對進階句 A${i + 1}（${up.original}），可以再給我兩個不同語氣的改寫版本嗎？`
+            tr(`針對進階句 A${i + 1}（${up.original}），可以再給我兩個不同語氣的改寫版本嗎？`)
           )
         );
       }
@@ -2643,7 +2678,7 @@ function buildInlineAskBox(exam, keyId, defaultQuestion) {
   const submitAsk = async () => {
     const q = input.value.trim();
     if (!q) return;
-    const prompt = buildFollowUpPrompt(exam, q);
+    const prompt = buildFollowUpPrompt(exam, q, state.lang);
     if (!state.extBridge.connected && (state.settings.provider === 'bridge' || !state.settings.apiKey)) {
       const ok = copyTextSyncFallback(prompt);
       state.inlineAskReplies[keyId] = {
@@ -2825,7 +2860,7 @@ function renderHistory() {
     const top = document.createElement('div');
     top.className = 'history-item-top';
     const left = document.createElement('span');
-    left.textContent = `#${ex.number} ${ex.studentName || '未命名'}`;
+    left.textContent = `#${ex.number} ${tr(ex.studentName || '未命名')}`;
     const right = document.createElement('span');
     right.style.fontFamily = 'var(--font-mono)';
     right.style.color = 'var(--red-pen)';
@@ -2835,7 +2870,7 @@ function renderHistory() {
     const sub = document.createElement('div');
     sub.className = 'history-item-sub';
     const pack = resolvePack(ex.packId);
-    sub.textContent = `${pack.shortName} · ${ex.createdAt}`;
+    sub.textContent = `${tr(pack.shortName)} · ${ex.createdAt}`;
 
     btn.append(top, sub);
     btn.addEventListener('click', () => {
@@ -2845,7 +2880,7 @@ function renderHistory() {
       state.activeDeskTab = 'analysis';
       renderAll();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      showToast(`已載入 #${ex.number} ${ex.studentName || '考卷'}`);
+      showToast(`已載入 #${ex.number} ${tr(ex.studentName || '考卷')}`);
     });
 
     const delBtn = document.createElement('button');
@@ -2856,8 +2891,8 @@ function renderHistory() {
     delBtn.textContent = '🗑️';
     delBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const label = `#${ex.number} ${ex.studentName || ''}`.trim();
-      if (!confirm(`確定要刪除「${label}」這筆紀錄嗎？`)) return;
+      const label = `#${ex.number} ${tr(ex.studentName || '')}`.trim();
+      if (!confirm(tr(`確定要刪除「${label}」這筆紀錄嗎？`))) return;
       state.exams = state.exams.filter((item) => item.id !== ex.id);
       if (state.activeExamId === ex.id) {
         state.activeExamId = state.exams[0]?.id || null;
@@ -2977,7 +3012,7 @@ function startSpeechToInput(targetInputEl, triggerBtn, idleLabel) {
     return;
   }
   recognition = new SR();
-  recognition.lang = 'zh-TW';
+  recognition.lang = { 'zh-TW': 'zh-TW', en: 'en-US', ja: 'ja-JP', ko: 'ko-KR' }[state.lang] || 'zh-TW';
   recognition.interimResults = true;
   triggerBtn.classList.add('recording');
   triggerBtn.textContent = '🔴 聆聽中…';
@@ -3284,7 +3319,7 @@ async function runStyleOrDirectiveUpdate(triggerBtn) {
   const exam = getActiveExam();
   if (!exam) return;
   const styleMeta = resolveStyleMeta(state.rewriteStyleId, state.customStyle);
-  const prompt = buildStyleRewritePrompt(exam, styleMeta, [...state.teacherTags], state.teacherNote, [...state.essayIssueTags]);
+  const prompt = buildStyleRewritePrompt(exam, styleMeta, [...state.teacherTags], state.teacherNote, [...state.essayIssueTags], state.lang);
 
   if (!state.extBridge.connected && (state.settings.provider === 'bridge' || !state.settings.apiKey)) {
     state.pendingStylePrompt = prompt;
@@ -3349,7 +3384,7 @@ async function handleVoiceDiscuss() {
   $('voiceInput').value = '';
   renderChatLog(exam);
 
-  const prompt = buildFollowUpPrompt(exam, q);
+  const prompt = buildFollowUpPrompt(exam, q, state.lang);
   if (!state.extBridge.connected && (state.settings.provider === 'bridge' || !state.settings.apiKey)) {
     const ok = copyTextSyncFallback(prompt);
     const reply = ok
@@ -3474,44 +3509,57 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function renderCustomTemplateText(exam, tplBody) {
+// Only the built-in templates follow the UI language. A template the user wrote is shown, exported and saved as it is.
+function findPresetText(field, text) {
+  return Object.values(TEMPLATE_PRESETS)
+    .map((p) => p[field])
+    .find((zh) => Object.keys(I18N).some((lang) => tr(zh, lang) === text));
+}
+function showTemplateText(field, text) {
+  const preset = findPresetText(field, text);
+  return preset ? tr(preset) : text;
+}
+
+function renderCustomTemplateText(rawExam, tplBody) {
+  const exam = localizeExam(rawExam);
   const pack = SKILL_PACKS[exam.packId] || SKILL_PACKS['gsat-en'];
   const r = exam.result || {};
-  const dimsText = (r.dimensions || []).map((d) => `- ${d.label}：${d.score}/${d.max}（${d.note || ''}）`).join('\n');
+  const dimsText = (r.dimensions || []).map((d) => (state.lang === 'zh-TW' ? `- ${d.label}：${d.score}/${d.max}（${d.note || ''}）` : `- ${tr(d.label)}: ${d.score}/${d.max} (${d.note || ''})`)).join('\n');
   const improveText = (r.howToImprove || []).map((t, i) => `${i + 1}. ${t}`).join('\n');
   const issuesText = (r.issues || [])
-    .map((iss, i) => `${i + 1}. [${iss.shortTag || iss.category}] ${iss.original} → ${iss.fix}\n   說明：${iss.reason}`)
+    .map((iss, i) => tr(`${i + 1}. [${iss.shortTag || iss.category}] ${iss.original} → ${iss.fix}\n   說明：${iss.reason}`))
     .join('\n');
   const upgradesText = (r.upgrades || [])
-    .map((up, i) => `A${i + 1}. [${up.shortTag || up.category}] 原句：${up.original}\n    更好的說法：${up.upgraded}\n    原因：${up.reason}`)
+    .map((up, i) => tr(`A${i + 1}. [${up.shortTag || up.category}] 原句：${up.original}\n    更好的說法：${up.upgraded}\n    原因：${up.reason}`))
     .join('\n');
   const leftPreviewText = $('modifiedProse')?.textContent || r.minimalFixText || '';
 
   const map = {
-    studentName: exam.studentName || `編號 #${exam.number}`,
+    studentName: exam.studentName || tr(`編號 #${exam.number}`),
     examNum: String(exam.number || 1),
-    packName: pack.name,
+    packName: tr(pack.name),
     date: exam.createdAt || '',
-    examPrompt: exam.examPrompt || '（自由短文練習）',
+    examPrompt: exam.examPrompt || tr('（自由短文練習）'),
     score: String(r.score ?? '--'),
-    maxScore: `${r.maxScore ?? pack.maxScore} ${pack.unit}`,
+    maxScore: `${r.maxScore ?? pack.maxScore} ${tr(pack.unit)}`,
     scoreReason: r.scoreReason || '',
     dimensions: dimsText,
     howToImprove: improveText,
     originalText: r.originalText || '',
     modifiedText: leftPreviewText,
-    issuesList: issuesText || '（無基本語法錯誤）',
-    upgradesList: upgradesText || '（無進階升級建議）'
+    issuesList: issuesText || tr('（無基本語法錯誤）'),
+    upgradesList: upgradesText || tr('（無進階升級建議）')
   };
 
-  let out = tplBody || TEMPLATE_PRESETS.school.body;
+  let out = showTemplateText('body', tplBody || TEMPLATE_PRESETS.school.body);
   Object.entries(map).forEach(([k, v]) => {
     out = out.replaceAll(`{{${k}}}`, v);
   });
   return out;
 }
 
-function buildPrintableHtmlDocument(exam) {
+function buildPrintableHtmlDocument(rawExam) {
+  const exam = localizeExam(rawExam);
   const mode = $('exportFormatSelect').value;
   const pack = SKILL_PACKS[exam.packId] || SKILL_PACKS['gsat-en'];
   const r = exam.result || {};
@@ -3527,7 +3575,7 @@ function buildPrintableHtmlDocument(exam) {
   .head-note { font-size: 11px; color: #71717a; border-bottom: 1px solid #e4e4e0; padding-bottom: 6px; margin-bottom: 14px; display:flex; justify-content:space-between; }
 </style></head><body>
 <div class="head-note"><span>EssayDot 依自訂格式輸出：${escapeHtml(state.customTemplate.name)}</span><span>#${escapeHtml(exam.number)} ${escapeHtml(exam.studentName || '')}</span></div>
-<pre>${escapeHtml(filled)}</pre>
+<pre data-no-translate>${escapeHtml(filled)}</pre>
 </body></html>`;
   }
 
@@ -3545,7 +3593,7 @@ function buildPrintableHtmlDocument(exam) {
             <div class="meta">#${escapeHtml(exam.number)} · ${escapeHtml(exam.studentName || '未命名學生')} · ${escapeHtml(pack.name)} · ${escapeHtml(exam.createdAt)}</div>
             <div class="prompt">題目：${escapeHtml(exam.examPrompt || '自由短文練習')}</div>
           </div>
-          <div class="score">${escapeHtml(r.score)} <span>/ ${escapeHtml(r.maxScore)} ${escapeHtml(pack.unit)}</span></div>
+          <div class="score">${escapeHtml(r.score)} <span>/ ${escapeHtml(r.maxScore)} ${escapeHtml(tr(pack.unit))}</span></div>
         </div>
         <p class="reason">${escapeHtml(r.scoreReason || '')}</p>
         <div class="dims">${(r.dimensions || []).map((d) => `<div class="dim"><b>${escapeHtml(d.label)} ${escapeHtml(d.score)}/${escapeHtml(d.max)}</b><div>${escapeHtml(d.note || '')}</div></div>`).join('')}</div>
@@ -3601,12 +3649,12 @@ function buildPrintableHtmlDocument(exam) {
         </section>`
       : '';
 
-  const activeComment = exam.commentsByTone?.[state.commentTone] || '';
+  const activeComment = getComment(rawExam);
   const commentHtml =
     incReport && activeComment
       ? `<section class="box">
           <h3 style="color:#0f766e;">💬 Improvement Comment（教師／自學改善回饋評語）</h3>
-          <div style="white-space:pre-wrap;font-size:12px;line-height:1.7;">${escapeHtml(activeComment)}</div>
+          <div data-no-translate style="white-space:pre-wrap;font-size:12px;line-height:1.7;">${escapeHtml(activeComment)}</div>
         </section>`
       : '';
 
@@ -3804,10 +3852,15 @@ ${langRule}`;
   // Lobby & Desk View Navigation + 4-Language Switcher
   const handleLangChange = (newLang) => {
     state.lang = newLang;
+    state.essayIssueTags.clear();
+    state.pendingStylePrompt = '';
+    ['modelPromptPreviewWrap', 'practicePromptPreviewWrap'].forEach((id) => { if ($(id)) $(id).style.display = 'none'; });
     localStorage.setItem('essaydot_lang', newLang);
     const order = LOCALE_CARD_ORDER[newLang] || LOCALE_CARD_ORDER['zh-TW'];
     state.lobbySelectedPack = order[0];
     applyLanguageUI();
+    renderAll();
+    translateTree(document.body);
     showToast(getT().langChangedToast);
   };
   $('lobbyLangSelect').addEventListener('change', (e) => handleLangChange(e.target.value));
@@ -3883,8 +3936,8 @@ ${langRule}`;
 
   // ③ Import Format Template Modal
   $('openTemplateBtn').addEventListener('click', () => {
-    $('customTemplateName').value = state.customTemplate.name || '';
-    $('customTemplateBody').value = state.customTemplate.body || '';
+    $('customTemplateName').value = showTemplateText('name', state.customTemplate.name || '');
+    $('customTemplateBody').value = showTemplateText('body', state.customTemplate.body || '');
     refreshTemplatePreviews();
     $('templateDialog').showModal();
   });
@@ -3893,8 +3946,8 @@ ${langRule}`;
     btn.addEventListener('click', () => {
       const p = TEMPLATE_PRESETS[btn.dataset.tplPreset];
       if (!p) return;
-      $('customTemplateName').value = p.name;
-      $('customTemplateBody').value = p.body;
+      $('customTemplateName').value = tr(p.name);
+      $('customTemplateBody').value = tr(p.body);
       refreshTemplatePreviews();
       showToast(`已載入內建格式：${p.name}`);
     });
@@ -3914,8 +3967,10 @@ ${langRule}`;
   $('customTemplateBody').addEventListener('input', refreshTemplatePreviews);
 
   $('saveTemplateBtn').addEventListener('click', () => {
-    state.customTemplate.name = $('customTemplateName').value.trim() || '自訂匯入格式';
-    state.customTemplate.body = $('customTemplateBody').value;
+    const name = $('customTemplateName').value.trim();
+    const body = $('customTemplateBody').value;
+    state.customTemplate.name = findPresetText('name', name) || name || '自訂匯入格式';
+    state.customTemplate.body = findPresetText('body', body) || body;
     saveState();
     $('templateDialog').close();
     $('exportFormatSelect').value = 'custom-template';
@@ -3930,13 +3985,14 @@ ${langRule}`;
     const exam = getActiveExam();
     if (!exam) return;
     const rawFmt = $('customTemplateBody').value.trim();
-    const prompt = `請幫我把以下英文作文批改資料，嚴格依照我提供的「指定輸出格式範本」排版輸出（保留範本的標題、欄位與順序，缺漏資訊可留白供簽名）：
+    const shown = localizeExam(exam);
+    const prompt = localizePrompt(tr(`請幫我把以下英文作文批改資料，嚴格依照我提供的「指定輸出格式範本」排版輸出（保留範本的標題、欄位與順序，缺漏資訊可留白供簽名）：
 
 【指定輸出格式範本】
 ${rawFmt}
 
 【本次批改資料 JSON】
-${JSON.stringify({ examNum: exam.number, studentName: exam.studentName, examPrompt: exam.examPrompt, ...exam.result }, null, 2)}`;
+${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPrompt: shown.examPrompt, ...shown.result }, null, 2)}`), state.lang, [rawFmt]);
     const ok = copyTextSyncFallback(prompt);
     showToast(ok ? '已複製「AI 照此格式排版」指令，貼到你的 AI 即可！' : '無法自動複製，請改用 HTTPS 正式站再試');
   });
@@ -3969,7 +4025,7 @@ ${JSON.stringify({ examNum: exam.number, studentName: exam.studentName, examProm
     // Avoid inline <script> inside the blob (blocked by CSP script-src 'self'); trigger print from parent load event instead.
     const rawHtml = buildPrintableHtmlDocument(exam);
     const hintBar = '<div class="no-print" style="margin-bottom:14px;padding:8px 12px;border-radius:8px;background:#fef9c3;border:1px solid #d97706;color:#92400e;font-size:12px;">🖨️ 若列印視窗未自動彈出，請直接按 <strong>Cmd+P / Ctrl+P</strong>（iPad 請點分享 → 列印）儲存為 PDF。</div>';
-    const printableHtml = rawHtml.replace('<body>', `<body>${hintBar}`);
+    const printableHtml = trHtml(rawHtml.replace('<body>', `<body>${hintBar}`));
     const blob = new Blob([printableHtml], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const printWin = window.open(url, '_blank');
@@ -3988,7 +4044,7 @@ ${JSON.stringify({ examNum: exam.number, studentName: exam.studentName, examProm
   $('doWordExportBtn').addEventListener('click', () => {
     const exam = getActiveExam();
     if (!exam) return;
-    const html = buildPrintableHtmlDocument(exam);
+    const html = trHtml(buildPrintableHtmlDocument(exam));
     const blob = new Blob(['\ufeff', html], { type: 'application/msword;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -4613,7 +4669,7 @@ ${JSON.stringify({ examNum: exam.number, studentName: exam.studentName, examProm
     const mp = getExamModelPack(exam);
     const targetText = rawInput || (mp.hasModel ? mp.modelText : '');
     const hasImg = !targetText;
-    const prompt = buildModelAnalysisPrompt(exam, targetText, hasImg);
+    const prompt = buildModelAnalysisPrompt(exam, targetText, hasImg, state.lang);
     state.pendingModelPrompt = prompt;
     if ($('modelImportDrawer')) $('modelImportDrawer').style.display = 'flex';
     if ($('modelPromptPreviewWrap')) $('modelPromptPreviewWrap').style.display = 'flex';
@@ -4630,7 +4686,7 @@ ${JSON.stringify({ examNum: exam.number, studentName: exam.studentName, examProm
   const triggerSameTopicModelGen = () => {
     const exam = getActiveExam();
     if (!exam) return;
-    const prompt = buildSameTopicModelPrompt(exam);
+    const prompt = buildSameTopicModelPrompt(exam, state.lang);
     state.pendingModelPrompt = prompt;
     if ($('modelImportDrawer')) $('modelImportDrawer').style.display = 'flex';
     if ($('modelPromptPreviewWrap')) $('modelPromptPreviewWrap').style.display = 'flex';
@@ -4679,7 +4735,7 @@ ${JSON.stringify({ examNum: exam.number, studentName: exam.studentName, examProm
   $('genMorePracticeBtn').addEventListener('click', async (e) => {
     const exam = getActiveExam();
     if (!exam) return;
-    const prompt = buildGrammarPracticePrompt(exam);
+    const prompt = buildGrammarPracticePrompt(exam, state.lang);
     if (!state.extBridge.connected && (state.settings.provider === 'bridge' || !state.settings.apiKey)) {
       if ($('practiceAiDrawer')) $('practiceAiDrawer').style.display = 'flex';
       if ($('practicePromptPreviewWrap')) $('practicePromptPreviewWrap').style.display = 'flex';
@@ -4789,7 +4845,7 @@ ${JSON.stringify({ examNum: exam.number, studentName: exam.studentName, examProm
   $('regenCommentBtn').addEventListener('click', async (e) => {
     const exam = getActiveExam();
     if (!exam) return;
-    const prompt = buildImprovementCommentPrompt(exam, state.commentTone);
+    const prompt = buildImprovementCommentPrompt(exam, state.commentTone, state.lang);
     if (!state.extBridge.connected && (state.settings.provider === 'bridge' || !state.settings.apiKey)) {
       const ok = copyTextSyncFallback(prompt);
       if ($('commentCopyStatus')) {
@@ -5190,8 +5246,11 @@ if (savedLang && I18N[savedLang]) state.lang = savedLang;
 state.view = location.hash === '#desk' ? 'desk' : 'lobby';
 populatePackAndStyleUI();
 populateVoiceList();
+setTranslateLang(state.lang);
+watchTranslations();
 initEvents();
 renderAll();
 applyLanguageUI();
+translateTree(document.body);
 applyViewUI();
 syncStickyOffset();

@@ -1,5 +1,6 @@
 // EssayDot v9.6 — Tab ② Level-Matched Sentence Patterns + Optional Model Essay X-Ray (100% Zero-Key Friendly)
-import { resolvePack } from './skill-packs.js?v=9.6';
+import { resolvePack } from './skill-packs.js?v=9.7';
+import { localizePrompt } from './i18n.js?v=9.7';
 
 export function getProficiencyTier(exam) {
   const score = Number(exam?.result?.score || 0);
@@ -474,7 +475,7 @@ export const DEMO_MODEL_PACKS = {
 };
 
 // Build Prompt for User's Own AI: X-Ray Model Essay + Generate Level-Matched Sentence Patterns
-export function buildModelAnalysisPrompt(exam, modelText = '', hasImage = false) {
+export function buildModelAnalysisPrompt(exam, modelText = '', hasImage = false, lang = 'zh-TW') {
   const pack = resolvePack(exam.packId);
   const tier = getProficiencyTier(exam);
   const weakList = (exam.result.issues || [])
@@ -482,7 +483,7 @@ export function buildModelAnalysisPrompt(exam, modelText = '', hasImage = false)
     .map((iss) => `- 原文「${iss.original}」(${iss.category})`)
     .join('\n');
 
-  return `你是專業的「EssayDot 範文解剖與黃金句型教練」。
+  return localizePrompt(`你是專業的「EssayDot 範文解剖與黃金句型教練」。
 請幫我把「使用者匯入的範文」做結構拆解，並依照「這位學生的真實能力程度 × 本篇主題 × 範文 × 學生草稿」，量身抽出 3 個最適合他立刻照樣造句提分的實用句型！
 
 【考試目標與官方標準】
@@ -545,11 +546,11 @@ ${hasImage && !modelText.trim() ? '（請先忠實辨識附圖中的範文全文
     }
   ]
 }
-（提醒：patterns 陣列請務必填滿 3 個不同句型物件 pat-1、pat-2、pat-3，全部都必須緊扣這次的主題與上方範文！）`;
+（提醒：patterns 陣列請務必填滿 3 個不同句型物件 pat-1、pat-2、pat-3，全部都必須緊扣這次的主題與上方範文！）`, lang, [modelText, exam.examPrompt, exam.result.originalText]);
 }
 
 // Build Prompt for User's Own AI: Generate a Same-Topic High-Scoring Model Essay + Structure Breakdown + 3 Level-Matched Patterns
-export function buildSameTopicModelPrompt(exam) {
+export function buildSameTopicModelPrompt(exam, lang = 'zh-TW') {
   const pack = resolvePack(exam.packId);
   const tier = getProficiencyTier(exam);
   const weakList = (exam.result.issues || [])
@@ -557,7 +558,7 @@ export function buildSameTopicModelPrompt(exam) {
     .map((iss) => `- 原文「${iss.original}」(${iss.category})`)
     .join('\n');
 
-  return `你是「EssayDot 同主題考場高分範文與句型教練」。
+  return localizePrompt(`你是「EssayDot 同主題考場高分範文與句型教練」。
 請依「這位學生的本次題目與草稿主題」，寫一篇符合【${pack.name}】官方標準的「同主題高分原創範文」，並同時完成結構拆解、與學生草稿的 3 個落差對照，以及 3 個適合學生目前程度的照樣造句骨架。
 
 【考試目標與官方標準】
@@ -623,18 +624,18 @@ ${weakList || '（請對照學生草稿找出 3 個最關鍵落差）'}
     }
   ]
 }
-（提醒：patterns 陣列請務必填滿 3 個不同句型物件 pat-1、pat-2、pat-3，全部都必須緊扣這次的主題與上方範文！）`;
+（提醒：patterns 陣列請務必填滿 3 個不同句型物件 pat-1、pat-2、pat-3，全部都必須緊扣這次的主題與上方範文！）`, lang, [exam.examPrompt, exam.result.originalText]);
 }
 
 // Build Prompt for User's Own AI: Verify Student's Slot-Filled Sentence
-export function buildPatternCheckPrompt(exam, pattern, builtSentence) {
+export function buildPatternCheckPrompt(exam, pattern, builtSentence, lang = 'zh-TW') {
   const pack = resolvePack(exam.packId);
   const tier = getProficiencyTier(exam);
   const skeleton = (pattern.templateParts || [])
     .map((p) => (p.type === 'slot' ? `[${p.label}]` : p.text))
     .join('');
 
-  return `你是親切但精準的英文造句教練，請幫我驗收學生剛剛用「照樣造句」寫出來的這一句！
+  return localizePrompt(`你是親切但精準的英文造句教練，請幫我驗收學生剛剛用「照樣造句」寫出來的這一句！
 
 - 考試目標：${pack.name}（學生目前程度：${tier.short}）
 - 練習句型：${pattern.name}
@@ -660,7 +661,7 @@ export function buildPatternCheckPrompt(exam, pattern, builtSentence) {
   "polishedSentence": "保留學生原本想法的精修高分英文句子",
   "whyBetter": "台灣繁體中文一句話說明精修後為什麼更道地得分"
 }
-\`\`\``;
+\`\`\``, lang, [builtSentence, pattern.yourWeakSentence]);
 }
 
 export function assemblePatternSentence(pattern, slotValues = {}) {
