@@ -17,7 +17,7 @@ This skill has two parts:
 ## 1. Use the right ruler
 - The nine rubrics are in `rubrics/` (or `essaydot-all-rubrics.txt`): `ielts-t2`, `ielts-t1`, `toefl-en`, `gre-en`, `gsat-en`, `gept-inter`, `gept-elem`, `eiken-jp`, `daily-en`. Score from the rubric, not from your general impression.
 - Use the exam the user names, then their saved default. If there is neither, **never guess an exam silently**: ask in one short line, or use `daily-en` if they want grading right away.
-- Count words and paragraphs exactly before scoring. Apply a length or paragraph penalty only when the rubric's `hardChecks` or rules say so, and take it off the total, not the dimension scores.
+- Count words and paragraphs exactly before scoring. Apply a length or paragraph penalty only when the rubric's `hardChecks` or rules say so, and apply it where the rubric says: to the total, or to one dimension. Never count it twice.
 - **Show the evidence for every score.** Each `dimensions[i].note` quotes a few words from the essay, then says what is missing for the next **higher** band (in Chinese, 往上一級). If you cannot quote evidence for a band, do not give that band.
 - If the user provides essays already marked by a real teacher or examiner for the same exam, use them as the best reference for how strict to be, and say so in `scoreReason`.
 

@@ -197,6 +197,11 @@
     (function () {
       const raw = document.getElementById('essaydot-data').textContent.trim();
       const data = JSON.parse(raw);
+      const onlyObjects = (obj, keys) => keys.forEach((k) => {
+        if (obj && Array.isArray(obj[k])) obj[k] = obj[k].filter((x) => x && typeof x === 'object');
+      });
+      onlyObjects(data, ['dimensions', 'issues', 'upgrades', 'highlights', 'practiceQuestions']);
+      onlyObjects(data.modelPack, ['structureMap', 'highlights', 'patterns']);
       const $ = (id) => document.getElementById(id);
 
       const detectLang = () => {
@@ -526,23 +531,46 @@
         $('improveWrap').append(h, ul);
       }
 
+      // Find whole words only, so "is" never marks "This".
+      function wordsAt(text, part, from) {
+        if (!part) return -1;
+        for (let p = text.indexOf(part, from); p >= 0; p = text.indexOf(part, p + 1)) {
+          const l = text[p - 1] || ' ';
+          const r = text[p + part.length] || ' ';
+          if (!(/\w/.test(l) && /\w/.test(part[0])) && !(/\w/.test(r) && /\w/.test(part[part.length - 1]))) return p;
+        }
+        return -1;
+      }
+      // One place per item, in order. The same mistake twice gets two different places.
+      function locateAll(text, needles) {
+        const used = [];
+        let cursor = 0;
+        return needles.map((n) => {
+          const needle = String(n || '');
+          if (!needle) return -1;
+          const free = (p) => !used.some((u) => p < u.end && p + needle.length > u.start);
+          const scan = (find, from) => {
+            for (let p = find(from); p >= 0; p = find(p + 1)) if (free(p)) return p;
+            return -1;
+          };
+          const whole = (f) => wordsAt(text, needle, f);
+          const part = (f) => text.indexOf(needle, f);
+          let pos = scan(whole, cursor);
+          if (pos < 0) pos = scan(whole, 0);
+          if (pos < 0) pos = scan(part, cursor);
+          if (pos < 0) pos = scan(part, 0);
+          if (pos >= 0) { cursor = pos + needle.length; used.push({ start: pos, end: cursor }); }
+          return pos;
+        });
+      }
+
       function renderAnnotated(el, text, items, kind) {
         el.replaceChildren();
         const src = text || '';
         const spans = [];
-        let searchCursor = 0;
-        items.forEach((it, idx) => {
-          const needle = kind === 'del' ? it.original : (kind === 'fix' ? it.fix : (it.phrase || it.upgraded));
-          if (!needle) return;
-          let pos = src.indexOf(needle, searchCursor);
-          if (pos < 0) pos = src.indexOf(needle);
-          if (pos >= 0) {
-            const end = pos + needle.length;
-            if (!spans.some((s) => pos < s.end && end > s.start)) {
-              spans.push({ start: pos, end, idx, it });
-              searchCursor = end;
-            }
-          }
+        const needles = items.map((it) => String((kind === 'del' ? it.original : (kind === 'fix' ? it.fix : (it.phrase || it.upgraded))) || ''));
+        locateAll(src, needles).forEach((pos, idx) => {
+          if (pos >= 0) spans.push({ start: pos, end: pos + needles[idx].length, idx, it: items[idx] });
         });
         spans.sort((a, b) => a.start - b.start);
         let cur = 0;
@@ -626,34 +654,37 @@
       });
 
       // Let the student fix up to 3 sentences before the answers appear.
+      const isBreak = (text, m) => {
+        if (m[0].includes('\n')) return true;
+        const head = text.slice(0, m.index);
+        // "Mr. Smith", "3 p.m.", "the U.S." and "etc." do not end a sentence for sure, so keep reading.
+        if (text[m.index] === '.' && /(?:^|[\s("'.])(?:[A-Za-z]|Mr|Mrs|Ms|Dr|Prof|St|vs|etc|No)$/.test(head)) return false;
+        return !/^[a-z]/.test(text.slice(m.index + m[0].length));
+      };
       const sentenceAt = (text, pos, len) => {
-        let start = 0;
         const re = /[.!?]["'\u201d\u2019)]*\s+|\n+/g;
+        let start = 0;
+        let end = text.length;
         let m;
-        while ((m = re.exec(text)) && m.index + m[0].length <= pos) start = m.index + m[0].length;
-        re.lastIndex = pos + len;
-        const next = re.exec(text);
-        // An error that ends with the full stop itself must not pull in the next sentence.
-        const endsHere = /[.!?]$/.test(text.slice(pos, pos + len)) && /^\s|^$/.test(text.slice(pos + len, pos + len + 1));
-        const end = endsHere ? pos + len : (next ? next.index + next[0].trimEnd().length : text.length);
+        while ((m = re.exec(text))) {
+          if (!isBreak(text, m)) continue;
+          const after = m.index + m[0].length;
+          if (after <= pos) start = after;
+          else if (m.index + m[0].trimEnd().length >= pos + len) { end = m.index + m[0].trimEnd().length; break; }
+        }
         return { before: text.slice(start, pos), wrong: text.slice(pos, pos + len), after: text.slice(pos + len, end) };
       };
       const tidy = (s) => String(s || '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim();
-      const hasWords = (text, part) => {
-        for (let p = text.indexOf(part); p >= 0; p = text.indexOf(part, p + 1)) {
-          const l = text[p - 1] || ' ';
-          const r = text[p + part.length] || ' ';
-          if (!(/\w/.test(l) && /\w/.test(part[0])) && !(/\w/.test(r) && /\w/.test(part[part.length - 1]))) return true;
-        }
-        return false;
-      };
+      const hasWords = (text, part) => wordsAt(text, part, 0) >= 0;
       const sameFix = (answer, iss) => {
         const a = tidy(answer), fix = tidy(iss.fix), wrong = tidy(iss.original);
         if (!fix || !hasWords(a, fix)) return false;
         return hasWords(fix, wrong) || !hasWords(a, wrong);
       };
       const original = String(data.originalText || '');
-      const triable = issues.filter((iss) => iss && iss.original && iss.fix && String(iss.hint || '').trim() && original.includes(iss.original));
+      const places = locateAll(original, issues.map((iss) => iss.original));
+      const placeOf = (iss) => places[issues.indexOf(iss)];
+      const triable = issues.filter((iss) => iss.fix && String(iss.hint || '').trim() && placeOf(iss) >= 0);
       const picked = [];
       const seenRules = new Set();
       triable.forEach((iss) => {
@@ -674,7 +705,7 @@
         const cards = picked.map((iss, i) => {
           const card = document.createElement('div');
           card.className = 'item';
-          const s = sentenceAt(original, original.indexOf(iss.original), iss.original.length);
+          const s = sentenceAt(original, placeOf(iss), iss.original.length);
           const line = document.createElement('div');
           line.style.cssText = 'font-family:Georgia,serif;line-height:1.7;';
           const mark = document.createElement('span');
