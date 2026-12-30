@@ -430,7 +430,8 @@ function buildSampleCard(packId) {
   const pack = resolvePack(packId);
   const set = getBenchmarkSetsForPack(pack.id)[0];
   const { result } = trDeep(set.tiers.mid, state.lang);
-  const [issue] = result.issues;
+  const issue = result.issues.at(-1);
+  const upgrade = result.upgrades.find((u) => /[.!?]$/.test(u.upgraded)) || result.upgrades[0];
   return {
     spine: getT().packShort?.[pack.id] || tr(pack.shortName),
     meta: result.dimensions.map((d) => d.label).join(' · '),
@@ -438,7 +439,7 @@ function buildSampleCard(packId) {
     sampleErrTag: issue.shortTag,
     sampleErrOld: issue.original,
     sampleErrNew: issue.fix,
-    sampleUpg: result.upgrades[0].upgraded,
+    sampleUpg: upgrade.upgraded,
     checks: `👀 ${tr(set.shortLabel)}`
   };
 }
@@ -5410,6 +5411,7 @@ loadState();
 loadModelAndPatternStores();
 const savedLang = localStorage.getItem('essaydot_lang');
 if (savedLang && I18N[savedLang]) state.lang = savedLang;
+state.lobbySelectedPack = (LOCALE_CARD_ORDER[state.lang] || LOCALE_CARD_ORDER['zh-TW'])[0];
 state.view = location.hash === '#desk' ? 'desk' : 'lobby';
 populatePackAndStyleUI();
 populateVoiceList();
