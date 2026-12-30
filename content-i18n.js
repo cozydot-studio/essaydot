@@ -6480,6 +6480,21 @@ export const CONTENT = {
     "⚠️ ファイルが上限の 20 MB を超えています。ブラウザを保護するため、読み込みを中止しました",
     "⚠️ 파일이 20 MB를 넘어요. 브라우저 보호를 위해 가져오지 않았어요"
   ],
+  "⚠️ 這台裝置的儲存空間已滿，剛才的內容沒有存起來。請先到「歷史紀錄」另存紀錄檔，再刪除舊紀錄。": [
+    "⚠️ This device's storage is full, so your latest work was not saved. Go to History, save a backup, then delete old records.",
+    "⚠️ 端末の保存容量がいっぱいのため、直前の内容は保存されていません。「履歴」で履歴を保存してから、古い履歴を削除してください。",
+    "⚠️ 기기 저장 공간이 가득 차서 방금 작업한 내용이 저장되지 않았어요. 기록에서 먼저 백업을 저장한 뒤 오래된 기록을 지워 주세요."
+  ],
+  "⚠️ 儲存空間不夠，這次沒有匯入任何東西，原本的紀錄都還在。請先另存紀錄檔、刪掉舊紀錄，再匯入一次。": [
+    "⚠️ There is not enough storage, so nothing was imported. Your existing records are safe. Save a backup, delete old records, then import again.",
+    "⚠️ 保存容量が足りないため、何も読み込みませんでした。元の履歴はそのまま残っています。履歴を保存し、古い履歴を削除してから、もう一度読み込んでください。",
+    "⚠️ 저장 공간이 부족해서 아무것도 가져오지 않았어요. 기존 기록은 그대로 있어요. 백업을 저장하고 오래된 기록을 지운 뒤 다시 가져와 주세요."
+  ],
+  "⚠️ 匯入完成，但儲存空間不夠，有 {0} 張匯入的照片沒有存進來。批改文字都在。": [
+    "⚠️ Import finished, but storage ran out and {0} imported photo(s) could not be kept. All the feedback text is here.",
+    "⚠️ 読み込みは完了しましたが、保存容量が足りず、写真 {0} 枚は保存できませんでした。添削の文章はすべて残っています。",
+    "⚠️ 가져오기는 끝났지만 저장 공간이 부족해 사진 {0}장은 저장하지 못했어요. 첨삭 글은 모두 있어요."
+  ],
   "⚠️ 原文不能是空白，這次沒有儲存。要刪除整篇，請到歷史紀錄。": [
     "⚠️ The original text can't be empty, so nothing was saved. To delete the essay, go to History.",
     "⚠️ 原文を空にはできないため、保存しませんでした。作文ごと削除するには「履歴」を開いてください。",

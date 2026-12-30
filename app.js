@@ -221,7 +221,87 @@ function countWords(text) {
   return trimmed.split(/\s+/).length;
 }
 
+// --- Data shapes: AI replies and record files can hold fields of the wrong kind. Put them right before they are shown or saved. ---
+const isPlainObject = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+const onlyObjects = (list) => (Array.isArray(list) ? list.filter(isPlainObject) : []);
+const onlyStrings = (obj) => Object.fromEntries(Object.entries(isPlainObject(obj) ? obj : {}).filter(([, v]) => typeof v === 'string'));
+const isText = (v) => typeof v === 'string' || typeof v === 'number';
+
+function tidyQuestions(list) {
+  return onlyObjects(list).map((q) => {
+    // Some AIs write the options as {"A": "...", "B": "..."} and the answer as a letter.
+    const keys = isPlainObject(q.options) ? Object.keys(q.options) : [];
+    const options = (keys.length > 0 ? Object.values(q.options) : Array.isArray(q.options) ? q.options : []).map((o) => (isText(o) ? String(o) : ''));
+    let answerIndex = q.answerIndex;
+    if (typeof answerIndex === 'string') {
+      const letter = answerIndex.trim().toUpperCase();
+      const byKey = keys.findIndex((k) => k.trim().toUpperCase() === letter);
+      answerIndex = byKey >= 0 ? byKey : /^[A-H]$/.test(letter) ? letter.charCodeAt(0) - 65 : Number(letter);
+    }
+    return { ...q, options, answerIndex };
+  });
+}
+
+function tidyModelPack(pack) {
+  return {
+    ...pack,
+    structureMap: onlyObjects(pack.structureMap),
+    highlights: onlyObjects(pack.highlights).filter((h) => typeof h.phrase === 'string'),
+    gapChecks: (Array.isArray(pack.gapChecks) ? pack.gapChecks : []).filter(isText),
+    patterns: onlyObjects(pack.patterns).map((p) => ({ ...p, templateParts: onlyObjects(p.templateParts), sampleAnswers: onlyStrings(p.sampleAnswers) }))
+  };
+}
+
+function tidyExam(exam) {
+  const { result } = exam;
+  if (result.issues) result.issues = onlyObjects(result.issues);
+  if (result.upgrades) result.upgrades = onlyObjects(result.upgrades);
+  if (result.dimensions) result.dimensions = onlyObjects(result.dimensions);
+  if (result.highlights) result.highlights = onlyObjects(result.highlights);
+  if (result.styleRewrites) {
+    const rewrites = Object.entries(isPlainObject(result.styleRewrites) ? result.styleRewrites : {}).filter(([, r]) => typeof r?.text === 'string');
+    result.styleRewrites = Object.fromEntries(rewrites.map(([k, r]) => [k, { ...r, highlights: onlyObjects(r.highlights) }]));
+  }
+  if (exam.strokes) {
+    const isPoint = (p) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]);
+    exam.strokes = onlyObjects(exam.strokes).map((st) => ({ ...st, points: (Array.isArray(st.points) ? st.points : []).filter(isPoint) }));
+  }
+  if (exam.practiceQuestions) exam.practiceQuestions = tidyQuestions(exam.practiceQuestions);
+  if (exam.practiceQuestions?.length === 0) delete exam.practiceQuestions;
+  if (exam.modelPack) {
+    if (isPlainObject(exam.modelPack)) exam.modelPack = tidyModelPack(exam.modelPack);
+    else delete exam.modelPack;
+  }
+  if (exam.chatHistory) exam.chatHistory = onlyObjects(exam.chatHistory);
+  if (exam.commentsByTone) exam.commentsByTone = onlyStrings(exam.commentsByTone);
+  if (exam.patternReviews && !isPlainObject(exam.patternReviews)) delete exam.patternReviews;
+  return exam;
+}
+
 // --- Persistence ---
+const unsavedKeys = new Set();
+
+// Saves one part of the data. While something could not be saved, a bar at the top says so.
+function storeJson(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    unsavedKeys.delete(key);
+  } catch {
+    unsavedKeys.add(key);
+  }
+  let bar = $('storageFullBar');
+  if (!bar && unsavedKeys.size > 0) {
+    bar = document.createElement('div');
+    bar.id = 'storageFullBar';
+    bar.setAttribute('role', 'alert');
+    bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;padding:10px 16px;background:#b91c1c;color:#fff;font-size:0.88rem;font-weight:700;line-height:1.5;text-align:center;';
+    bar.textContent = '⚠️ 這台裝置的儲存空間已滿，剛才的內容沒有存起來。請先到「歷史紀錄」另存紀錄檔，再刪除舊紀錄。';
+    document.body.appendChild(bar);
+  }
+  if (bar && unsavedKeys.size === 0) bar.remove();
+  return !unsavedKeys.has(key);
+}
+
 // Bring a saved sample up to date. The user can change the essay text, the name, the feedback and the suggestions;
 // everything else in a sample is ours and is always replaced.
 function upgradeStoredSample(prev) {
@@ -247,14 +327,14 @@ function upgradeStoredSample(prev) {
   if (commentsByTone) next.commentsByTone = ownComments(commentsByTone);
   if (sampleComments) next.sampleComments = Object.fromEntries(Object.entries(sampleComments).map(([id, c]) => [id, ownComments(c)]));
   const goodLevels = Object.entries(sampleLevels || {}).filter(([, level]) => typeof level?.result?.originalText === 'string');
-  if (goodLevels.length > 0) next.sampleLevels = Object.fromEntries(goodLevels.map(([id, level]) => [id, upgradeStoredSample(level)]));
+  if (goodLevels.length > 0) next.sampleLevels = Object.fromEntries(goodLevels.map(([id, level]) => [id, tidyExam(upgradeStoredSample(level))]));
   return next;
 }
 
 // One damaged sample must not stop the user's own essays from loading.
 function tryUpgradeStoredSample(prev) {
   try {
-    return upgradeStoredSample(prev);
+    return tidyExam(upgradeStoredSample(prev));
   } catch {
     return structuredClone(getBenchmarkSetForExam(prev).tiers.mid);
   }
@@ -297,7 +377,7 @@ function loadState() {
           x.result.originalText.trim().length > 0 &&
           !LEGACY_DEMO_IDS.has(x.id)
       );
-      const userOwned = cleaned.filter((x) => !getBenchmarkSetForExam(x));
+      const userOwned = cleaned.filter((x) => !getBenchmarkSetForExam(x)).map(tidyExam);
       const existingDemos = cleaned.filter((x) => Boolean(getBenchmarkSetForExam(x)));
       const mergedDemos = structuredClone(DEMO_EXAMS).map((freshDemo) => {
         const prev = existingDemos.find((e) => e.benchmarkGroupId === freshDemo.benchmarkGroupId);
@@ -333,24 +413,23 @@ function saveState() {
     localStorage.setItem(TEMPLATE_KEY, JSON.stringify(state.customTemplate));
   } catch {}
 
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.exams));
-  } catch {
-    // Auto-trim oldest embedded photo dataUrls if Safari 5MB quota is exceeded
-    let trimmed = false;
-    for (let i = state.exams.length - 1; i >= 0; i--) {
-      if (state.exams[i]?.imageDataUrl && state.exams[i].imageDataUrl.startsWith('data:')) {
-        state.exams[i].imageDataUrl = null;
-        trimmed = true;
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.exams));
-          showToast('本機空間較滿，已自動移除最舊一篇的考卷原圖以保留批改文字');
-          return;
-        } catch {}
-      }
-    }
-    if (!trimmed) showToast('本機儲存空間已滿，建議先在歷史紀錄「另存紀錄檔」並刪除舊紀錄');
+  const { saved, photosRemoved } = storeExams();
+  if (saved && photosRemoved > 0) showToast('本機空間較滿，已自動移除最舊一篇的考卷原圖以保留批改文字');
+  return saved;
+}
+
+// When storage is full, gives up photos one by one, oldest first, to keep the text. If even that is not enough, the photos stay.
+function storeExams(canDropPhoto = () => true) {
+  if (storeJson(STORAGE_KEY, state.exams)) return { saved: true, photosRemoved: 0 };
+  const removed = [];
+  for (const exam of [...state.exams].reverse()) {
+    if (!exam?.imageDataUrl?.startsWith?.('data:') || !canDropPhoto(exam)) continue;
+    removed.push([exam, exam.imageDataUrl]);
+    exam.imageDataUrl = null;
+    if (storeJson(STORAGE_KEY, state.exams)) return { saved: true, photosRemoved: removed.length };
   }
+  removed.forEach(([exam, photo]) => { exam.imageDataUrl = photo; });
+  return { saved: false, photosRemoved: 0 };
 }
 
 // Built-in samples are stored in Chinese and shown in the chosen language; the user's own essays pass through untouched.
@@ -1158,15 +1237,11 @@ function loadModelAndPatternStores() {
 }
 
 function saveModelLibrary() {
-  try {
-    localStorage.setItem(MODEL_LIB_KEY, JSON.stringify(state.modelLibrary));
-  } catch {}
+  return storeJson(MODEL_LIB_KEY, state.modelLibrary);
 }
 
 function savePatternsStore() {
-  try {
-    localStorage.setItem(SAVED_PATTERNS_KEY, JSON.stringify(state.savedPatterns));
-  } catch {}
+  return storeJson(SAVED_PATTERNS_KEY, state.savedPatterns);
 }
 
 function getExamModelPack(exam) {
@@ -3598,13 +3673,14 @@ function applyUpgradePayloadToExam(exam, parsed) {
   if (!parsed || typeof parsed !== 'object') {
     throw new Error('找不到合法的風格改寫 JSON');
   }
-  const rewritten = parsed.rewrittenText || parsed.upgradedText || '';
-  const hasUpgrades = Array.isArray(parsed.upgrades) && parsed.upgrades.length > 0;
+  const rewritten = [parsed.rewrittenText, parsed.upgradedText].find((t) => typeof t === 'string' && t.trim()) || '';
+  const upgrades = onlyObjects(parsed.upgrades).filter((u) => typeof u.original === 'string' && u.original.trim() && typeof u.upgraded === 'string');
+  const hasUpgrades = upgrades.length > 0;
   if (!rewritten && !hasUpgrades) {
     throw new Error('JSON 內缺少 rewrittenText 或 upgrades 欄位，請確認貼的是「風格重寫」回覆，不是舊批改結果。');
   }
   if (hasUpgrades) {
-    exam.result.upgrades = parsed.upgrades;
+    exam.result.upgrades = upgrades;
   }
   if (rewritten) {
     exam.result.styleRewrites = exam.result.styleRewrites || {};
@@ -3615,7 +3691,7 @@ function applyUpgradePayloadToExam(exam, parsed) {
     exam.result.styleRewrites[styleKey] = {
       label: parsed.styleLabel || resolveStyleMeta(state.rewriteStyleId, state.customStyle).shortLabel,
       text: rewritten,
-      highlights: Array.isArray(parsed.highlights) ? parsed.highlights : []
+      highlights: onlyObjects(parsed.highlights)
     };
   }
   saveState();
@@ -4929,7 +5005,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
         saveModelLibrary();
       }
     }
-    exam.modelPack = {
+    exam.modelPack = tidyModelPack({
       modelId,
       modelTitle: title,
       modelText: text,
@@ -4937,7 +5013,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
       highlights: parsed.highlights || [],
       gapChecks: parsed.gapChecks || [],
       patterns: Array.isArray(parsed.patterns) && parsed.patterns.length > 0 ? parsed.patterns : getLevelUpgradePatterns(exam)
-    };
+    });
     state.modelPhotoDataUrl = null;
     if ($('modelPhotoStatus')) $('modelPhotoStatus').style.display = 'none';
     if ($('modelImportDrawer')) $('modelImportDrawer').style.display = 'none';
@@ -5082,8 +5158,9 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
     try {
       const raw = await callUserAI({ promptText: prompt });
       const parsed = extractAnyJsonFromText(raw);
-      if (!Array.isArray(parsed.questions) || parsed.questions.length === 0) throw new Error('題目格式不完整');
-      exam.practiceQuestions = parsed.questions;
+      const questions = tidyQuestions(parsed.questions).filter((q) => q.options.length > 1 && isText(q.prompt));
+      if (questions.length === 0) throw new Error('題目格式不完整');
+      exam.practiceQuestions = questions;
       state.practiceAnswers[exam.id] = {};
       state.practiceChecked[exam.id] = false;
       saveState();
@@ -5124,10 +5201,11 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
       }
       try {
         const parsed = extractAnyJsonFromText(raw);
-        if (!Array.isArray(parsed.questions) || parsed.questions.length === 0) {
+        const questions = tidyQuestions(parsed.questions).filter((q) => q.options.length > 1 && isText(q.prompt));
+        if (questions.length === 0) {
           throw new Error('JSON 內找不到 questions 陣列，請確認貼的是出題回覆。');
         }
-        exam.practiceQuestions = parsed.questions;
+        exam.practiceQuestions = questions;
         state.practiceAnswers[exam.id] = {};
         state.practiceChecked[exam.id] = false;
         $('practiceJsonInput').value = '';
@@ -5135,7 +5213,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
         if ($('practiceAiDrawer')) $('practiceAiDrawer').style.display = 'none';
         saveState();
         renderPracticeTab(exam);
-        showToast(`✅ 已載入你的 AI 出的 ${parsed.questions.length} 題全新四選一！`);
+        showToast(`✅ 已載入你的 AI 出的 ${questions.length} 題全新四選一！`);
       } catch (err) {
         showErr(`⚠️ ${err.message}`);
       }
@@ -5383,6 +5461,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
         const data = JSON.parse(String(reader.result || '{}'), (k, v) =>
           k === '__proto__' || k === 'constructor' || k === 'prototype' ? undefined : v
         );
+        const before = { exams: [...state.exams], modelLibrary: [...state.modelLibrary], savedPatterns: [...state.savedPatterns], activeExamId: state.activeExamId };
         const incomingExams = Array.isArray(data) ? data : Array.isArray(data.exams) ? data.exams : [];
         const added = incomingExams.map(cleanImportedExam).filter((ex) => ex && mergeImportedExam(ex)).length;
         if (Array.isArray(data.modelLibrary)) {
@@ -5405,7 +5484,6 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
               });
             }
           });
-          saveModelLibrary();
         }
         if (Array.isArray(data.savedPatterns)) {
           data.savedPatterns.forEach((p) => {
@@ -5424,10 +5502,21 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
               });
             }
           });
-          savePatternsStore();
         }
-        saveState();
+        // Only photos that came with the file may be given up for space.
+        const { saved, photosRemoved } = storeExams((ex) => !before.exams.some((cur) => cur.id === ex.id));
+        if (!saved || !saveModelLibrary() || !savePatternsStore()) {
+          Object.assign(state, before);
+          storeExams(() => false);
+          saveModelLibrary();
+          savePatternsStore();
+          renderAll();
+          alert(tr('⚠️ 儲存空間不夠，這次沒有匯入任何東西，原本的紀錄都還在。請先另存紀錄檔、刪掉舊紀錄，再匯入一次。'));
+          e.target.value = '';
+          return;
+        }
         renderAll();
+        if (photosRemoved > 0) alert(trFmt('⚠️ 匯入完成，但儲存空間不夠，有 {0} 張匯入的照片沒有存進來。批改文字都在。', photosRemoved));
         showToast(`📂 智慧合併完成！新增 ${added} 篇歷史紀錄（原有紀錄安全保留）`);
       } catch (err) {
         showToast(`⚠️ 紀錄檔格式無法讀取：${err.message}`);
@@ -5468,10 +5557,6 @@ function cleanImportedValue(v, depth = 0) {
   return Object.fromEntries(Object.entries(v).slice(0, 200).map(([k, x]) => [k, cleanImportedValue(x, depth + 1)]).filter(([, x]) => x !== undefined));
 }
 
-const isPlainObject = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
-const onlyObjects = (list) => (Array.isArray(list) ? list.filter(isPlainObject) : []);
-const onlyStrings = (obj) => Object.fromEntries(Object.entries(isPlainObject(obj) ? obj : {}).filter(([, v]) => typeof v === 'string'));
-
 function cleanImportedExam(ex) {
   if (!isPlainObject(ex) || typeof ex.id !== 'string' || !isPlainObject(ex.result) || LEGACY_DEMO_IDS.has(ex.id)) return null;
   if (typeof ex.result.originalText !== 'string' || !ex.result.originalText.trim()) return null;
@@ -5492,15 +5577,7 @@ function cleanImportedExam(ex) {
   next.imageDataUrl = typeof imageDataUrl === 'string' && /^(data:image\/|\.\/demo-photos\/)/.test(imageDataUrl) ? imageDataUrl : null;
   next.strokes = onlyObjects(strokes).slice(0, 500);
   next.chatHistory = onlyObjects(next.chatHistory).slice(0, 100);
-  if (next.commentsByTone) next.commentsByTone = onlyStrings(next.commentsByTone);
-  if (next.practiceQuestions) next.practiceQuestions = onlyObjects(next.practiceQuestions);
-  if (next.practiceQuestions?.length === 0) delete next.practiceQuestions;
-  if (!isPlainObject(next.patternReviews)) delete next.patternReviews;
-  if (isPlainObject(next.modelPack)) {
-    ['structureMap', 'highlights', 'gapChecks', 'patterns'].forEach((k) => {
-      next.modelPack[k] = k === 'gapChecks' && Array.isArray(next.modelPack[k]) ? next.modelPack[k] : onlyObjects(next.modelPack[k]);
-    });
-  } else delete next.modelPack;
+  tidyExam(next);
 
   if (!getBenchmarkSetForExam(ex)) {
     delete next.benchmarkGroupId;
@@ -5544,10 +5621,17 @@ function mergeImportedExam(ex) {
   }
   // Before v9.7.3 an import lost the corrections. Importing the same file again brings them back.
   const cur = state.exams[idx];
-  const damaged = [...(cur.result.issues || []), ...(cur.result.upgrades || [])].some((x) => ('suggestion' in x && !('fix' in x)) || 'whyBetter' in x);
-  if (!damaged) return false;
-  const own = Object.fromEntries(Object.entries(cur).filter(([, v]) => v && (!Array.isArray(v) || v.length > 0)));
-  state.exams[idx] = { ...ex, ...own, result: { ...ex.result, originalText: cur.result.originalText } };
+  const lost = {
+    issues: onlyObjects(cur.result.issues).some((x) => 'suggestion' in x && !('fix' in x)),
+    upgrades: onlyObjects(cur.result.upgrades).some((x) => 'whyBetter' in x && !('reason' in x)),
+    dimensions: onlyObjects(cur.result.dimensions).some((x) => 'comment' in x && !('note' in x))
+  };
+  const damaged = Object.keys(lost).filter((k) => lost[k]);
+  if (damaged.length === 0) return false;
+  const filled = (obj) => Object.fromEntries(Object.entries(obj).filter(([, v]) => v && (!Array.isArray(v) || v.length > 0)));
+  const result = { ...ex.result, ...filled(cur.result), styleRewrites: { ...ex.result.styleRewrites, ...cur.result.styleRewrites } };
+  damaged.forEach((k) => { result[k] = ex.result[k]; });
+  state.exams[idx] = { ...ex, ...filled(cur), result };
   return true;
 }
 
@@ -5579,9 +5663,9 @@ function addNewExam(packId, studentName, examPrompt, imageDataUrl, result) {
     };
   }
   if (result && Array.isArray(result.practiceQuestions) && result.practiceQuestions.length > 0) {
-    entry.practiceQuestions = result.practiceQuestions;
+    entry.practiceQuestions = tidyQuestions(result.practiceQuestions).filter((q) => q.options.length > 1);
   }
-  state.exams.unshift(entry);
+  state.exams.unshift(tidyExam(entry));
   state.activeExamId = entry.id;
   state.activePackId = packId;
   saveState();
@@ -5602,7 +5686,13 @@ populateVoiceList();
 setTranslateLang(state.lang);
 watchTranslations();
 initEvents();
-renderAll();
+try {
+  renderAll();
+} catch {
+  // The open essay cannot be shown: open a sample, so the site and the history still work.
+  openDefaultSample();
+  renderAll();
+}
 applyLanguageUI();
 translateTree(document.body);
 applyViewUI();

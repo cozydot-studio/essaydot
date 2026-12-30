@@ -11,7 +11,9 @@
 - Sentence practice, its AI feedback and follow-up questions now stay with their own essay.
 - The same model essay file can be chosen for several essays in a row.
 - If the stored data of one sample is damaged, your own essays still open.
-- Record files can now be up to 20 MB, up from 5 MB.
+- Record files can now be up to 20 MB, up from 5 MB. If there is not enough storage, the import is undone and you are told. If only some photos do not fit, you are told how many.
+- When storage is full and your work cannot be saved, a red bar now says so. Before, this could happen without any notice.
+- An AI reply with an unexpected format, such as answer options written as A, B, C, D labels, no longer stops the site from opening. Essays already affected open again.
 - Word files exported in English, Japanese or Korean no longer show Chinese when the student name is blank.
 
 ### 繁體中文
@@ -22,7 +24,9 @@
 - 修正：句型練習、AI 診斷和追問，現在只屬於原本那篇作文。
 - 修正：同一個範文檔可以連續用在好幾篇作文。
 - 修正：某一篇範例的存檔壞掉時，自己的作文還是打得開。
-- 修正：紀錄檔上限從 5 MB 提高到 20 MB。
+- 修正：紀錄檔上限從 5 MB 提高到 20 MB。空間不夠時會整批取消並告訴你；只有照片放不下時，會說少了幾張。
+- 修正：儲存空間滿了、內容存不進去時，畫面上方會出現紅色提醒。之前可能完全沒有通知。
+- 修正：AI 回覆的格式和預期不同（例如選項寫成 A、B、C、D 標籤）時，網站不會再打不開；已經受影響的作文也能重新打開。
 - 修正：英、日、韓文匯出的 Word 檔，沒填姓名時不再出現中文。
 
 ## v9.7.2 (2026-12-30)
