@@ -1,4 +1,4 @@
-// EssayDot v9.7 — 100% Original Copyright-Free Simulated Prompts & 3-Tier Benchmark Essays
+// EssayDot v9.8 — 100% Original Copyright-Free Simulated Prompts & 3-Tier Benchmark Essays
 // Legal Notice:
 // - ALL prompts, SVG practice sheets, and ALL 30 benchmark essays are 100% original creations by EssayDot.
 // - No third-party exam illustrations, past-paper text, or real student handwriting scans are included.

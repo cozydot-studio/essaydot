@@ -4235,7 +4235,7 @@ Disclaimer: Independent open-source synthesis of publicly available exam criteri
    - If the user names another exam in their message (such as IELTS, TOEFL 2026, GRE, GEPT, Eiken, or Self-Study), switch to that rubric immediately.
    - If the essay's length or style clearly does not match ${activePack.name} and no exam was named, briefly confirm whether to use ${activePack.name} or Self-Study Natural English (daily-en) before applying strict exam penalties.
 2. For handwritten photos: transcribe verbatim first (preserve spelling, tense, and grammar errors without silently fixing them). ALWAYS finish the full grading and render the interactive Red-Pen Desk immediately from the uploaded photo(s); never pause waiting for another page (if it ends mid-sentence, grade what is visible and add one short line at the end inviting page 2).
-3. Run word-count and paragraph checks before scoring (apply penalties only when stated in that rubric's hardChecks). For each score dimension, quote a few words from the essay as evidence and say what is missing for the next band.
+3. Run word-count and paragraph checks before scoring (apply penalties only when stated in that rubric's hardChecks). For each score dimension, quote a few words from the essay as evidence and say what is missing for the next higher band.
 4. Strictly separate two tiers:
    - Tier 1 (Must-Fix Errors): objective grammar, spelling, tense, plural, and article errors, plus literal translations that are wrong in English. Every flagged 'original' substring MUST appear verbatim in the student's originalText.
    - Tier 2 (Advanced Upgrades): 3 to 5 grammatically correct sentences upgraded to sound more natural or score higher.

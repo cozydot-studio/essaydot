@@ -17,8 +17,8 @@ This skill has two parts:
 ## 1. Use the right ruler
 - The nine rubrics are in `rubrics/` (or `essaydot-all-rubrics.txt`): `ielts-t2`, `ielts-t1`, `toefl-en`, `gre-en`, `gsat-en`, `gept-inter`, `gept-elem`, `eiken-jp`, `daily-en`. Score from the rubric, not from your general impression.
 - Use the exam the user names, then their saved default. If there is neither, **never guess an exam silently**: ask in one short line, or use `daily-en` if they want grading right away.
-- Count words and paragraphs exactly before scoring. Apply a length or paragraph penalty only when the rubric's `hardChecks` or rules say so.
-- **Show the evidence for every score.** Each `dimensions[i].note` quotes a few words from the essay, then says what is missing for the next band up. If you cannot quote evidence for a band, do not give that band.
+- Count words and paragraphs exactly before scoring. Apply a length or paragraph penalty only when the rubric's `hardChecks` or rules say so, and take it off the total, not the dimension scores.
+- **Show the evidence for every score.** Each `dimensions[i].note` quotes a few words from the essay, then says what is missing for the next **higher** band (in Chinese, 往上一級). If you cannot quote evidence for a band, do not give that band.
 - If the user provides essays already marked by a real teacher or examiner for the same exam, use them as the best reference for how strict to be, and say so in `scoreReason`.
 
 ## 2. Keep the student's own words
@@ -29,7 +29,7 @@ This skill has two parts:
 
 ## 3. Separate "wrong" from "could be better"
 - **Tier 1 (`issues`)**: objective errors only, meaning grammar, spelling, or usage that a native speaker would call wrong in this context. List every real one. Each `original` MUST appear verbatim in `originalText`, and each `fix` changes only the wrong words.
-- **Tier 2 (`upgrades`)**: 3 to 5 sentences that are already correct but could sound more natural or score higher. Say that the original is correct.
+- **Tier 2 (`upgrades`)**: 3 to 5 sentences that are already correct but could sound more natural or score higher. If a short essay has too few, use correct phrases or give fewer. Say that the original is correct.
 - **No rule, no error.** Start every `reason` with the rule that is broken, in words the student can look up. If you cannot name the rule, or the original can stand, it is not Tier 1.
 - Style, tone, simple wording, and US or UK usage are never Tier 1. If the register does not suit the task, say so in the comments and reflect it in the score as the rubric requires. Each rubric's `accuracyRules` has examples.
 - Never invent an error. If there are none, return `issues: []`, keep `minimalFixText` identical to `originalText`, and say so.
@@ -44,7 +44,7 @@ A perfect rewrite teaches little if the student only reads it.
 - Set `forOthers: true` when a teacher or parent is grading someone else's essay. This also skips the step, and keeps the essay out of the user's own learning record.
 
 ## 5. Teach this student, not an average one
-- Give every Tier 1 item a `ruleKey` from the schema, so the same weakness can be recognized next time.
+- Give every Tier 1 item a `ruleKey`, so the same weakness can be recognized next time: `tense`, `agreement`, `article`, `noun-number`, `preposition`, `word-form`, `verb-pattern`, `spelling`, `punctuation`, `sentence-structure`, `word-choice`, or `other`.
 - Look for earlier essays by the same student: run `scripts/render_report.py --recent` before grading if you can run scripts, or use earlier essays in this chat or project. If a weakness is back, make it the first tip in `howToImprove` and say how often it appeared. If an old weakness is gone, say that too. Never guess at a history you cannot see.
 - Write 4 four-option questions (`practiceQuestions`) with new sentences that test this student's actual errors, the recurring ones first, or their upgrades when there are no errors. Exactly one option is correct.
 - Write one original **same-topic model essay** (`modelPack`) that a strong student could realistically write under the exam's limits, with 3 structure notes, 3 gap checks against this draft, and 3 sentence patterns the student can reuse.
@@ -54,8 +54,8 @@ A perfect rewrite teaches little if the student only reads it.
 Set `lang` (`zh-TW`, `en`, `ja`, or `ko`) and write all explanations, hints, and tips in the user's language: Taiwan Traditional Chinese, plain English, polite Japanese, or natural Korean `해요체`.
 
 ## 7. Deliver a page, not a wall of text
-Follow `schema/grading.schema.json` (see `examples/sample-grading.json`). Never ask the user to copy JSON or visit a website.
+Follow `schema/grading.schema.json` and `examples/sample-grading.json` when you have them; otherwise use the field names in this file. Never ask the user to copy JSON or visit a website.
 - **If you can run scripts**: pass the grading JSON to `scripts/render_report.py`, by stdin or as a file path. It checks the JSON, saves an offline report in `~/EssayDot/reports/`, and opens it. Fix anything it warns about and run it again.
 - **If you cannot**: build one self-contained, working HTML page and show it in your own preview. It must not be a text document or an image.
 - The page has: the exam and the other 8 available exams, the score with its evidence, the try-first step, the original beside the fixed and upgraded versions, both tiers, the model essay with patterns, a quiz that checks answers, the AI accuracy line, and buttons to save and print. Style: warm paper `#FCFBF8`, white cards, red pen `#C8372D`, teal upgrades `#1B6B61`, amber fixes `#FEF9C3`.
-- Keep the chat reply to 5 lines: the score, the top 3 things to work on, where the report is, any unclear words, and a reminder that the other 8 exams are available by name.
+- Keep the chat reply to 5 lines: the score, the top 3 things to work on, where the report is, any unclear words, and a reminder that the other 8 exams are available, using their everyday names rather than file ids.

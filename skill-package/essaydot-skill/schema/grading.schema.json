@@ -48,7 +48,7 @@
           "score": { "type": "number" },
           "max": { "type": "number" },
           "maxScore": { "type": "number" },
-          "note": { "type": "string", "description": "Evidence quoted from the essay, then what is missing for the next band" }
+          "note": { "type": "string", "description": "Evidence quoted from the essay, then what is missing for the next higher band" }
         }
       }
     },

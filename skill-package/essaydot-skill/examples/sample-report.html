@@ -83,6 +83,7 @@
     .try-mark { background: var(--red-soft); color: var(--red-dark); border-bottom: 2px dashed var(--red); padding: 1px 3px; }
     .try-input { width: 100%; min-height: 64px; margin-top: 8px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font: inherit; font-family: Georgia, "Times New Roman", serif; color: var(--ink); background: #fffefb; resize: vertical; }
     .try-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .dim-notes:empty { display: none; }
     .dim-notes { margin: 10px 0 0; padding-left: 18px; font-size: 0.86rem; }
     @media screen { body.trying .after-try { display: none !important; } }
     .muted { color: var(--muted); font-size: 0.84rem; }
@@ -120,13 +121,13 @@
           <h2 style="margin:0 0 4px;font-size:1.1rem;" id="examTitle"></h2>
           <div class="muted" id="scoreReason"></div>
           <div class="dims" id="dimsRow"></div>
-          <ul class="dim-notes" id="dimNotes"></ul>
         </div>
         <div style="text-align:right;">
           <div class="score-big" id="scoreBig">-</div>
           <div class="muted" id="wordCountLine"></div>
         </div>
       </div>
+      <ul class="dim-notes" id="dimNotes"></ul>
       <div id="improveWrap" class="after-try" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);"></div>
     </section>
 

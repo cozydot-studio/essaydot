@@ -1,4 +1,4 @@
-// EssayDot v9.7 — Tab ② Level-Matched Sentence Patterns + Optional Model Essay X-Ray (100% Zero-Key Friendly)
+// EssayDot v9.8 — Tab ② Level-Matched Sentence Patterns + Optional Model Essay X-Ray (100% Zero-Key Friendly)
 import { resolvePack } from './skill-packs.js?v=9.14';
 import { localizePrompt } from './i18n.js?v=9.14';
 
