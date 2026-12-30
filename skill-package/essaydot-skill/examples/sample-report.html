@@ -208,6 +208,7 @@
           modelDefault: '同主題高分範文與專屬句型',
           modelPane: '同主題原創高分範文',
           structurePane: '段落架構與落差提醒',
+          noIssuesFound: '沒有發現必改的錯。',
           aiAccuracyNote: '⚠️ AI 可能判錯。有疑問時，請問老師或查字典。',
           quizHeading: '✍️ 對症練習（依本篇盲點量身設計）',
           resetQuiz: '🔄 重新作答',
@@ -251,6 +252,7 @@
           modelDefault: 'Same-Topic Model Essay & Patterns',
           modelPane: 'Original Same-Topic Model Essay',
           structurePane: 'Paragraph Structure & Gap Checks',
+          noIssuesFound: 'No must-fix errors found.',
           aiAccuracyNote: '⚠️ AI can get corrections wrong. If one looks odd, ask a teacher or check a dictionary.',
           quizHeading: '✍️ Targeted Practice Quiz',
           resetQuiz: '🔄 Reset',
@@ -294,6 +296,7 @@
           modelDefault: '同じテーマの模範文と文型',
           modelPane: '同テーマ高得点模範文',
           structurePane: '段落構成と改善ギャップ',
+          noIssuesFound: '必ず直すべき間違いは見つかりませんでした。',
           aiAccuracyNote: '⚠️ AI の添削は間違うことがあります。疑問に思ったら、先生に聞くか辞書で確かめてください。',
           quizHeading: '✍️ 弱点4択練習',
           resetQuiz: '🔄 やり直す',
@@ -337,6 +340,7 @@
           modelDefault: '같은 주제 모범 답안과 패턴',
           modelPane: '같은 주제 고득점 모범 답안',
           structurePane: '문단 구조와 차이점',
+          noIssuesFound: '꼭 고쳐야 할 오류를 찾지 못했어요.',
           aiAccuracyNote: '⚠️ AI 첨삭은 틀릴 수 있어요. 이상하다 싶으면 선생님께 여쭤보거나 사전을 확인하세요.',
           quizHeading: '✍️ 약점 4지선다 연습',
           resetQuiz: '🔄 다시 풀기',
@@ -517,6 +521,12 @@
       $('tabUpgBtn').onclick = () => { afterMode = 'upg'; drawAfter(); };
       drawAfter();
 
+      if (!issues.length) {
+        const none = document.createElement('p');
+        none.style.cssText = 'margin:0;font-size:0.88rem;color:#57534e;';
+        none.textContent = t.noIssuesFound;
+        $('issuesList').appendChild(none);
+      }
       issues.forEach((iss, i) => {
         const d = document.createElement('div');
         d.className = 'item';

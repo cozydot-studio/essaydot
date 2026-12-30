@@ -2485,6 +2485,13 @@ function renderGrammarList(exam, styleHighlights = []) {
     div1.appendChild(d1Left);
     listEl.appendChild(div1);
 
+    if (issues.length === 0) {
+      const none = document.createElement('div');
+      none.style.cssText = 'padding:10px 18px;font-size:0.84rem;color:var(--ink-secondary);';
+      none.textContent = t.noIssuesFound;
+      listEl.appendChild(none);
+    }
+
     issues.forEach((iss, i) => {
       const keyId = `iss-${i}`;
       const isExpanded = state.expandedGrammarIds.has(keyId);
@@ -3982,9 +3989,9 @@ Disclaimer: Independent open-source synthesis of publicly available exam criteri
 4. Strictly separate two tiers:
    - Tier 1 (Must-Fix Errors): objective grammar, spelling, tense, plural, and article errors, plus literal translations that are wrong in English. Every flagged 'original' substring MUST appear verbatim in the student's originalText.
    - Tier 2 (Advanced Upgrades): 3 to 5 grammatically correct sentences upgraded to sound more natural or score higher.
-   - Avoid false corrections: before flagging a Tier 1 error, name the rule it breaks and confirm that a native speaker would call it wrong in this context. If you are not sure, or it is only a matter of style, tone, simple wording, or US vs UK usage, it is not an error. List every real error, but never invent one: if there are none, say so and leave Tier 1 empty. Change only the wrong words in each fix, keep the score, comments, and Tier 1 list consistent, and recheck every Tier 1 item before you answer.
+   - Avoid false corrections: before flagging a Tier 1 error, name the rule it breaks and confirm that a native speaker would call it wrong in this context. If you are not sure, or it is only a matter of style, tone, simple wording, or US vs UK usage, it is not an error. List every real error, but never invent one: if there are none, say so and leave Tier 1 empty. Change only the wrong words in each fix, keep the score, comments, and Tier 1 list consistent, and recheck every Tier 1 item before you answer. Include one short line in the report, in the user's language: AI can get corrections wrong, so ask a teacher or check a dictionary when one looks odd.
 5. Write natural, human high-scoring English. Never use em dashes or AI-cliche phrases (delve, tapestry, beacon, testament, in today's fast-paced world).
-6. Automatically include: (a) Before/After comparison, (b) one original same-topic high-scoring model essay + 3 paragraph-structure notes + 3 bespoke topic-matched sentence patterns, and (c) 4 fresh 4-option multiple-choice questions targeting this essay's errors.
+6. Automatically include: (a) Before/After comparison, (b) one original same-topic high-scoring model essay + 3 paragraph-structure notes + 3 bespoke topic-matched sentence patterns, and (c) 4 fresh 4-option multiple-choice questions targeting this essay's errors, or its upgrades when there are no errors.
 7. Standalone Visual Red-Pen Desk Web App (NO external website needed, NO plain-text Document Canvas, NO generated image, NO wall of plain Markdown): Keep chat text ultra-short (max 5 lines: score summary + top 3 fixes + 1-line reminder of the other 8 built-in exams: GSAT, IELTS Task 1/2, TOEFL 2026, GRE Issue, GEPT Int./High-Int., GEPT Elementary, Eiken 2024, Self-Study). NEVER dump the full OCR, Tier 1/2 lists, model essay, or quiz as plain chat Markdown, and NEVER open a plain-text Document editor or generate an image instead of HTML. ALWAYS immediately build ONE runnable, self-contained interactive <!DOCTYPE html>...</html> web app (in Gemini Canvas HTML/Code Preview, Claude Artifacts, or ChatGPT Canvas; in Gemini Web, if Canvas is not toggled on yet, put a 1-line reminder at the top and still emit the complete single-file HTML inside a \`\`\`html block) featuring:
    - Warm archival paper style (#FCFBF8 background, #FFFFFF cards, #C8372D red pen, #1B6B61 teal upgrades, #FEF9C3 amber fixes).
    - A compact 9-Exam Switcher Strip right below the header highlighting the active exam and listing the other 8 supported exams so the user can always see what else they can grade (clicking another exam copies or displays a 1-line switch prompt).

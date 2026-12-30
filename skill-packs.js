@@ -634,7 +634,7 @@ export function buildQuickHumanPrompt(packId, essayText = '', examPrompt = '', h
 
   const workbenchBlock = includeWorkbenchJson
     ? `\n\n6. 【選填：給 EssayDot 紅筆書桌貼回用的結構碼】
-請在以上 5 段人話報告的「最尾端」，補上一個完整閉合的 \`\`\`json\`\`\` 區塊（單行或精簡排版、issues 最多 6 條、upgrades 最多 3 條、每條解說精簡在一句話內，確保不會超長截斷）：
+請在以上 5 段人話報告的「最尾端」，補上一個完整閉合的 \`\`\`json\`\`\` 區塊（單行或精簡排版、issues 最多 10 條、upgrades 最多 3 條、每條解說精簡在一句話內，確保不會超長截斷。錯誤超過 10 個時，第 4 段仍列出全部，這裡只放最影響分數的 10 條，minimalFixText 仍修完全部；沒有錯就寫 "issues": []）：
 \`\`\`json
 {
   "originalText": "忠實保留原文（若是照片請填完整辨識結果，保留拼字錯）",

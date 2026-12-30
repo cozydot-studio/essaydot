@@ -2,7 +2,7 @@
 
 Bring EssayDot's open 2026 exam scoring framework directly into your own AI workspace. No API key input on any website, and no need to come back to an external site once installed.
 
-**New in v9.7 (2026-12-30):** accuracy rules that stop the AI from marking correct English as wrong. If you installed an older version, replace all the old files with this folder.
+**New in v9.7 (2026-12-30):** accuracy rules that help stop the AI from marking correct English as wrong. If you installed an older version, replace all the old files with this folder.
 
 ## What's Inside
 - `SKILL.md`: Two-tier red-pen grading rules, automatic same-topic model essay, 3 bespoke patterns, 4 targeted MCQs, and standalone visual Red-Pen Desk instructions.
