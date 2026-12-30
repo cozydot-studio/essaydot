@@ -241,15 +241,16 @@ function tidyQuestions(list) {
       const answer = answerIndex.trim();
       const plain = (t) => t.trim().toLowerCase().replace(/[.!?。！？]+$/, '');
       const letter = answer.match(/^(?:option\s+|answer:?\s+)?\(?([A-H])(?:$|[.):、])/i)?.[1].toUpperCase();
-      const isNumber = /^\d+$/.test(answer) && q.answerIndex !== undefined;
+      const isNumber = /^\d+$/.test(answer) && q.answerIndex !== undefined && Number(answer) < options.length;
       const found = [
         isNumber ? Number(answer) : -1,
-        letter ? keys.findIndex((k) => k.trim().toUpperCase() === letter) : -1,
+        keys.findIndex((k) => k.trim() === answer),
         options.findIndex((o) => o.trim() === answer),
+        letter ? keys.findIndex((k) => k.trim().toUpperCase() === letter) : -1,
         letter ? letter.charCodeAt(0) - 65 : -1,
         options.findIndex((o) => plain(o) === plain(answer))
       ].find((n) => n >= 0);
-      answerIndex = found ?? Number(answer);
+      answerIndex = answer ? found : undefined;
     }
     return { ...q, prompt: q.prompt ?? q.question, options, answerIndex };
   });
