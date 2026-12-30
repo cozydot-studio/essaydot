@@ -1530,15 +1530,15 @@ export const CONTENT = {
     "パーセントポイント",
     "퍼센트포인트"
   ],
-  "從 24% 變成 22%，減少的是 2% 還是 2 個百分點？": [
-    "From 24% to 22%: is that a fall of 2% or 2 percentage points?",
-    "24% から 22% への変化は「2%減」と「2ポイント減」のどちら？",
-    "24%에서 22%로: 2% 감소일까요, 2퍼센트포인트 감소일까요?"
+  "兩個百分比相減，差的是「%」還是「百分點」？": [
+    "When you subtract one percentage from another, is the gap in % or percentage points?",
+    "割合どうしを引いた差は「%」と「ポイント」のどちら？",
+    "두 비율을 뺀 차이는 %일까요, 퍼센트포인트일까요?"
   ],
-  "兩個百分比相減，差距要說 percentage points；說 fell by 2% 會變成另一個意思。": [
-    "The gap between two percentages is in percentage points. fell by 2% means something different.",
-    "2つの割合の差は percentage points で表します。fell by 2% では別の意味になります。",
-    "두 비율의 차이는 percentage points로 써요. fell by 2%는 다른 뜻이 돼요."
+  "兩個百分比相減，差距要說 percentage points；只寫 % 會變成另一個意思。": [
+    "The gap between two percentages is in percentage points. Writing only % means something different.",
+    "2つの割合の差は percentage points で表します。% だけでは別の意味になります。",
+    "두 비율의 차이는 percentage points로 써요. %만 쓰면 다른 뜻이 돼요."
   ],
   "改過去式／百分點": [
     "Past tense / Percentage points",
@@ -1550,10 +1550,10 @@ export const CONTENT = {
     "これはすでに起きたことです。動詞の時制は？",
     "이미 일어난 일이에요. 동사는 어떤 시제일까요?"
   ],
-  "描述已經發生的事或過去的資料，動詞用過去式。兩個百分比相減，差距要說 percentage points；說 fell by 2% 會變成另一個意思。": [
-    "Use the past tense for things that already happened and for past data. The gap between two percentages is in percentage points. fell by 2% means something different.",
-    "すでに起きたことや過去のデータは、動詞を過去形にします。2つの割合の差は percentage points で表します。fell by 2% では別の意味になります。",
-    "이미 일어난 일이나 과거 자료는 동사를 과거형으로 써요. 두 비율의 차이는 percentage points로 써요. fell by 2%는 다른 뜻이 돼요."
+  "描述已經發生的事或過去的資料，動詞用過去式。兩個百分比相減，差距要說 percentage points；只寫 % 會變成另一個意思。": [
+    "Use the past tense for things that already happened and for past data. The gap between two percentages is in percentage points. Writing only % means something different.",
+    "すでに起きたことや過去のデータは、動詞を過去形にします。2つの割合の差は percentage points で表します。% だけでは別の意味になります。",
+    "이미 일어난 일이나 과거 자료는 동사를 과거형으로 써요. 두 비율의 차이는 percentage points로 써요. %만 쓰면 다른 뜻이 돼요."
   ],
   "原句正確！用 overtaking 一個字就能說出「超過」，更精簡。": [
     "The original is correct! overtaking says \"became more popular than\" in one word.",
@@ -1720,35 +1720,15 @@ export const CONTENT = {
     "2つの文はコンマだけではつなげません。and などの接続詞を加えるか、セミコロンを使うか、一方を短くします。現在形で主語が単数なら、動詞に -s を付けます（be 動詞は is、do は does、have は has）。nobody や the number of... も単数扱いです。",
     "완전한 두 문장을 쉼표만으로 이을 수 없어요. and 같은 접속사를 넣거나, 세미콜론을 쓰거나, 한쪽을 짧게 줄여요. 현재형에서 주어가 단수면 동사에 -s를 붙여요(be동사는 is, do는 does, have는 has). nobody와 the number of...도 단수예요."
   ],
-  "漏冠詞／加複數": [
-    "Missing article / Make it plural",
-    "冠詞の抜け／複数形に",
-    "관사 누락/복수형으로"
+  "第三人稱 -s／加複數": [
+    "Verb needs -s / Make it plural",
+    "三単現の -s／複数形に",
+    "3인칭 -s/복수형으로"
   ],
-  "單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。可數名詞泛指或超過一個時，要用複數。": [
-    "A singular countable noun needs a, an or the. Use an before a vowel sound. Use the plural for a countable noun when you mean more than one or speak in general.",
-    "数えられる名詞の単数形には a、an、the のどれかが必要です。母音の音の前は an です。数えられる名詞は、2つ以上のときや一般的に言うとき複数形にします。",
-    "셀 수 있는 단수 명사 앞에는 a, an, the 중 하나가 필요해요. 모음 소리 앞에는 an을 써요. 셀 수 있는 명사는 둘 이상이거나 일반적으로 말할 때 복수형을 써요."
-  ],
-  "少了 If／第三人稱 -s／加複數": [
-    "Missing If / Verb needs -s / Make it plural",
-    "If の抜け／三単現の -s／複数形に",
-    "If 누락/3인칭 -s/복수형으로"
-  ],
-  "條件句": [
-    "Conditional",
-    "条件文",
-    "조건문"
-  ],
-  "這句是在說「如果……」，少了哪個字？": [
-    "This means \"in the case that...\". Which word is missing?",
-    "「もし〜なら」という意味です。足りない語は？",
-    "'만약 ~라면'이라는 뜻이에요. 빠진 단어는?"
-  ],
-  "說的是假設情況，前面要加 If，才不會變成在陳述事實。現在式的單數主詞要搭配加 -s 的動詞（be 動詞用 is，do 用 does，have 用 has）；nobody 和 the number of... 也算單數。可數名詞泛指或超過一個時，要用複數。": [
-    "This is a condition, so start with If. Without it, the sentence states a fact. In the present tense, a singular subject takes a verb with -s (is, does, has). nobody and the number of... are singular too. Use the plural for a countable noun when you mean more than one or speak in general.",
-    "仮定の話なので If で始めます。If がないと事実を述べる文になります。現在形で主語が単数なら、動詞に -s を付けます（be 動詞は is、do は does、have は has）。nobody や the number of... も単数扱いです。数えられる名詞は、2つ以上のときや一般的に言うとき複数形にします。",
-    "가정하는 내용이라 If로 시작해요. If가 없으면 사실을 말하는 문장이 돼요. 현재형에서 주어가 단수면 동사에 -s를 붙여요(be동사는 is, do는 does, have는 has). nobody와 the number of...도 단수예요. 셀 수 있는 명사는 둘 이상이거나 일반적으로 말할 때 복수형을 써요."
+  "現在式的單數主詞要搭配加 -s 的動詞（be 動詞用 is，do 用 does，have 用 has）；nobody 和 the number of... 也算單數。可數名詞泛指或超過一個時，要用複數。": [
+    "In the present tense, a singular subject takes a verb with -s (is, does, has). nobody and the number of... are singular too. Use the plural for a countable noun when you mean more than one or speak in general.",
+    "現在形で主語が単数なら、動詞に -s を付けます（be 動詞は is、do は does、have は has）。nobody や the number of... も単数扱いです。数えられる名詞は、2つ以上のときや一般的に言うとき複数形にします。",
+    "현재형에서 주어가 단수면 동사에 -s를 붙여요(be동사는 is, do는 does, have는 has). nobody와 the number of...도 단수예요. 셀 수 있는 명사는 둘 이상이거나 일반적으로 말할 때 복수형을 써요."
   ],
   "原句正確！開頭直接說出同意什麼、同意到什麼程度，立場更清楚。": [
     "The original is correct! Say what you agree with and how far, so your position is clear from the start.",
@@ -2130,7 +2110,7 @@ export const CONTENT = {
     "First、Second はありますが、終わり近くの反対意見で流れが乱れています。",
     "First, Second는 있지만 끝부분의 반대 의견이 흐름을 끊어요."
   ],
-  "good、fun 等基礎字重複。": [
+  "good 等基礎字重複。": [
     "Basic words such as good repeat.",
     "good など基本的な語が繰り返されています。",
     "good 같은 기초 단어가 반복돼요."

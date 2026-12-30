@@ -1788,6 +1788,7 @@ export const BENCHMARK_SETS = [
         packId: 'eiken-jp',
         examPrompt: 'TOPIC: Some people say that high school students should have more group work in class. Do you agree with this opinion? Give two reasons. POINTS: Communication / Motivation / Fairness. (Suggested length: 80–100 words.)',
         createdAt: '2026-12-30 21:00',
+        minWords: 80,
         imageDataUrl: null,
         strokes: [],
         chatHistory: [],
@@ -1862,6 +1863,7 @@ export const BENCHMARK_SETS = [
         packId: 'eiken-jp',
         examPrompt: 'TOPIC: Some people say that high school students should have more group work in class. Do you agree with this opinion? Give two reasons. POINTS: Communication / Motivation / Fairness. (Suggested length: 80–100 words.)',
         createdAt: '2026-12-30 21:00',
+        minWords: 80,
         imageDataUrl: null,
         strokes: [],
         chatHistory: [],
@@ -1965,6 +1967,7 @@ export const BENCHMARK_SETS = [
         packId: 'eiken-jp',
         examPrompt: 'TOPIC: Some people say that high school students should have more group work in class. Do you agree with this opinion? Give two reasons. POINTS: Communication / Motivation / Fairness. (Suggested length: 80–100 words.)',
         createdAt: '2026-12-30 21:00',
+        minWords: 80,
         imageDataUrl: null,
         strokes: [],
         chatHistory: [],
@@ -1993,7 +1996,7 @@ export const BENCHMARK_SETS = [
               label: '語彙 Vocabulary',
               score: 2,
               max: 4,
-              note: 'good、fun 等基礎字重複。'
+              note: 'good 等基礎字重複。'
             },
             {
               key: 'grammar',
@@ -2234,18 +2237,18 @@ export const BENCHMARK_SETS = [
               original: 'it only fell by 2%',
               shortTag: '百分點',
               category: '數據精確度',
-              hint: '從 24% 變成 22%，減少的是 2% 還是 2 個百分點？',
+              hint: '兩個百分比相減，差的是「%」還是「百分點」？',
               fix: 'it only fell by 2 percentage points',
-              reason: '兩個百分比相減，差距要說 percentage points；說 fell by 2% 會變成另一個意思。',
+              reason: '兩個百分比相減，差距要說 percentage points；只寫 % 會變成另一個意思。',
               example: 'Bus use fell by 3 percentage points, from 20% to 17%.'
             },
             {
               original: 'which dropped 17%',
               shortTag: '百分點',
               category: '數據精確度',
-              hint: '從 24% 變成 22%，減少的是 2% 還是 2 個百分點？',
+              hint: '兩個百分比相減，差的是「%」還是「百分點」？',
               fix: 'which dropped 17 percentage points',
-              reason: '兩個百分比相減，差距要說 percentage points；說 fell by 2% 會變成另一個意思。',
+              reason: '兩個百分比相減，差距要說 percentage points；只寫 % 會變成另一個意思。',
               example: 'The figure dropped 10 percentage points, from 40% to 30%.'
             },
             {
@@ -2254,7 +2257,7 @@ export const BENCHMARK_SETS = [
               category: '時態不一致',
               hint: '這件事已經發生過了，動詞要用什麼時態？',
               fix: 'which rose by 11 percentage points',
-              reason: '描述已經發生的事或過去的資料，動詞用過去式。兩個百分比相減，差距要說 percentage points；說 fell by 2% 會變成另一個意思。',
+              reason: '描述已經發生的事或過去的資料，動詞用過去式。兩個百分比相減，差距要說 percentage points；只寫 % 會變成另一個意思。',
               example: 'Train use rose by 5 percentage points.'
             }
           ],
@@ -2294,7 +2297,7 @@ export const BENCHMARK_SETS = [
         strokes: [],
         chatHistory: [],
         result: {
-          originalText: 'The table show four transport in Greenford. In 2005 many people use car, it is 52%. Bus is 24% and train is 14% and bicycle is 10%.\n\nIn 2025 car is 35%. It is go down. I think this is because the oil is expensive. Train is 25% and bicycle is 18%, they are go up. Bus is 22%.\n\nSo car is the most popular in two years.',
+          originalText: 'The table show four transport in Greenford. In 2005 many people use car, it is 52%. Bus is 24% and train is 14% and bicycle is 10%.\n\nIn 2025 car is 35%. It is go down. I think this is because oil is expensive. Train is 25% and bicycle is 18%, they are go up. Bus is 22%.\n\nSo car is the most popular in two years.',
           score: 4.5,
           maxScore: 9,
           scoreReason: '所有數字都有寫到而且正確，但沒有清楚的 Overview，字數也只有要求的一半左右（Band 4.5）。先補一句整體趨勢，再把過去的資料都改成過去式。',
@@ -2390,7 +2393,7 @@ export const BENCHMARK_SETS = [
           ],
           upgrades: [
             {
-              original: 'I think this is because the oil is expensive.',
+              original: 'I think this is because oil is expensive.',
               shortTag: '用數據取代猜測',
               category: '進階說法',
               upgraded: 'This was the largest change in the table, a fall of 17 percentage points.',
@@ -2398,7 +2401,7 @@ export const BENCHMARK_SETS = [
               tip: 'This was the largest change, a fall of ...'
             }
           ],
-          minimalFixText: 'The table shows four types of transport in Greenford. In 2005 many people used cars, at 52%. The bus was at 24%, the train was at 14% and the bicycle was at 10%.\n\nIn 2025, the car was at 35%. It went down. I think this is because the oil is expensive. The train was at 25% and the bicycle was at 18%; both went up. The bus was at 22%.\n\nSo the car was the most popular in both years.',
+          minimalFixText: 'The table shows four types of transport in Greenford. In 2005 many people used cars, at 52%. The bus was at 24%, the train was at 14% and the bicycle was at 10%.\n\nIn 2025, the car was at 35%. It went down. I think this is because oil is expensive. The train was at 25% and the bicycle was at 18%; both went up. The bus was at 22%.\n\nSo the car was the most popular in both years.',
           upgradedText: 'The table shows four types of transport in Greenford. In 2005 many people used cars, at 52%. The bus was at 24%, the train was at 14% and the bicycle was at 10%.\n\nIn 2025, the car was at 35%. It went down. This was the largest change in the table, a fall of 17 percentage points. The train was at 25% and the bicycle was at 18%; both went up. The bus was at 22%.\n\nSo the car was the most popular in both years.'
         }
       }
@@ -2686,13 +2689,13 @@ export const BENCHMARK_SETS = [
               example: 'The room is dark, and nobody goes in.'
             },
             {
-              original: 'use money for other thing',
-              shortTag: '漏冠詞／加複數',
-              category: '冠詞遺漏',
-              hint: '單數可數名詞前面少了哪個小字？',
-              fix: 'use the money for other things',
-              reason: '單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。可數名詞泛指或超過一個時，要用複數。',
-              example: 'The city can use the money for other things, such as parks.'
+              original: 'other thing',
+              shortTag: '加複數',
+              category: '名詞單複數與冠詞',
+              hint: '這個名詞可以數，泛指或不只一個時要用什麼形式？',
+              fix: 'other things',
+              reason: '可數名詞泛指或超過一個時，要用複數。',
+              example: 'The city needs money for other things, such as parks.'
             },
             {
               original: 'Some people say book is more important',
@@ -2705,12 +2708,12 @@ export const BENCHMARK_SETS = [
             },
             {
               original: 'Nobody read the book, so the book is useless',
-              shortTag: '少了 If／第三人稱 -s／加複數',
-              category: '條件句',
-              hint: '這句是在說「如果……」，少了哪個字？',
-              fix: 'If nobody reads the books, the books are useless',
-              reason: '說的是假設情況，前面要加 If，才不會變成在陳述事實。現在式的單數主詞要搭配加 -s 的動詞（be 動詞用 is，do 用 does，have 用 has）；nobody 和 the number of... 也算單數。可數名詞泛指或超過一個時，要用複數。',
-              example: 'If nobody reads the report, it is useless.'
+              shortTag: '第三人稱 -s／加複數',
+              category: '主詞動詞一致',
+              hint: '主詞是單數還是複數？動詞要跟著改。',
+              fix: 'Nobody reads the books, so the books are useless',
+              reason: '現在式的單數主詞要搭配加 -s 的動詞（be 動詞用 is，do 用 does，have 用 has）；nobody 和 the number of... 也算單數。可數名詞泛指或超過一個時，要用複數。',
+              example: 'Nobody reads the signs, so the signs are useless.'
             },
             {
               original: 'go to library',
@@ -2740,8 +2743,8 @@ export const BENCHMARK_SETS = [
               tip: 'the clearest sign of whether ...'
             }
           ],
-          minimalFixText: 'I agree with this claim. Libraries are for people, so it is good when many people come. If nobody comes, the library wastes money.\n\nIn my city, the library is very big and many students go there to study. They like it because it is quiet. So the library is a success. Another library is small and old, and nobody goes there. The city should close it and use the money for other things.\n\nSome people say books are more important than visitors. But I don\'t think so. If nobody reads the books, the books are useless.\n\nIn conclusion, the number of visitors is the most important. The city must make more people go to the library.',
-          upgradedText: 'I largely agree that visitor numbers are a fair way to judge a library. Libraries are for people, so it is good when many people come. If nobody comes, the library wastes money.\n\nIn my city, the library is very big and many students go there to study. They like it because it is quiet. So the library is a success. Another library is small and old, and nobody goes there. The city should close it and use the money for other things.\n\nSome people say books are more important than visitors. But I don\'t think so. If nobody reads the books, the books are useless.\n\nIn conclusion, visitor numbers are the clearest sign of whether a library serves its city. The city must make more people go to the library.'
+          minimalFixText: 'I agree with this claim. Libraries are for people, so it is good when many people come. If nobody comes, the library wastes money.\n\nIn my city, the library is very big and many students go there to study. They like it because it is quiet. So the library is a success. Another library is small and old, and nobody goes there. The city should close it and use money for other things.\n\nSome people say books are more important than visitors. But I don\'t think so. Nobody reads the books, so the books are useless.\n\nIn conclusion, the number of visitors is the most important. The city must make more people go to the library.',
+          upgradedText: 'I largely agree that visitor numbers are a fair way to judge a library. Libraries are for people, so it is good when many people come. If nobody comes, the library wastes money.\n\nIn my city, the library is very big and many students go there to study. They like it because it is quiet. So the library is a success. Another library is small and old, and nobody goes there. The city should close it and use money for other things.\n\nSome people say books are more important than visitors. But I don\'t think so. Nobody reads the books, so the books are useless.\n\nIn conclusion, visitor numbers are the clearest sign of whether a library serves its city. The city must make more people go to the library.'
         }
       }
     }

@@ -425,22 +425,40 @@ function getT() {
   return I18N[state.lang] || I18N['zh-TW'];
 }
 
+// Lobby card for an exam without its own written card: shows one correction from its sample.
+function buildSampleCard(packId) {
+  const pack = resolvePack(packId);
+  const set = getBenchmarkSetsForPack(pack.id)[0];
+  const { result } = trDeep(set.tiers.mid, state.lang);
+  const [issue] = result.issues;
+  return {
+    spine: getT().packShort?.[pack.id] || tr(pack.shortName),
+    meta: result.dimensions.map((d) => d.label).join(' · '),
+    sampleLine1: '',
+    sampleErrTag: issue.shortTag,
+    sampleErrOld: issue.original,
+    sampleErrNew: issue.fix,
+    sampleUpg: result.upgrades[0].upgraded,
+    checks: `👀 ${tr(set.shortLabel)}`
+  };
+}
+
 function renderLobbyAccordion() {
   const host = $('libraryAccordion');
   if (!host) return;
   const t = getT();
   const order = LOCALE_CARD_ORDER[state.lang] || LOCALE_CARD_ORDER['zh-TW'];
-  if (!order.includes(state.lobbySelectedPack)) {
-    state.lobbySelectedPack = order[0];
-  }
+  // An exam picked from the full list takes the last card.
+  const shown = order.includes(state.lobbySelectedPack) ? order : [...order.slice(0, 3), state.lobbySelectedPack];
 
   const spineColors = ['#C8372D', '#2A7B6F', '#1B365D', '#8C6D46'];
   const spineTints = ['#F9F4EC', '#EEF4F1', '#F4ECE9', '#F2EFE6'];
   host.replaceChildren();
 
-  order.forEach((packId, idx) => {
+  shown.forEach((packId, idx) => {
     const pack = resolvePack(packId);
-    const c = (t.cards && t.cards[packId]) || I18N['zh-TW'].cards[packId] || I18N['zh-TW'].cards['gsat-en'];
+    const c = { ...(t.cards?.[packId] || buildSampleCard(packId)) };
+    c.spine = `0${idx + 1} · ${c.spine.replace(/^\d+ · /, '')}`;
     const isExpanded = state.lobbySelectedPack === packId;
 
     const card = document.createElement('div');
@@ -2012,7 +2030,7 @@ function renderReport(exam) {
   const strip = $('officialRubricStrip');
   if (strip) {
     strip.replaceChildren();
-    const hc = runDeterministicChecks(pack.id, exam.result.originalText || '', state.lang);
+    const hc = runDeterministicChecks(pack.id, exam.result.originalText || '', state.lang, exam.minWords ? { minWords: exam.minWords } : {});
     const pills = document.createElement('div');
     pills.className = 'hard-check-pills';
     hc.checks.forEach((c) => {
@@ -3623,6 +3641,8 @@ function populatePackAndStyleUI() {
         else selectBenchmarkExam(wantedSets[0].groupId, 'mid', true);
       }
       state.activePackId = p.id;
+      state.lobbySelectedPack = p.id;
+      renderLobbyAccordion();
       populatePackAndStyleUI();
       renderAll();
       showToast(trFmt('已切換目標：{0}', tr(p.name)));

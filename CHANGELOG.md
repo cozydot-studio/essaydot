@@ -8,11 +8,13 @@
 - Samples for the five exams that had none: Eiken, IELTS Task 1, GRE, GEPT Elementary and GEPT Intermediate. Each has a high, mid and low essay with feedback in Chinese, English, Japanese and Korean. Before, choosing one of these exams showed a sample from another exam. All prompts and essays are original.
 
 ### Fixed
+- On the home page, an exam picked from the full list of nine is now used by the sample, paste-and-grade and guide buttons. Before, they kept the previous exam.
 - The Japanese and Korean interfaces now use Japanese and Korean fonts, so punctuation sits where it should.
 
 ### 繁體中文
 **Skill 檔案和 v9.7.0 相同，不用重新下載。**
 - 新增：原本沒有範例的五種考試都補上了：日本英檢、IELTS Task 1、GRE、GEPT 初級和中級。每種都有高、中、低分三篇，評語有中、英、日、韓四種語言。之前選這些考試，看到的是別種考試的範例。題目和作文都是原創。
+- 修正：在首頁的「全部 9 種考試」選考試後，「先看範例」、貼上批改和使用說明的按鈕都會跟著換。之前還是停在原本的考試。
 - 修正：日文和韓文介面改用自己的字型，標點位置不再跑掉。
 
 ## v9.7.0 (2026-12-30)

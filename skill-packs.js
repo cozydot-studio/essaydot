@@ -319,7 +319,7 @@ export const SKILL_PACKS = {
 // --- Layer 1: Deterministic Front-End Hard Checks (100% Exact Code, Never Guessed by AI!) ---
 const OVERUSED_WEAK_WORDS = ['very', 'good', 'bad', 'maybe', 'nice', 'thing', 'things', 'a lot of'];
 
-export function runDeterministicChecks(packId, essayText = '', lang = 'zh-TW') {
+export function runDeterministicChecks(packId, essayText = '', lang = 'zh-TW', taskLimits = {}) {
   const pack = resolvePack(packId);
   const raw = (essayText || '').trim();
   const words = raw ? raw.split(/\s+/).filter(Boolean) : [];
@@ -331,7 +331,7 @@ export function runDeterministicChecks(packId, essayText = '', lang = 'zh-TW') {
         .filter(Boolean)
     : [];
   const paraCount = paragraphs.length;
-  const hc = pack.hardChecks || {};
+  const hc = { ...pack.hardChecks, ...taskLimits };
   const checks = [];
 
   const L = {
