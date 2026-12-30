@@ -2550,10 +2550,10 @@ export const CONTENT = {
     "📌 過去形で統一：起きたばかりの出来事を書く日記は、最後まで過去形で通します（went / waited / tasted / felt）。",
     "📌 과거형 통일: 일기에서 방금 있었던 일을 쓸 때는 글 전체를 과거형으로 유지해요(went / waited / tasted / felt)."
   ],
-  "📌 去中式直譯：腳痠用 my feet were sore，不寫 my legs were tired 或 my foot is pain。": [
-    "📌 Avoid word-for-word translation: for aching feet, use my feet were sore, not my legs were tired or my foot is pain.",
-    "📌 直訳から脱却：足が痛いときは my feet were sore を使い、my legs were tired や my foot is pain とは書きません。",
-    "📌 직역투 벗어나기: 발이 아플 때는 my feet were sore를 써요. my legs were tired나 my foot is pain은 쓰지 않아요."
+  "📌 去中式直譯：腳痠說 my feet were sore 最道地；my foot is pain 是錯的。": [
+    "📌 Avoid word-for-word translation: for aching feet, my feet were sore sounds most natural. my foot is pain is wrong.",
+    "📌 直訳から脱却：足が痛いときは my feet were sore がいちばん自然です。my foot is pain は誤りです。",
+    "📌 직역투 벗어나기: 발이 아플 때는 my feet were sore가 가장 자연스러워요. my foot is pain은 틀린 표현이에요."
   ],
   "句型 1｜Even though..., ... made the wait totally worth it.（排隊美食萬用句）": [
     "Pattern 1 | Even though..., ... made the wait totally worth it. (for any food worth lining up for)",
@@ -6555,10 +6555,10 @@ export const CONTENT = {
     "\"do not know what their coworker doing\" を自然に言い換えた表現です。",
     "\"do not know what their coworker doing\"을 자연스럽게 바꾼 표현이에요."
   ],
-  "優秀的 2026 TOEFL 學術討論作答（5.5/6）。直接回應同學對過度依賴的擔心，用生動的歷史研討課例子提出具體的課堂做法，學術文字俐落自然，字數也遠超過 120 字的目標。": [
-    "Excellent 2026 TOEFL Academic Discussion response (5.5/6). Directly engages classmates' over-reliance concern, proposes a concrete classroom policy with a vivid history seminar example, and maintains crisp, natural academic prose well above the 120-word target.",
-    "優れた 2026 年版 TOEFL アカデミック・ディスカッションの答案です（5.5/6）。頼りすぎを心配するクラスメートの意見に直接答え、歴史ゼミの生き生きとした例で具体的な授業方針を提案しています。学術的な文章は簡潔で自然で、目標の120語も大きく超えています。",
-    "훌륭한 2026 TOEFL 학술 토론 답안이에요(5.5/6). 지나친 의존을 걱정하는 친구의 의견에 바로 답하고, 생생한 역사 세미나 사례로 구체적인 수업 방침을 제안했어요. 학술적인 글이 깔끔하고 자연스러우며 목표인 120단어도 훌쩍 넘겼어요."
+  "優秀的 2026 TOEFL 學術討論作答（5.5/6）。直接回應同學對過度依賴的擔心，用生動的歷史研討課例子提出具體的課堂做法，學術文字俐落自然，字數也超過 120 字的目標。": [
+    "Excellent 2026 TOEFL Academic Discussion response (5.5/6). Directly engages classmates' over-reliance concern, proposes a concrete classroom policy with a vivid history seminar example, and maintains crisp, natural academic prose above the 120-word target.",
+    "優れた 2026 年版 TOEFL アカデミック・ディスカッションの答案です（5.5/6）。頼りすぎを心配するクラスメートの意見に直接答え、歴史ゼミの生き生きとした例で具体的な授業方針を提案しています。学術的な文章は簡潔で自然で、目標の120語も超えています。",
+    "훌륭한 2026 TOEFL 학술 토론 답안이에요(5.5/6). 지나친 의존을 걱정하는 친구의 의견에 바로 답하고, 생생한 역사 세미나 사례로 구체적인 수업 방침을 제안했어요. 학술적인 글이 깔끔하고 자연스러우며 목표인 120단어도 넘겼어요."
   ],
   "任務達成": [
     "Task Fulfillment",

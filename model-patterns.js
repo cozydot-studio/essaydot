@@ -424,7 +424,7 @@ const DAILY_BOBA_PACK = {
   ],
   gapChecks: [
     '📌 過去式一致：日記描述剛發生的事要通篇維持過去式（went / waited / tasted / felt）。',
-    '📌 去中式直譯：腳痠用 my feet were sore，不寫 my legs were tired 或 my foot is pain。'
+    '📌 去中式直譯：腳痠說 my feet were sore 最道地；my foot is pain 是錯的。'
   ],
   patterns: [
     {
