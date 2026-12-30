@@ -27,7 +27,7 @@ import {
   buildDefaultComment,
   buildGrammarPracticePrompt,
   buildImprovementCommentPrompt
-} from './skill-packs.js?v=9.10';
+} from './skill-packs.js?v=9.11';
 
 import {
   DEFAULT_MODEL_LIBRARY,
@@ -38,11 +38,11 @@ import {
   buildSameTopicModelPrompt,
   buildPatternCheckPrompt,
   assemblePatternSentence
-} from './model-patterns.js?v=9.10';
+} from './model-patterns.js?v=9.11';
 
-import { I18N, LOCALE_CARD_ORDER, getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.10';
-import { textHash, RETIRED_COMMENTS, RETIRED_UPGRADES } from './retired-samples.js?v=9.10';
-import { tr, trDeep, trHtml, translateTree, setTranslateLang, toSource, watchTranslations } from './translate.js?v=9.10';
+import { I18N, LOCALE_CARD_ORDER, getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.11';
+import { textHash, RETIRED_COMMENTS, RETIRED_UPGRADES } from './retired-samples.js?v=9.11';
+import { tr, trDeep, trHtml, translateTree, setTranslateLang, toSource, watchTranslations } from './translate.js?v=9.11';
 
 const STORAGE_KEY = 'muse_v05_real_exams';
 const SETTINGS_KEY = 'muse_v01_settings';
@@ -293,7 +293,12 @@ function loadState() {
         const prev = existingDemos.find((e) => e.benchmarkGroupId === freshDemo.benchmarkGroupId);
         return prev ? upgradeStoredSample(prev) : freshDemo;
       });
-      state.exams = [...userOwned, ...mergedDemos];
+      // Samples for the other exams are added when the user opens them; keep those too.
+      const openedDemos = existingDemos
+        .filter((e, i) => !DEMO_EXAMS.some((d) => d.benchmarkGroupId === getBenchmarkSetForExam(e).groupId)
+          && existingDemos.findIndex((x) => getBenchmarkSetForExam(x) === getBenchmarkSetForExam(e)) === i)
+        .map(upgradeStoredSample);
+      state.exams = [...userOwned, ...mergedDemos, ...openedDemos];
       if (state.exams.length === 0) state.exams = structuredClone(DEMO_EXAMS);
     } else {
       state.exams = structuredClone(DEMO_EXAMS);
@@ -360,6 +365,11 @@ function getComment(exam) {
   const buildFor = (lang) => buildDefaultComment(getBenchmarkSetForExam(exam) ? trDeep(exam, lang) : exam, tone, lang, (s) => tr(s, lang));
   const isDefault = !saved || Object.keys(I18N).some((lang) => buildFor(lang) === saved);
   return isDefault ? buildFor(state.lang) : saved;
+}
+
+function exportFont() {
+  const own = { ja: '"Hiragino Sans", "Yu Gothic", "Noto Sans JP"', ko: '"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR"' };
+  return own[state.lang] || '"Noto Sans TC"';
 }
 
 function getActiveExam() {
@@ -3706,8 +3716,8 @@ function buildPrintableHtmlDocument(rawExam) {
     return `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>${escapeHtml(titleText)}</title>
 <style>
   @page { size: A4; margin: 16mm; }
-  body { font-family: "Noto Sans TC", -apple-system, sans-serif; color: #18181b; line-height: 1.7; max-width: 780px; margin: 0 auto; padding: 12px; }
-  pre { white-space: pre-wrap; word-break: break-word; font-family: "Noto Sans TC", -apple-system, sans-serif; font-size: 13.5px; line-height: 1.75; margin: 0; }
+  body { font-family: ${exportFont()}, -apple-system, sans-serif; color: #18181b; line-height: 1.7; max-width: 780px; margin: 0 auto; padding: 12px; }
+  pre { white-space: pre-wrap; word-break: break-word; font-family: ${exportFont()}, -apple-system, sans-serif; font-size: 13.5px; line-height: 1.75; margin: 0; }
   .head-note { font-size: 11px; color: #71717a; border-bottom: 1px solid #e4e4e0; padding-bottom: 6px; margin-bottom: 14px; display:flex; justify-content:space-between; }
 </style></head><body>
 <div class="head-note"><span>EssayDot 依自訂格式輸出：${escapeHtml(state.customTemplate.name)}</span><span>#${escapeHtml(exam.number)} ${own(exam.studentName)}</span></div>
@@ -3798,7 +3808,7 @@ function buildPrintableHtmlDocument(rawExam) {
 <style>
   @page { size: A4; margin: 13mm; }
   * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-  body { font-family: "Noto Sans TC", "Inter", -apple-system, sans-serif; color: #18181b; margin: 0; font-size: 12.5px; line-height: 1.65; }
+  body { font-family: ${exportFont()}, "Inter", -apple-system, sans-serif; color: #18181b; margin: 0; font-size: 12.5px; line-height: 1.65; }
   .box { border: 1px solid #d4d4ce; border-radius: 10px; padding: 13px 15px; margin-bottom: 12px; page-break-inside: avoid; }
   .top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid #e4e4e0; padding-bottom: 8px; margin-bottom: 8px; }
   .meta { font-weight: 700; font-size: 13px; }

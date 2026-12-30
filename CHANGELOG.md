@@ -1,5 +1,20 @@
 # Changelog
 
+## v9.7.1 (2026-12-30)
+
+**The Skill files are the same as in v9.7.0, so there is no need to download them again.**
+
+### Added
+- Samples for the five exams that had none: Eiken, IELTS Task 1, GRE, GEPT Elementary and GEPT Intermediate. Each has a high, mid and low essay with feedback in Chinese, English, Japanese and Korean. Before, choosing one of these exams showed a sample from another exam. All prompts and essays are original.
+
+### Fixed
+- The Japanese and Korean interfaces now use Japanese and Korean fonts, so punctuation sits where it should.
+
+### 繁體中文
+**Skill 檔案和 v9.7.0 相同，不用重新下載。**
+- 新增：原本沒有範例的五種考試都補上了：日本英檢、IELTS Task 1、GRE、GEPT 初級和中級。每種都有高、中、低分三篇，評語有中、英、日、韓四種語言。之前選這些考試，看到的是別種考試的範例。題目和作文都是原創。
+- 修正：日文和韓文介面改用自己的字型，標點位置不再跑掉。
+
 ## v9.7.0 (2026-12-30)
 
 **🆕 The Skill files changed. If you installed EssayDot before, download them again and replace the old files.**

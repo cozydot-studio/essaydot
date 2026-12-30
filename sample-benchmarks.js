@@ -1,6 +1,6 @@
 // EssayDot v9.7 — 100% Original Copyright-Free Simulated Prompts & 3-Tier Benchmark Essays
 // Legal Notice:
-// - ALL prompts, SVG practice sheets, and ALL 15 benchmark essays are 100% original creations by EssayDot.
+// - ALL prompts, SVG practice sheets, and ALL 30 benchmark essays are 100% original creations by EssayDot.
 // - No third-party exam illustrations, past-paper text, or real student handwriting scans are included.
 
 export const PROMPT_BANK = {
@@ -123,6 +123,66 @@ export const PROMPT_BANK = {
         title: '一週睡前不滑手機實驗',
         benchmarkGroupId: null,
         prompt: '自由寫作：記錄你嘗試連續一週在睡前 30 分鐘把手機放到書桌另一頭的真實感受與改變。'
+      }
+    ]
+  },
+  'eiken-jp': {
+    notice: '以下為 EssayDot 參考日本英檢 2 級意見論述形式原創的模擬題與三階示範，未使用任何考古題。',
+    prompts: [
+      {
+        id: 'eiken-group',
+        year: '原創模擬',
+        title: '意見論述｜課堂上該不該多一點小組活動',
+        benchmarkGroupId: 'eiken-group',
+        prompt: 'TOPIC: Some people say that high school students should have more group work in class. Do you agree with this opinion? Give two reasons. POINTS: Communication / Motivation / Fairness. (Suggested length: 80–100 words.)'
+      }
+    ]
+  },
+  'ielts-t1': {
+    notice: '以下為 EssayDot 參考 IELTS Academic Task 1 形式原創的模擬題，地名與數據皆為虛構。',
+    prompts: [
+      {
+        id: 'ielts1-commute',
+        year: '原創模擬',
+        title: 'Task 1 圖表題｜小鎮通勤方式的變化',
+        benchmarkGroupId: 'ielts1-commute',
+        prompt: 'The table shows the percentage of commuters using four types of transport in the town of Greenford in 2005 and 2025. Car: 52% → 35%. Bus: 24% → 22%. Train: 14% → 25%. Bicycle: 10% → 18%. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. (Write at least 150 words.)'
+      }
+    ]
+  },
+  'gre-en': {
+    notice: '以下為 EssayDot 參考 GRE Analyze an Issue 形式原創的模擬題，未使用官方題庫。',
+    prompts: [
+      {
+        id: 'gre-library',
+        year: '原創模擬',
+        title: 'Analyze an Issue｜該用到館人數評斷圖書館嗎',
+        benchmarkGroupId: 'gre-library',
+        prompt: 'Claim: Cities should judge the success of a public library mainly by how many people visit it. Discuss the extent to which you agree or disagree with the claim, and address the strongest reasons or examples that could be used to challenge your position.'
+      }
+    ]
+  },
+  'gept-inter': {
+    notice: '以下為 EssayDot 參考全民英檢形式原創的模擬題與三階示範，未使用任何考古題。',
+    prompts: [
+      {
+        id: 'gept-skill',
+        year: '原創模擬',
+        title: '引導寫作｜學會一項新技能的經驗',
+        benchmarkGroupId: 'gept-skill',
+        prompt: '請寫一篇約 120 字的英文短文，描述一次你學會新技能的經驗（例如煮菜、游泳或騎腳踏車），並說明過程中遇到的困難，以及你從中學到什麼。'
+      }
+    ]
+  },
+  'gept-elem': {
+    notice: '以下為 EssayDot 參考全民英檢形式原創的模擬題與三階示範，未使用任何考古題。',
+    prompts: [
+      {
+        id: 'gept-umbrella',
+        year: '原創模擬',
+        title: '看圖寫作｜下雨天的好同學',
+        benchmarkGroupId: 'gept-umbrella',
+        prompt: '看圖寫作（約 50 字）。圖一：放學時下起大雨，Andy 沒有雨傘。圖二：同學 May 走過來，和他一起撐傘。圖三：兩人走到公車站，開心地說再見。請用英文寫出這個故事。'
       }
     ]
   }
@@ -1708,6 +1768,1656 @@ export const BENCHMARK_SETS = [
           highlights: [
             { phrase: 'went to grab bubble tea', note: '母語者買飲料最常說 grab a drink / grab bubble tea！' }
           ]
+        }
+      }
+    }
+  },
+  {
+    groupId: 'eiken-group',
+    packId: 'eiken-jp',
+    shortLabel: '英檢 2 級・小組活動',
+    examPrompt: 'TOPIC: Some people say that high school students should have more group work in class. Do you agree with this opinion? Give two reasons. POINTS: Communication / Motivation / Fairness. (Suggested length: 80–100 words.)',
+    tiers: {
+      high: {
+        id: 'eiken-group-high',
+        number: 16,
+        tier: 'high',
+        tierLabel: '高分 15/16',
+        benchmarkGroupId: 'eiken-group',
+        studentName: '日本英檢 2 級｜高分示範 (15/16)',
+        packId: 'eiken-jp',
+        examPrompt: 'TOPIC: Some people say that high school students should have more group work in class. Do you agree with this opinion? Give two reasons. POINTS: Communication / Motivation / Fairness. (Suggested length: 80–100 words.)',
+        createdAt: '2026-12-30 21:00',
+        imageDataUrl: null,
+        strokes: [],
+        chatHistory: [],
+        result: {
+          originalText: 'I agree that high school students should have more group work in class. First, group work improves communication skills. When students share ideas, they learn to explain their opinions clearly and listen to classmates who think differently. These skills will be useful at university and at work. Second, students can help each other understand difficult subjects. For example, a student who is good at math can show others how to solve a problem, and teaching it makes the student\'s own knowledge deeper. For these reasons, I think schools should include more group work in their lessons.',
+          score: 15,
+          maxScore: 16,
+          scoreReason: '立場清楚，兩個理由都有具體說明，結尾也回到主張（15/16）。長度落在 80–100 字的建議範圍，文法沒有錯誤；用字再多一點變化就能滿分。',
+          dimensions: [
+            {
+              key: 'content',
+              label: '内容 Content',
+              score: 4,
+              max: 4,
+              note: '兩個理由都切題，還有具體例子。'
+            },
+            {
+              key: 'structure',
+              label: '構成 Structure',
+              score: 4,
+              max: 4,
+              note: '主張、理由、結論順序清楚。'
+            },
+            {
+              key: 'vocabulary',
+              label: '語彙 Vocabulary',
+              score: 3,
+              max: 4,
+              note: '用字正確，但 group work 重複較多。'
+            },
+            {
+              key: 'grammar',
+              label: '文法 Grammar',
+              score: 4,
+              max: 4,
+              note: '句子有長有短，沒有文法錯誤。'
+            }
+          ],
+          howToImprove: [
+            '把重複的 group work 換成 working together 或 these activities。'
+          ],
+          issues: [],
+          upgrades: [
+            {
+              original: 'makes the student\'s own knowledge deeper',
+              shortTag: '更精簡',
+              category: '進階說法',
+              upgraded: 'deepens the student\'s own knowledge',
+              reason: '原句正確！make... deeper 可以用一個動詞 deepen 說完，句子更俐落。',
+              tip: 'make ... deeper → deepen'
+            },
+            {
+              original: 'These skills will be useful at university and at work.',
+              shortTag: '更精準的用字',
+              category: '進階說法',
+              upgraded: 'These skills will serve them well at university and at work.',
+              reason: '原句正確！serve them well 表示「以後很有幫助」，比 useful 更有變化。',
+              tip: 'serve someone well'
+            }
+          ],
+          minimalFixText: 'I agree that high school students should have more group work in class. First, group work improves communication skills. When students share ideas, they learn to explain their opinions clearly and listen to classmates who think differently. These skills will be useful at university and at work. Second, students can help each other understand difficult subjects. For example, a student who is good at math can show others how to solve a problem, and teaching it makes the student\'s own knowledge deeper. For these reasons, I think schools should include more group work in their lessons.',
+          upgradedText: 'I agree that high school students should have more group work in class. First, group work improves communication skills. When students share ideas, they learn to explain their opinions clearly and listen to classmates who think differently. These skills will serve them well at university and at work. Second, students can help each other understand difficult subjects. For example, a student who is good at math can show others how to solve a problem, and teaching it deepens the student\'s own knowledge. For these reasons, I think schools should include more group work in their lessons.'
+        }
+      },
+      mid: {
+        id: 'eiken-group-mid',
+        number: 17,
+        tier: 'mid',
+        tierLabel: '中分 11/16',
+        benchmarkGroupId: 'eiken-group',
+        studentName: '日本英檢 2 級｜中分示範 (11/16)',
+        packId: 'eiken-jp',
+        examPrompt: 'TOPIC: Some people say that high school students should have more group work in class. Do you agree with this opinion? Give two reasons. POINTS: Communication / Motivation / Fairness. (Suggested length: 80–100 words.)',
+        createdAt: '2026-12-30 21:00',
+        imageDataUrl: null,
+        strokes: [],
+        chatHistory: [],
+        result: {
+          originalText: 'I agree with this opinion. I have two reasons. First, students can improve their communication skill. In group work, they have to talk with their classmates and listen to different ideas. It is useful for their future job. Second, group work is more fun than just listen to the teacher. If students enjoy the class, they will study harder. For example, when I made a poster with my group last year, I could remembered the topic very well. That is why I think high school students should have more group work.',
+          score: 11,
+          maxScore: 16,
+          scoreReason: '有立場、兩個理由和自己的例子，內容完整（11/16）。扣分在三處基本文法：skill 漏複數、than 後面的動詞形式，以及 could 後面用了過去式。',
+          dimensions: [
+            {
+              key: 'content',
+              label: '内容 Content',
+              score: 3,
+              max: 4,
+              note: '兩個理由都切題，第一個理由可以說得更具體。'
+            },
+            {
+              key: 'structure',
+              label: '構成 Structure',
+              score: 3,
+              max: 4,
+              note: 'First、Second、That is why 帶出清楚的順序。'
+            },
+            {
+              key: 'vocabulary',
+              label: '語彙 Vocabulary',
+              score: 3,
+              max: 4,
+              note: '用字正確，但偏基礎。'
+            },
+            {
+              key: 'grammar',
+              label: '文法 Grammar',
+              score: 2,
+              max: 4,
+              note: '有三處基本文法錯誤，但不影響理解。'
+            }
+          ],
+          howToImprove: [
+            '寫完檢查三件事：可數名詞的複數、than 後面的動詞、could 後面的原形。',
+            '第一個理由補一句例子，內容分會更高。'
+          ],
+          issues: [
+            {
+              original: 'improve their communication skill.',
+              shortTag: '加複數',
+              category: '名詞單複數與冠詞',
+              hint: '這個名詞可以數，泛指或不只一個時要用什麼形式？',
+              fix: 'improve their communication skills.',
+              reason: '可數名詞泛指或超過一個時，要用複數。',
+              example: 'Club activities improve our social skills.'
+            },
+            {
+              original: 'than just listen to the teacher',
+              shortTag: '改 V-ing',
+              category: '動名詞',
+              hint: '這裡的動作要當名詞用，動詞該怎麼改？',
+              fix: 'than just listening to the teacher',
+              reason: '把動作當名詞用（當主詞、放在 than 後面，或接在 The most difficult thing was 後面）時，用 V-ing。',
+              example: 'Cooking together is more fun than eating alone.'
+            },
+            {
+              original: 'I could remembered the topic',
+              shortTag: 'could + 原形',
+              category: '助動詞用法',
+              hint: 'could 後面的動詞要用什麼形式？',
+              fix: 'I could remember the topic',
+              reason: 'can、could、will 等助動詞後面一律接原形動詞。',
+              example: 'I could answer every question on the test.'
+            }
+          ],
+          upgrades: [
+            {
+              original: 'I agree with this opinion. I have two reasons.',
+              shortTag: '開頭更俐落',
+              category: '進階說法',
+              upgraded: 'I agree with this opinion for two reasons.',
+              reason: '原句正確！兩個短句可以合成一句，省下字數寫理由。',
+              tip: 'I agree ... for two reasons.'
+            },
+            {
+              original: 'It is useful for their future job.',
+              shortTag: '更精準的用字',
+              category: '進階說法',
+              upgraded: 'This experience will help them in their future careers.',
+              reason: '原句正確！寫出 This experience，讀者更清楚你指的是什麼。',
+              tip: 'help someone in their future career'
+            }
+          ],
+          minimalFixText: 'I agree with this opinion. I have two reasons. First, students can improve their communication skills. In group work, they have to talk with their classmates and listen to different ideas. It is useful for their future job. Second, group work is more fun than just listening to the teacher. If students enjoy the class, they will study harder. For example, when I made a poster with my group last year, I could remember the topic very well. That is why I think high school students should have more group work.',
+          upgradedText: 'I agree with this opinion for two reasons. First, students can improve their communication skills. In group work, they have to talk with their classmates and listen to different ideas. This experience will help them in their future careers. Second, group work is more fun than just listening to the teacher. If students enjoy the class, they will study harder. For example, when I made a poster with my group last year, I could remember the topic very well. That is why I think high school students should have more group work.'
+        }
+      },
+      low: {
+        id: 'eiken-group-low',
+        number: 18,
+        tier: 'low',
+        tierLabel: '低分 7/16',
+        benchmarkGroupId: 'eiken-group',
+        studentName: '日本英檢 2 級｜低分示範 (7/16)',
+        packId: 'eiken-jp',
+        examPrompt: 'TOPIC: Some people say that high school students should have more group work in class. Do you agree with this opinion? Give two reasons. POINTS: Communication / Motivation / Fairness. (Suggested length: 80–100 words.)',
+        createdAt: '2026-12-30 21:00',
+        imageDataUrl: null,
+        strokes: [],
+        chatHistory: [],
+        result: {
+          originalText: 'I agree. Because group work is good. First, student can talk with friend. It is fun and they don\'t sleepy. Second, they can teach each other. My friend is good at English, so he teach me English. I am understand English now. But some student don\'t work, it is not fair. So I think group work is good.',
+          score: 7,
+          maxScore: 16,
+          scoreReason: '看得出贊成，也有兩個理由（7/16）。不過長度離建議的 80 字還差一段，最後又提到不公平，立場變得模糊。先把複數、三單 -s 和 be 動詞修好，分數就會上來。',
+          dimensions: [
+            {
+              key: 'content',
+              label: '内容 Content',
+              score: 2,
+              max: 4,
+              note: '有兩個理由，但說明太短。'
+            },
+            {
+              key: 'structure',
+              label: '構成 Structure',
+              score: 2,
+              max: 4,
+              note: '有 First、Second，但結尾前的反面意見打亂了順序。'
+            },
+            {
+              key: 'vocabulary',
+              label: '語彙 Vocabulary',
+              score: 2,
+              max: 4,
+              note: 'good、fun 等基礎字重複。'
+            },
+            {
+              key: 'grammar',
+              label: '文法 Grammar',
+              score: 1,
+              max: 4,
+              note: '複數、be 動詞和三單 -s 都常出錯。'
+            }
+          ],
+          howToImprove: [
+            '每個理由後面加一句 For example, ...，就能接近 80 字。',
+            '只寫支持自己立場的理由；反面意見可以先不寫。'
+          ],
+          issues: [
+            {
+              original: 'I agree. Because group work is good.',
+              shortTag: '不完整句',
+              category: '不完整句',
+              hint: 'Because 帶出的子句可以自己當一個句子嗎？',
+              fix: 'I agree because group work is good.',
+              reason: 'because 子句不能單獨成句，要接在主要子句後面。',
+              example: 'I like this club because the members are kind.'
+            },
+            {
+              original: 'student can talk with friend',
+              shortTag: '加複數',
+              category: '名詞單複數與冠詞',
+              hint: '這個名詞可以數，泛指或不只一個時要用什麼形式？',
+              fix: 'students can talk with friends',
+              reason: '可數名詞泛指或超過一個時，要用複數。',
+              example: 'Students can practice with classmates.'
+            },
+            {
+              original: 'they don\'t sleepy',
+              shortTag: '漏 be 動詞',
+              category: '句構缺動詞',
+              hint: '這個字是形容詞，前面少了哪個動詞？',
+              fix: 'they aren\'t sleepy',
+              reason: '形容詞（sleepy、scared）前面要有 be 動詞；否定用 aren\'t，不是 don\'t。',
+              example: 'We aren\'t tired after a good night\'s sleep.'
+            },
+            {
+              original: 'so he teach me English',
+              shortTag: '第三人稱 -s',
+              category: '主詞動詞一致',
+              hint: '主詞是單數還是複數？動詞要跟著改。',
+              fix: 'so he teaches me English',
+              reason: '現在式的單數主詞要搭配加 -s 的動詞（be 動詞用 is，do 用 does，have 用 has）；nobody 和 the number of... 也算單數。',
+              example: 'My sister teaches me math on Sundays.'
+            },
+            {
+              original: 'I am understand English now',
+              shortTag: '動詞重複',
+              category: '多餘的 be 動詞',
+              hint: '句子裡已經有一般動詞了，還需要 be 動詞嗎？',
+              fix: 'I understand English now',
+              reason: '一般動詞（understand、go）前面不用再加 am、is、are。',
+              example: 'I understand the rules of this game.'
+            },
+            {
+              original: 'But some student don\'t work, it is not fair',
+              shortTag: '加複數／逗號拼接',
+              category: '名詞單複數與冠詞',
+              hint: '這個名詞可以數，泛指或不只一個時要用什麼形式？',
+              fix: 'But some students don\'t work, and it is not fair',
+              reason: '可數名詞泛指或超過一個時，要用複數。兩個完整句子不能只用逗號連接，要加 and 等連接詞、改用分號，或把其中一句改短。',
+              example: 'Some members come late, and it causes problems.'
+            }
+          ],
+          upgrades: [
+            {
+              original: 'So I think group work is good.',
+              shortTag: '收尾更有力',
+              category: '進階說法',
+              upgraded: 'For these reasons, I think schools should have more group work.',
+              reason: '原句正確！結尾直接回答題目問的「該不該增加」，主張更清楚。',
+              tip: 'For these reasons, I think ...'
+            }
+          ],
+          minimalFixText: 'I agree because group work is good. First, students can talk with friends. It is fun and they aren\'t sleepy. Second, they can teach each other. My friend is good at English, so he teaches me English. I understand English now. But some students don\'t work, and it is not fair. So I think group work is good.',
+          upgradedText: 'I agree because group work is good. First, students can talk with friends. It is fun and they aren\'t sleepy. Second, they can teach each other. My friend is good at English, so he teaches me English. I understand English now. But some students don\'t work, and it is not fair. For these reasons, I think schools should have more group work.'
+        }
+      }
+    }
+  },
+  {
+    groupId: 'ielts1-commute',
+    packId: 'ielts-t1',
+    shortLabel: 'IELTS Task 1・通勤方式',
+    examPrompt: 'The table shows the percentage of commuters using four types of transport in the town of Greenford in 2005 and 2025. Car: 52% → 35%. Bus: 24% → 22%. Train: 14% → 25%. Bicycle: 10% → 18%. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. (Write at least 150 words.)',
+    tiers: {
+      high: {
+        id: 'ielts1-commute-high',
+        number: 19,
+        tier: 'high',
+        tierLabel: '高分 Band 8.0',
+        benchmarkGroupId: 'ielts1-commute',
+        studentName: 'IELTS Task 1 範例｜高分示範 (Band 8.0)',
+        packId: 'ielts-t1',
+        examPrompt: 'The table shows the percentage of commuters using four types of transport in the town of Greenford in 2005 and 2025. Car: 52% → 35%. Bus: 24% → 22%. Train: 14% → 25%. Bicycle: 10% → 18%. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. (Write at least 150 words.)',
+        createdAt: '2026-12-30 21:00',
+        imageDataUrl: null,
+        strokes: [],
+        chatHistory: [],
+        result: {
+          originalText: 'The table compares how commuters in Greenford travelled to work in 2005 and 2025, showing the proportions who used cars, buses, trains and bicycles.\n\nOverall, driving lost considerable ground over the two decades, although the car remained the most common choice. Trains and bicycles, by contrast, both became noticeably more popular, while bus use hardly changed.\n\nIn 2005, just over half of all commuters (52%) drove to work. This was more than double the figure for the bus, which ranked second at 24%. Trains and bicycles were used far less, at 14% and 10% respectively.\n\nBy 2025, the share of drivers had fallen by 17 percentage points to 35%. The most striking growth was in rail travel, which climbed to 25% and overtook the bus as the second most popular option. Cycling also rose sharply, from 10% to 18%, narrowing the gap with bus travel to only four percentage points. The proportion of bus passengers, meanwhile, slipped by just two points to 22%.',
+          score: 8,
+          maxScore: 9,
+          scoreReason: '有清楚的 Overview，數據正確，也比較了排名和差距（Band 8.0）。沒有猜測原因，用字精準；再增加一點句型變化就能往上。',
+          dimensions: [
+            {
+              key: 'ta',
+              label: 'Task Achievement',
+              score: 8,
+              max: 9,
+              note: 'Overview 抓到三個主要特徵，數據全部正確。'
+            },
+            {
+              key: 'cc',
+              label: 'Coherence & Cohesion',
+              score: 8,
+              max: 9,
+              note: '先寫 2005，再寫 2025，比較容易讀懂。'
+            },
+            {
+              key: 'lr',
+              label: 'Lexical Resource',
+              score: 8,
+              max: 9,
+              note: 'lost ground、overtook、respectively 用得準確。'
+            },
+            {
+              key: 'gra',
+              label: 'Grammatical Range & Accuracy',
+              score: 8,
+              max: 9,
+              note: '時態和子句都穩定，沒有錯誤。'
+            }
+          ],
+          howToImprove: [
+            '試著用分詞片語或倍數說法，讓數據句更有變化。'
+          ],
+          issues: [],
+          upgrades: [
+            {
+              original: 'Cycling also rose sharply, from 10% to 18%',
+              shortTag: '更精準的用字',
+              category: '進階說法',
+              upgraded: 'Cycling nearly doubled, from 10% to 18%',
+              reason: '原句正確！nearly doubled 直接說出變化幅度，比 rose sharply 更精準。',
+              tip: 'nearly double / more than halve'
+            },
+            {
+              original: 'The most striking growth was in rail travel, which climbed to 25% and overtook the bus',
+              shortTag: '更精簡',
+              category: '進階說法',
+              upgraded: 'Rail travel saw the most striking growth, climbing to 25% and overtaking the bus',
+              reason: '原句正確！用分詞片語把變化接在後面，句型更有變化。',
+              tip: 'X saw the most striking growth, climbing to ...'
+            }
+          ],
+          minimalFixText: 'The table compares how commuters in Greenford travelled to work in 2005 and 2025, showing the proportions who used cars, buses, trains and bicycles.\n\nOverall, driving lost considerable ground over the two decades, although the car remained the most common choice. Trains and bicycles, by contrast, both became noticeably more popular, while bus use hardly changed.\n\nIn 2005, just over half of all commuters (52%) drove to work. This was more than double the figure for the bus, which ranked second at 24%. Trains and bicycles were used far less, at 14% and 10% respectively.\n\nBy 2025, the share of drivers had fallen by 17 percentage points to 35%. The most striking growth was in rail travel, which climbed to 25% and overtook the bus as the second most popular option. Cycling also rose sharply, from 10% to 18%, narrowing the gap with bus travel to only four percentage points. The proportion of bus passengers, meanwhile, slipped by just two points to 22%.',
+          upgradedText: 'The table compares how commuters in Greenford travelled to work in 2005 and 2025, showing the proportions who used cars, buses, trains and bicycles.\n\nOverall, driving lost considerable ground over the two decades, although the car remained the most common choice. Trains and bicycles, by contrast, both became noticeably more popular, while bus use hardly changed.\n\nIn 2005, just over half of all commuters (52%) drove to work. This was more than double the figure for the bus, which ranked second at 24%. Trains and bicycles were used far less, at 14% and 10% respectively.\n\nBy 2025, the share of drivers had fallen by 17 percentage points to 35%. Rail travel saw the most striking growth, climbing to 25% and overtaking the bus as the second most popular option. Cycling nearly doubled, from 10% to 18%, narrowing the gap with bus travel to only four percentage points. The proportion of bus passengers, meanwhile, slipped by just two points to 22%.'
+        }
+      },
+      mid: {
+        id: 'ielts1-commute-mid',
+        number: 20,
+        tier: 'mid',
+        tierLabel: '中分 Band 6.0',
+        benchmarkGroupId: 'ielts1-commute',
+        studentName: 'IELTS Task 1 範例｜中分示範 (Band 6.0)',
+        packId: 'ielts-t1',
+        examPrompt: 'The table shows the percentage of commuters using four types of transport in the town of Greenford in 2005 and 2025. Car: 52% → 35%. Bus: 24% → 22%. Train: 14% → 25%. Bicycle: 10% → 18%. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. (Write at least 150 words.)',
+        createdAt: '2026-12-30 21:00',
+        imageDataUrl: null,
+        strokes: [],
+        chatHistory: [],
+        result: {
+          originalText: 'The table shows the percentage of people who used four kinds of transport to go to work in Greenford in 2005 and 2025.\n\nOverall, fewer people used cars in 2025, but more people used trains and bicycles. The car was the most popular transport in both years.\n\nIn 2005, 52% of commuters travelled by car. This means that more than half of the people drove to work. The bus was in second place with 24%, and the train was in third place with 14%. The bicycle was the lowest figure, which were 10%.\n\nIn 2025, the percentage of car users decreased to 35%. The train increased from 14% to 25%, so it became more popular than the bus. The number of people who cycled also increase to 18%. The bus did not change very much, because it only fell by 2%. In general, the biggest change was the car, which dropped 17%, and the second biggest change was the train, which rise by 11%.',
+          score: 6,
+          maxScore: 9,
+          scoreReason: '有 Overview，也寫到主要數據，達到 150 字（Band 6.0）。要再往上，得分清楚「百分比」和「百分點」，修好幾處動詞，並把重複的 The bus was、The train was 換個寫法。',
+          dimensions: [
+            {
+              key: 'ta',
+              label: 'Task Achievement',
+              score: 6,
+              max: 9,
+              note: '主要特徵都有寫到，但差距的單位不正確。'
+            },
+            {
+              key: 'cc',
+              label: 'Coherence & Cohesion',
+              score: 6,
+              max: 9,
+              note: '分段清楚，句子開頭較重複。'
+            },
+            {
+              key: 'lr',
+              label: 'Lexical Resource',
+              score: 6,
+              max: 9,
+              note: 'increase、popular 重複，趨勢用字可以更多樣。'
+            },
+            {
+              key: 'gra',
+              label: 'Grammatical Range & Accuracy',
+              score: 6,
+              max: 9,
+              note: '有幾處動詞時態和單複數錯誤，但不影響理解。'
+            }
+          ],
+          howToImprove: [
+            '兩個百分比相減時，寫 percentage points。',
+            '準備三個趨勢動詞輪流用，例如 rise、climb、overtake。'
+          ],
+          issues: [
+            {
+              original: 'which were 10%',
+              shortTag: '單數用 was',
+              category: '主詞動詞一致',
+              hint: 'which 指的是 figure，單數還是複數？',
+              fix: 'which was 10%',
+              reason: 'which 指單數的 figure，過去式的 be 動詞用 was。',
+              example: 'The lowest figure was 5%.'
+            },
+            {
+              original: 'The number of people who cycled also increase to 18%',
+              shortTag: '比例不是人數／改過去式',
+              category: '數據精確度',
+              hint: '18% 是人數還是比例？',
+              fix: 'The percentage of people who cycled also increased to 18%',
+              reason: '資料給的是百分比，要說 the percentage of，不能說 the number of。描述已經發生的事或過去的資料，動詞用過去式。',
+              example: 'The percentage of people who walked increased to 12%.'
+            },
+            {
+              original: 'it only fell by 2%',
+              shortTag: '百分點',
+              category: '數據精確度',
+              hint: '從 24% 變成 22%，減少的是 2% 還是 2 個百分點？',
+              fix: 'it only fell by 2 percentage points',
+              reason: '兩個百分比相減，差距要說 percentage points；說 fell by 2% 會變成另一個意思。',
+              example: 'Bus use fell by 3 percentage points, from 20% to 17%.'
+            },
+            {
+              original: 'which dropped 17%',
+              shortTag: '百分點',
+              category: '數據精確度',
+              hint: '從 24% 變成 22%，減少的是 2% 還是 2 個百分點？',
+              fix: 'which dropped 17 percentage points',
+              reason: '兩個百分比相減，差距要說 percentage points；說 fell by 2% 會變成另一個意思。',
+              example: 'The figure dropped 10 percentage points, from 40% to 30%.'
+            },
+            {
+              original: 'which rise by 11%',
+              shortTag: '改過去式／百分點',
+              category: '時態不一致',
+              hint: '這件事已經發生過了，動詞要用什麼時態？',
+              fix: 'which rose by 11 percentage points',
+              reason: '描述已經發生的事或過去的資料，動詞用過去式。兩個百分比相減，差距要說 percentage points；說 fell by 2% 會變成另一個意思。',
+              example: 'Train use rose by 5 percentage points.'
+            }
+          ],
+          upgrades: [
+            {
+              original: 'The train increased from 14% to 25%, so it became more popular than the bus.',
+              shortTag: '更精簡',
+              category: '進階說法',
+              upgraded: 'Train use rose from 14% to 25%, overtaking the bus.',
+              reason: '原句正確！用 overtaking 一個字就能說出「超過」，更精簡。',
+              tip: 'overtake + noun'
+            },
+            {
+              original: 'The bus did not change very much',
+              shortTag: '更精準的用字',
+              category: '進階說法',
+              upgraded: 'Bus use remained fairly stable',
+              reason: '原句正確！remained fairly stable 是描述數據變化很小的常用說法。',
+              tip: 'remain fairly stable'
+            }
+          ],
+          minimalFixText: 'The table shows the percentage of people who used four kinds of transport to go to work in Greenford in 2005 and 2025.\n\nOverall, fewer people used cars in 2025, but more people used trains and bicycles. The car was the most popular transport in both years.\n\nIn 2005, 52% of commuters travelled by car. This means that more than half of the people drove to work. The bus was in second place with 24%, and the train was in third place with 14%. The bicycle was the lowest figure, which was 10%.\n\nIn 2025, the percentage of car users decreased to 35%. The train increased from 14% to 25%, so it became more popular than the bus. The percentage of people who cycled also increased to 18%. The bus did not change very much, because it only fell by 2 percentage points. In general, the biggest change was the car, which dropped 17 percentage points, and the second biggest change was the train, which rose by 11 percentage points.',
+          upgradedText: 'The table shows the percentage of people who used four kinds of transport to go to work in Greenford in 2005 and 2025.\n\nOverall, fewer people used cars in 2025, but more people used trains and bicycles. The car was the most popular transport in both years.\n\nIn 2005, 52% of commuters travelled by car. This means that more than half of the people drove to work. The bus was in second place with 24%, and the train was in third place with 14%. The bicycle was the lowest figure, which was 10%.\n\nIn 2025, the percentage of car users decreased to 35%. Train use rose from 14% to 25%, overtaking the bus. The percentage of people who cycled also increased to 18%. Bus use remained fairly stable, because it only fell by 2 percentage points. In general, the biggest change was the car, which dropped 17 percentage points, and the second biggest change was the train, which rose by 11 percentage points.'
+        }
+      },
+      low: {
+        id: 'ielts1-commute-low',
+        number: 21,
+        tier: 'low',
+        tierLabel: '低分 Band 4.5',
+        benchmarkGroupId: 'ielts1-commute',
+        studentName: 'IELTS Task 1 範例｜低分示範 (Band 4.5)',
+        packId: 'ielts-t1',
+        examPrompt: 'The table shows the percentage of commuters using four types of transport in the town of Greenford in 2005 and 2025. Car: 52% → 35%. Bus: 24% → 22%. Train: 14% → 25%. Bicycle: 10% → 18%. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. (Write at least 150 words.)',
+        createdAt: '2026-12-30 21:00',
+        imageDataUrl: null,
+        strokes: [],
+        chatHistory: [],
+        result: {
+          originalText: 'The table show four transport in Greenford. In 2005 many people use car, it is 52%. Bus is 24% and train is 14% and bicycle is 10%.\n\nIn 2025 car is 35%. It is go down. I think this is because the oil is expensive. Train is 25% and bicycle is 18%, they are go up. Bus is 22%.\n\nSo car is the most popular in two years.',
+          score: 4.5,
+          maxScore: 9,
+          scoreReason: '所有數字都有寫到而且正確，但沒有清楚的 Overview，字數也只有要求的一半左右（Band 4.5）。先補一句整體趨勢，再把過去的資料都改成過去式。',
+          dimensions: [
+            {
+              key: 'ta',
+              label: 'Task Achievement',
+              score: 4,
+              max: 9,
+              note: '數據正確，但沒有 Overview，還加了自己的猜測。'
+            },
+            {
+              key: 'cc',
+              label: 'Coherence & Cohesion',
+              score: 4,
+              max: 9,
+              note: '多半是把數字逐一列出，少了比較。'
+            },
+            {
+              key: 'lr',
+              label: 'Lexical Resource',
+              score: 5,
+              max: 9,
+              note: '用字簡單但看得懂。'
+            },
+            {
+              key: 'gra',
+              label: 'Grammatical Range & Accuracy',
+              score: 4,
+              max: 9,
+              note: '時態、冠詞和動詞形式都常出錯。'
+            }
+          ],
+          howToImprove: [
+            '第二段先寫 Overall, ...，用一句話說出誰增加、誰減少。',
+            '刪掉 I think 和原因，改寫數據之間的比較。'
+          ],
+          issues: [
+            {
+              original: 'The table show four transport',
+              shortTag: '第三人稱 -s／types of',
+              category: '主詞動詞一致',
+              hint: '主詞是單數還是複數？動詞要跟著改。',
+              fix: 'The table shows four types of transport',
+              reason: '現在式的單數主詞要搭配加 -s 的動詞（be 動詞用 is，do 用 does，have 用 has）；nobody 和 the number of... 也算單數。transport 是不可數名詞，前面要加 types of 才能搭配數字。',
+              example: 'The chart shows three types of energy.'
+            },
+            {
+              original: 'many people use car, it is 52%',
+              shortTag: '改過去式／加複數／逗號拼接',
+              category: '時態不一致',
+              hint: '這件事已經發生過了，動詞要用什麼時態？',
+              fix: 'many people used cars, at 52%',
+              reason: '描述已經發生的事或過去的資料，動詞用過去式。可數名詞泛指或超過一個時，要用複數。兩個完整句子不能只用逗號連接，要加 and 等連接詞、改用分號，或把其中一句改短。',
+              example: 'Most people used buses, at 60%.'
+            },
+            {
+              original: 'Bus is 24% and train is 14% and bicycle is 10%',
+              shortTag: '改過去式／漏冠詞',
+              category: '時態不一致',
+              hint: '這件事已經發生過了，動詞要用什麼時態？',
+              fix: 'The bus was at 24%, the train was at 14% and the bicycle was at 10%',
+              reason: '描述已經發生的事或過去的資料，動詞用過去式。單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。',
+              example: 'The bus was at 30% in 2010.'
+            },
+            {
+              original: 'In 2025 car is 35%. It is go down.',
+              shortTag: '改過去式／漏冠詞／動詞重複',
+              category: '時態不一致',
+              hint: '這件事已經發生過了，動詞要用什麼時態？',
+              fix: 'In 2025, the car was at 35%. It went down.',
+              reason: '描述已經發生的事或過去的資料，動詞用過去式。單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。一般動詞（understand、go）前面不用再加 am、is、are。',
+              example: 'The figure for the car went down.'
+            },
+            {
+              original: 'Train is 25% and bicycle is 18%, they are go up. Bus is 22%.',
+              shortTag: '改過去式／漏冠詞／逗號拼接／動詞重複',
+              category: '時態不一致',
+              hint: '這件事已經發生過了，動詞要用什麼時態？',
+              fix: 'The train was at 25% and the bicycle was at 18%; both went up. The bus was at 22%.',
+              reason: '描述已經發生的事或過去的資料，動詞用過去式。單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。兩個完整句子不能只用逗號連接，要加 and 等連接詞、改用分號，或把其中一句改短。一般動詞（understand、go）前面不用再加 am、is、are。',
+              example: 'The train and the bicycle both went up.'
+            },
+            {
+              original: 'So car is the most popular in two years',
+              shortTag: '改過去式／漏冠詞／both years',
+              category: '時態不一致',
+              hint: '這件事已經發生過了，動詞要用什麼時態？',
+              fix: 'So the car was the most popular in both years',
+              reason: '描述已經發生的事或過去的資料，動詞用過去式。單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。in two years 是「兩年後」；「兩個年份都」要說 in both years。',
+              example: 'The bus was the least popular in both years.'
+            }
+          ],
+          upgrades: [
+            {
+              original: 'I think this is because the oil is expensive.',
+              shortTag: '用數據取代猜測',
+              category: '進階說法',
+              upgraded: 'This was the largest change in the table, a fall of 17 percentage points.',
+              reason: '這句文法沒有錯，但 Task 1 只要求描述資料，不能猜原因。換成比較數據，分數會更高。',
+              tip: 'This was the largest change, a fall of ...'
+            }
+          ],
+          minimalFixText: 'The table shows four types of transport in Greenford. In 2005 many people used cars, at 52%. The bus was at 24%, the train was at 14% and the bicycle was at 10%.\n\nIn 2025, the car was at 35%. It went down. I think this is because the oil is expensive. The train was at 25% and the bicycle was at 18%; both went up. The bus was at 22%.\n\nSo the car was the most popular in both years.',
+          upgradedText: 'The table shows four types of transport in Greenford. In 2005 many people used cars, at 52%. The bus was at 24%, the train was at 14% and the bicycle was at 10%.\n\nIn 2025, the car was at 35%. It went down. This was the largest change in the table, a fall of 17 percentage points. The train was at 25% and the bicycle was at 18%; both went up. The bus was at 22%.\n\nSo the car was the most popular in both years.'
+        }
+      }
+    }
+  },
+  {
+    groupId: 'gre-library',
+    packId: 'gre-en',
+    shortLabel: 'GRE・圖書館的價值',
+    examPrompt: 'Claim: Cities should judge the success of a public library mainly by how many people visit it. Discuss the extent to which you agree or disagree with the claim, and address the strongest reasons or examples that could be used to challenge your position.',
+    tiers: {
+      high: {
+        id: 'gre-library-high',
+        number: 22,
+        tier: 'high',
+        tierLabel: '高分 5.5/6',
+        benchmarkGroupId: 'gre-library',
+        studentName: 'GRE 範例｜高分示範 (5.5/6)',
+        packId: 'gre-en',
+        examPrompt: 'Claim: Cities should judge the success of a public library mainly by how many people visit it. Discuss the extent to which you agree or disagree with the claim, and address the strongest reasons or examples that could be used to challenge your position.',
+        createdAt: '2026-12-30 21:00',
+        imageDataUrl: null,
+        strokes: [],
+        chatHistory: [],
+        result: {
+          originalText: 'Visitor numbers are attractive to city officials because they are easy to collect and easy to explain. A library that nobody enters is clearly failing, and a busy one is probably doing something right. Yet treating attendance as the main measure of success confuses activity with value. Visitor counts belong in any evaluation, but only as a starting point.\n\nThe strongest problem with the claim is that a visit tells us nothing about what the visitor gained. Consider two branches. One draws crowds by offering free wireless internet and comfortable seats; the other helps forty unemployed adults a month write applications and learn basic computer skills. The first will win any contest of numbers, but the second may change more lives. If funding follows the door counter, managers will sensibly copy the first branch and cut the programs that matter most to people with few alternatives.\n\nAttendance also hides work that happens outside the building. Many libraries now lend electronic books, answer questions online and deliver materials to elderly residents. A city that counts only people walking through the door could record these improvements as a decline.\n\nSupporters of the claim could reply that softer measures are open to abuse. Any director can describe a nearly empty branch as meaningful to the community, whereas a visitor count is difficult to argue with. This objection has force, and it explains why attendance should never be ignored. A sharp fall in visits ought to prompt hard questions. However, the answer to vague claims is better evidence, not a single number. Cities can track course completion, loans across all formats and regular surveys of residents, including those who never visit.\n\nIn short, attendance can reveal whether a library is reaching people, but not whether it is serving them well. Officials who keep that distinction in mind will use visitor numbers to begin a conversation about success rather than to end it.',
+          score: 5.5,
+          maxScore: 6,
+          scoreReason: '立場細膩：承認到館人數有用，但說明它不該是主要標準（5.5/6）。兩間分館的對比很有說服力，也認真回應了反方。用字再精準一點就有機會滿分。',
+          dimensions: [
+            {
+              key: 'insight',
+              label: '批判思考與立場深度',
+              score: 5.5,
+              max: 6,
+              note: '分清楚「有人來」和「有幫助」，見解有深度。'
+            },
+            {
+              key: 'reasoning',
+              label: '推論嚴密性與具體例證',
+              score: 5.5,
+              max: 6,
+              note: '例子具體，也推到了經費分配的後果。'
+            },
+            {
+              key: 'organization',
+              label: '長篇論證結構與讓步段',
+              score: 5.5,
+              max: 6,
+              note: '反方意見和回應放在一起，銜接自然。'
+            },
+            {
+              key: 'language',
+              label: '學術英文駕馭度',
+              score: 5.5,
+              max: 6,
+              note: '用字精準，長短句交錯，沒有錯誤。'
+            }
+          ],
+          howToImprove: [
+            '可以補一個界線：在什麼情況下，到館人數反而是合理的主要標準？'
+          ],
+          issues: [],
+          upgrades: [
+            {
+              original: 'The strongest problem with the claim is that',
+              shortTag: '更精準的用字',
+              category: '進階說法',
+              upgraded: 'The most serious flaw in the claim is that',
+              reason: '原句正確！批評論點時，serious flaw 是更精準的搭配。',
+              tip: 'a serious flaw in the argument'
+            },
+            {
+              original: 'Attendance also hides work that happens outside the building.',
+              shortTag: '更精準的用字',
+              category: '進階說法',
+              upgraded: 'Attendance figures also obscure work done beyond the building itself.',
+              reason: '原句正確！主詞寫成 Attendance figures，再用 obscure，學術語氣更明確。',
+              tip: 'figures obscure ...'
+            }
+          ],
+          minimalFixText: 'Visitor numbers are attractive to city officials because they are easy to collect and easy to explain. A library that nobody enters is clearly failing, and a busy one is probably doing something right. Yet treating attendance as the main measure of success confuses activity with value. Visitor counts belong in any evaluation, but only as a starting point.\n\nThe strongest problem with the claim is that a visit tells us nothing about what the visitor gained. Consider two branches. One draws crowds by offering free wireless internet and comfortable seats; the other helps forty unemployed adults a month write applications and learn basic computer skills. The first will win any contest of numbers, but the second may change more lives. If funding follows the door counter, managers will sensibly copy the first branch and cut the programs that matter most to people with few alternatives.\n\nAttendance also hides work that happens outside the building. Many libraries now lend electronic books, answer questions online and deliver materials to elderly residents. A city that counts only people walking through the door could record these improvements as a decline.\n\nSupporters of the claim could reply that softer measures are open to abuse. Any director can describe a nearly empty branch as meaningful to the community, whereas a visitor count is difficult to argue with. This objection has force, and it explains why attendance should never be ignored. A sharp fall in visits ought to prompt hard questions. However, the answer to vague claims is better evidence, not a single number. Cities can track course completion, loans across all formats and regular surveys of residents, including those who never visit.\n\nIn short, attendance can reveal whether a library is reaching people, but not whether it is serving them well. Officials who keep that distinction in mind will use visitor numbers to begin a conversation about success rather than to end it.',
+          upgradedText: 'Visitor numbers are attractive to city officials because they are easy to collect and easy to explain. A library that nobody enters is clearly failing, and a busy one is probably doing something right. Yet treating attendance as the main measure of success confuses activity with value. Visitor counts belong in any evaluation, but only as a starting point.\n\nThe most serious flaw in the claim is that a visit tells us nothing about what the visitor gained. Consider two branches. One draws crowds by offering free wireless internet and comfortable seats; the other helps forty unemployed adults a month write applications and learn basic computer skills. The first will win any contest of numbers, but the second may change more lives. If funding follows the door counter, managers will sensibly copy the first branch and cut the programs that matter most to people with few alternatives.\n\nAttendance figures also obscure work done beyond the building itself. Many libraries now lend electronic books, answer questions online and deliver materials to elderly residents. A city that counts only people walking through the door could record these improvements as a decline.\n\nSupporters of the claim could reply that softer measures are open to abuse. Any director can describe a nearly empty branch as meaningful to the community, whereas a visitor count is difficult to argue with. This objection has force, and it explains why attendance should never be ignored. A sharp fall in visits ought to prompt hard questions. However, the answer to vague claims is better evidence, not a single number. Cities can track course completion, loans across all formats and regular surveys of residents, including those who never visit.\n\nIn short, attendance can reveal whether a library is reaching people, but not whether it is serving them well. Officials who keep that distinction in mind will use visitor numbers to begin a conversation about success rather than to end it.'
+        }
+      },
+      mid: {
+        id: 'gre-library-mid',
+        number: 23,
+        tier: 'mid',
+        tierLabel: '中分 4/6',
+        benchmarkGroupId: 'gre-library',
+        studentName: 'GRE 範例｜中分示範 (4/6)',
+        packId: 'gre-en',
+        examPrompt: 'Claim: Cities should judge the success of a public library mainly by how many people visit it. Discuss the extent to which you agree or disagree with the claim, and address the strongest reasons or examples that could be used to challenge your position.',
+        createdAt: '2026-12-30 21:00',
+        imageDataUrl: null,
+        strokes: [],
+        chatHistory: [],
+        result: {
+          originalText: 'Public libraries cost money, so cities need a way to know if they are successful. Some people think the number of visitors is the best way to judge them. I partly agree with this claim because visitor numbers are useful, but I believe they should not be the main standard.\n\nFirst, visitor numbers are simple and clear. If a library has many visitors, it means that people in the city know about it and want to use it. For example, the library in my town added a study room for students, and the number of visitors increased quickly. This shows that the library gave people something they needed.\n\nHowever, the number of visitors do not show the quality of the service. Some people go to the library only to sleep or use the free air conditioning. On the other hand, a small library may have less visitors, but it can help children to improve their reading. This kind of result is more important than a big number.\n\nSome people may say that quality is difficult to measure. This is true, but cities can ask residents to answer a survey or count how many people join the classes. These informations are not perfect, but it gives a better picture.\n\nIn conclusion, cities should look at visitor numbers, but they should also consider what people learn from the library. A good library is not only a busy place but also a place that helps people.',
+          score: 4,
+          maxScore: 6,
+          scoreReason: '立場清楚，也提到反方並回應，是穩健的 4.0/6。例子合理但停在表面；把其中一個例子再往下分析一層，並修好三處文法，就能往 5 分走。',
+          dimensions: [
+            {
+              key: 'insight',
+              label: '批判思考與立場深度',
+              score: 4,
+              max: 6,
+              note: '有部分同意的立場，但理由較常見。'
+            },
+            {
+              key: 'reasoning',
+              label: '推論嚴密性與具體例證',
+              score: 4,
+              max: 6,
+              note: '有例子，但沒有說明為什麼能證明論點。'
+            },
+            {
+              key: 'organization',
+              label: '長篇論證結構與讓步段',
+              score: 4,
+              max: 6,
+              note: '五段分工清楚，有反方段落。'
+            },
+            {
+              key: 'language',
+              label: '學術英文駕馭度',
+              score: 3.5,
+              max: 6,
+              note: '大致清楚，有三處基本文法錯誤。'
+            }
+          ],
+          howToImprove: [
+            '選一個例子，多寫兩句「所以這代表……」，把推論寫完整。',
+            '檢查 the number of 搭配單數動詞，information 不加 -s。'
+          ],
+          issues: [
+            {
+              original: 'the number of visitors do not show',
+              shortTag: '第三人稱 -s',
+              category: '主詞動詞一致',
+              hint: '主詞是單數還是複數？動詞要跟著改。',
+              fix: 'the number of visitors does not show',
+              reason: '現在式的單數主詞要搭配加 -s 的動詞（be 動詞用 is，do 用 does，have 用 has）；nobody 和 the number of... 也算單數。',
+              example: 'The number of loans does not tell the whole story.'
+            },
+            {
+              original: 'may have less visitors',
+              shortTag: '可數用 fewer',
+              category: '可數名詞修飾',
+              hint: 'visitors 可以數，「比較少」要用 less 還是 fewer？',
+              fix: 'may have fewer visitors',
+              reason: '學術寫作裡，可數的複數名詞用 fewer，不可數名詞用 less。',
+              example: 'Fewer residents joined the class this year.'
+            },
+            {
+              original: 'These informations are not perfect, but it gives',
+              shortTag: '不可數',
+              category: '不可數名詞',
+              hint: 'information 可以加 -s 嗎？',
+              fix: 'This information is not perfect, but it gives',
+              reason: 'information 是不可數名詞，不加 -s，搭配 this 和 is。',
+              example: 'This information helps the city plan its budget.'
+            }
+          ],
+          upgrades: [
+            {
+              original: 'This kind of result is more important than a big number.',
+              shortTag: '更精簡',
+              category: '進階說法',
+              upgraded: 'Such results matter more than a high visitor count.',
+              reason: '原句正確！matter more than 比 is more important than 精簡，high visitor count 也比 big number 具體。',
+              tip: 'Such results matter more than ...'
+            },
+            {
+              original: 'A good library is not only a busy place but also a place that helps people.',
+              shortTag: '收尾更有力',
+              category: '進階說法',
+              upgraded: 'A good library is measured less by how busy it is than by how well it serves people.',
+              reason: '原句正確！用 less by... than by... 收尾，直接回到題目的「如何評斷」。',
+              tip: 'be measured less by A than by B'
+            }
+          ],
+          minimalFixText: 'Public libraries cost money, so cities need a way to know if they are successful. Some people think the number of visitors is the best way to judge them. I partly agree with this claim because visitor numbers are useful, but I believe they should not be the main standard.\n\nFirst, visitor numbers are simple and clear. If a library has many visitors, it means that people in the city know about it and want to use it. For example, the library in my town added a study room for students, and the number of visitors increased quickly. This shows that the library gave people something they needed.\n\nHowever, the number of visitors does not show the quality of the service. Some people go to the library only to sleep or use the free air conditioning. On the other hand, a small library may have fewer visitors, but it can help children to improve their reading. This kind of result is more important than a big number.\n\nSome people may say that quality is difficult to measure. This is true, but cities can ask residents to answer a survey or count how many people join the classes. This information is not perfect, but it gives a better picture.\n\nIn conclusion, cities should look at visitor numbers, but they should also consider what people learn from the library. A good library is not only a busy place but also a place that helps people.',
+          upgradedText: 'Public libraries cost money, so cities need a way to know if they are successful. Some people think the number of visitors is the best way to judge them. I partly agree with this claim because visitor numbers are useful, but I believe they should not be the main standard.\n\nFirst, visitor numbers are simple and clear. If a library has many visitors, it means that people in the city know about it and want to use it. For example, the library in my town added a study room for students, and the number of visitors increased quickly. This shows that the library gave people something they needed.\n\nHowever, the number of visitors does not show the quality of the service. Some people go to the library only to sleep or use the free air conditioning. On the other hand, a small library may have fewer visitors, but it can help children to improve their reading. Such results matter more than a high visitor count.\n\nSome people may say that quality is difficult to measure. This is true, but cities can ask residents to answer a survey or count how many people join the classes. This information is not perfect, but it gives a better picture.\n\nIn conclusion, cities should look at visitor numbers, but they should also consider what people learn from the library. A good library is measured less by how busy it is than by how well it serves people.'
+        }
+      },
+      low: {
+        id: 'gre-library-low',
+        number: 24,
+        tier: 'low',
+        tierLabel: '低分 2.5/6',
+        benchmarkGroupId: 'gre-library',
+        studentName: 'GRE 範例｜低分示範 (2.5/6)',
+        packId: 'gre-en',
+        examPrompt: 'Claim: Cities should judge the success of a public library mainly by how many people visit it. Discuss the extent to which you agree or disagree with the claim, and address the strongest reasons or examples that could be used to challenge your position.',
+        createdAt: '2026-12-30 21:00',
+        imageDataUrl: null,
+        strokes: [],
+        chatHistory: [],
+        result: {
+          originalText: 'I agree with this claim. Library is for people, so many people come is good. If nobody come, the library waste money.\n\nIn my city, the library is very big and many student go there to study. They like it because it is quiet. So the library is success. Another library is small and old, nobody go there. The city should close it and use money for other thing.\n\nSome people say book is more important than visitors. But I don\'t think so. Nobody read the book, so the book is useless.\n\nIn conclusion, the number of visitors is the most important. The city must make more people go to library.',
+          score: 2.5,
+          maxScore: 6,
+          scoreReason: '立場一致，也有自己城市的例子，但論證很短，對反方只說「我不這麼認為」，沒有說明理由（2.5/6）。先把每個論點的「為什麼」寫出來，再修複數、冠詞和三單 -s。',
+          dimensions: [
+            {
+              key: 'insight',
+              label: '批判思考與立場深度',
+              score: 2.5,
+              max: 6,
+              note: '只看一面，沒有考慮例外情況。'
+            },
+            {
+              key: 'reasoning',
+              label: '推論嚴密性與具體例證',
+              score: 2,
+              max: 6,
+              note: '從例子直接跳到「應該關掉」，中間少了推論。'
+            },
+            {
+              key: 'organization',
+              label: '長篇論證結構與讓步段',
+              score: 2.5,
+              max: 6,
+              note: '有分段和結論，但每段都太短。'
+            },
+            {
+              key: 'language',
+              label: '學術英文駕馭度',
+              score: 2.5,
+              max: 6,
+              note: '錯誤頻繁，但大意還看得懂。'
+            }
+          ],
+          howToImprove: [
+            '每個論點後面加一句 This matters because ...。',
+            '認真回應一個反方理由，例如小圖書館對老人的重要性。'
+          ],
+          issues: [
+            {
+              original: 'Library is for people, so many people come is good',
+              shortTag: '加複數／句子當主詞',
+              category: '名詞單複數與冠詞',
+              hint: '這個名詞可以數，泛指或不只一個時要用什麼形式？',
+              fix: 'Libraries are for people, so it is good when many people come',
+              reason: '可數名詞泛指或超過一個時，要用複數。完整句子不能直接當主詞；可以改成 it is good when...。',
+              example: 'It is good when neighbors help each other.'
+            },
+            {
+              original: 'If nobody come, the library waste money',
+              shortTag: '第三人稱 -s',
+              category: '主詞動詞一致',
+              hint: '主詞是單數還是複數？動詞要跟著改。',
+              fix: 'If nobody comes, the library wastes money',
+              reason: '現在式的單數主詞要搭配加 -s 的動詞（be 動詞用 is，do 用 does，have 用 has）；nobody 和 the number of... 也算單數。',
+              example: 'If nobody uses the room, it wastes space.'
+            },
+            {
+              original: 'many student go there',
+              shortTag: '加複數',
+              category: '名詞單複數與冠詞',
+              hint: '這個名詞可以數，泛指或不只一個時要用什麼形式？',
+              fix: 'many students go there',
+              reason: '可數名詞泛指或超過一個時，要用複數。',
+              example: 'Many students study there after school.'
+            },
+            {
+              original: 'So the library is success',
+              shortTag: '漏冠詞',
+              category: '冠詞遺漏',
+              hint: '單數可數名詞前面少了哪個小字？',
+              fix: 'So the library is a success',
+              reason: '單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。',
+              example: 'The new program is a success.'
+            },
+            {
+              original: 'Another library is small and old, nobody go there',
+              shortTag: '逗號拼接／第三人稱 -s',
+              category: '句子連接',
+              hint: '兩個完整句子只用逗號連起來，少了什麼？',
+              fix: 'Another library is small and old, and nobody goes there',
+              reason: '兩個完整句子不能只用逗號連接，要加 and 等連接詞、改用分號，或把其中一句改短。現在式的單數主詞要搭配加 -s 的動詞（be 動詞用 is，do 用 does，have 用 has）；nobody 和 the number of... 也算單數。',
+              example: 'The room is dark, and nobody goes in.'
+            },
+            {
+              original: 'use money for other thing',
+              shortTag: '漏冠詞／加複數',
+              category: '冠詞遺漏',
+              hint: '單數可數名詞前面少了哪個小字？',
+              fix: 'use the money for other things',
+              reason: '單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。可數名詞泛指或超過一個時，要用複數。',
+              example: 'The city can use the money for other things, such as parks.'
+            },
+            {
+              original: 'Some people say book is more important',
+              shortTag: '加複數',
+              category: '名詞單複數與冠詞',
+              hint: '這個名詞可以數，泛指或不只一個時要用什麼形式？',
+              fix: 'Some people say books are more important',
+              reason: '可數名詞泛指或超過一個時，要用複數。',
+              example: 'Some people say parks are more important.'
+            },
+            {
+              original: 'Nobody read the book, so the book is useless',
+              shortTag: '少了 If／第三人稱 -s／加複數',
+              category: '條件句',
+              hint: '這句是在說「如果……」，少了哪個字？',
+              fix: 'If nobody reads the books, the books are useless',
+              reason: '說的是假設情況，前面要加 If，才不會變成在陳述事實。現在式的單數主詞要搭配加 -s 的動詞（be 動詞用 is，do 用 does，have 用 has）；nobody 和 the number of... 也算單數。可數名詞泛指或超過一個時，要用複數。',
+              example: 'If nobody reads the report, it is useless.'
+            },
+            {
+              original: 'go to library',
+              shortTag: '漏冠詞',
+              category: '冠詞遺漏',
+              hint: '單數可數名詞前面少了哪個小字？',
+              fix: 'go to the library',
+              reason: '單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。',
+              example: 'We go to the library every weekend.'
+            }
+          ],
+          upgrades: [
+            {
+              original: 'I agree with this claim.',
+              shortTag: '開頭更俐落',
+              category: '進階說法',
+              upgraded: 'I largely agree that visitor numbers are a fair way to judge a library.',
+              reason: '原句正確！開頭直接說出同意什麼、同意到什麼程度，立場更清楚。',
+              tip: 'I largely agree that ...'
+            },
+            {
+              original: 'the number of visitors is the most important.',
+              shortTag: '收尾更有力',
+              category: '進階說法',
+              upgraded: 'visitor numbers are the clearest sign of whether a library serves its city.',
+              reason: '原句正確！說明「為什麼重要」，結論才不只是重複開頭。',
+              tip: 'the clearest sign of whether ...'
+            }
+          ],
+          minimalFixText: 'I agree with this claim. Libraries are for people, so it is good when many people come. If nobody comes, the library wastes money.\n\nIn my city, the library is very big and many students go there to study. They like it because it is quiet. So the library is a success. Another library is small and old, and nobody goes there. The city should close it and use the money for other things.\n\nSome people say books are more important than visitors. But I don\'t think so. If nobody reads the books, the books are useless.\n\nIn conclusion, the number of visitors is the most important. The city must make more people go to the library.',
+          upgradedText: 'I largely agree that visitor numbers are a fair way to judge a library. Libraries are for people, so it is good when many people come. If nobody comes, the library wastes money.\n\nIn my city, the library is very big and many students go there to study. They like it because it is quiet. So the library is a success. Another library is small and old, and nobody goes there. The city should close it and use the money for other things.\n\nSome people say books are more important than visitors. But I don\'t think so. If nobody reads the books, the books are useless.\n\nIn conclusion, visitor numbers are the clearest sign of whether a library serves its city. The city must make more people go to the library.'
+        }
+      }
+    }
+  },
+  {
+    groupId: 'gept-skill',
+    packId: 'gept-inter',
+    shortLabel: 'GEPT 中級・學會新技能',
+    examPrompt: '請寫一篇約 120 字的英文短文，描述一次你學會新技能的經驗（例如煮菜、游泳或騎腳踏車），並說明過程中遇到的困難，以及你從中學到什麼。',
+    tiers: {
+      high: {
+        id: 'gept-skill-high',
+        number: 25,
+        tier: 'high',
+        tierLabel: '高分 5/5',
+        benchmarkGroupId: 'gept-skill',
+        studentName: 'GEPT 中級｜高分示範 (5/5)',
+        packId: 'gept-inter',
+        examPrompt: '請寫一篇約 120 字的英文短文，描述一次你學會新技能的經驗（例如煮菜、游泳或騎腳踏車），並說明過程中遇到的困難，以及你從中學到什麼。',
+        createdAt: '2026-12-30 21:00',
+        imageDataUrl: null,
+        strokes: [],
+        chatHistory: [],
+        result: {
+          originalText: 'Last summer, I learned how to cook from my grandmother. At first, I thought cooking was easy because she always made it look simple. However, my first dish was a disaster. I put too much salt in the soup, and the vegetables were burned. I felt so embarrassed that I wanted to give up.\n\nMy grandmother only smiled and told me to try again. She taught me to taste the food while cooking and to control the heat carefully. After practicing every weekend for two months, I finally made a delicious dinner for my whole family. Seeing them enjoy the meal made me proud. From this experience, I learned that making mistakes is part of learning. As long as we are patient, we can get better little by little.',
+          score: 5,
+          maxScore: 5,
+          scoreReason: '經驗、困難和收穫都寫到了，故事完整又自然，沒有文法錯誤（5 級分）。把一兩個基礎字換成更精準的說法，就更完美。',
+          dimensions: [
+            {
+              key: 'task',
+              label: '切題與內容完整',
+              score: 5,
+              max: 5,
+              note: '題目問的三件事都有回答。'
+            },
+            {
+              key: 'coherence',
+              label: '結構與連貫性',
+              score: 5,
+              max: 5,
+              note: '從失敗到成功，順序自然。'
+            },
+            {
+              key: 'grammar',
+              label: '文法與句構穩定度',
+              score: 5,
+              max: 5,
+              note: '過去式全篇一致，沒有錯誤。'
+            },
+            {
+              key: 'wording',
+              label: '用字與拼寫準確度',
+              score: 5,
+              max: 5,
+              note: 'disaster、embarrassed 用得自然。'
+            }
+          ],
+          howToImprove: [
+            '可以加一句奶奶說過的話，讓故事更有溫度。'
+          ],
+          issues: [],
+          upgrades: [
+            {
+              original: 'she always made it look simple',
+              shortTag: '更精準的用字',
+              category: '進階說法',
+              upgraded: 'she always made it look effortless',
+              reason: '原句正確！effortless 更能說出奶奶輕鬆熟練的樣子。',
+              tip: 'make it look effortless'
+            },
+            {
+              original: 'we can get better little by little.',
+              shortTag: '收尾更有力',
+              category: '進階說法',
+              upgraded: 'our hard work will pay off in the end.',
+              reason: '原句正確！pay off 表示「努力有回報」，用來收尾更有力。',
+              tip: 'pay off in the end'
+            }
+          ],
+          minimalFixText: 'Last summer, I learned how to cook from my grandmother. At first, I thought cooking was easy because she always made it look simple. However, my first dish was a disaster. I put too much salt in the soup, and the vegetables were burned. I felt so embarrassed that I wanted to give up.\n\nMy grandmother only smiled and told me to try again. She taught me to taste the food while cooking and to control the heat carefully. After practicing every weekend for two months, I finally made a delicious dinner for my whole family. Seeing them enjoy the meal made me proud. From this experience, I learned that making mistakes is part of learning. As long as we are patient, we can get better little by little.',
+          upgradedText: 'Last summer, I learned how to cook from my grandmother. At first, I thought cooking was easy because she always made it look effortless. However, my first dish was a disaster. I put too much salt in the soup, and the vegetables were burned. I felt so embarrassed that I wanted to give up.\n\nMy grandmother only smiled and told me to try again. She taught me to taste the food while cooking and to control the heat carefully. After practicing every weekend for two months, I finally made a delicious dinner for my whole family. Seeing them enjoy the meal made me proud. From this experience, I learned that making mistakes is part of learning. As long as we are patient, our hard work will pay off in the end.'
+        }
+      },
+      mid: {
+        id: 'gept-skill-mid',
+        number: 26,
+        tier: 'mid',
+        tierLabel: '中分 3/5',
+        benchmarkGroupId: 'gept-skill',
+        studentName: 'GEPT 中級｜中分示範 (3/5)',
+        packId: 'gept-inter',
+        examPrompt: '請寫一篇約 120 字的英文短文，描述一次你學會新技能的經驗（例如煮菜、游泳或騎腳踏車），並說明過程中遇到的困難，以及你從中學到什麼。',
+        createdAt: '2026-12-30 21:00',
+        imageDataUrl: null,
+        strokes: [],
+        chatHistory: [],
+        result: {
+          originalText: 'When I was ten years old, I learned to swim. My father took me to the swimming pool every Saturday. In the beginning, I was very afraid of water, so I didn\'t dare to put my head into the water. My father told me don\'t worry and he held my hands.\n\nThe most difficult thing was breathe. I always drank a lot of water and felt uncomfortable. I wanted to give up many times, but my father encouraged me keep trying. After three months, I can swim twenty-five meters by myself. I was very exciting and my father was happy, too.\n\nFrom this experience, I learned that we should not give up easily. If we practice every day, we will become better. Now swimming is my favorite sport, and I go swimming with my friends every summer.',
+          score: 3,
+          maxScore: 5,
+          scoreReason: '內容完整，有困難也有收穫（3 級分）。主要扣分在五處基本文法，例如 told me don\'t worry 和 was very exciting。修好這些就很接近 4 級分。',
+          dimensions: [
+            {
+              key: 'task',
+              label: '切題與內容完整',
+              score: 4,
+              max: 5,
+              note: '三個重點都有寫到。'
+            },
+            {
+              key: 'coherence',
+              label: '結構與連貫性',
+              score: 3,
+              max: 5,
+              note: '分段清楚，但句子之間的連接較少。'
+            },
+            {
+              key: 'grammar',
+              label: '文法與句構穩定度',
+              score: 3,
+              max: 5,
+              note: '動詞接法和時態有五處錯誤。'
+            },
+            {
+              key: 'wording',
+              label: '用字與拼寫準確度',
+              score: 3,
+              max: 5,
+              note: '用字簡單清楚，water 重複較多。'
+            }
+          ],
+          howToImprove: [
+            '背熟三個句型：tell someone not to do、encourage someone to do、The hardest thing was V-ing。',
+            '人的感受用 -ed：excited、bored、tired。'
+          ],
+          issues: [
+            {
+              original: 'My father told me don\'t worry and he',
+              shortTag: 'not to + 動詞',
+              category: '轉述用法',
+              hint: '轉述「叫我不要……」時，don\'t 要換成什麼？',
+              fix: 'My father told me not to worry, and he',
+              reason: '轉述別人叫你不要做某事，用 tell someone not to + 原形動詞。',
+              example: 'The coach told us not to run near the pool.'
+            },
+            {
+              original: 'thing was breathe',
+              shortTag: '改 V-ing',
+              category: '動名詞',
+              hint: '這裡的動作要當名詞用，動詞該怎麼改？',
+              fix: 'thing was breathing',
+              reason: '把動作當名詞用（當主詞、放在 than 後面，或接在 The most difficult thing was 後面）時，用 V-ing。',
+              example: 'The hardest part was waking up early.'
+            },
+            {
+              original: 'encouraged me keep trying',
+              shortTag: '少了 to',
+              category: '不定詞',
+              hint: '這個動詞後面要先接哪個字，才能接另一個動詞？',
+              fix: 'encouraged me to keep trying',
+              reason: 'learn 和 encourage someone 後面接動詞時，要用 to + 原形動詞。',
+              example: 'My teacher encouraged me to join the team.'
+            },
+            {
+              original: 'I can swim twenty-five meters',
+              shortTag: '改過去式',
+              category: '時態不一致',
+              hint: '這件事已經發生過了，動詞要用什麼時態？',
+              fix: 'I could swim twenty-five meters',
+              reason: '描述已經發生的事或過去的資料，動詞用過去式。',
+              example: 'After a year, I could play three songs.'
+            },
+            {
+              original: 'I was very exciting',
+              shortTag: '改 excited',
+              category: '情緒形容詞',
+              hint: '形容「人的感受」要用 -ed 還是 -ing？',
+              fix: 'I was very excited',
+              reason: '人感到興奮用 excited；exciting 形容讓人興奮的事。',
+              example: 'I was excited about the race.'
+            }
+          ],
+          upgrades: [
+            {
+              original: 'I always drank a lot of water',
+              shortTag: '更精準的用字',
+              category: '進階說法',
+              upgraded: 'I kept swallowing water',
+              reason: '原句正確！游泳時不小心喝到水，說 swallow water 更準確；kept 表示一直發生。',
+              tip: 'keep + V-ing'
+            },
+            {
+              original: 'If we practice every day, we will become better.',
+              shortTag: '更精簡',
+              category: '進階說法',
+              upgraded: 'With regular practice, anyone can improve.',
+              reason: '原句正確！用 With + 名詞開頭，句型更有變化，也更精簡。',
+              tip: 'With regular practice, ...'
+            }
+          ],
+          minimalFixText: 'When I was ten years old, I learned to swim. My father took me to the swimming pool every Saturday. In the beginning, I was very afraid of water, so I didn\'t dare to put my head into the water. My father told me not to worry, and he held my hands.\n\nThe most difficult thing was breathing. I always drank a lot of water and felt uncomfortable. I wanted to give up many times, but my father encouraged me to keep trying. After three months, I could swim twenty-five meters by myself. I was very excited and my father was happy, too.\n\nFrom this experience, I learned that we should not give up easily. If we practice every day, we will become better. Now swimming is my favorite sport, and I go swimming with my friends every summer.',
+          upgradedText: 'When I was ten years old, I learned to swim. My father took me to the swimming pool every Saturday. In the beginning, I was very afraid of water, so I didn\'t dare to put my head into the water. My father told me not to worry, and he held my hands.\n\nThe most difficult thing was breathing. I kept swallowing water and felt uncomfortable. I wanted to give up many times, but my father encouraged me to keep trying. After three months, I could swim twenty-five meters by myself. I was very excited and my father was happy, too.\n\nFrom this experience, I learned that we should not give up easily. With regular practice, anyone can improve. Now swimming is my favorite sport, and I go swimming with my friends every summer.'
+        }
+      },
+      low: {
+        id: 'gept-skill-low',
+        number: 27,
+        tier: 'low',
+        tierLabel: '低分 2/5',
+        benchmarkGroupId: 'gept-skill',
+        studentName: 'GEPT 中級｜低分示範 (2/5)',
+        packId: 'gept-inter',
+        examPrompt: '請寫一篇約 120 字的英文短文，描述一次你學會新技能的經驗（例如煮菜、游泳或騎腳踏車），並說明過程中遇到的困難，以及你從中學到什麼。',
+        createdAt: '2026-12-30 21:00',
+        imageDataUrl: null,
+        strokes: [],
+        chatHistory: [],
+        result: {
+          originalText: 'I learn ride bike when I am eight. My brother teach me. First time I very scared because the bike is very high. I fall down many time and my leg is hurt. I cry and don\'t want to learn.\n\nMy brother say "You can do it." He hold the bike and run behind me. One day he let go his hand but I don\'t know. I can ride it! I am so happy. It was a good day. Now I ride bike to school every day. I learn that don\'t give up is important.',
+          score: 2,
+          maxScore: 5,
+          scoreReason: '故事很可愛，困難和收穫都有（2 級分）。可是回憶過去的事幾乎都用現在式，字數也不到 120 字。先把動詞全部改成過去式，進步會最明顯。',
+          dimensions: [
+            {
+              key: 'task',
+              label: '切題與內容完整',
+              score: 3,
+              max: 5,
+              note: '故事完整，但細節和字數不足。'
+            },
+            {
+              key: 'coherence',
+              label: '結構與連貫性',
+              score: 2,
+              max: 5,
+              note: '順序看得懂，但短句太多。'
+            },
+            {
+              key: 'grammar',
+              label: '文法與句構穩定度',
+              score: 1,
+              max: 5,
+              note: '過去式幾乎都沒有改。'
+            },
+            {
+              key: 'wording',
+              label: '用字與拼寫準確度',
+              score: 2,
+              max: 5,
+              note: '用字基礎，但拼字正確。'
+            }
+          ],
+          howToImprove: [
+            '寫完把每個動詞圈起來，過去的事一律改過去式。',
+            '用 because、so、when 把短句接起來。'
+          ],
+          issues: [
+            {
+              original: 'I learn ride bike when I am eight',
+              shortTag: '改過去式／少了 to／漏冠詞',
+              category: '時態不一致',
+              hint: '這件事已經發生過了，動詞要用什麼時態？',
+              fix: 'I learned to ride a bike when I was eight',
+              reason: '描述已經發生的事或過去的資料，動詞用過去式。learn 和 encourage someone 後面接動詞時，要用 to + 原形動詞。單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。',
+              example: 'I learned to play the piano when I was six.'
+            },
+            {
+              original: 'My brother teach me',
+              shortTag: '改過去式',
+              category: '時態不一致',
+              hint: '這件事已經發生過了，動詞要用什麼時態？',
+              fix: 'My brother taught me',
+              reason: '描述已經發生的事或過去的資料，動詞用過去式。',
+              example: 'My mother taught me how to cook rice.'
+            },
+            {
+              original: 'First time I very scared because the bike is very high',
+              shortTag: '漏 be 動詞／改過去式／漏冠詞',
+              category: '句構缺動詞',
+              hint: '這個字是形容詞，前面少了哪個動詞？',
+              fix: 'The first time, I was very scared because the bike was very high',
+              reason: '形容詞（sleepy、scared）前面要有 be 動詞；否定用 aren\'t，不是 don\'t。描述已經發生的事或過去的資料，動詞用過去式。單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。',
+              example: 'I was scared because the room was dark.'
+            },
+            {
+              original: 'I fall down many time and my leg is hurt',
+              shortTag: '改過去式／加複數',
+              category: '時態不一致',
+              hint: '這件事已經發生過了，動詞要用什麼時態？',
+              fix: 'I fell down many times, and my leg was hurt',
+              reason: '描述已經發生的事或過去的資料，動詞用過去式。可數名詞泛指或超過一個時，要用複數。',
+              example: 'I fell down twice, and my knee was hurt.'
+            },
+            {
+              original: 'I cry and don\'t want',
+              shortTag: '改過去式',
+              category: '時態不一致',
+              hint: '這件事已經發生過了，動詞要用什麼時態？',
+              fix: 'I cried and didn\'t want',
+              reason: '描述已經發生的事或過去的資料，動詞用過去式。',
+              example: 'I cried and didn\'t want to go.'
+            },
+            {
+              original: 'My brother say "You',
+              shortTag: '改過去式／引號前加逗號',
+              category: '時態不一致',
+              hint: '這件事已經發生過了，動詞要用什麼時態？',
+              fix: 'My brother said, "You',
+              reason: '描述已經發生的事或過去的資料，動詞用過去式。said 和引用的話之間要加逗號。',
+              example: 'My teacher said, "Try again."'
+            },
+            {
+              original: 'He hold the bike and run behind me',
+              shortTag: '改過去式',
+              category: '時態不一致',
+              hint: '這件事已經發生過了，動詞要用什麼時態？',
+              fix: 'He held the bike and ran behind me',
+              reason: '描述已經發生的事或過去的資料，動詞用過去式。',
+              example: 'He held my hand and ran with me.'
+            },
+            {
+              original: 'he let go his hand but I don\'t know',
+              shortTag: 'let go 就夠了／改過去式',
+              category: '固定說法',
+              hint: '「放手」的英文還需要再說 his hand 嗎？',
+              fix: 'he let go, but I didn\'t know',
+              reason: '「放手」說 let go 就好；要說放開什麼，用 let go of。描述已經發生的事或過去的資料，動詞用過去式。',
+              example: 'He let go, but I didn\'t fall.'
+            },
+            {
+              original: 'I can ride it! I am so happy.',
+              shortTag: '改過去式',
+              category: '時態不一致',
+              hint: '這件事已經發生過了，動詞要用什麼時態？',
+              fix: 'I could ride it! I was so happy.',
+              reason: '描述已經發生的事或過去的資料，動詞用過去式。',
+              example: 'I could swim! I was so proud.'
+            },
+            {
+              original: 'Now I ride bike',
+              shortTag: '漏冠詞',
+              category: '冠詞遺漏',
+              hint: '單數可數名詞前面少了哪個小字？',
+              fix: 'Now I ride a bike',
+              reason: '單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。',
+              example: 'She rides a bike to work.'
+            },
+            {
+              original: 'I learn that don\'t give up is important',
+              shortTag: '改過去式／改 V-ing',
+              category: '時態不一致',
+              hint: '這件事已經發生過了，動詞要用什麼時態？',
+              fix: 'I learned that not giving up is important',
+              reason: '描述已經發生的事或過去的資料，動詞用過去式。把動作當名詞用（當主詞、放在 than 後面，或接在 The most difficult thing was 後面）時，用 V-ing。',
+              example: 'I learned that not giving up is the key.'
+            }
+          ],
+          upgrades: [
+            {
+              original: 'It was a good day.',
+              shortTag: '收尾更有力',
+              category: '進階說法',
+              upgraded: 'It was a day I will never forget.',
+              reason: '原句正確！換成 a day I will never forget，讀者更能感受到你的心情。',
+              tip: 'a day I will never forget'
+            }
+          ],
+          minimalFixText: 'I learned to ride a bike when I was eight. My brother taught me. The first time, I was very scared because the bike was very high. I fell down many times, and my leg was hurt. I cried and didn\'t want to learn.\n\nMy brother said, "You can do it." He held the bike and ran behind me. One day he let go, but I didn\'t know. I could ride it! I was so happy. It was a good day. Now I ride a bike to school every day. I learned that not giving up is important.',
+          upgradedText: 'I learned to ride a bike when I was eight. My brother taught me. The first time, I was very scared because the bike was very high. I fell down many times, and my leg was hurt. I cried and didn\'t want to learn.\n\nMy brother said, "You can do it." He held the bike and ran behind me. One day he let go, but I didn\'t know. I could ride it! I was so happy. It was a day I will never forget. Now I ride a bike to school every day. I learned that not giving up is important.'
+        }
+      }
+    }
+  },
+  {
+    groupId: 'gept-umbrella',
+    packId: 'gept-elem',
+    shortLabel: 'GEPT 初級・一起撐傘',
+    examPrompt: '看圖寫作（約 50 字）。圖一：放學時下起大雨，Andy 沒有雨傘。圖二：同學 May 走過來，和他一起撐傘。圖三：兩人走到公車站，開心地說再見。請用英文寫出這個故事。',
+    tiers: {
+      high: {
+        id: 'gept-umbrella-high',
+        number: 28,
+        tier: 'high',
+        tierLabel: '高分 5/5',
+        benchmarkGroupId: 'gept-umbrella',
+        studentName: 'GEPT 初級｜高分示範 (5/5)',
+        packId: 'gept-elem',
+        examPrompt: '看圖寫作（約 50 字）。圖一：放學時下起大雨，Andy 沒有雨傘。圖二：同學 May 走過來，和他一起撐傘。圖三：兩人走到公車站，開心地說再見。請用英文寫出這個故事。',
+        createdAt: '2026-12-30 21:00',
+        imageDataUrl: null,
+        strokes: [],
+        chatHistory: [],
+        result: {
+          originalText: 'It was raining hard after school yesterday. Andy did not have an umbrella, so he stood at the school gate and felt worried. Then his classmate May came over and shared her umbrella with him. They walked to the bus stop together. Andy thanked May, and they said goodbye with a smile.',
+          score: 5,
+          maxScore: 5,
+          scoreReason: '三張圖的情節都寫到了，過去式一致，也有寫出心情（5 級分）。這樣的長度和句型在初級已經很完整。',
+          dimensions: [
+            {
+              key: 'task',
+              label: '圖片情節完整度',
+              score: 5,
+              max: 5,
+              note: '三張圖的情節都有交代。'
+            },
+            {
+              key: 'coherence',
+              label: '故事連貫度',
+              score: 5,
+              max: 5,
+              note: 'so、Then 讓故事順序清楚。'
+            },
+            {
+              key: 'grammar',
+              label: '基礎文法（時態/三單）',
+              score: 5,
+              max: 5,
+              note: '過去式和冠詞都正確。'
+            },
+            {
+              key: 'wording',
+              label: '基礎字彙與拼字',
+              score: 5,
+              max: 5,
+              note: '用字簡單準確，沒有拼字錯誤。'
+            }
+          ],
+          howToImprove: [
+            '可以加一句兩人邊走邊聊什麼，故事會更生動。'
+          ],
+          issues: [],
+          upgrades: [
+            {
+              original: 'It was raining hard after school yesterday.',
+              shortTag: '開頭更俐落',
+              category: '進階說法',
+              upgraded: 'When school finished yesterday, it was raining hard.',
+              reason: '原句正確！用 When 開頭，故事的時間點更清楚。',
+              tip: 'When ..., it was V-ing'
+            },
+            {
+              original: 'Andy thanked May,',
+              shortTag: '更精準的用字',
+              category: '進階說法',
+              upgraded: 'Andy thanked May for her help,',
+              reason: '原句正確！加上 for her help，把感謝的原因說清楚。',
+              tip: 'thank someone for ...'
+            }
+          ],
+          minimalFixText: 'It was raining hard after school yesterday. Andy did not have an umbrella, so he stood at the school gate and felt worried. Then his classmate May came over and shared her umbrella with him. They walked to the bus stop together. Andy thanked May, and they said goodbye with a smile.',
+          upgradedText: 'When school finished yesterday, it was raining hard. Andy did not have an umbrella, so he stood at the school gate and felt worried. Then his classmate May came over and shared her umbrella with him. They walked to the bus stop together. Andy thanked May for her help, and they said goodbye with a smile.'
+        }
+      },
+      mid: {
+        id: 'gept-umbrella-mid',
+        number: 29,
+        tier: 'mid',
+        tierLabel: '中分 3/5',
+        benchmarkGroupId: 'gept-umbrella',
+        studentName: 'GEPT 初級｜中分示範 (3/5)',
+        packId: 'gept-elem',
+        examPrompt: '看圖寫作（約 50 字）。圖一：放學時下起大雨，Andy 沒有雨傘。圖二：同學 May 走過來，和他一起撐傘。圖三：兩人走到公車站，開心地說再見。請用英文寫出這個故事。',
+        createdAt: '2026-12-30 21:00',
+        imageDataUrl: null,
+        strokes: [],
+        chatHistory: [],
+        result: {
+          originalText: 'Yesterday it was raining after school. Andy forgot to bring his umbrella, so he can\'t go home. He was standing at the gate. His classmate May see him and she shared her umbrella with him. They walked to the bus stop together and talked happy. Andy said thank you to May, and they said goodbye.',
+          score: 3,
+          maxScore: 5,
+          scoreReason: '三張圖都有寫到，故事看得懂（3 級分）。扣分在有些動詞忘了改過去式，以及 happy 要改成副詞 happily。',
+          dimensions: [
+            {
+              key: 'task',
+              label: '圖片情節完整度',
+              score: 4,
+              max: 5,
+              note: '情節完整，細節可以再多一點。'
+            },
+            {
+              key: 'coherence',
+              label: '故事連貫度',
+              score: 3,
+              max: 5,
+              note: '順序清楚，但第二句後面接得有點斷。'
+            },
+            {
+              key: 'grammar',
+              label: '基礎文法（時態/三單）',
+              score: 3,
+              max: 5,
+              note: '過去式有兩處忘了改。'
+            },
+            {
+              key: 'wording',
+              label: '基礎字彙與拼字',
+              score: 3,
+              max: 5,
+              note: '用字正確，只有 happy 詞性用錯。'
+            }
+          ],
+          howToImprove: [
+            '故事發生在昨天，每個動詞都要檢查是不是過去式。'
+          ],
+          issues: [
+            {
+              original: 'so he can\'t go home',
+              shortTag: '改過去式',
+              category: '時態不一致',
+              hint: '這件事已經發生過了，動詞要用什麼時態？',
+              fix: 'so he couldn\'t go home',
+              reason: '描述已經發生的事或過去的資料，動詞用過去式。',
+              example: 'It was late, so I couldn\'t call you.'
+            },
+            {
+              original: 'May see him and she shared',
+              shortTag: '改過去式',
+              category: '時態不一致',
+              hint: '這件事已經發生過了，動詞要用什麼時態？',
+              fix: 'May saw him, and she shared',
+              reason: '描述已經發生的事或過去的資料，動詞用過去式。',
+              example: 'Tom saw me, and he waved.'
+            },
+            {
+              original: 'talked happy',
+              shortTag: '改副詞',
+              category: '詞性誤用',
+              hint: '修飾 talked 這個動作，要用形容詞還是副詞？',
+              fix: 'talked happily',
+              reason: '修飾動作要用副詞：happily，不是 happy。',
+              example: 'The children played happily.'
+            }
+          ],
+          upgrades: [
+            {
+              original: 'He was standing at the gate.',
+              shortTag: '更有畫面',
+              category: '進階說法',
+              upgraded: 'He stood at the school gate and waited for the rain to stop.',
+              reason: '原句正確！多寫他在等雨停，畫面更清楚。',
+              tip: 'wait for ... to + V'
+            },
+            {
+              original: 'Andy said thank you to May',
+              shortTag: '更精簡',
+              category: '進階說法',
+              upgraded: 'Andy thanked May for her help',
+              reason: '原句正確！thanked 一個字就能取代 said thank you to。',
+              tip: 'thank someone for ...'
+            }
+          ],
+          minimalFixText: 'Yesterday it was raining after school. Andy forgot to bring his umbrella, so he couldn\'t go home. He was standing at the gate. His classmate May saw him, and she shared her umbrella with him. They walked to the bus stop together and talked happily. Andy said thank you to May, and they said goodbye.',
+          upgradedText: 'Yesterday it was raining after school. Andy forgot to bring his umbrella, so he couldn\'t go home. He stood at the school gate and waited for the rain to stop. His classmate May saw him, and she shared her umbrella with him. They walked to the bus stop together and talked happily. Andy thanked May for her help, and they said goodbye.'
+        }
+      },
+      low: {
+        id: 'gept-umbrella-low',
+        number: 30,
+        tier: 'low',
+        tierLabel: '低分 2/5',
+        benchmarkGroupId: 'gept-umbrella',
+        studentName: 'GEPT 初級｜低分示範 (2/5)',
+        packId: 'gept-elem',
+        examPrompt: '看圖寫作（約 50 字）。圖一：放學時下起大雨，Andy 沒有雨傘。圖二：同學 May 走過來，和他一起撐傘。圖三：兩人走到公車站，開心地說再見。請用英文寫出這個故事。',
+        createdAt: '2026-12-30 21:00',
+        imageDataUrl: null,
+        strokes: [],
+        chatHistory: [],
+        result: {
+          originalText: 'Today is rain. Andy no umbrella. He is sad. May come and she have a umbrella. They go to bus stop. Andy is happy and say thank you. They are good friend.',
+          score: 2,
+          maxScore: 5,
+          scoreReason: '看得出三張圖的故事（2 級分），但每句都很短，字數離 50 字還差不少，也常漏掉動詞、冠詞和 -s。先讓每一句都有主詞和動詞。',
+          dimensions: [
+            {
+              key: 'task',
+              label: '圖片情節完整度',
+              score: 3,
+              max: 5,
+              note: '有寫到三張圖，但細節太少。'
+            },
+            {
+              key: 'coherence',
+              label: '故事連貫度',
+              score: 2,
+              max: 5,
+              note: '都是短句，沒有連接詞。'
+            },
+            {
+              key: 'grammar',
+              label: '基礎文法（時態/三單）',
+              score: 1,
+              max: 5,
+              note: '漏動詞、漏 -s 的情況很多。'
+            },
+            {
+              key: 'wording',
+              label: '基礎字彙與拼字',
+              score: 2,
+              max: 5,
+              note: '字很基礎，但大致拼對。'
+            }
+          ],
+          howToImprove: [
+            '每寫一句，就檢查有沒有動詞。',
+            '用 so、then、because 把短句接成長句。'
+          ],
+          issues: [
+            {
+              original: 'Today is rain.',
+              shortTag: '天氣用 It',
+              category: '天氣說法',
+              hint: '說「正在下雨」，主詞要用哪個字？',
+              fix: 'It is raining today.',
+              reason: '說天氣用 It 當主詞：It is raining。',
+              example: 'It is raining this morning.'
+            },
+            {
+              original: 'Andy no umbrella',
+              shortTag: '漏動詞 has',
+              category: '句構缺動詞',
+              hint: '這句沒有動詞！「沒有雨傘」的「有」怎麼說？',
+              fix: 'Andy has no umbrella',
+              reason: '英文句子一定要有動詞；「沒有某樣東西」說 has no + 名詞。',
+              example: 'I have no pencil.'
+            },
+            {
+              original: 'May come and she have a umbrella',
+              shortTag: '第三人稱 -s／漏冠詞',
+              category: '主詞動詞一致',
+              hint: '主詞是單數還是複數？動詞要跟著改。',
+              fix: 'May comes, and she has an umbrella',
+              reason: '現在式的單數主詞要搭配加 -s 的動詞（be 動詞用 is，do 用 does，have 用 has）；nobody 和 the number of... 也算單數。單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。',
+              example: 'She has an apple and an orange.'
+            },
+            {
+              original: 'go to bus stop',
+              shortTag: '漏冠詞',
+              category: '冠詞遺漏',
+              hint: '單數可數名詞前面少了哪個小字？',
+              fix: 'go to the bus stop',
+              reason: '單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。',
+              example: 'We go to the bus stop together.'
+            },
+            {
+              original: 'and say thank you',
+              shortTag: '第三人稱 -s',
+              category: '主詞動詞一致',
+              hint: '主詞是單數還是複數？動詞要跟著改。',
+              fix: 'and says thank you',
+              reason: '現在式的單數主詞要搭配加 -s 的動詞（be 動詞用 is，do 用 does，have 用 has）；nobody 和 the number of... 也算單數。',
+              example: 'He smiles and says hello.'
+            },
+            {
+              original: 'good friend',
+              shortTag: '加複數',
+              category: '名詞單複數與冠詞',
+              hint: '這個名詞可以數，泛指或不只一個時要用什麼形式？',
+              fix: 'good friends',
+              reason: '可數名詞泛指或超過一個時，要用複數。',
+              example: 'Lily and I are good friends.'
+            }
+          ],
+          upgrades: [
+            {
+              original: 'He is sad.',
+              shortTag: '更有畫面',
+              category: '進階說法',
+              upgraded: 'He waits at the school gate and feels worried.',
+              reason: '原句正確！寫出他在哪裡、做什麼，字數也會更接近 50 字。',
+              tip: 'feel worried'
+            }
+          ],
+          minimalFixText: 'It is raining today. Andy has no umbrella. He is sad. May comes, and she has an umbrella. They go to the bus stop. Andy is happy and says thank you. They are good friends.',
+          upgradedText: 'It is raining today. Andy has no umbrella. He waits at the school gate and feels worried. May comes, and she has an umbrella. They go to the bus stop. Andy is happy and says thank you. They are good friends.'
         }
       }
     }

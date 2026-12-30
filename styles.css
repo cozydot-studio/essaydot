@@ -34,6 +34,16 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+/* Japanese and Korean use their own fonts, so punctuation and characters take the right shape. */
+:root:lang(ja) {
+  --font-serif: "Newsreader", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Georgia", serif;
+  --font-sans: "Inter", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+:root:lang(ko) {
+  --font-serif: "Newsreader", "AppleMyungjo", "Batang", "Noto Serif KR", "Georgia", serif;
+  --font-sans: "Inter", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html, body {

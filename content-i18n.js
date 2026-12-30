@@ -1325,6 +1325,1386 @@ export const CONTENT = {
     "長く待った後の感想：It was totally worth it.",
     "오래 기다린 뒤의 호평: It was totally worth it."
   ],
+  "更精簡": [
+    "More concise",
+    "より簡潔に",
+    "더 간결하게"
+  ],
+  "進階說法": [
+    "Better phrasing",
+    "表現アップ",
+    "표현 향상"
+  ],
+  "原句正確！make... deeper 可以用一個動詞 deepen 說完，句子更俐落。": [
+    "The original is correct! One verb, deepen, can replace make... deeper.",
+    "元の文は正しいです！make... deeper は動詞 deepen 1語で言えて、文が引き締まります。",
+    "원래 문장도 맞아요! make... deeper는 동사 deepen 하나로 줄일 수 있어요."
+  ],
+  "原句正確！serve them well 表示「以後很有幫助」，比 useful 更有變化。": [
+    "The original is correct! serve them well means the skills will help them later, and it adds variety.",
+    "元の文は正しいです！serve them well は「後で大いに役立つ」という意味で、useful より表現に幅が出ます。",
+    "원래 문장도 맞아요! serve them well은 '나중에 큰 도움이 된다'는 뜻으로 useful보다 표현이 다양해져요."
+  ],
+  "這個名詞可以數，泛指或不只一個時要用什麼形式？": [
+    "You can count this noun. Which form do you need when you mean more than one, or things in general?",
+    "この名詞は数えられます。2つ以上、または一般的に言うときの形は？",
+    "이 명사는 셀 수 있어요. 둘 이상이거나 일반적으로 말할 때 어떤 형태일까요?"
+  ],
+  "可數名詞泛指或超過一個時，要用複數。": [
+    "Use the plural for a countable noun when you mean more than one or speak in general.",
+    "数えられる名詞は、2つ以上のときや一般的に言うとき複数形にします。",
+    "셀 수 있는 명사는 둘 이상이거나 일반적으로 말할 때 복수형을 써요."
+  ],
+  "改 V-ing": [
+    "Use the -ing form",
+    "V-ing に",
+    "V-ing로"
+  ],
+  "動名詞": [
+    "Gerund",
+    "動名詞",
+    "동명사"
+  ],
+  "這裡的動作要當名詞用，動詞該怎麼改？": [
+    "The action works as a noun here. How should the verb change?",
+    "ここでは動作を名詞として使います。動詞の形は？",
+    "여기서는 동작을 명사로 써요. 동사를 어떻게 바꿀까요?"
+  ],
+  "把動作當名詞用（當主詞、放在 than 後面，或接在 The most difficult thing was 後面）時，用 V-ing。": [
+    "When an action works as a noun (as the subject, after than, or after The most difficult thing was), use the -ing form.",
+    "動作を名詞として使うとき（主語、than の後、The most difficult thing was の後）は V-ing にします。",
+    "동작을 명사로 쓸 때(주어, than 뒤, The most difficult thing was 뒤)는 V-ing를 써요."
+  ],
+  "could + 原形": [
+    "could + base verb",
+    "could + 原形",
+    "could + 원형"
+  ],
+  "助動詞用法": [
+    "Modal verbs",
+    "助動詞の使い方",
+    "조동사 쓰임"
+  ],
+  "could 後面的動詞要用什麼形式？": [
+    "Which verb form follows could?",
+    "could の後の動詞の形は？",
+    "could 뒤에는 어떤 동사 형태가 올까요?"
+  ],
+  "can、could、will 等助動詞後面一律接原形動詞。": [
+    "Always use the base verb after can, could, will and other modals.",
+    "can、could、will などの助動詞の後は、必ず動詞の原形です。",
+    "can, could, will 같은 조동사 뒤에는 항상 동사원형을 써요."
+  ],
+  "開頭更俐落": [
+    "Stronger opening",
+    "引き締まった書き出し",
+    "더 깔끔한 시작"
+  ],
+  "原句正確！兩個短句可以合成一句，省下字數寫理由。": [
+    "The original is correct! Two short sentences can become one, which saves words for your reasons.",
+    "元の文は正しいです！短い2文を1文にまとめると、理由を書く語数が増やせます。",
+    "원래 문장도 맞아요! 짧은 두 문장을 하나로 합치면 이유를 쓸 단어가 늘어나요."
+  ],
+  "原句正確！寫出 This experience，讀者更清楚你指的是什麼。": [
+    "The original is correct! This experience makes it clearer what you mean than It.",
+    "元の文は正しいです！This experience と書くと、何を指すのかがはっきりします。",
+    "원래 문장도 맞아요! This experience라고 쓰면 무엇을 가리키는지 더 분명해요."
+  ],
+  "不完整句": [
+    "Sentence fragment",
+    "不完全な文",
+    "불완전한 문장"
+  ],
+  "Because 帶出的子句可以自己當一個句子嗎？": [
+    "Can a clause with Because stand alone as a sentence?",
+    "Because で始まる節だけで1つの文になれる？",
+    "Because가 이끄는 절만으로 한 문장이 될 수 있을까요?"
+  ],
+  "because 子句不能單獨成句，要接在主要子句後面。": [
+    "A because clause cannot stand alone. Join it to the main clause.",
+    "because の節だけでは文になりません。主節につなげます。",
+    "because 절은 홀로 문장이 될 수 없어요. 주절에 이어 써요."
+  ],
+  "這個字是形容詞，前面少了哪個動詞？": [
+    "This word is an adjective. Which verb is missing before it?",
+    "この語は形容詞です。前に足りない動詞は？",
+    "이 단어는 형용사예요. 앞에 어떤 동사가 빠졌을까요?"
+  ],
+  "形容詞（sleepy、scared）前面要有 be 動詞；否定用 aren't，不是 don't。": [
+    "An adjective such as sleepy or scared needs a be verb. The negative is aren't, not don't.",
+    "形容詞（sleepy、scared）の前には be 動詞が必要です。否定は don't ではなく aren't です。",
+    "형용사(sleepy, scared) 앞에는 be동사가 필요해요. 부정은 don't가 아니라 aren't예요."
+  ],
+  "主詞是單數還是複數？動詞要跟著改。": [
+    "Is the subject singular or plural? The verb must match.",
+    "主語は単数？複数？動詞もそれに合わせます。",
+    "주어가 단수일까요, 복수일까요? 동사도 맞춰야 해요."
+  ],
+  "現在式的單數主詞要搭配加 -s 的動詞（be 動詞用 is，do 用 does，have 用 has）；nobody 和 the number of... 也算單數。": [
+    "In the present tense, a singular subject takes a verb with -s (is, does, has). nobody and the number of... are singular too.",
+    "現在形で主語が単数なら、動詞に -s を付けます（be 動詞は is、do は does、have は has）。nobody や the number of... も単数扱いです。",
+    "현재형에서 주어가 단수면 동사에 -s를 붙여요(be동사는 is, do는 does, have는 has). nobody와 the number of...도 단수예요."
+  ],
+  "動詞重複": [
+    "Extra be verb",
+    "be 動詞が余分",
+    "불필요한 be동사"
+  ],
+  "多餘的 be 動詞": [
+    "Extra be verb",
+    "余分な be 動詞",
+    "불필요한 be동사"
+  ],
+  "句子裡已經有一般動詞了，還需要 be 動詞嗎？": [
+    "The sentence already has a main verb. Do you still need be?",
+    "文にはもう一般動詞があります。be 動詞も必要？",
+    "문장에 이미 일반동사가 있어요. be동사도 필요할까요?"
+  ],
+  "一般動詞（understand、go）前面不用再加 am、is、are。": [
+    "Do not put am, is or are before a main verb such as understand or go.",
+    "一般動詞（understand、go）の前に am、is、are は付けません。",
+    "일반동사(understand, go) 앞에는 am, is, are를 붙이지 않아요."
+  ],
+  "加複數／逗號拼接": [
+    "Make it plural / Comma splice",
+    "複数形に／コンマでの文の接続",
+    "복수형으로/쉼표 연결 오류"
+  ],
+  "可數名詞泛指或超過一個時，要用複數。兩個完整句子不能只用逗號連接，要加 and 等連接詞、改用分號，或把其中一句改短。": [
+    "Use the plural for a countable noun when you mean more than one or speak in general. A comma alone cannot join two full sentences. Add a linking word such as and, use a semicolon, or shorten one part.",
+    "数えられる名詞は、2つ以上のときや一般的に言うとき複数形にします。2つの文はコンマだけではつなげません。and などの接続詞を加えるか、セミコロンを使うか、一方を短くします。",
+    "셀 수 있는 명사는 둘 이상이거나 일반적으로 말할 때 복수형을 써요. 완전한 두 문장을 쉼표만으로 이을 수 없어요. and 같은 접속사를 넣거나, 세미콜론을 쓰거나, 한쪽을 짧게 줄여요."
+  ],
+  "原句正確！結尾直接回答題目問的「該不該增加」，主張更清楚。": [
+    "The original is correct! End by answering the question itself: should there be more?",
+    "元の文は正しいです！最後に「増やすべきか」という問いに直接答えると、主張がはっきりします。",
+    "원래 문장도 맞아요! 끝에서 '늘려야 하는가'라는 질문에 바로 답하면 주장이 더 분명해요."
+  ],
+  "原句正確！nearly doubled 直接說出變化幅度，比 rose sharply 更精準。": [
+    "The original is correct! nearly doubled states the size of the change, so it is more precise than rose sharply.",
+    "元の文は正しいです！nearly doubled は変化の大きさまで伝わり、rose sharply より正確です。",
+    "원래 문장도 맞아요! nearly doubled는 변화의 크기까지 보여 줘서 rose sharply보다 정확해요."
+  ],
+  "原句正確！用分詞片語把變化接在後面，句型更有變化。": [
+    "The original is correct! A participle phrase adds the change smoothly and varies the sentence pattern.",
+    "元の文は正しいです！分詞構文で変化を続けると、文型に幅が出ます。",
+    "원래 문장도 맞아요! 분사구문으로 변화를 이어 쓰면 문장 구조가 다양해져요."
+  ],
+  "單數用 was": [
+    "Singular: was",
+    "単数は was",
+    "단수는 was"
+  ],
+  "which 指的是 figure，單數還是複數？": [
+    "which refers to figure. Is that singular or plural?",
+    "which は figure を指します。単数？複数？",
+    "which는 figure를 가리켜요. 단수일까요, 복수일까요?"
+  ],
+  "which 指單數的 figure，過去式的 be 動詞用 was。": [
+    "which refers to the singular noun figure, so the past form of be is was.",
+    "which は単数の figure を指すので、be 動詞の過去形は was です。",
+    "which는 단수인 figure를 가리키므로 be동사의 과거형은 was예요."
+  ],
+  "比例不是人數／改過去式": [
+    "Percentage, not number / Past tense",
+    "人数ではなく割合／過去形に",
+    "인원이 아니라 비율/과거형으로"
+  ],
+  "數據精確度": [
+    "Data accuracy",
+    "データの正確さ",
+    "자료 정확성"
+  ],
+  "18% 是人數還是比例？": [
+    "Is 18% a number of people or a percentage?",
+    "18% は人数？それとも割合？",
+    "18%는 인원수일까요, 비율일까요?"
+  ],
+  "資料給的是百分比，要說 the percentage of，不能說 the number of。描述已經發生的事或過去的資料，動詞用過去式。": [
+    "The data gives percentages, so write the percentage of, not the number of. Use the past tense for things that already happened and for past data.",
+    "データは割合なので、the number of ではなく the percentage of と書きます。すでに起きたことや過去のデータは、動詞を過去形にします。",
+    "자료가 비율이므로 the number of가 아니라 the percentage of로 써요. 이미 일어난 일이나 과거 자료는 동사를 과거형으로 써요."
+  ],
+  "百分點": [
+    "Percentage points",
+    "パーセントポイント",
+    "퍼센트포인트"
+  ],
+  "從 24% 變成 22%，減少的是 2% 還是 2 個百分點？": [
+    "From 24% to 22%: is that a fall of 2% or 2 percentage points?",
+    "24% から 22% への変化は「2%減」と「2ポイント減」のどちら？",
+    "24%에서 22%로: 2% 감소일까요, 2퍼센트포인트 감소일까요?"
+  ],
+  "兩個百分比相減，差距要說 percentage points；說 fell by 2% 會變成另一個意思。": [
+    "The gap between two percentages is in percentage points. fell by 2% means something different.",
+    "2つの割合の差は percentage points で表します。fell by 2% では別の意味になります。",
+    "두 비율의 차이는 percentage points로 써요. fell by 2%는 다른 뜻이 돼요."
+  ],
+  "改過去式／百分點": [
+    "Past tense / Percentage points",
+    "過去形に／パーセントポイント",
+    "과거형으로/퍼센트포인트"
+  ],
+  "這件事已經發生過了，動詞要用什麼時態？": [
+    "This already happened. Which tense does the verb need?",
+    "これはすでに起きたことです。動詞の時制は？",
+    "이미 일어난 일이에요. 동사는 어떤 시제일까요?"
+  ],
+  "描述已經發生的事或過去的資料，動詞用過去式。兩個百分比相減，差距要說 percentage points；說 fell by 2% 會變成另一個意思。": [
+    "Use the past tense for things that already happened and for past data. The gap between two percentages is in percentage points. fell by 2% means something different.",
+    "すでに起きたことや過去のデータは、動詞を過去形にします。2つの割合の差は percentage points で表します。fell by 2% では別の意味になります。",
+    "이미 일어난 일이나 과거 자료는 동사를 과거형으로 써요. 두 비율의 차이는 percentage points로 써요. fell by 2%는 다른 뜻이 돼요."
+  ],
+  "原句正確！用 overtaking 一個字就能說出「超過」，更精簡。": [
+    "The original is correct! overtaking says \"became more popular than\" in one word.",
+    "元の文は正しいです！overtaking の1語で「追い抜いた」と言えて簡潔です。",
+    "원래 문장도 맞아요! overtaking 한 단어로 '앞질렀다'를 말할 수 있어 간결해요."
+  ],
+  "原句正確！remained fairly stable 是描述數據變化很小的常用說法。": [
+    "The original is correct! remained fairly stable is a common way to describe a small change in data.",
+    "元の文は正しいです！remained fairly stable は、データの変化が小さいときによく使う表現です。",
+    "원래 문장도 맞아요! remained fairly stable은 자료 변화가 작을 때 자주 쓰는 표현이에요."
+  ],
+  "第三人稱 -s／types of": [
+    "Verb needs -s / types of",
+    "三単現の -s／types of",
+    "3인칭 -s/types of"
+  ],
+  "現在式的單數主詞要搭配加 -s 的動詞（be 動詞用 is，do 用 does，have 用 has）；nobody 和 the number of... 也算單數。transport 是不可數名詞，前面要加 types of 才能搭配數字。": [
+    "In the present tense, a singular subject takes a verb with -s (is, does, has). nobody and the number of... are singular too. transport is uncountable, so add types of before it when you use a number.",
+    "現在形で主語が単数なら、動詞に -s を付けます（be 動詞は is、do は does、have は has）。nobody や the number of... も単数扱いです。transport は数えられない名詞なので、数字と使うときは types of を加えます。",
+    "현재형에서 주어가 단수면 동사에 -s를 붙여요(be동사는 is, do는 does, have는 has). nobody와 the number of...도 단수예요. transport는 셀 수 없는 명사라 숫자와 쓸 때 types of를 넣어요."
+  ],
+  "改過去式／加複數／逗號拼接": [
+    "Past tense / Make it plural / Comma splice",
+    "過去形に／複数形に／コンマでの文の接続",
+    "과거형으로/복수형으로/쉼표 연결 오류"
+  ],
+  "描述已經發生的事或過去的資料，動詞用過去式。可數名詞泛指或超過一個時，要用複數。兩個完整句子不能只用逗號連接，要加 and 等連接詞、改用分號，或把其中一句改短。": [
+    "Use the past tense for things that already happened and for past data. Use the plural for a countable noun when you mean more than one or speak in general. A comma alone cannot join two full sentences. Add a linking word such as and, use a semicolon, or shorten one part.",
+    "すでに起きたことや過去のデータは、動詞を過去形にします。数えられる名詞は、2つ以上のときや一般的に言うとき複数形にします。2つの文はコンマだけではつなげません。and などの接続詞を加えるか、セミコロンを使うか、一方を短くします。",
+    "이미 일어난 일이나 과거 자료는 동사를 과거형으로 써요. 셀 수 있는 명사는 둘 이상이거나 일반적으로 말할 때 복수형을 써요. 완전한 두 문장을 쉼표만으로 이을 수 없어요. and 같은 접속사를 넣거나, 세미콜론을 쓰거나, 한쪽을 짧게 줄여요."
+  ],
+  "改過去式／漏冠詞": [
+    "Past tense / Missing article",
+    "過去形に／冠詞の抜け",
+    "과거형으로/관사 누락"
+  ],
+  "描述已經發生的事或過去的資料，動詞用過去式。單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。": [
+    "Use the past tense for things that already happened and for past data. A singular countable noun needs a, an or the. Use an before a vowel sound.",
+    "すでに起きたことや過去のデータは、動詞を過去形にします。数えられる名詞の単数形には a、an、the のどれかが必要です。母音の音の前は an です。",
+    "이미 일어난 일이나 과거 자료는 동사를 과거형으로 써요. 셀 수 있는 단수 명사 앞에는 a, an, the 중 하나가 필요해요. 모음 소리 앞에는 an을 써요."
+  ],
+  "改過去式／漏冠詞／動詞重複": [
+    "Past tense / Missing article / Extra be verb",
+    "過去形に／冠詞の抜け／be 動詞が余分",
+    "과거형으로/관사 누락/불필요한 be동사"
+  ],
+  "描述已經發生的事或過去的資料，動詞用過去式。單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。一般動詞（understand、go）前面不用再加 am、is、are。": [
+    "Use the past tense for things that already happened and for past data. A singular countable noun needs a, an or the. Use an before a vowel sound. Do not put am, is or are before a main verb such as understand or go.",
+    "すでに起きたことや過去のデータは、動詞を過去形にします。数えられる名詞の単数形には a、an、the のどれかが必要です。母音の音の前は an です。一般動詞（understand、go）の前に am、is、are は付けません。",
+    "이미 일어난 일이나 과거 자료는 동사를 과거형으로 써요. 셀 수 있는 단수 명사 앞에는 a, an, the 중 하나가 필요해요. 모음 소리 앞에는 an을 써요. 일반동사(understand, go) 앞에는 am, is, are를 붙이지 않아요."
+  ],
+  "改過去式／漏冠詞／逗號拼接／動詞重複": [
+    "Past tense / Missing article / Comma splice / Extra be verb",
+    "過去形に／冠詞の抜け／コンマでの文の接続／be 動詞が余分",
+    "과거형으로/관사 누락/쉼표 연결 오류/불필요한 be동사"
+  ],
+  "描述已經發生的事或過去的資料，動詞用過去式。單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。兩個完整句子不能只用逗號連接，要加 and 等連接詞、改用分號，或把其中一句改短。一般動詞（understand、go）前面不用再加 am、is、are。": [
+    "Use the past tense for things that already happened and for past data. A singular countable noun needs a, an or the. Use an before a vowel sound. A comma alone cannot join two full sentences. Add a linking word such as and, use a semicolon, or shorten one part. Do not put am, is or are before a main verb such as understand or go.",
+    "すでに起きたことや過去のデータは、動詞を過去形にします。数えられる名詞の単数形には a、an、the のどれかが必要です。母音の音の前は an です。2つの文はコンマだけではつなげません。and などの接続詞を加えるか、セミコロンを使うか、一方を短くします。一般動詞（understand、go）の前に am、is、are は付けません。",
+    "이미 일어난 일이나 과거 자료는 동사를 과거형으로 써요. 셀 수 있는 단수 명사 앞에는 a, an, the 중 하나가 필요해요. 모음 소리 앞에는 an을 써요. 완전한 두 문장을 쉼표만으로 이을 수 없어요. and 같은 접속사를 넣거나, 세미콜론을 쓰거나, 한쪽을 짧게 줄여요. 일반동사(understand, go) 앞에는 am, is, are를 붙이지 않아요."
+  ],
+  "改過去式／漏冠詞／both years": [
+    "Past tense / Missing article / both years",
+    "過去形に／冠詞の抜け／both years",
+    "과거형으로/관사 누락/both years"
+  ],
+  "描述已經發生的事或過去的資料，動詞用過去式。單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。in two years 是「兩年後」；「兩個年份都」要說 in both years。": [
+    "Use the past tense for things that already happened and for past data. A singular countable noun needs a, an or the. Use an before a vowel sound. in two years means two years from now. For each of the two years, say in both years.",
+    "すでに起きたことや過去のデータは、動詞を過去形にします。数えられる名詞の単数形には a、an、the のどれかが必要です。母音の音の前は an です。in two years は「2年後に」という意味です。「どちらの年も」は in both years です。",
+    "이미 일어난 일이나 과거 자료는 동사를 과거형으로 써요. 셀 수 있는 단수 명사 앞에는 a, an, the 중 하나가 필요해요. 모음 소리 앞에는 an을 써요. in two years는 '2년 뒤에'라는 뜻이에요. '두 해 모두'는 in both years예요."
+  ],
+  "用數據取代猜測": [
+    "Data, not guesses",
+    "推測よりデータ",
+    "추측 대신 자료"
+  ],
+  "這句文法沒有錯，但 Task 1 只要求描述資料，不能猜原因。換成比較數據，分數會更高。": [
+    "The grammar is fine, but Task 1 asks you to describe the data, not guess at causes. A data comparison scores higher.",
+    "文法は正しいですが、Task 1 ではデータの説明だけが求められ、原因の推測はしません。数値の比較に変えると点が上がります。",
+    "문법은 맞지만 Task 1은 자료를 설명하는 문제라 원인을 추측하지 않아요. 수치 비교로 바꾸면 점수가 올라가요."
+  ],
+  "原句正確！批評論點時，serious flaw 是更精準的搭配。": [
+    "The original is correct! When you criticise an argument, serious flaw is the more precise pairing.",
+    "元の文は正しいです！論点を批判するときは serious flaw がより正確な組み合わせです。",
+    "원래 문장도 맞아요! 논점을 비판할 때는 serious flaw가 더 정확한 조합이에요."
+  ],
+  "原句正確！主詞寫成 Attendance figures，再用 obscure，學術語氣更明確。": [
+    "The original is correct! Attendance figures as the subject with the verb obscure gives a clearer academic tone.",
+    "元の文は正しいです！主語を Attendance figures にして obscure を使うと、学術的な調子がはっきりします。",
+    "원래 문장도 맞아요! 주어를 Attendance figures로 하고 obscure를 쓰면 학술적인 어조가 더 분명해요."
+  ],
+  "visitors 可以數，「比較少」要用 less 還是 fewer？": [
+    "You can count visitors. Is it less or fewer?",
+    "visitors は数えられます。less と fewer のどちら？",
+    "visitors는 셀 수 있어요. less일까요, fewer일까요?"
+  ],
+  "學術寫作裡，可數的複數名詞用 fewer，不可數名詞用 less。": [
+    "In academic writing, use fewer with plural countable nouns and less with uncountable nouns.",
+    "学術的な文章では、数えられる名詞の複数形に fewer、数えられない名詞に less を使います。",
+    "학술적인 글에서는 셀 수 있는 복수 명사에 fewer, 셀 수 없는 명사에 less를 써요."
+  ],
+  "information 可以加 -s 嗎？": [
+    "Can information take -s?",
+    "information に -s は付けられる？",
+    "information에 -s를 붙일 수 있을까요?"
+  ],
+  "information 是不可數名詞，不加 -s，搭配 this 和 is。": [
+    "information is uncountable. It never takes -s and goes with this and is.",
+    "information は数えられない名詞です。-s は付けず、this や is と使います。",
+    "information은 셀 수 없는 명사예요. -s를 붙이지 않고 this, is와 함께 써요."
+  ],
+  "原句正確！matter more than 比 is more important than 精簡，high visitor count 也比 big number 具體。": [
+    "The original is correct! matter more than is shorter than is more important than, and high visitor count is more specific than big number.",
+    "元の文は正しいです！matter more than は is more important than より簡潔で、high visitor count は big number より具体的です。",
+    "원래 문장도 맞아요! matter more than이 is more important than보다 간결하고, high visitor count가 big number보다 구체적이에요."
+  ],
+  "原句正確！用 less by... than by... 收尾，直接回到題目的「如何評斷」。": [
+    "The original is correct! Ending with less by... than by... brings you straight back to how a library should be judged.",
+    "元の文は正しいです！less by... than by... で結ぶと、「どう評価するか」という課題に直接戻れます。",
+    "원래 문장도 맞아요! less by... than by...로 마무리하면 '어떻게 평가할까'라는 주제로 바로 돌아가요."
+  ],
+  "加複數／句子當主詞": [
+    "Make it plural / A sentence as the subject",
+    "複数形に／文を主語にしない",
+    "복수형으로/문장을 주어로 쓰지 않기"
+  ],
+  "可數名詞泛指或超過一個時，要用複數。完整句子不能直接當主詞；可以改成 it is good when...。": [
+    "Use the plural for a countable noun when you mean more than one or speak in general. A full sentence cannot be the subject. Use it is good when... instead.",
+    "数えられる名詞は、2つ以上のときや一般的に言うとき複数形にします。文をそのまま主語にはできません。it is good when... に直します。",
+    "셀 수 있는 명사는 둘 이상이거나 일반적으로 말할 때 복수형을 써요. 완전한 문장은 그대로 주어가 될 수 없어요. it is good when...으로 바꿔요."
+  ],
+  "漏冠詞": [
+    "Missing article",
+    "冠詞の抜け",
+    "관사 누락"
+  ],
+  "單數可數名詞前面少了哪個小字？": [
+    "Which small word is missing before the singular noun?",
+    "数えられる名詞の単数形の前に足りない語は？",
+    "셀 수 있는 단수 명사 앞에 빠진 작은 단어는?"
+  ],
+  "單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。": [
+    "A singular countable noun needs a, an or the. Use an before a vowel sound.",
+    "数えられる名詞の単数形には a、an、the のどれかが必要です。母音の音の前は an です。",
+    "셀 수 있는 단수 명사 앞에는 a, an, the 중 하나가 필요해요. 모음 소리 앞에는 an을 써요."
+  ],
+  "逗號拼接／第三人稱 -s": [
+    "Comma splice / Verb needs -s",
+    "コンマでの文の接続／三単現の -s",
+    "쉼표 연결 오류/3인칭 -s"
+  ],
+  "句子連接": [
+    "Joining sentences",
+    "文のつなぎ方",
+    "문장 연결"
+  ],
+  "兩個完整句子只用逗號連起來，少了什麼？": [
+    "Two full sentences are joined only by a comma. What is missing?",
+    "2つの文がコンマだけでつながっています。足りないものは？",
+    "완전한 두 문장이 쉼표로만 이어졌어요. 무엇이 빠졌을까요?"
+  ],
+  "兩個完整句子不能只用逗號連接，要加 and 等連接詞、改用分號，或把其中一句改短。現在式的單數主詞要搭配加 -s 的動詞（be 動詞用 is，do 用 does，have 用 has）；nobody 和 the number of... 也算單數。": [
+    "A comma alone cannot join two full sentences. Add a linking word such as and, use a semicolon, or shorten one part. In the present tense, a singular subject takes a verb with -s (is, does, has). nobody and the number of... are singular too.",
+    "2つの文はコンマだけではつなげません。and などの接続詞を加えるか、セミコロンを使うか、一方を短くします。現在形で主語が単数なら、動詞に -s を付けます（be 動詞は is、do は does、have は has）。nobody や the number of... も単数扱いです。",
+    "완전한 두 문장을 쉼표만으로 이을 수 없어요. and 같은 접속사를 넣거나, 세미콜론을 쓰거나, 한쪽을 짧게 줄여요. 현재형에서 주어가 단수면 동사에 -s를 붙여요(be동사는 is, do는 does, have는 has). nobody와 the number of...도 단수예요."
+  ],
+  "漏冠詞／加複數": [
+    "Missing article / Make it plural",
+    "冠詞の抜け／複数形に",
+    "관사 누락/복수형으로"
+  ],
+  "單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。可數名詞泛指或超過一個時，要用複數。": [
+    "A singular countable noun needs a, an or the. Use an before a vowel sound. Use the plural for a countable noun when you mean more than one or speak in general.",
+    "数えられる名詞の単数形には a、an、the のどれかが必要です。母音の音の前は an です。数えられる名詞は、2つ以上のときや一般的に言うとき複数形にします。",
+    "셀 수 있는 단수 명사 앞에는 a, an, the 중 하나가 필요해요. 모음 소리 앞에는 an을 써요. 셀 수 있는 명사는 둘 이상이거나 일반적으로 말할 때 복수형을 써요."
+  ],
+  "少了 If／第三人稱 -s／加複數": [
+    "Missing If / Verb needs -s / Make it plural",
+    "If の抜け／三単現の -s／複数形に",
+    "If 누락/3인칭 -s/복수형으로"
+  ],
+  "條件句": [
+    "Conditional",
+    "条件文",
+    "조건문"
+  ],
+  "這句是在說「如果……」，少了哪個字？": [
+    "This means \"in the case that...\". Which word is missing?",
+    "「もし〜なら」という意味です。足りない語は？",
+    "'만약 ~라면'이라는 뜻이에요. 빠진 단어는?"
+  ],
+  "說的是假設情況，前面要加 If，才不會變成在陳述事實。現在式的單數主詞要搭配加 -s 的動詞（be 動詞用 is，do 用 does，have 用 has）；nobody 和 the number of... 也算單數。可數名詞泛指或超過一個時，要用複數。": [
+    "This is a condition, so start with If. Without it, the sentence states a fact. In the present tense, a singular subject takes a verb with -s (is, does, has). nobody and the number of... are singular too. Use the plural for a countable noun when you mean more than one or speak in general.",
+    "仮定の話なので If で始めます。If がないと事実を述べる文になります。現在形で主語が単数なら、動詞に -s を付けます（be 動詞は is、do は does、have は has）。nobody や the number of... も単数扱いです。数えられる名詞は、2つ以上のときや一般的に言うとき複数形にします。",
+    "가정하는 내용이라 If로 시작해요. If가 없으면 사실을 말하는 문장이 돼요. 현재형에서 주어가 단수면 동사에 -s를 붙여요(be동사는 is, do는 does, have는 has). nobody와 the number of...도 단수예요. 셀 수 있는 명사는 둘 이상이거나 일반적으로 말할 때 복수형을 써요."
+  ],
+  "原句正確！開頭直接說出同意什麼、同意到什麼程度，立場更清楚。": [
+    "The original is correct! Say what you agree with and how far, so your position is clear from the start.",
+    "元の文は正しいです！何にどの程度賛成するのかを最初に書くと、立場がはっきりします。",
+    "원래 문장도 맞아요! 무엇에 얼마나 동의하는지 처음에 쓰면 입장이 더 분명해요."
+  ],
+  "原句正確！說明「為什麼重要」，結論才不只是重複開頭。": [
+    "The original is correct! Say why it matters, so the conclusion does more than repeat the opening.",
+    "元の文は正しいです！なぜ大切なのかまで書くと、結論が書き出しの繰り返しになりません。",
+    "원래 문장도 맞아요! 왜 중요한지까지 쓰면 결론이 시작의 반복에 그치지 않아요."
+  ],
+  "原句正確！effortless 更能說出奶奶輕鬆熟練的樣子。": [
+    "The original is correct! effortless better shows how skilled and relaxed your grandmother was.",
+    "元の文は正しいです！effortless のほうが、祖母の慣れた手つきがよく伝わります。",
+    "원래 문장도 맞아요! effortless가 할머니의 능숙하고 편안한 모습을 더 잘 보여 줘요."
+  ],
+  "原句正確！pay off 表示「努力有回報」，用來收尾更有力。": [
+    "The original is correct! pay off means the effort brings results, so it makes a stronger ending.",
+    "元の文は正しいです！pay off は「努力が報われる」という意味で、結びがより力強くなります。",
+    "원래 문장도 맞아요! pay off는 '노력이 보답받는다'는 뜻으로 마무리가 더 힘 있어요."
+  ],
+  "not to + 動詞": [
+    "not to + verb",
+    "not to + 動詞",
+    "not to + 동사"
+  ],
+  "轉述用法": [
+    "Reporting what someone said",
+    "人の言葉の伝え方",
+    "말 전달하기"
+  ],
+  "轉述「叫我不要……」時，don't 要換成什麼？": [
+    "When you report \"Don't...\", what replaces don't?",
+    "「〜しないで」と言われたことを伝えるとき、don't は何に変わる？",
+    "'~하지 말라고 했다'를 전달할 때 don't는 무엇으로 바뀔까요?"
+  ],
+  "轉述別人叫你不要做某事，用 tell someone not to + 原形動詞。": [
+    "To report that someone told you not to do something, use tell someone not to + base verb.",
+    "「〜しないように言う」は tell someone not to + 動詞の原形で表します。",
+    "'~하지 말라고 하다'는 tell someone not to + 동사원형으로 써요."
+  ],
+  "少了 to": [
+    "Missing to",
+    "to の抜け",
+    "to 누락"
+  ],
+  "不定詞": [
+    "Infinitive",
+    "不定詞",
+    "to부정사"
+  ],
+  "這個動詞後面要先接哪個字，才能接另一個動詞？": [
+    "Which word goes between this verb and the next one?",
+    "この動詞と次の動詞の間に入る語は？",
+    "이 동사와 다음 동사 사이에 들어갈 단어는?"
+  ],
+  "learn 和 encourage someone 後面接動詞時，要用 to + 原形動詞。": [
+    "After learn and encourage someone, use to + base verb.",
+    "learn や encourage someone の後に動詞を続けるときは、to + 動詞の原形にします。",
+    "learn과 encourage someone 뒤에 동사가 올 때는 to + 동사원형을 써요."
+  ],
+  "描述已經發生的事或過去的資料，動詞用過去式。": [
+    "Use the past tense for things that already happened and for past data.",
+    "すでに起きたことや過去のデータは、動詞を過去形にします。",
+    "이미 일어난 일이나 과거 자료는 동사를 과거형으로 써요."
+  ],
+  "情緒形容詞": [
+    "Feeling adjectives",
+    "感情の形容詞",
+    "감정 형용사"
+  ],
+  "形容「人的感受」要用 -ed 還是 -ing？": [
+    "For how a person feels, do you use -ed or -ing?",
+    "人の気持ちを表すのは -ed と -ing のどちら？",
+    "사람의 감정에는 -ed일까요, -ing일까요?"
+  ],
+  "人感到興奮用 excited；exciting 形容讓人興奮的事。": [
+    "A person feels excited. exciting describes the thing that causes the feeling.",
+    "人がわくわくするのは excited、わくわくさせる物事は exciting です。",
+    "사람이 신나는 것은 excited, 신나게 하는 일은 exciting이에요."
+  ],
+  "原句正確！游泳時不小心喝到水，說 swallow water 更準確；kept 表示一直發生。": [
+    "The original is correct! For taking in water by accident while swimming, swallow water is more accurate, and kept shows it happened again and again.",
+    "元の文は正しいです！泳いでいて水を飲んでしまうのは swallow water がより正確で、kept は何度も起きたことを表します。",
+    "원래 문장도 맞아요! 수영하다가 물을 먹는 것은 swallow water가 더 정확하고, kept는 계속 일어났다는 뜻이에요."
+  ],
+  "原句正確！用 With + 名詞開頭，句型更有變化，也更精簡。": [
+    "The original is correct! Starting with With + noun varies the sentence pattern and is shorter.",
+    "元の文は正しいです！With + 名詞で始めると、文型に変化が出て簡潔になります。",
+    "원래 문장도 맞아요! With + 명사로 시작하면 문장 구조가 다양하고 간결해져요."
+  ],
+  "改過去式／少了 to／漏冠詞": [
+    "Past tense / Missing to / Missing article",
+    "過去形に／to の抜け／冠詞の抜け",
+    "과거형으로/to 누락/관사 누락"
+  ],
+  "描述已經發生的事或過去的資料，動詞用過去式。learn 和 encourage someone 後面接動詞時，要用 to + 原形動詞。單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。": [
+    "Use the past tense for things that already happened and for past data. After learn and encourage someone, use to + base verb. A singular countable noun needs a, an or the. Use an before a vowel sound.",
+    "すでに起きたことや過去のデータは、動詞を過去形にします。learn や encourage someone の後に動詞を続けるときは、to + 動詞の原形にします。数えられる名詞の単数形には a、an、the のどれかが必要です。母音の音の前は an です。",
+    "이미 일어난 일이나 과거 자료는 동사를 과거형으로 써요. learn과 encourage someone 뒤에 동사가 올 때는 to + 동사원형을 써요. 셀 수 있는 단수 명사 앞에는 a, an, the 중 하나가 필요해요. 모음 소리 앞에는 an을 써요."
+  ],
+  "漏 be 動詞／改過去式／漏冠詞": [
+    "Missing be verb / Past tense / Missing article",
+    "be 動詞の抜け／過去形に／冠詞の抜け",
+    "be동사 누락/과거형으로/관사 누락"
+  ],
+  "形容詞（sleepy、scared）前面要有 be 動詞；否定用 aren't，不是 don't。描述已經發生的事或過去的資料，動詞用過去式。單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。": [
+    "An adjective such as sleepy or scared needs a be verb. The negative is aren't, not don't. Use the past tense for things that already happened and for past data. A singular countable noun needs a, an or the. Use an before a vowel sound.",
+    "形容詞（sleepy、scared）の前には be 動詞が必要です。否定は don't ではなく aren't です。すでに起きたことや過去のデータは、動詞を過去形にします。数えられる名詞の単数形には a、an、the のどれかが必要です。母音の音の前は an です。",
+    "형용사(sleepy, scared) 앞에는 be동사가 필요해요. 부정은 don't가 아니라 aren't예요. 이미 일어난 일이나 과거 자료는 동사를 과거형으로 써요. 셀 수 있는 단수 명사 앞에는 a, an, the 중 하나가 필요해요. 모음 소리 앞에는 an을 써요."
+  ],
+  "改過去式／加複數": [
+    "Past tense / Make it plural",
+    "過去形に／複数形に",
+    "과거형으로/복수형으로"
+  ],
+  "描述已經發生的事或過去的資料，動詞用過去式。可數名詞泛指或超過一個時，要用複數。": [
+    "Use the past tense for things that already happened and for past data. Use the plural for a countable noun when you mean more than one or speak in general.",
+    "すでに起きたことや過去のデータは、動詞を過去形にします。数えられる名詞は、2つ以上のときや一般的に言うとき複数形にします。",
+    "이미 일어난 일이나 과거 자료는 동사를 과거형으로 써요. 셀 수 있는 명사는 둘 이상이거나 일반적으로 말할 때 복수형을 써요."
+  ],
+  "改過去式／引號前加逗號": [
+    "Past tense / Comma before a quote",
+    "過去形に／引用の前にコンマ",
+    "과거형으로/인용문 앞 쉼표"
+  ],
+  "描述已經發生的事或過去的資料，動詞用過去式。said 和引用的話之間要加逗號。": [
+    "Use the past tense for things that already happened and for past data. Put a comma between said and the quoted words.",
+    "すでに起きたことや過去のデータは、動詞を過去形にします。said と引用した言葉の間にはコンマを入れます。",
+    "이미 일어난 일이나 과거 자료는 동사를 과거형으로 써요. said와 인용한 말 사이에 쉼표를 넣어요."
+  ],
+  "let go 就夠了／改過去式": [
+    "let go is enough / Past tense",
+    "let go だけで十分／過去形に",
+    "let go면 충분/과거형으로"
+  ],
+  "固定說法": [
+    "Set phrase",
+    "決まった言い方",
+    "굳어진 표현"
+  ],
+  "「放手」的英文還需要再說 his hand 嗎？": [
+    "Does let go need his hand after it?",
+    "「手を放す」の let go に his hand は必要？",
+    "'손을 놓다'의 let go에 his hand가 필요할까요?"
+  ],
+  "「放手」說 let go 就好；要說放開什麼，用 let go of。描述已經發生的事或過去的資料，動詞用過去式。": [
+    "let go already means to release your hold. To name the thing, use let go of. Use the past tense for things that already happened and for past data.",
+    "「手を放す」は let go だけで伝わります。何を放すか言うときは let go of です。すでに起きたことや過去のデータは、動詞を過去形にします。",
+    "'손을 놓다'는 let go만 써도 돼요. 무엇을 놓는지 말할 때는 let go of를 써요. 이미 일어난 일이나 과거 자료는 동사를 과거형으로 써요."
+  ],
+  "改過去式／改 V-ing": [
+    "Past tense / Use the -ing form",
+    "過去形に／V-ing に",
+    "과거형으로/V-ing로"
+  ],
+  "描述已經發生的事或過去的資料，動詞用過去式。把動作當名詞用（當主詞、放在 than 後面，或接在 The most difficult thing was 後面）時，用 V-ing。": [
+    "Use the past tense for things that already happened and for past data. When an action works as a noun (as the subject, after than, or after The most difficult thing was), use the -ing form.",
+    "すでに起きたことや過去のデータは、動詞を過去形にします。動作を名詞として使うとき（主語、than の後、The most difficult thing was の後）は V-ing にします。",
+    "이미 일어난 일이나 과거 자료는 동사를 과거형으로 써요. 동작을 명사로 쓸 때(주어, than 뒤, The most difficult thing was 뒤)는 V-ing를 써요."
+  ],
+  "原句正確！換成 a day I will never forget，讀者更能感受到你的心情。": [
+    "The original is correct! a day I will never forget lets the reader feel how much it meant.",
+    "元の文は正しいです！a day I will never forget にすると、気持ちがより伝わります。",
+    "원래 문장도 맞아요! a day I will never forget으로 바꾸면 마음이 더 잘 전해져요."
+  ],
+  "原句正確！用 When 開頭，故事的時間點更清楚。": [
+    "The original is correct! Starting with When makes the moment of the story clearer.",
+    "元の文は正しいです！When で始めると、話の時点がよりはっきりします。",
+    "원래 문장도 맞아요! When으로 시작하면 이야기의 시점이 더 분명해요."
+  ],
+  "原句正確！加上 for her help，把感謝的原因說清楚。": [
+    "The original is correct! for her help explains why he thanked her.",
+    "元の文は正しいです！for her help を加えると、感謝の理由がはっきりします。",
+    "원래 문장도 맞아요! for her help를 넣으면 고마워한 이유가 분명해요."
+  ],
+  "改副詞": [
+    "Use an adverb",
+    "副詞に",
+    "부사로"
+  ],
+  "修飾 talked 這個動作，要用形容詞還是副詞？": [
+    "To describe the action talked, do you need an adjective or an adverb?",
+    "talked という動作を説明するのは形容詞？副詞？",
+    "talked라는 동작을 꾸밀 때 형용사일까요, 부사일까요?"
+  ],
+  "修飾動作要用副詞：happily，不是 happy。": [
+    "Use an adverb to describe an action: happily, not happy.",
+    "動作を説明するときは副詞を使います。happy ではなく happily です。",
+    "동작을 꾸밀 때는 부사를 써요. happy가 아니라 happily예요."
+  ],
+  "更有畫面": [
+    "More vivid",
+    "場面が浮かぶ",
+    "더 생생하게"
+  ],
+  "原句正確！多寫他在等雨停，畫面更清楚。": [
+    "The original is correct! Adding that he waited for the rain to stop makes the scene clearer.",
+    "元の文は正しいです！雨がやむのを待っていたと書くと、場面がはっきりします。",
+    "원래 문장도 맞아요! 비가 그치기를 기다렸다고 쓰면 장면이 더 분명해요."
+  ],
+  "原句正確！thanked 一個字就能取代 said thank you to。": [
+    "The original is correct! The single verb thanked replaces said thank you to.",
+    "元の文は正しいです！thanked の1語で said thank you to を言い換えられます。",
+    "원래 문장도 맞아요! thanked 한 단어로 said thank you to를 대신할 수 있어요."
+  ],
+  "天氣用 It": [
+    "Weather uses It",
+    "天気は It で",
+    "날씨는 It으로"
+  ],
+  "天氣說法": [
+    "Talking about weather",
+    "天気の言い方",
+    "날씨 표현"
+  ],
+  "說「正在下雨」，主詞要用哪個字？": [
+    "Which word is the subject when you say rain is falling now?",
+    "「雨が降っている」と言うとき、主語は？",
+    "'비가 오고 있다'고 할 때 주어는 무엇일까요?"
+  ],
+  "說天氣用 It 當主詞：It is raining。": [
+    "Use It as the subject for weather: It is raining.",
+    "天気を言うときは It を主語にします。It is raining. です。",
+    "날씨를 말할 때는 It을 주어로 써요: It is raining."
+  ],
+  "漏動詞 has": [
+    "Missing has",
+    "has の抜け",
+    "has 누락"
+  ],
+  "這句沒有動詞！「沒有雨傘」的「有」怎麼說？": [
+    "This sentence has no verb! How do you say that someone owns something?",
+    "この文には動詞がありません！「持っている」は英語で？",
+    "이 문장에는 동사가 없어요! '가지고 있다'는 영어로?"
+  ],
+  "英文句子一定要有動詞；「沒有某樣東西」說 has no + 名詞。": [
+    "Every English sentence needs a verb. To say someone does not own something, use has no + noun.",
+    "英語の文には必ず動詞が必要です。「〜を持っていない」は has no + 名詞です。",
+    "영어 문장에는 반드시 동사가 있어야 해요. '~이 없다'는 has no + 명사로 써요."
+  ],
+  "第三人稱 -s／漏冠詞": [
+    "Verb needs -s / Missing article",
+    "三単現の -s／冠詞の抜け",
+    "3인칭 -s/관사 누락"
+  ],
+  "現在式的單數主詞要搭配加 -s 的動詞（be 動詞用 is，do 用 does，have 用 has）；nobody 和 the number of... 也算單數。單數可數名詞前面要有 a、an 或 the；母音開頭的發音前用 an。": [
+    "In the present tense, a singular subject takes a verb with -s (is, does, has). nobody and the number of... are singular too. A singular countable noun needs a, an or the. Use an before a vowel sound.",
+    "現在形で主語が単数なら、動詞に -s を付けます（be 動詞は is、do は does、have は has）。nobody や the number of... も単数扱いです。数えられる名詞の単数形には a、an、the のどれかが必要です。母音の音の前は an です。",
+    "현재형에서 주어가 단수면 동사에 -s를 붙여요(be동사는 is, do는 does, have는 has). nobody와 the number of...도 단수예요. 셀 수 있는 단수 명사 앞에는 a, an, the 중 하나가 필요해요. 모음 소리 앞에는 an을 써요."
+  ],
+  "原句正確！寫出他在哪裡、做什麼，字數也會更接近 50 字。": [
+    "The original is correct! Say where he is and what he does. It also brings you closer to 50 words.",
+    "元の文は正しいです！どこで何をしているかを書くと、50語にも近づきます。",
+    "원래 문장도 맞아요! 어디에서 무엇을 하는지 쓰면 50단어에도 가까워져요."
+  ],
+  "英檢 2 級・小組活動": [
+    "Eiken Grade 2 · Group work",
+    "英検2級・グループワーク",
+    "에이켄 2급·모둠 활동"
+  ],
+  "意見論述｜課堂上該不該多一點小組活動": [
+    "Opinion | Should classes have more group work?",
+    "意見論述｜授業でグループワークを増やすべきか",
+    "의견 쓰기｜수업에 모둠 활동을 늘려야 할까"
+  ],
+  "以下為 EssayDot 參考日本英檢 2 級意見論述形式原創的模擬題與三階示範，未使用任何考古題。": [
+    "Original EssayDot practice prompt and three-level samples in the style of the Eiken Grade 2 opinion task. No past papers are used.",
+    "英検2級の意見論述の形式を参考にした EssayDot オリジナルの模擬問題と3段階の見本です。過去問は使っていません。",
+    "에이켄 2급 의견 쓰기 형식을 참고해 EssayDot이 직접 만든 모의 문제와 3단계 예시예요. 기출문제는 쓰지 않았어요."
+  ],
+  "高分 15/16": [
+    "High 15/16",
+    "高得点 15/16",
+    "고득점 15/16"
+  ],
+  "日本英檢 2 級｜高分示範 (15/16)": [
+    "Eiken Grade 2 | High sample (15/16)",
+    "英検2級｜高得点の見本 (15/16)",
+    "에이켄 2급 | 고득점 예시 (15/16)"
+  ],
+  "立場清楚，兩個理由都有具體說明，結尾也回到主張（15/16）。長度落在 80–100 字的建議範圍，文法沒有錯誤；用字再多一點變化就能滿分。": [
+    "Clear position, two well-explained reasons, and an ending that returns to the main point (15/16). The length is within the suggested 80–100 words and the grammar is accurate. A little more word variety would earn full marks.",
+    "立場が明確で、2つの理由も具体的に説明され、最後に主張へ戻っています（15/16）。長さは目安の80〜100語に収まり、文法の誤りもありません。語彙にもう少し幅が出れば満点です。",
+    "입장이 분명하고 두 이유를 구체적으로 설명했으며 끝에서 주장으로 돌아왔어요(15/16). 분량도 권장 80~100단어 안이고 문법 오류가 없어요. 어휘가 조금 더 다양하면 만점이에요."
+  ],
+  "兩個理由都切題，還有具體例子。": [
+    "Both reasons are on topic, with a concrete example.",
+    "2つの理由がどちらも課題に合い、具体例もあります。",
+    "두 이유 모두 주제에 맞고 구체적인 예도 있어요."
+  ],
+  "主張、理由、結論順序清楚。": [
+    "Opinion, reasons and conclusion follow a clear order.",
+    "主張・理由・結論の順序が明確です。",
+    "주장, 이유, 결론의 순서가 분명해요."
+  ],
+  "用字正確，但 group work 重複較多。": [
+    "Accurate words, though group work is repeated often.",
+    "語は正確ですが、group work の繰り返しが多めです。",
+    "단어는 정확하지만 group work가 자주 반복돼요."
+  ],
+  "句子有長有短，沒有文法錯誤。": [
+    "Varied sentence length with no grammar errors.",
+    "文の長さに変化があり、文法の誤りはありません。",
+    "문장 길이가 다양하고 문법 오류가 없어요."
+  ],
+  "把重複的 group work 換成 working together 或 these activities。": [
+    "Replace some uses of group work with working together or these activities.",
+    "繰り返しの group work を working together や these activities に言い換えましょう。",
+    "반복되는 group work를 working together나 these activities로 바꿔 보세요."
+  ],
+  "中分 11/16": [
+    "Mid 11/16",
+    "中得点 11/16",
+    "중간 점수 11/16"
+  ],
+  "日本英檢 2 級｜中分示範 (11/16)": [
+    "Eiken Grade 2 | Mid sample (11/16)",
+    "英検2級｜中得点の見本 (11/16)",
+    "에이켄 2급 | 중간 점수 예시 (11/16)"
+  ],
+  "有立場、兩個理由和自己的例子，內容完整（11/16）。扣分在三處基本文法：skill 漏複數、than 後面的動詞形式，以及 could 後面用了過去式。": [
+    "You give a position, two reasons and your own example, so the content is complete (11/16). Three basic grammar points cost marks: the missing plural in skill, the verb form after than, and a past form after could.",
+    "立場、2つの理由、自分の例がそろい、内容は十分です（11/16）。減点は基本文法の3か所で、skill の複数形、than の後の動詞の形、could の後の過去形です。",
+    "입장, 두 가지 이유, 자신의 예가 있어 내용은 충분해요(11/16). 감점은 기본 문법 세 곳이에요: skill의 복수형, than 뒤의 동사 형태, could 뒤의 과거형."
+  ],
+  "兩個理由都切題，第一個理由可以說得更具體。": [
+    "Both reasons fit the topic. The first could be more specific.",
+    "2つの理由は課題に合っています。1つ目はもう少し具体的にできます。",
+    "두 이유 모두 주제에 맞아요. 첫째 이유는 더 구체적으로 쓸 수 있어요."
+  ],
+  "First、Second、That is why 帶出清楚的順序。": [
+    "First, Second and That is why give a clear order.",
+    "First、Second、That is why で順序がはっきりしています。",
+    "First, Second, That is why로 순서가 분명해요."
+  ],
+  "用字正確，但偏基礎。": [
+    "The words are correct but basic.",
+    "語は正確ですが、基本的なものが中心です。",
+    "단어는 정확하지만 기초적인 편이에요."
+  ],
+  "有三處基本文法錯誤，但不影響理解。": [
+    "Three basic grammar errors, though the meaning stays clear.",
+    "基本文法の誤りが3か所ありますが、意味は伝わります。",
+    "기본 문법 오류가 세 곳 있지만 뜻은 통해요."
+  ],
+  "寫完檢查三件事：可數名詞的複數、than 後面的動詞、could 後面的原形。": [
+    "Check three things at the end: plural nouns, the verb after than, and the base verb after could.",
+    "書き終えたら、名詞の複数形、than の後の動詞、could の後の原形の3つを確認しましょう。",
+    "다 쓰고 나서 세 가지를 확인하세요: 명사의 복수형, than 뒤의 동사, could 뒤의 원형."
+  ],
+  "第一個理由補一句例子，內容分會更高。": [
+    "Add one example to your first reason to raise the content score.",
+    "1つ目の理由に例を1文足すと、内容の点が上がります。",
+    "첫째 이유에 예를 한 문장 더하면 내용 점수가 올라가요."
+  ],
+  "低分 7/16": [
+    "Low 7/16",
+    "低得点 7/16",
+    "낮은 점수 7/16"
+  ],
+  "日本英檢 2 級｜低分示範 (7/16)": [
+    "Eiken Grade 2 | Low sample (7/16)",
+    "英検2級｜低得点の見本 (7/16)",
+    "에이켄 2급 | 낮은 점수 예시 (7/16)"
+  ],
+  "看得出贊成，也有兩個理由（7/16）。不過長度離建議的 80 字還差一段，最後又提到不公平，立場變得模糊。先把複數、三單 -s 和 be 動詞修好，分數就會上來。": [
+    "You clearly agree and give two reasons (7/16). The answer is well short of the suggested 80 words, though, and the point about fairness blurs your position. Fix plurals, verb -s and be verbs first to raise the score.",
+    "賛成の立場と2つの理由は伝わります（7/16）。ただ、目安の80語にはかなり足りず、最後の不公平の話で立場があいまいになっています。まず複数形、三単現の -s、be 動詞を直すと点が上がります。",
+    "찬성한다는 점과 두 가지 이유는 보여요(7/16). 하지만 권장 80단어에 많이 모자라고, 끝에 불공평하다는 말이 나와 입장이 흐려졌어요. 먼저 복수형, 3인칭 -s, be동사를 고치면 점수가 올라가요."
+  ],
+  "有兩個理由，但說明太短。": [
+    "Two reasons, but the explanation is too short.",
+    "理由は2つありますが、説明が短すぎます。",
+    "이유는 두 개지만 설명이 너무 짧아요."
+  ],
+  "有 First、Second，但結尾前的反面意見打亂了順序。": [
+    "First and Second help, but the opposing point near the end breaks the flow.",
+    "First、Second はありますが、終わり近くの反対意見で流れが乱れています。",
+    "First, Second는 있지만 끝부분의 반대 의견이 흐름을 끊어요."
+  ],
+  "good、fun 等基礎字重複。": [
+    "Basic words such as good repeat.",
+    "good など基本的な語が繰り返されています。",
+    "good 같은 기초 단어가 반복돼요."
+  ],
+  "複數、be 動詞和三單 -s 都常出錯。": [
+    "Frequent errors with plurals, be verbs and verb -s.",
+    "複数形、be 動詞、三単現の -s の誤りが多いです。",
+    "복수형, be동사, 3인칭 -s 오류가 잦아요."
+  ],
+  "每個理由後面加一句 For example, ...，就能接近 80 字。": [
+    "Add a For example, ... sentence after each reason to get closer to 80 words.",
+    "それぞれの理由の後に For example, ... の文を足すと、80語に近づきます。",
+    "각 이유 뒤에 For example, ... 문장을 더하면 80단어에 가까워져요."
+  ],
+  "只寫支持自己立場的理由；反面意見可以先不寫。": [
+    "Keep only reasons that support your position. You can leave out the opposing view.",
+    "自分の立場を支える理由だけを書きましょう。反対意見は書かなくても大丈夫です。",
+    "자신의 입장을 뒷받침하는 이유만 쓰세요. 반대 의견은 빼도 괜찮아요."
+  ],
+  "IELTS Task 1・通勤方式": [
+    "IELTS Task 1 · Commuting",
+    "IELTS Task 1・通勤手段",
+    "IELTS Task 1·통근 수단"
+  ],
+  "Task 1 圖表題｜小鎮通勤方式的變化": [
+    "Task 1 data | How commuting changed in one town",
+    "Task 1 データ問題｜ある町の通勤手段の変化",
+    "Task 1 자료 문제｜한 도시의 통근 수단 변화"
+  ],
+  "以下為 EssayDot 參考 IELTS Academic Task 1 形式原創的模擬題，地名與數據皆為虛構。": [
+    "Original EssayDot practice in the style of IELTS Academic Task 1. The town and the data are fictional.",
+    "IELTS Academic Task 1 の形式を参考にした EssayDot オリジナルの模擬問題です。町名とデータは架空です。",
+    "IELTS Academic Task 1 형식을 참고해 EssayDot이 직접 만든 모의 문제예요. 지명과 자료는 가상이에요."
+  ],
+  "高分 Band 8.0": [
+    "High Band 8.0",
+    "高得点 Band 8.0",
+    "고득점 Band 8.0"
+  ],
+  "IELTS Task 1 範例｜高分示範 (Band 8.0)": [
+    "IELTS Task 1 sample | High sample (Band 8.0)",
+    "IELTS Task 1 サンプル｜高得点の見本 (Band 8.0)",
+    "IELTS Task 1 예시 | 고득점 예시 (Band 8.0)"
+  ],
+  "有清楚的 Overview，數據正確，也比較了排名和差距（Band 8.0）。沒有猜測原因，用字精準；再增加一點句型變化就能往上。": [
+    "A clear overview, accurate figures, and good comparisons of rank and gaps (Band 8.0). It avoids guessing at causes and the wording is precise. A little more sentence variety would push it higher.",
+    "明確な Overview があり、数値も正確で、順位や差もよく比較できています（Band 8.0）。原因の推測もなく、語も正確です。文型にもう少し幅が出れば、さらに上がります。",
+    "Overview가 분명하고 수치가 정확하며 순위와 차이도 잘 비교했어요(Band 8.0). 원인을 추측하지 않았고 표현도 정확해요. 문장 구조가 조금 더 다양하면 더 올라가요."
+  ],
+  "Overview 抓到三個主要特徵，數據全部正確。": [
+    "The overview covers three main features and every figure is right.",
+    "Overview で3つの主な特徴を押さえ、数値もすべて正確です。",
+    "Overview가 주요 특징 세 가지를 담았고 수치도 모두 정확해요."
+  ],
+  "先寫 2005，再寫 2025，比較容易讀懂。": [
+    "2005 first, then 2025, so comparisons are easy to follow.",
+    "2005年、2025年の順で、比較が読みやすいです。",
+    "2005년, 2025년 순서라 비교가 쉽게 읽혀요."
+  ],
+  "lost ground、overtook、respectively 用得準確。": [
+    "lost ground, overtook and respectively are used accurately.",
+    "lost ground、overtook、respectively を正確に使えています。",
+    "lost ground, overtook, respectively를 정확하게 썼어요."
+  ],
+  "時態和子句都穩定，沒有錯誤。": [
+    "Tenses and clauses are controlled, with no errors.",
+    "時制も節も安定し、誤りはありません。",
+    "시제와 절이 안정적이고 오류가 없어요."
+  ],
+  "試著用分詞片語或倍數說法，讓數據句更有變化。": [
+    "Try participle phrases or multiples to vary your data sentences.",
+    "分詞構文や倍数表現を使って、データの文に変化をつけましょう。",
+    "분사구문이나 배수 표현으로 자료 문장을 다양하게 써 보세요."
+  ],
+  "中分 Band 6.0": [
+    "Mid Band 6.0",
+    "中得点 Band 6.0",
+    "중간 점수 Band 6.0"
+  ],
+  "IELTS Task 1 範例｜中分示範 (Band 6.0)": [
+    "IELTS Task 1 sample | Mid sample (Band 6.0)",
+    "IELTS Task 1 サンプル｜中得点の見本 (Band 6.0)",
+    "IELTS Task 1 예시 | 중간 점수 예시 (Band 6.0)"
+  ],
+  "有 Overview，也寫到主要數據，達到 150 字（Band 6.0）。要再往上，得分清楚「百分比」和「百分點」，修好幾處動詞，並把重複的 The bus was、The train was 換個寫法。": [
+    "You include an overview and the key figures, and you reach 150 words (Band 6.0). To go higher, separate percent from percentage points, fix a few verbs, and vary the repeated The bus was / The train was pattern.",
+    "Overview と主な数値があり、150語にも届いています（Band 6.0）。さらに上げるには、パーセントとポイントを区別し、動詞を数か所直し、The bus was / The train was の繰り返しを言い換えましょう。",
+    "Overview와 주요 수치가 있고 150단어도 넘었어요(Band 6.0). 더 올리려면 퍼센트와 퍼센트포인트를 구분하고, 동사 몇 곳을 고치고, 반복되는 The bus was / The train was를 다르게 써 보세요."
+  ],
+  "主要特徵都有寫到，但差距的單位不正確。": [
+    "The main features are covered, but the units for the changes are wrong.",
+    "主な特徴は書けていますが、差の単位が正しくありません。",
+    "주요 특징은 썼지만 차이의 단위가 정확하지 않아요."
+  ],
+  "分段清楚，句子開頭較重複。": [
+    "Clear paragraphs, with repetitive sentence openings.",
+    "段落は明確ですが、文の書き出しが繰り返しになっています。",
+    "문단은 분명하지만 문장 시작이 반복돼요."
+  ],
+  "increase、popular 重複，趨勢用字可以更多樣。": [
+    "increase and popular repeat. Use a wider range of trend words.",
+    "increase、popular が繰り返されています。変化を表す語を増やしましょう。",
+    "increase, popular가 반복돼요. 추세를 나타내는 단어를 늘려 보세요."
+  ],
+  "有幾處動詞時態和單複數錯誤，但不影響理解。": [
+    "A few tense and agreement errors, though the meaning is clear.",
+    "時制や単複の誤りが数か所ありますが、意味は伝わります。",
+    "시제와 수 일치 오류가 몇 곳 있지만 뜻은 통해요."
+  ],
+  "兩個百分比相減時，寫 percentage points。": [
+    "When you subtract one percentage from another, write percentage points.",
+    "2つの割合の差を言うときは percentage points と書きましょう。",
+    "두 비율의 차이를 말할 때는 percentage points를 쓰세요."
+  ],
+  "準備三個趨勢動詞輪流用，例如 rise、climb、overtake。": [
+    "Prepare three trend verbs to rotate, such as rise, climb and overtake.",
+    "rise、climb、overtake など、変化を表す動詞を3つ用意して使い分けましょう。",
+    "rise, climb, overtake처럼 추세 동사 세 개를 준비해 번갈아 쓰세요."
+  ],
+  "低分 Band 4.5": [
+    "Low Band 4.5",
+    "低得点 Band 4.5",
+    "낮은 점수 Band 4.5"
+  ],
+  "IELTS Task 1 範例｜低分示範 (Band 4.5)": [
+    "IELTS Task 1 sample | Low sample (Band 4.5)",
+    "IELTS Task 1 サンプル｜低得点の見本 (Band 4.5)",
+    "IELTS Task 1 예시 | 낮은 점수 예시 (Band 4.5)"
+  ],
+  "所有數字都有寫到而且正確，但沒有清楚的 Overview，字數也只有要求的一半左右（Band 4.5）。先補一句整體趨勢，再把過去的資料都改成過去式。": [
+    "All the figures are there and correct, but there is no clear overview and the answer is only about half the required length (Band 4.5). Add one sentence on the overall trend first, then put the past data in the past tense.",
+    "数値はすべて正しく書けていますが、明確な Overview がなく、語数も必要な量の半分ほどです（Band 4.5）。まず全体の傾向を1文加え、過去のデータは過去形に直しましょう。",
+    "수치는 모두 정확하게 썼지만 분명한 Overview가 없고 분량도 요구의 절반 정도예요(Band 4.5). 먼저 전체 추세를 한 문장 더하고, 과거 자료는 과거형으로 고치세요."
+  ],
+  "數據正確，但沒有 Overview，還加了自己的猜測。": [
+    "Correct figures, but no overview and a personal guess is added.",
+    "数値は正確ですが、Overview がなく、自分の推測が入っています。",
+    "수치는 정확하지만 Overview가 없고 개인적인 추측이 들어갔어요."
+  ],
+  "多半是把數字逐一列出，少了比較。": [
+    "Mostly a list of numbers with little comparison.",
+    "数字を並べただけの部分が多く、比較が少ないです。",
+    "숫자를 나열한 부분이 많고 비교가 적어요."
+  ],
+  "用字簡單但看得懂。": [
+    "Simple words, but understandable.",
+    "語は簡単ですが、意味は伝わります。",
+    "단어는 쉽지만 뜻은 통해요."
+  ],
+  "時態、冠詞和動詞形式都常出錯。": [
+    "Frequent errors with tense, articles and verb forms.",
+    "時制、冠詞、動詞の形の誤りが多いです。",
+    "시제, 관사, 동사 형태 오류가 잦아요."
+  ],
+  "第二段先寫 Overall, ...，用一句話說出誰增加、誰減少。": [
+    "Start paragraph two with Overall, ... and say in one sentence what rose and what fell.",
+    "第2段落を Overall, ... で始め、何が増え何が減ったかを1文で書きましょう。",
+    "둘째 문단을 Overall, ...로 시작해 무엇이 늘고 줄었는지 한 문장으로 쓰세요."
+  ],
+  "刪掉 I think 和原因，改寫數據之間的比較。": [
+    "Remove I think and the cause, and compare the figures instead.",
+    "I think と原因は消し、数値どうしの比較を書きましょう。",
+    "I think와 원인은 지우고 수치끼리 비교하세요."
+  ],
+  "GRE・圖書館的價值": [
+    "GRE · Measuring libraries",
+    "GRE・図書館の価値",
+    "GRE·도서관의 가치"
+  ],
+  "Analyze an Issue｜該用到館人數評斷圖書館嗎": [
+    "Analyze an Issue | Should visitor counts judge a library?",
+    "Analyze an Issue｜来館者数で図書館を評価すべきか",
+    "Analyze an Issue｜방문자 수로 도서관을 평가해야 할까"
+  ],
+  "以下為 EssayDot 參考 GRE Analyze an Issue 形式原創的模擬題，未使用官方題庫。": [
+    "Original EssayDot practice in the style of GRE Analyze an Issue. The official topic pool is not used.",
+    "GRE Analyze an Issue の形式を参考にした EssayDot オリジナルの模擬問題です。公式の問題は使っていません。",
+    "GRE Analyze an Issue 형식을 참고해 EssayDot이 직접 만든 모의 문제예요. 공식 문제는 쓰지 않았어요."
+  ],
+  "GRE 範例｜高分示範 (5.5/6)": [
+    "GRE sample | High sample (5.5/6)",
+    "GRE サンプル｜高得点の見本 (5.5/6)",
+    "GRE 예시 | 고득점 예시 (5.5/6)"
+  ],
+  "立場細膩：承認到館人數有用，但說明它不該是主要標準（5.5/6）。兩間分館的對比很有說服力，也認真回應了反方。用字再精準一點就有機會滿分。": [
+    "A nuanced position: visitor counts are useful but should not be the main standard (5.5/6). The contrast between two branches is persuasive, and the opposing view gets a serious answer. Slightly more precise wording could earn full marks.",
+    "来館者数は有用だが主な基準にすべきではない、という丁寧な立場です（5.5/6）。2つの分館の対比に説得力があり、反対意見にも正面から答えています。語をさらに正確にすれば満点もねらえます。",
+    "방문자 수가 유용하지만 주된 기준이 되어서는 안 된다는 섬세한 입장이에요(5.5/6). 두 분관의 대비가 설득력 있고 반대 의견에도 진지하게 답했어요. 표현이 조금 더 정확하면 만점도 노릴 수 있어요."
+  ],
+  "分清楚「有人來」和「有幫助」，見解有深度。": [
+    "It separates being busy from being useful, which shows depth.",
+    "「人が来る」と「役に立つ」を区別し、考えに深さがあります。",
+    "'사람이 온다'와 '도움이 된다'를 구분해 깊이가 있어요."
+  ],
+  "例子具體，也推到了經費分配的後果。": [
+    "Concrete examples, followed through to the effect on funding.",
+    "例が具体的で、予算配分への影響まで論じています。",
+    "예가 구체적이고 예산 배분의 결과까지 다뤘어요."
+  ],
+  "反方意見和回應放在一起，銜接自然。": [
+    "The objection and the reply sit together and flow well.",
+    "反対意見と答えがまとまり、流れが自然です。",
+    "반대 의견과 답변이 이어져 흐름이 자연스러워요."
+  ],
+  "用字精準，長短句交錯，沒有錯誤。": [
+    "Precise wording and varied sentences with no errors.",
+    "語が正確で文の長さにも変化があり、誤りはありません。",
+    "표현이 정확하고 문장 길이가 다양하며 오류가 없어요."
+  ],
+  "可以補一個界線：在什麼情況下，到館人數反而是合理的主要標準？": [
+    "Add a limit: when might visitor counts be a fair main standard?",
+    "「来館者数を主な基準にしてもよいのはどんな場合か」という条件を加えてみましょう。",
+    "조건을 하나 더해 보세요: 어떤 경우에 방문자 수가 타당한 주된 기준이 될까요?"
+  ],
+  "中分 4/6": [
+    "Mid 4/6",
+    "中得点 4/6",
+    "중간 점수 4/6"
+  ],
+  "GRE 範例｜中分示範 (4/6)": [
+    "GRE sample | Mid sample (4/6)",
+    "GRE サンプル｜中得点の見本 (4/6)",
+    "GRE 예시 | 중간 점수 예시 (4/6)"
+  ],
+  "立場清楚，也提到反方並回應，是穩健的 4.0/6。例子合理但停在表面；把其中一個例子再往下分析一層，並修好三處文法，就能往 5 分走。": [
+    "A clear position that also answers the other side: a solid 4.0/6. The examples are reasonable but stay on the surface. Take one of them a step deeper and fix three grammar points to move toward 5.",
+    "立場が明確で、反対意見にも答えた安定した 4.0/6 です。例は適切ですが表面的なので、1つを一段深く分析し、文法を3か所直せば5点に近づきます。",
+    "입장이 분명하고 반대 의견에도 답한 탄탄한 4.0/6이에요. 예는 적절하지만 표면적이에요. 하나를 한 단계 더 깊이 분석하고 문법 세 곳을 고치면 5점에 가까워져요."
+  ],
+  "有部分同意的立場，但理由較常見。": [
+    "A partly agree position, with fairly common reasons.",
+    "「一部賛成」という立場はありますが、理由は一般的です。",
+    "부분 찬성 입장이지만 이유가 흔한 편이에요."
+  ],
+  "有例子，但沒有說明為什麼能證明論點。": [
+    "Examples are given, but not why they prove the point.",
+    "例はありますが、なぜ論点の証明になるかの説明が足りません。",
+    "예는 있지만 왜 논점을 증명하는지 설명이 부족해요."
+  ],
+  "五段分工清楚，有反方段落。": [
+    "Five clear paragraphs, including the opposing view.",
+    "5段落の役割が明確で、反対意見の段落もあります。",
+    "다섯 문단의 역할이 분명하고 반대 의견 문단도 있어요."
+  ],
+  "大致清楚，有三處基本文法錯誤。": [
+    "Mostly clear, with three basic grammar errors.",
+    "おおむね明確ですが、基本文法の誤りが3か所あります。",
+    "대체로 분명하지만 기본 문법 오류가 세 곳 있어요."
+  ],
+  "選一個例子，多寫兩句「所以這代表……」，把推論寫完整。": [
+    "Pick one example and add two sentences on what it proves.",
+    "例を1つ選び、「だから何が言えるか」を2文足して推論を完成させましょう。",
+    "예를 하나 골라 그것이 무엇을 증명하는지 두 문장 더 써서 추론을 완성하세요."
+  ],
+  "檢查 the number of 搭配單數動詞，information 不加 -s。": [
+    "Check that the number of takes a singular verb and information has no -s.",
+    "the number of は単数の動詞、information は -s なし、を確認しましょう。",
+    "the number of에는 단수 동사, information에는 -s가 없는지 확인하세요."
+  ],
+  "GRE 範例｜低分示範 (2.5/6)": [
+    "GRE sample | Low sample (2.5/6)",
+    "GRE サンプル｜低得点の見本 (2.5/6)",
+    "GRE 예시 | 낮은 점수 예시 (2.5/6)"
+  ],
+  "立場一致，也有自己城市的例子，但論證很短，對反方只說「我不這麼認為」，沒有說明理由（2.5/6）。先把每個論點的「為什麼」寫出來，再修複數、冠詞和三單 -s。": [
+    "Your position is consistent and you use an example from your city, but the argument is very short, and the other side only gets \"I don't think so\" with little reasoning (2.5/6). Explain the why behind each point first, then fix plurals, articles and verb -s.",
+    "立場は一貫し、自分の町の例もありますが、論証がとても短く、反対意見には「そうは思わない」と言うだけで理由がほとんどありません（2.5/6）。まず各論点の「なぜ」を書き、次に複数形、冠詞、三単現の -s を直しましょう。",
+    "입장이 일관되고 자기 도시의 예도 있지만, 논증이 아주 짧고 반대 의견에는 '그렇게 생각하지 않는다'고만 할 뿐 이유가 거의 없어요(2.5/6). 먼저 각 논점의 '왜'를 쓰고, 그다음 복수형, 관사, 3인칭 -s를 고치세요."
+  ],
+  "只看一面，沒有考慮例外情況。": [
+    "One-sided, with no exceptions considered.",
+    "一面的で、例外を考えていません。",
+    "한쪽만 보고 예외를 고려하지 않았어요."
+  ],
+  "從例子直接跳到「應該關掉」，中間少了推論。": [
+    "It jumps from the example to closing the library without reasoning.",
+    "例からすぐ「閉館すべき」に飛び、間の推論がありません。",
+    "예에서 바로 '닫아야 한다'로 건너뛰어 추론이 빠졌어요."
+  ],
+  "有分段和結論，但每段都太短。": [
+    "There are paragraphs and a conclusion, but each is too short.",
+    "段落と結論はありますが、どれも短すぎます。",
+    "문단과 결론은 있지만 모두 너무 짧아요."
+  ],
+  "錯誤頻繁，但大意還看得懂。": [
+    "Frequent errors, though the main idea is clear.",
+    "誤りは多いですが、大意は伝わります。",
+    "오류가 잦지만 큰 뜻은 통해요."
+  ],
+  "每個論點後面加一句 This matters because ...。": [
+    "After each point, add a sentence that starts with This matters because ...",
+    "各論点の後に This matters because ... の文を足しましょう。",
+    "각 논점 뒤에 This matters because ... 문장을 더하세요."
+  ],
+  "認真回應一個反方理由，例如小圖書館對老人的重要性。": [
+    "Give one opposing reason a real answer, such as why a small library matters to older people.",
+    "「小さな図書館は高齢者に大切だ」など、反対の理由に1つきちんと答えましょう。",
+    "작은 도서관이 어르신에게 중요하다는 점처럼 반대 이유 하나에 제대로 답해 보세요."
+  ],
+  "GEPT 中級・學會新技能": [
+    "GEPT Intermediate · A new skill",
+    "GEPT 中級・新しい技能",
+    "GEPT 중급·새로운 기술"
+  ],
+  "引導寫作｜學會一項新技能的經驗": [
+    "Guided writing | Learning a new skill",
+    "課題作文｜新しい技能を身につけた経験",
+    "주제 글쓰기｜새로운 기술을 배운 경험"
+  ],
+  "以下為 EssayDot 參考全民英檢形式原創的模擬題與三階示範，未使用任何考古題。": [
+    "Original EssayDot practice and three-level samples in the style of the GEPT. No past papers are used.",
+    "台湾の英語検定 GEPT の形式を参考にした EssayDot オリジナルの模擬問題と3段階の見本です。過去問は使っていません。",
+    "대만 영어 시험 GEPT 형식을 참고해 EssayDot이 직접 만든 모의 문제와 3단계 예시예요. 기출문제는 쓰지 않았어요."
+  ],
+  "請寫一篇約 120 字的英文短文，描述一次你學會新技能的經驗（例如煮菜、游泳或騎腳踏車），並說明過程中遇到的困難，以及你從中學到什麼。": [
+    "Write about 120 words on a time you learned a new skill, such as cooking, swimming or riding a bike. Describe the difficulties you met and what you learned from the experience.",
+    "料理、水泳、自転車など、新しい技能を身につけた経験について約120語の英文を書いてください。途中で苦労したことと、そこから学んだことも説明してください。",
+    "요리, 수영, 자전거 타기처럼 새로운 기술을 배운 경험을 약 120단어의 영어로 쓰세요. 배우면서 겪은 어려움과 그 경험에서 배운 점도 설명하세요."
+  ],
+  "高分 5/5": [
+    "High 5/5",
+    "高得点 5/5",
+    "고득점 5/5"
+  ],
+  "GEPT 中級｜高分示範 (5/5)": [
+    "GEPT Intermediate | High sample (5/5)",
+    "GEPT 中級｜高得点の見本 (5/5)",
+    "GEPT 중급 | 고득점 예시 (5/5)"
+  ],
+  "經驗、困難和收穫都寫到了，故事完整又自然，沒有文法錯誤（5 級分）。把一兩個基礎字換成更精準的說法，就更完美。": [
+    "The experience, the difficulty and the lesson are all there, and the story is complete and natural with no grammar errors (5/5). One or two more precise words would make it even better.",
+    "経験、苦労、学んだことがすべて書かれ、話も完結して自然で、文法の誤りもありません（5/5）。基本的な語を1、2か所より正確にすると、さらに良くなります。",
+    "경험, 어려움, 배운 점을 모두 썼고 이야기도 완결되고 자연스러우며 문법 오류가 없어요(5/5). 한두 단어를 더 정확하게 바꾸면 더 좋아져요."
+  ],
+  "題目問的三件事都有回答。": [
+    "All three parts of the prompt are answered.",
+    "課題の3点すべてに答えています。",
+    "문제의 세 가지에 모두 답했어요."
+  ],
+  "從失敗到成功，順序自然。": [
+    "The order from failure to success is natural.",
+    "失敗から成功への流れが自然です。",
+    "실패에서 성공까지 흐름이 자연스러워요."
+  ],
+  "過去式全篇一致，沒有錯誤。": [
+    "The past tense is consistent, with no errors.",
+    "過去形が全体で統一され、誤りはありません。",
+    "과거형이 전체적으로 일관되고 오류가 없어요."
+  ],
+  "disaster、embarrassed 用得自然。": [
+    "disaster and embarrassed are used naturally.",
+    "disaster、embarrassed を自然に使えています。",
+    "disaster, embarrassed를 자연스럽게 썼어요."
+  ],
+  "可以加一句奶奶說過的話，讓故事更有溫度。": [
+    "Add one line your grandmother said to make the story warmer.",
+    "祖母の言葉を1つ加えると、話がさらに温かくなります。",
+    "할머니가 하신 말을 한마디 넣으면 이야기가 더 따뜻해져요."
+  ],
+  "中分 3/5": [
+    "Mid 3/5",
+    "中得点 3/5",
+    "중간 점수 3/5"
+  ],
+  "GEPT 中級｜中分示範 (3/5)": [
+    "GEPT Intermediate | Mid sample (3/5)",
+    "GEPT 中級｜中得点の見本 (3/5)",
+    "GEPT 중급 | 중간 점수 예시 (3/5)"
+  ],
+  "內容完整，有困難也有收穫（3 級分）。主要扣分在五處基本文法，例如 told me don't worry 和 was very exciting。修好這些就很接近 4 級分。": [
+    "Complete content with a difficulty and a lesson (3/5). The marks were lost on five basic grammar points, such as told me don't worry and was very exciting. Fix these and you will be close to a 4.",
+    "苦労と学びがあり、内容は十分です（3/5）。減点は told me don't worry や was very exciting など基本文法の5か所です。直せば4にかなり近づきます。",
+    "어려움과 배운 점이 있어 내용은 충분해요(3/5). 감점은 told me don't worry, was very exciting 같은 기본 문법 다섯 곳이에요. 고치면 4점에 아주 가까워져요."
+  ],
+  "三個重點都有寫到。": [
+    "All three points are covered.",
+    "3つのポイントをすべて書いています。",
+    "세 가지 내용을 모두 썼어요."
+  ],
+  "分段清楚，但句子之間的連接較少。": [
+    "Clear paragraphs, but few links between sentences.",
+    "段落は明確ですが、文と文のつなぎが少なめです。",
+    "문단은 분명하지만 문장 사이의 연결이 적어요."
+  ],
+  "動詞接法和時態有五處錯誤。": [
+    "Five errors in verb patterns and tense.",
+    "動詞の形と時制に5か所の誤りがあります。",
+    "동사 형태와 시제에 다섯 곳 오류가 있어요."
+  ],
+  "用字簡單清楚，water 重複較多。": [
+    "Simple, clear words, though water repeats.",
+    "語は簡単で明確ですが、water の繰り返しが多めです。",
+    "단어는 쉽고 분명하지만 water가 자주 반복돼요."
+  ],
+  "背熟三個句型：tell someone not to do、encourage someone to do、The hardest thing was V-ing。": [
+    "Learn three patterns: tell someone not to do, encourage someone to do, The hardest thing was V-ing.",
+    "3つの型を覚えましょう：tell someone not to do、encourage someone to do、The hardest thing was V-ing。",
+    "세 가지 문형을 외우세요: tell someone not to do, encourage someone to do, The hardest thing was V-ing."
+  ],
+  "人的感受用 -ed：excited、bored、tired。": [
+    "Use -ed for how people feel: excited, bored, tired.",
+    "人の気持ちには -ed を使います：excited、bored、tired。",
+    "사람의 감정에는 -ed를 써요: excited, bored, tired."
+  ],
+  "低分 2/5": [
+    "Low 2/5",
+    "低得点 2/5",
+    "낮은 점수 2/5"
+  ],
+  "GEPT 中級｜低分示範 (2/5)": [
+    "GEPT Intermediate | Low sample (2/5)",
+    "GEPT 中級｜低得点の見本 (2/5)",
+    "GEPT 중급 | 낮은 점수 예시 (2/5)"
+  ],
+  "故事很可愛，困難和收穫都有（2 級分）。可是回憶過去的事幾乎都用現在式，字數也不到 120 字。先把動詞全部改成過去式，進步會最明顯。": [
+    "A charming story with a difficulty and a lesson (2/5). But almost all the past events are in the present tense, and it is under 120 words. Changing every verb to the past tense will make the biggest difference.",
+    "かわいらしい話で、苦労と学びもあります（2/5）。ただ、過去の出来事がほとんど現在形で、120語にも届いていません。まず動詞をすべて過去形にすると、いちばん大きく伸びます。",
+    "귀여운 이야기이고 어려움과 배운 점도 있어요(2/5). 하지만 과거의 일을 거의 현재형으로 썼고 120단어에도 못 미쳐요. 먼저 동사를 모두 과거형으로 바꾸면 가장 크게 좋아져요."
+  ],
+  "故事完整，但細節和字數不足。": [
+    "The story is complete, but it lacks detail and length.",
+    "話は完結していますが、詳しさと語数が足りません。",
+    "이야기는 완결됐지만 세부 내용과 분량이 부족해요."
+  ],
+  "順序看得懂，但短句太多。": [
+    "The order is clear, but there are too many short sentences.",
+    "順序は分かりますが、短い文が多すぎます。",
+    "순서는 알 수 있지만 짧은 문장이 너무 많아요."
+  ],
+  "過去式幾乎都沒有改。": [
+    "Almost no verbs are in the past tense.",
+    "過去形がほとんど使われていません。",
+    "과거형을 거의 쓰지 않았어요."
+  ],
+  "用字基礎，但拼字正確。": [
+    "Basic words, but the spelling is correct.",
+    "語は基本的ですが、つづりは正確です。",
+    "단어는 기초적이지만 철자는 정확해요."
+  ],
+  "寫完把每個動詞圈起來，過去的事一律改過去式。": [
+    "Circle every verb when you finish and put past events in the past tense.",
+    "書き終えたら動詞をすべて丸で囲み、過去の出来事は過去形に直しましょう。",
+    "다 쓰면 동사를 모두 동그라미 치고, 과거의 일은 과거형으로 고치세요."
+  ],
+  "用 because、so、when 把短句接起來。": [
+    "Join short sentences with because, so and when.",
+    "because、so、when で短い文をつなぎましょう。",
+    "because, so, when으로 짧은 문장을 이어 보세요."
+  ],
+  "GEPT 初級・一起撐傘": [
+    "GEPT Elementary · Sharing an umbrella",
+    "GEPT 初級・一緒の傘",
+    "GEPT 초급·함께 쓴 우산"
+  ],
+  "看圖寫作｜下雨天的好同學": [
+    "Picture writing | A kind classmate on a rainy day",
+    "絵を見て書く｜雨の日のやさしい同級生",
+    "그림 보고 쓰기｜비 오는 날의 친절한 친구"
+  ],
+  "看圖寫作（約 50 字）。圖一：放學時下起大雨，Andy 沒有雨傘。圖二：同學 May 走過來，和他一起撐傘。圖三：兩人走到公車站，開心地說再見。請用英文寫出這個故事。": [
+    "Picture writing (about 50 words). Picture 1: It rains hard after school, and Andy has no umbrella. Picture 2: His classmate May comes over and shares hers. Picture 3: They walk to the bus stop and happily say goodbye. Write this story in English.",
+    "絵を見て書く問題（約50語）。絵1：放課後に大雨が降り、Andy は傘がありません。絵2：同級生の May が来て、一緒に傘に入ります。絵3：2人はバス停まで歩き、うれしそうに別れます。この話を英語で書いてください。",
+    "그림 보고 쓰기(약 50단어). 그림 1: 방과 후 비가 많이 오는데 Andy는 우산이 없어요. 그림 2: 같은 반 친구 May가 와서 우산을 함께 써요. 그림 3: 두 사람은 버스 정류장까지 걸어가 즐겁게 인사해요. 이 이야기를 영어로 쓰세요."
+  ],
+  "GEPT 初級｜高分示範 (5/5)": [
+    "GEPT Elementary | High sample (5/5)",
+    "GEPT 初級｜高得点の見本 (5/5)",
+    "GEPT 초급 | 고득점 예시 (5/5)"
+  ],
+  "三張圖的情節都寫到了，過去式一致，也有寫出心情（5 級分）。這樣的長度和句型在初級已經很完整。": [
+    "All three pictures are covered, the past tense is consistent, and feelings are included (5/5). This length and these sentences are complete for the elementary level.",
+    "3枚の絵の内容がすべて書かれ、過去形も統一され、気持ちも表せています（5/5）。初級としては長さも文型も十分です。",
+    "세 그림의 내용을 모두 썼고 과거형이 일관되며 감정도 표현했어요(5/5). 초급으로서 분량과 문장이 충분해요."
+  ],
+  "三張圖的情節都有交代。": [
+    "The events in all three pictures are told.",
+    "3枚の絵の出来事をすべて書いています。",
+    "세 그림의 내용을 모두 담았어요."
+  ],
+  "so、Then 讓故事順序清楚。": [
+    "so and Then make the order clear.",
+    "so、Then で話の順序が明確です。",
+    "so, Then으로 순서가 분명해요."
+  ],
+  "過去式和冠詞都正確。": [
+    "The past tense and articles are correct.",
+    "過去形も冠詞も正確です。",
+    "과거형과 관사가 모두 정확해요."
+  ],
+  "用字簡單準確，沒有拼字錯誤。": [
+    "Simple, accurate words with no spelling errors.",
+    "語は簡単で正確、つづりの誤りもありません。",
+    "단어가 쉽고 정확하며 철자 오류가 없어요."
+  ],
+  "可以加一句兩人邊走邊聊什麼，故事會更生動。": [
+    "Add a line about what they talked about on the way.",
+    "歩きながら何を話したかを1文足すと、話がもっと生き生きします。",
+    "걸으면서 무슨 이야기를 했는지 한 문장 더하면 더 생생해져요."
+  ],
+  "GEPT 初級｜中分示範 (3/5)": [
+    "GEPT Elementary | Mid sample (3/5)",
+    "GEPT 初級｜中得点の見本 (3/5)",
+    "GEPT 초급 | 중간 점수 예시 (3/5)"
+  ],
+  "三張圖都有寫到，故事看得懂（3 級分）。扣分在有些動詞忘了改過去式，以及 happy 要改成副詞 happily。": [
+    "All three pictures are covered and the story is easy to follow (3/5). Marks were lost because some verbs are not in the past tense, and happy should be the adverb happily.",
+    "3枚の絵の内容があり、話は分かります（3/5）。減点は、過去形になっていない動詞と、副詞 happily にすべき happy です。",
+    "세 그림을 모두 썼고 이야기도 이해돼요(3/5). 과거형으로 바꾸지 않은 동사와, 부사 happily로 써야 할 happy에서 감점됐어요."
+  ],
+  "情節完整，細節可以再多一點。": [
+    "Complete events, with room for more detail.",
+    "出来事はそろっています。もう少し詳しく書けます。",
+    "내용은 다 있어요. 조금 더 자세히 쓸 수 있어요."
+  ],
+  "順序清楚，但第二句後面接得有點斷。": [
+    "The order is clear, though the middle feels a little broken up.",
+    "順序は明確ですが、途中が少し途切れて感じられます。",
+    "순서는 분명하지만 중간이 조금 끊겨 보여요."
+  ],
+  "過去式有兩處忘了改。": [
+    "Two verbs are not in the past tense.",
+    "過去形になっていない動詞が2か所あります。",
+    "과거형으로 바꾸지 않은 동사가 두 곳 있어요."
+  ],
+  "用字正確，只有 happy 詞性用錯。": [
+    "Good word choice, except for the form of happy.",
+    "語は正確ですが、happy の品詞だけ誤りです。",
+    "단어는 정확하지만 happy의 품사만 틀렸어요."
+  ],
+  "故事發生在昨天，每個動詞都要檢查是不是過去式。": [
+    "The story happened yesterday, so check that every verb is in the past tense.",
+    "昨日の話なので、動詞がすべて過去形か確認しましょう。",
+    "어제 일이므로 모든 동사가 과거형인지 확인하세요."
+  ],
+  "GEPT 初級｜低分示範 (2/5)": [
+    "GEPT Elementary | Low sample (2/5)",
+    "GEPT 初級｜低得点の見本 (2/5)",
+    "GEPT 초급 | 낮은 점수 예시 (2/5)"
+  ],
+  "看得出三張圖的故事（2 級分），但每句都很短，字數離 50 字還差不少，也常漏掉動詞、冠詞和 -s。先讓每一句都有主詞和動詞。": [
+    "The story of the three pictures comes through (2/5), but every sentence is very short, the total is well under 50 words, and verbs, articles and -s are often missing. First make sure each sentence has a subject and a verb.",
+    "3枚の絵の話は伝わります（2/5）。ただ、どの文もとても短く、50語にはかなり足りず、動詞、冠詞、-s もよく抜けています。まず、すべての文に主語と動詞を入れましょう。",
+    "세 그림의 이야기는 보여요(2/5). 하지만 문장이 모두 아주 짧고 50단어에 많이 모자라며 동사, 관사, -s가 자주 빠져요. 먼저 모든 문장에 주어와 동사를 넣으세요."
+  ],
+  "有寫到三張圖，但細節太少。": [
+    "Three pictures are covered, but with too little detail.",
+    "3枚の絵には触れていますが、詳しさが足りません。",
+    "세 그림을 다뤘지만 세부 내용이 너무 적어요."
+  ],
+  "都是短句，沒有連接詞。": [
+    "All short sentences with few linking words.",
+    "短い文ばかりで、つなぎの語が少ないです。",
+    "짧은 문장뿐이고 연결어가 적어요."
+  ],
+  "漏動詞、漏 -s 的情況很多。": [
+    "Verbs and -s are often missing.",
+    "動詞や -s の抜けが多いです。",
+    "동사나 -s가 빠진 곳이 많아요."
+  ],
+  "字很基礎，但大致拼對。": [
+    "Very basic words, mostly spelled correctly.",
+    "とても基本的な語ですが、つづりはおおむね正確です。",
+    "아주 기초적인 단어지만 철자는 대체로 맞아요."
+  ],
+  "每寫一句，就檢查有沒有動詞。": [
+    "After each sentence, check that it has a verb.",
+    "1文書くごとに、動詞があるか確認しましょう。",
+    "한 문장을 쓸 때마다 동사가 있는지 확인하세요."
+  ],
+  "用 so、then、because 把短句接成長句。": [
+    "Use so, then and because to join short sentences.",
+    "so、then、because で短い文をつなぎましょう。",
+    "so, then, because로 짧은 문장을 이어 보세요."
+  ],
   "更精煉": [
     "Tighter",
     "より簡潔に",
