@@ -1,7 +1,7 @@
 // EssayDot content translator: Traditional Chinese is the source text; content-i18n.js holds [en, ja, ko] for every
 // sample, rubric label, toast and static page string that is not already in I18N. User-written text is never changed.
-import { CONTENT } from './content-i18n.js?v=9.11';
-import { I18N } from './i18n.js?v=9.11';
+import { CONTENT } from './content-i18n.js?v=9.12';
+import { I18N } from './i18n.js?v=9.12';
 
 const SLOT = { en: 0, ja: 1, ko: 2 };
 const HAN = /\p{Script=Han}/u;

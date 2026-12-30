@@ -1,5 +1,20 @@
 # Changelog
 
+## v9.7.2 (2026-12-30)
+
+**The Skill files are the same as in v9.7.0, so there is no need to download them again.**
+
+### Fixed
+- If you pasted an AI reply for a model essay or practice questions and opened another essay before applying it, it could replace that other essay's content. What you paste now stays with its own essay.
+- Changes you make to a built-in sample, such as edited text or pen marks, are kept when you switch between its high, mid and low levels.
+- Returning to an essay with a photo in the middle of proofreading now shows the photo again.
+
+### 繁體中文
+**Skill 檔案和 v9.7.0 相同，不用重新下載。**
+- 修正：貼上 AI 回覆的範文或練習題，還沒套用就切到另一篇作文，可能會取代那一篇的內容。現在貼上的內容只屬於原本那篇。
+- 修正：改過內建範例（例如原文或手寫標記）後，切換高、中、低分再回來，修改會留著。
+- 修正：校對到一半切回有照片的作文，照片會自動顯示。
+
 ## v9.7.1 (2026-12-30)
 
 **The Skill files are the same as in v9.7.0, so there is no need to download them again.**

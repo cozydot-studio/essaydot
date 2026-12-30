@@ -27,7 +27,7 @@ import {
   buildDefaultComment,
   buildGrammarPracticePrompt,
   buildImprovementCommentPrompt
-} from './skill-packs.js?v=9.11';
+} from './skill-packs.js?v=9.12';
 
 import {
   DEFAULT_MODEL_LIBRARY,
@@ -38,11 +38,11 @@ import {
   buildSameTopicModelPrompt,
   buildPatternCheckPrompt,
   assemblePatternSentence
-} from './model-patterns.js?v=9.11';
+} from './model-patterns.js?v=9.12';
 
-import { I18N, LOCALE_CARD_ORDER, getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.11';
-import { textHash, RETIRED_COMMENTS, RETIRED_UPGRADES } from './retired-samples.js?v=9.11';
-import { tr, trDeep, trHtml, translateTree, setTranslateLang, toSource, watchTranslations } from './translate.js?v=9.11';
+import { I18N, LOCALE_CARD_ORDER, getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.12';
+import { textHash, RETIRED_COMMENTS, RETIRED_UPGRADES } from './retired-samples.js?v=9.12';
+import { tr, trDeep, trHtml, translateTree, setTranslateLang, toSource, watchTranslations } from './translate.js?v=9.12';
 
 const STORAGE_KEY = 'muse_v05_real_exams';
 const SETTINGS_KEY = 'muse_v01_settings';
@@ -228,7 +228,7 @@ function countWords(text) {
 function upgradeStoredSample(prev) {
   const fresh = Object.values(getBenchmarkSetForExam(prev)?.tiers || {}).find((e) => e.id === prev.id);
   if (!fresh) return prev;
-  const { commentsByTone, sampleComments, ...rest } = structuredClone(prev);
+  const { commentsByTone, sampleComments, sampleLevels, ...rest } = structuredClone(prev);
   // v9.6.1 and earlier stored the IELTS and TOEFL samples in English.
   const next = /^(ielts|toefl)/.test(prev.packId || '') ? toSource(rest) : rest;
   const isOurs = (upgrades) => !Array.isArray(upgrades) || RETIRED_UPGRADES.has(textHash(JSON.stringify(upgrades)));
@@ -247,6 +247,7 @@ function upgradeStoredSample(prev) {
   };
   if (commentsByTone) next.commentsByTone = ownComments(commentsByTone);
   if (sampleComments) next.sampleComments = Object.fromEntries(Object.entries(sampleComments).map(([id, c]) => [id, ownComments(c)]));
+  if (sampleLevels) next.sampleLevels = Object.fromEntries(Object.entries(sampleLevels).map(([id, level]) => [id, upgradeStoredSample(level)]));
   return next;
 }
 
@@ -1797,6 +1798,7 @@ function renderAll() {
   renderReport(exam);
   renderEssayIssueChips(exam);
   syncOcrEditor(exam);
+  syncPasteDrafts(exam);
   renderComparison(exam);
   renderModelsTab(exam);
   renderPracticeTab(exam);
@@ -1861,6 +1863,11 @@ function showOcrEditor(examId, text) {
   if (examId) $('ocrEditorTextarea').value = text;
 }
 
+function showExamPhoto() {
+  $('examPhotoPreview').style.display = 'block';
+  $('togglePhotoBtn').classList.add('active');
+}
+
 function discardOcrDraft(examId) {
   ocrEdit.drafts.delete(examId);
   if (ocrEdit.examId === examId) showOcrEditor(null);
@@ -1879,20 +1886,30 @@ function syncOcrEditor(exam) {
   if (draft) {
     ocrEdit.startText = draft.startText;
     showOcrEditor(exam.id, draft.text);
+    if (exam.imageDataUrl) showExamPhoto();
   }
 }
 
 function selectBenchmarkExam(groupId, tierKey = 'mid', silent = false) {
   const set = getBenchmarkSetByGroupId(groupId);
   if (!set) return;
-  const chosen = structuredClone(set.tiers[tierKey] || set.tiers.mid || set.tiers.high);
+  const target = set.tiers[tierKey] || set.tiers.mid || set.tiers.high;
+  let chosen = structuredClone(target);
   const existingIdx = state.exams.findIndex(
     (e) => e.benchmarkGroupId === groupId || Object.values(set.tiers).some((t) => t.id === e.id)
   );
   if (existingIdx >= 0) {
-    // Keep feedback the user edited on any level of this sample.
+    // Keep what the user changed on any level of this sample: the feedback, and the rest of the level (text, pen marks, name...).
     const prev = state.exams[existingIdx];
-    const kept = { ...prev.sampleComments, ...(prev.commentsByTone ? { [prev.id]: prev.commentsByTone } : {}) };
+    const { sampleComments, sampleLevels, commentsByTone, ...level } = prev;
+    const levels = { ...sampleLevels };
+    const { commentsByTone: _, ...untouched } = Object.values(set.tiers).find((t) => t.id === prev.id) || {};
+    if (JSON.stringify(level) === JSON.stringify(untouched)) delete levels[prev.id];
+    else levels[prev.id] = level;
+    if (levels[chosen.id]) chosen = structuredClone(levels[chosen.id]);
+    delete levels[chosen.id];
+    if (Object.keys(levels).length > 0) chosen.sampleLevels = levels;
+    const kept = { ...sampleComments, ...(commentsByTone ? { [prev.id]: commentsByTone } : {}) };
     if (Object.keys(kept).length > 0) {
       chosen.sampleComments = kept;
       if (kept[chosen.id]) chosen.commentsByTone = structuredClone(kept[chosen.id]);
@@ -1912,6 +1929,50 @@ function selectBenchmarkExam(groupId, tierKey = 'mid', silent = false) {
     renderAll();
     showToast(trFmt('已切換：{0}・{1}', tr(set.shortLabel), tr(chosen.tierLabel)));
   }
+}
+
+// --- Boxes for pasting AI replies and model essays: what is typed stays with its own essay until applied ---
+const PASTE_FIELDS = ['modelJsonInput', 'modelTitleInput', 'modelTextInput', 'practiceJsonInput'];
+const pasteEdit = { examId: null, drafts: new Map() };
+
+function showPasteDraft(draft) {
+  PASTE_FIELDS.forEach((id) => { $(id).value = draft?.[id] || ''; });
+  state.modelPhotoDataUrl = draft?.photo || null;
+  $('modelPhotoStatus').style.display = draft?.photo ? 'block' : 'none';
+  if (draft?.photo) $('modelPhotoStatus').textContent = draft.photoNote;
+  ['modelJsonStatus', 'practiceJsonStatus', 'modelPromptPreviewWrap', 'practicePromptPreviewWrap'].forEach((id) => {
+    $(id).style.display = 'none';
+  });
+}
+
+function syncPasteDrafts(exam) {
+  if (pasteEdit.examId === exam.id) return;
+  if (pasteEdit.examId) {
+    const draft = Object.fromEntries(PASTE_FIELDS.map((id) => [id, $(id).value]));
+    draft.photo = state.modelPhotoDataUrl;
+    if (draft.photo) draft.photoNote = $('modelPhotoStatus').textContent;
+    if (Object.values(draft).some(Boolean)) pasteEdit.drafts.set(pasteEdit.examId, draft);
+    else pasteEdit.drafts.delete(pasteEdit.examId);
+  }
+  pasteEdit.examId = exam.id;
+  showPasteDraft(pasteEdit.drafts.get(exam.id));
+}
+
+function discardDrafts(examId) {
+  discardOcrDraft(examId);
+  pasteEdit.drafts.delete(examId);
+  if (pasteEdit.examId === examId) {
+    pasteEdit.examId = null;
+    showPasteDraft(null);
+  }
+}
+
+function discardAllDrafts() {
+  ocrEdit.drafts.clear();
+  showOcrEditor(null);
+  pasteEdit.drafts.clear();
+  pasteEdit.examId = null;
+  showPasteDraft(null);
 }
 
 function renderBenchmarkSwitchBar(exam) {
@@ -2467,6 +2528,7 @@ function renderComparison(exam) {
     photoImg.src = exam.imageDataUrl;
   } else {
     photoBtn.style.display = 'none';
+    photoBtn.classList.remove('active');
     photoImg.style.display = 'none';
   }
 }
@@ -3039,8 +3101,7 @@ function renderHistory() {
     restoreBtn.textContent = '恢復內建範例';
     restoreBtn.addEventListener('click', () => {
       state.exams = structuredClone(DEMO_EXAMS);
-      ocrEdit.drafts.clear();
-      showOcrEditor(null);
+      discardAllDrafts();
       openDefaultSample();
       saveState();
       renderAll();
@@ -3102,7 +3163,7 @@ function renderHistory() {
       const label = `#${ex.number} ${delName}`.trim();
       if (!confirm(trFmt('確定要刪除「{0}」這筆紀錄嗎？', label))) return;
       state.exams = state.exams.filter((item) => item.id !== ex.id);
-      discardOcrDraft(ex.id);
+      discardDrafts(ex.id);
       if (state.activeExamId === ex.id) {
         state.activeExamId = state.exams[0]?.id || null;
         if (state.exams[0]) state.activePackId = state.exams[0].packId;
@@ -4293,8 +4354,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
 
   $('resetDemoBtn').addEventListener('click', () => {
     state.exams = structuredClone(DEMO_EXAMS);
-    ocrEdit.drafts.clear();
-    showOcrEditor(null);
+    discardAllDrafts();
     openDefaultSample();
     saveState();
     renderAll();
@@ -5171,10 +5231,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
     }
     ocrEdit.startText = exam.result.originalText || '';
     showOcrEditor(exam.id, ocrEdit.startText);
-    if (exam.imageDataUrl) {
-      $('examPhotoPreview').style.display = 'block';
-      $('togglePhotoBtn').classList.add('active');
-    }
+    if (exam.imageDataUrl) showExamPhoto();
   });
   $('cancelOcrEditBtn').addEventListener('click', () => discardOcrDraft(ocrEdit.examId));
   $('saveOcrEditBtn').addEventListener('click', () => {
