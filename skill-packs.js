@@ -1,12 +1,13 @@
 // EssayDot v9.6 — Open 2026 Exam Scoring Criteria + Deterministic Checks + 4-Language AI Instruction
-import { getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.7';
+import { getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.8';
 
 export const MAX_SHORT_ESSAY_WORDS = 3000;
 
 export const PACK_ID_ALIASES = {
   'ielts-en': 'ielts-t2',
   'gept-en': 'gept-inter',
-  'gmat-en': 'gre-en'
+  'gmat-en': 'gre-en',
+  'toefl-2026': 'toefl-en'
 };
 
 export function resolvePack(packId) {
@@ -861,7 +862,7 @@ export function getDefaultPracticeQuestions(exam) {
 }
 
 function buildChineseComment(exam, tone) {
-  const pack = SKILL_PACKS[exam.packId] || SKILL_PACKS['gsat-en'];
+  const pack = resolvePack(exam.packId);
   const r = exam.result || {};
   const name = exam.studentName || `編號 #${exam.number}`;
   const topIssues = (r.issues || []).slice(0, 3).map((i) => `${i.category}（${i.shortTag || i.original}）`).join('、');
@@ -914,7 +915,7 @@ const COMMENT_TEXT = {
 export function buildDefaultComment(exam, tone = 'student', lang = 'zh-TW', translate = (s) => s) {
   const text = COMMENT_TEXT[lang];
   if (!text) return buildChineseComment(exam, tone);
-  const pack = SKILL_PACKS[exam.packId] || SKILL_PACKS['gsat-en'];
+  const pack = resolvePack(exam.packId);
   const r = exam.result || {};
   return (text[tone] || text.student)({
     pack: translate(pack.name),
@@ -930,7 +931,7 @@ export function buildDefaultComment(exam, tone = 'student', lang = 'zh-TW', tran
 }
 
 export function buildGrammarPracticePrompt(exam, lang = 'zh-TW') {
-  const pack = SKILL_PACKS[exam.packId] || SKILL_PACKS['gsat-en'];
+  const pack = resolvePack(exam.packId);
   const issueSummary = (exam.result?.issues || [])
     .map((iss, i) => `${i + 1}. [${iss.category}] 原錯：${iss.original} → 正確：${iss.fix}`)
     .join('\n');
@@ -962,7 +963,7 @@ export function buildImprovementCommentPrompt(exam, tone = 'student', lang = 'zh
   };
   return localizePrompt(`請根據以下英文作文批改結果，撰寫一段【${toneDesc[tone] || toneDesc.student}】（台灣繁體中文，約 150–250 字，分段清爽好讀，不要用官腔）：
 
-- 考試模式：${(SKILL_PACKS[exam.packId] || SKILL_PACKS['gsat-en']).name}
+- 考試模式：${resolvePack(exam.packId).name}
 - 得分：${exam.result.score} / ${exam.result.maxScore}
 - 評分總評：${exam.result.scoreReason}
 - 本次錯誤：${(exam.result.issues || []).map((i) => `${i.category}(${i.original}→${i.fix})`).join('；')}
@@ -980,4 +981,4 @@ export {
   getBenchmarkSetForExam,
   getBenchmarkSetsForPack,
   getAllBenchmarkExams
-} from './sample-benchmarks.js?v=9.7';
+} from './sample-benchmarks.js?v=9.8';

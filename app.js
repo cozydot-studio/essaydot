@@ -27,7 +27,7 @@ import {
   buildDefaultComment,
   buildGrammarPracticePrompt,
   buildImprovementCommentPrompt
-} from './skill-packs.js?v=9.7';
+} from './skill-packs.js?v=9.8';
 
 import {
   DEFAULT_MODEL_LIBRARY,
@@ -38,10 +38,10 @@ import {
   buildSameTopicModelPrompt,
   buildPatternCheckPrompt,
   assemblePatternSentence
-} from './model-patterns.js?v=9.7';
+} from './model-patterns.js?v=9.8';
 
-import { I18N, LOCALE_CARD_ORDER, getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.7';
-import { tr, trDeep, trHtml, translateTree, setTranslateLang, watchTranslations } from './translate.js?v=9.7';
+import { I18N, LOCALE_CARD_ORDER, getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.8';
+import { tr, trDeep, trHtml, translateTree, setTranslateLang, toSource, watchTranslations } from './translate.js?v=9.8';
 
 const STORAGE_KEY = 'muse_v05_real_exams';
 const SETTINGS_KEY = 'muse_v01_settings';
@@ -222,6 +222,20 @@ function countWords(text) {
 }
 
 // --- Persistence ---
+// Samples saved by v9.6.1 and earlier: IELTS and TOEFL feedback was stored in English. Text the user edited stays as it is.
+function upgradeStoredSample(prev) {
+  if (!/^(ielts|toefl)/.test(prev.packId || '')) return prev;
+  const { commentsByTone, ...rest } = prev;
+  const next = toSource(rest);
+  if (!commentsByTone) return next;
+  // The old default comment is not a user edit, so let it be rebuilt in the chosen language.
+  const asOld = prev.packId === 'toefl-2026' ? { ...prev, packId: 'gsat-en' } : prev;
+  next.commentsByTone = Object.fromEntries(
+    Object.entries(commentsByTone).filter(([tone, text]) => text !== buildDefaultComment(asOld, tone))
+  );
+  return next;
+}
+
 function loadState() {
   try {
     // One-time privacy cleanup: wipe any legacy API keys stored by pre-v8 builds
@@ -263,7 +277,7 @@ function loadState() {
       const existingDemos = cleaned.filter((x) => Boolean(getBenchmarkSetForExam(x)));
       const mergedDemos = structuredClone(DEMO_EXAMS).map((freshDemo) => {
         const prev = existingDemos.find((e) => e.benchmarkGroupId === freshDemo.benchmarkGroupId);
-        return prev || freshDemo;
+        return prev ? upgradeStoredSample(prev) : freshDemo;
       });
       state.exams = [...userOwned, ...mergedDemos];
       if (state.exams.length === 0) state.exams = structuredClone(DEMO_EXAMS);
@@ -313,6 +327,16 @@ function saveState() {
 // Built-in samples are stored in Chinese and shown in the chosen language; the user's own essays pass through untouched.
 function localizeExam(exam) {
   return exam && getBenchmarkSetForExam(exam) ? trDeep(exam, state.lang) : exam;
+}
+
+// Short labels on the user's own essay are shown exactly as saved, never partly translated.
+function markOwnText(el, exam, text) {
+  if (text && !getBenchmarkSetForExam(exam)) el.setAttribute('data-no-translate', '');
+  else el.removeAttribute('data-no-translate');
+}
+
+function trFmt(tpl, ...args) {
+  return tr(tpl).replace(/\{(\d+)\}/g, (_, i) => String(args[i] ?? ''));
 }
 
 // Default feedback follows the current language. Only text the user edited (or their AI wrote) is kept as saved.
@@ -923,15 +947,19 @@ function renderEssayIssueChips(exam) {
     box.appendChild(span);
     return;
   }
+  const isSample = Boolean(getBenchmarkSetForExam(exam));
   const seen = new Set();
   issues.forEach((iss) => {
-    const label = iss.shortTag ? (state.lang === 'zh-TW' ? `${iss.category}（${iss.shortTag}）` : `${tr(iss.category)} (${tr(iss.shortTag)})`) : iss.category || '文法重點';
+    const cat = (isSample ? tr(iss.category) : iss.category) || tr('文法重點');
+    const tag = isSample ? tr(iss.shortTag) : iss.shortTag;
+    const label = iss.shortTag ? (state.lang === 'zh-TW' ? `${cat}（${tag}）` : `${cat} (${tag})`) : cat;
     if (seen.has(label)) return;
     seen.add(label);
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'focus-chip issue-chip' + (state.essayIssueTags.has(label) ? ' active' : '');
     btn.textContent = label;
+    markOwnText(btn, exam, iss.shortTag || iss.category ? label : '');
     btn.addEventListener('click', () => {
       if (state.essayIssueTags.has(label)) state.essayIssueTags.delete(label);
       else state.essayIssueTags.add(label);
@@ -1623,12 +1651,14 @@ function renderPracticeTab(exam) {
     badge.textContent = `Q${qi + 1}`;
     const focus = document.createElement('span');
     focus.className = 'short-tag teal';
-    focus.textContent = q.focus || '文法重點';
+    focus.textContent = q.focus || tr('文法重點');
+    markOwnText(focus, exam, q.focus);
     head.append(badge, focus);
 
     const prompt = document.createElement('div');
     prompt.style.cssText = 'font-size:0.93rem;font-weight:600;line-height:1.6;color:var(--ink-primary);';
     prompt.textContent = q.prompt;
+    markOwnText(prompt, exam, q.prompt);
 
     const opts = document.createElement('div');
     opts.className = 'practice-opts';
@@ -1644,6 +1674,7 @@ function renderPracticeTab(exam) {
       }
       btn.className = cls;
       btn.textContent = `${String.fromCharCode(65 + oi)}. ${optText}`;
+      markOwnText(btn, exam, optText);
       btn.addEventListener('click', () => {
         if (state.practiceChecked[exam.id]) return;
         ansMap[qi] = oi;
@@ -1657,7 +1688,11 @@ function renderPracticeTab(exam) {
     if (isChecked) {
       const exp = document.createElement('div');
       exp.style.cssText = 'font-size:0.84rem;line-height:1.55;padding:8px 10px;border-radius:8px;background:#ffffff;border:1px solid var(--border-hair);';
-      exp.textContent = `${isRight ? '✅ 答對了！' : `❌ 正確答案是 ${String.fromCharCode(65 + q.answerIndex)}。`}${q.explain || ''}`;
+      const prefix = document.createTextNode(isRight ? tr('✅ 答對了！') : trFmt('❌ 正確答案是 {0}。', String.fromCharCode(65 + q.answerIndex)));
+      const expBody = document.createElement('span');
+      expBody.textContent = q.explain || '';
+      markOwnText(expBody, exam, q.explain);
+      exp.append(prefix, state.lang === 'en' || state.lang === 'ko' ? ' ' : '', expBody);
       card.appendChild(exp);
     }
 
@@ -1694,6 +1729,7 @@ function renderCommentTab(exam) {
       const s = document.createElement('span');
       s.style.cssText = 'padding:2px 8px;border-radius:999px;background:#fff;border:1px solid #e5d199;font-size:0.78rem;';
       s.textContent = c;
+      markOwnText(s, exam, c);
       chips.appendChild(s);
     });
   }
@@ -1758,6 +1794,13 @@ function selectBenchmarkExam(groupId, tierKey = 'mid', silent = false) {
     (e) => e.benchmarkGroupId === groupId || Object.values(set.tiers).some((t) => t.id === e.id)
   );
   if (existingIdx >= 0) {
+    // Keep feedback the user edited on any level of this sample.
+    const prev = state.exams[existingIdx];
+    const kept = { ...prev.sampleComments, ...(prev.commentsByTone ? { [prev.id]: prev.commentsByTone } : {}) };
+    if (Object.keys(kept).length > 0) {
+      chosen.sampleComments = kept;
+      if (kept[chosen.id]) chosen.commentsByTone = structuredClone(kept[chosen.id]);
+    }
     state.exams[existingIdx] = chosen;
   } else {
     state.exams.push(chosen);
@@ -1770,7 +1813,7 @@ function selectBenchmarkExam(groupId, tierKey = 'mid', silent = false) {
   saveState();
   if (!silent) {
     renderAll();
-    showToast(`已切換：${set.shortLabel}・${chosen.tierLabel}`);
+    showToast(trFmt('已切換：{0}・{1}', tr(set.shortLabel), tr(chosen.tierLabel)));
   }
 }
 
@@ -1790,7 +1833,7 @@ function renderBenchmarkSwitchBar(exam) {
   left.className = 'bench-group';
   const k1 = document.createElement('span');
   k1.className = 'bench-kicker';
-  k1.textContent = '範例題目';
+  k1.textContent = tr('範例題目');
   left.appendChild(k1);
 
   const packSets = getBenchmarkSetsForPack(set.packId);
@@ -1798,7 +1841,7 @@ function renderBenchmarkSwitchBar(exam) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `bench-topic-btn${ps.groupId === set.groupId ? ' active' : ''}`;
-    btn.textContent = ps.shortLabel;
+    btn.textContent = tr(ps.shortLabel);
     btn.addEventListener('click', () => selectBenchmarkExam(ps.groupId, exam.tier || 'mid'));
     left.appendChild(btn);
   });
@@ -1807,7 +1850,7 @@ function renderBenchmarkSwitchBar(exam) {
   right.className = 'bench-group';
   const k2 = document.createElement('span');
   k2.className = 'bench-kicker';
-  k2.textContent = '同題三階比較';
+  k2.textContent = tr('同題三階比較');
   right.appendChild(k2);
 
   const activeTier = exam.tier || (Object.entries(set.tiers).find(([, v]) => v.id === exam.id)?.[0] || 'mid');
@@ -1834,7 +1877,7 @@ function renderBenchmarkSwitchBar(exam) {
     const short = (p) => getT().packShort?.[p.id] || p.shortName;
     const note = document.createElement('div');
     note.style.cssText = 'flex-basis:100%;font-size:0.8rem;color:var(--ink-secondary);';
-    note.textContent = `「${short(wanted)}」還沒有專屬範例，先用「${short(resolvePack(set.packId))}」示範批改方式。`;
+    note.textContent = trFmt('「{0}」還沒有專屬範例，先用「{1}」示範批改方式。', short(wanted), short(resolvePack(set.packId)));
     bar.appendChild(note);
   }
 }
@@ -1903,10 +1946,12 @@ function renderPromptBankList(packId) {
 }
 
 function openPromptBankModal(initialPackId = null) {
+  const activeId = resolvePack(state.activePackId).id;
+  const bankId = activeId === 'toefl-en' ? 'toefl-2026' : activeId;
   const pid = PROMPT_BANK[initialPackId]
     ? initialPackId
-    : PROMPT_BANK[resolvePack(state.activePackId).id]
-      ? resolvePack(state.activePackId).id
+    : PROMPT_BANK[bankId]
+      ? bankId
       : 'gsat-en';
   renderPromptBankList(pid);
   safeShowModal($('promptBankDialog'));
@@ -1915,15 +1960,27 @@ function openPromptBankModal(initialPackId = null) {
 function renderReport(exam) {
   const pack = resolvePack(exam.packId);
   const t = getT();
+  const isSample = Boolean(getBenchmarkSetForExam(exam));
   $('activeExamNum').textContent = `#${exam.number}`;
   $('studentNameInput').value = localizeExam(exam).studentName || '';
   $('reportPackBadge').textContent = (t.packShort && t.packShort[pack.id]) || pack.name;
   $('reportWordCount').textContent = `${countWords(exam.result.originalText)} words · ${exam.createdAt}`;
-  $('reportPromptText').textContent = exam.examPrompt ? `${t.promptPrefix}${tr(exam.examPrompt)}` : t.freeWritingLabel;
+  const promptEl = $('reportPromptText');
+  promptEl.replaceChildren();
+  if (exam.examPrompt) {
+    promptEl.appendChild(document.createTextNode(t.promptPrefix));
+    const pSpan = document.createElement('span');
+    pSpan.textContent = isSample ? tr(exam.examPrompt) : exam.examPrompt;
+    markOwnText(pSpan, exam, exam.examPrompt);
+    promptEl.appendChild(pSpan);
+  } else {
+    promptEl.textContent = t.freeWritingLabel;
+  }
 
   $('scoreNum').textContent = exam.result.score;
   $('scoreMax').textContent = state.lang === 'zh-TW' ? `/ ${exam.result.maxScore} ${pack.unit}` : `/ ${exam.result.maxScore}`;
   $('scoreReason').textContent = exam.result.scoreReason || '';
+  markOwnText($('scoreReason'), exam, exam.result.scoreReason);
 
   // Slim 1-Line Hard Checks + Rubric Button (No A-to-Z prose bloat!)
   const strip = $('officialRubricStrip');
@@ -1960,6 +2017,7 @@ function renderReport(exam) {
     top.className = 'dim-top';
     const lbl = document.createElement('span');
     lbl.textContent = d.label;
+    markOwnText(lbl, exam, d.label);
     const val = document.createElement('span');
     val.style.fontFamily = 'var(--font-mono)';
     val.textContent = `${d.score}/${d.max}`;
@@ -1981,7 +2039,11 @@ function renderReport(exam) {
       const strong = document.createElement('strong');
       strong.style.color = 'var(--ink-primary)';
       strong.textContent = `${d.label} (${d.score}/${d.max})${state.lang === 'en' || state.lang === 'ko' ? ': ' : '：'}`;
-      nr.append(strong, document.createTextNode(d.note));
+      markOwnText(strong, exam, d.label);
+      const noteSpan = document.createElement('span');
+      noteSpan.textContent = d.note;
+      markOwnText(noteSpan, exam, d.note);
+      nr.append(strong, noteSpan);
       dimNotesList.appendChild(nr);
     }
   });
@@ -1995,6 +2057,7 @@ function renderReport(exam) {
     idx.textContent = `0${i + 1}`;
     const txt = document.createElement('span');
     txt.textContent = tip;
+    markOwnText(txt, exam, tip);
     li.append(idx, txt);
     improveList.appendChild(li);
   });
@@ -2091,7 +2154,7 @@ function renderHighlightedText(container, text, ranges, onClickItem) {
     if (m.data.gloss) {
       const gl = document.createElement('span');
       gl.className = 'pen-gloss';
-      gl.textContent = `(${tr(m.data.gloss)})`;
+      gl.textContent = `(${m.data.gloss})`;
       wrap.appendChild(gl);
     }
 
@@ -2259,6 +2322,7 @@ function renderComparison(exam) {
   });
 
   // Right Pane: Original Text (supports RED basic + TEAL advanced simultaneously!)
+  const isSample = Boolean(getBenchmarkSetForExam(exam));
   const rightRanges = [];
   if (state.showBasic) {
     issues.forEach((iss, i) => {
@@ -2266,7 +2330,7 @@ function renderComparison(exam) {
         needle: iss.original,
         badgeText: `${i + 1}`,
         badgeColor: 'red',
-        gloss: state.selfQuizMode ? '' : iss.shortTag || '',
+        gloss: state.selfQuizMode ? '' : (isSample ? tr(iss.shortTag || '') : iss.shortTag || ''),
         wordClass: 'err-word' + (state.selfQuizMode ? ' hint-only' : ''),
         tokens: diffs[i].origTokens,
         selected: state.selectedKeyId === `iss-${i}`,
@@ -2366,12 +2430,14 @@ function renderGrammarList(exam, styleHighlights = []) {
       const cat = document.createElement('span');
       cat.className = 'cat-chip';
       cat.textContent = iss.category || '文法必改';
+      markOwnText(cat, exam, iss.category);
       left.append(num, cat);
 
       if (iss.shortTag) {
         const tag = document.createElement('span');
         tag.className = 'short-tag';
         tag.textContent = iss.shortTag;
+        markOwnText(tag, exam, iss.shortTag);
         left.appendChild(tag);
       }
 
@@ -2414,7 +2480,11 @@ function renderGrammarList(exam, styleHighlights = []) {
       if (hideAns) {
         const hint = document.createElement('div');
         hint.style.fontSize = '0.88rem';
-        hint.textContent = `💡 自改提示：${iss.hint || '想想這句的文法或用字可以怎麼修？'}`;
+        hint.appendChild(document.createTextNode(tr('💡 自改提示：')));
+        const hintVal = document.createElement('span');
+        hintVal.textContent = iss.hint || tr('想想這句的文法或用字可以怎麼修？');
+        markOwnText(hintVal, exam, iss.hint);
+        hint.appendChild(hintVal);
         const revealBtn = document.createElement('button');
         revealBtn.type = 'button';
         revealBtn.className = 'btn btn-sm btn-red';
@@ -2440,13 +2510,21 @@ function renderGrammarList(exam, styleHighlights = []) {
 
         const reason = document.createElement('div');
         reason.style.cssText = 'font-size:0.86rem;color:var(--ink-primary);line-height:1.6;';
-        reason.textContent = `📌 文法規則：${iss.reason}`;
+        reason.appendChild(document.createTextNode(tr('📌 文法規則：')));
+        const reasonVal = document.createElement('span');
+        reasonVal.textContent = iss.reason;
+        markOwnText(reasonVal, exam, iss.reason);
+        reason.appendChild(reasonVal);
         detail.append(fullDiff, reason);
 
         if (iss.example) {
           const exDiv = document.createElement('div');
           exDiv.style.cssText = 'font-size:0.82rem;color:var(--accent-teal);background:var(--accent-teal-soft);padding:6px 10px;border-radius:6px;';
-          exDiv.textContent = `✨ 類似正確例句：${iss.example}`;
+          exDiv.appendChild(document.createTextNode(tr('✨ 類似正確例句：')));
+          const exVal = document.createElement('span');
+          exVal.textContent = iss.example;
+          markOwnText(exVal, exam, iss.example);
+          exDiv.appendChild(exVal);
           detail.appendChild(exDiv);
         }
 
@@ -2528,7 +2606,11 @@ function renderGrammarList(exam, styleHighlights = []) {
         detail.className = 'grammar-detail';
         const note = document.createElement('div');
         note.style.cssText = 'font-size:0.86rem;color:var(--ink-primary);line-height:1.55;';
-        note.textContent = `✨ 加分與修辭解析：${hl.note}`;
+        note.appendChild(document.createTextNode(tr('✨ 加分與修辭解析：')));
+        const noteVal = document.createElement('span');
+        noteVal.textContent = hl.note;
+        markOwnText(noteVal, exam, hl.note);
+        note.appendChild(noteVal);
         detail.append(note);
 
         row.append(summary, detail);
@@ -2557,6 +2639,7 @@ function renderGrammarList(exam, styleHighlights = []) {
       const okChip = document.createElement('span');
       okChip.className = 'short-tag teal';
       okChip.textContent = up.shortTag || '文法沒錯・可升級';
+      markOwnText(okChip, exam, up.shortTag);
 
       const preview = document.createElement('span');
       preview.style.cssText = 'font-size:0.84rem;color:var(--ink-primary);font-weight:500;';
@@ -2602,13 +2685,21 @@ function renderGrammarList(exam, styleHighlights = []) {
 
       const reason = document.createElement('div');
       reason.style.cssText = 'font-size:0.85rem;color:var(--ink-primary);line-height:1.6;';
-      reason.textContent = `💡 為什麼更好：${up.reason}`;
+      reason.appendChild(document.createTextNode(tr('💡 為什麼更好：')));
+      const reasonVal = document.createElement('span');
+      reasonVal.textContent = up.reason;
+      markOwnText(reasonVal, exam, up.reason);
+      reason.appendChild(reasonVal);
       detail.append(compare, reason);
 
       if (up.tip) {
         const tipBox = document.createElement('div');
         tipBox.style.cssText = 'font-size:0.82rem;color:#0b534d;background:#e6f7f5;padding:6px 10px;border-radius:6px;';
-        tipBox.textContent = `🎯 下次直接套用：${up.tip}`;
+        tipBox.appendChild(document.createTextNode(tr('🎯 下次直接套用：')));
+        const tipVal = document.createElement('span');
+        tipVal.textContent = up.tip;
+        markOwnText(tipVal, exam, up.tip);
+        tipBox.appendChild(tipVal);
         detail.appendChild(tipBox);
       }
 
@@ -2756,14 +2847,18 @@ function renderHistory() {
       ? state.exams.filter((e) => (e.studentName || `#${e.number}`) === state.selectedPerson)
       : state.exams;
 
-  const counts = {};
+  const counts = new Map();
   filtered.forEach((ex) => {
+    const isSampleEx = Boolean(getBenchmarkSetForExam(ex));
     (ex.result.issues || []).forEach((iss) => {
-      const cat = iss.category || '其他';
-      counts[cat] = (counts[cat] || 0) + 1;
+      const cat = (isSampleEx ? tr(iss.category) : iss.category) || tr('其他');
+      const prev = counts.get(cat) || { count: 0, own: false };
+      prev.count += 1;
+      if (!isSampleEx && iss.category) prev.own = true;
+      counts.set(cat, prev);
     });
   });
-  const topWeak = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 4);
+  const topWeak = [...counts.entries()].sort((a, b) => b[1].count - a[1].count).slice(0, 4);
 
   const weakBox = $('weaknessBox');
   weakBox.replaceChildren();
@@ -2812,15 +2907,16 @@ function renderHistory() {
     empty.textContent = '目前尚無累積錯題紀錄';
     weakBox.appendChild(empty);
   } else {
-    topWeak.forEach(([cat, cnt]) => {
+    topWeak.forEach(([cat, info]) => {
       const row = document.createElement('div');
       row.className = 'weakness-row';
       const a = document.createElement('span');
       a.textContent = cat;
+      if (info.own) a.setAttribute('data-no-translate', '');
       const b = document.createElement('strong');
       b.style.fontFamily = 'var(--font-mono)';
       b.style.color = 'var(--red-pen)';
-      b.textContent = `×${cnt}`;
+      b.textContent = `×${info.count}`;
       row.append(a, b);
       weakBox.appendChild(row);
     });
@@ -2857,10 +2953,13 @@ function renderHistory() {
     btn.type = 'button';
     btn.className = 'history-item' + (ex.id === state.activeExamId ? ' active' : '');
 
+    const isSampleEx = Boolean(getBenchmarkSetForExam(ex));
+    const displayName = isSampleEx ? tr(ex.studentName || '未命名') : (ex.studentName || tr('未命名'));
     const top = document.createElement('div');
     top.className = 'history-item-top';
     const left = document.createElement('span');
-    left.textContent = `#${ex.number} ${tr(ex.studentName || '未命名')}`;
+    left.textContent = `#${ex.number} ${displayName}`;
+    markOwnText(left, ex, ex.studentName);
     const right = document.createElement('span');
     right.style.fontFamily = 'var(--font-mono)';
     right.style.color = 'var(--red-pen)';
@@ -2870,7 +2969,7 @@ function renderHistory() {
     const sub = document.createElement('div');
     sub.className = 'history-item-sub';
     const pack = resolvePack(ex.packId);
-    sub.textContent = `${tr(pack.shortName)} · ${ex.createdAt}`;
+    sub.textContent = `${getT().packShort?.[pack.id] || tr(pack.shortName)} · ${ex.createdAt}`;
 
     btn.append(top, sub);
     btn.addEventListener('click', () => {
@@ -2880,7 +2979,8 @@ function renderHistory() {
       state.activeDeskTab = 'analysis';
       renderAll();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      showToast(`已載入 #${ex.number} ${tr(ex.studentName || '考卷')}`);
+      const loadedName = isSampleEx ? tr(ex.studentName || '考卷') : (ex.studentName || tr('考卷'));
+      showToast(trFmt('已載入 #{0} {1}', ex.number, loadedName));
     });
 
     const delBtn = document.createElement('button');
@@ -2891,8 +2991,9 @@ function renderHistory() {
     delBtn.textContent = '🗑️';
     delBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const label = `#${ex.number} ${tr(ex.studentName || '')}`.trim();
-      if (!confirm(tr(`確定要刪除「${label}」這筆紀錄嗎？`))) return;
+      const delName = isSampleEx ? tr(ex.studentName || '') : (ex.studentName || '');
+      const label = `#${ex.number} ${delName}`.trim();
+      if (!confirm(trFmt('確定要刪除「{0}」這筆紀錄嗎？', label))) return;
       state.exams = state.exams.filter((item) => item.id !== ex.id);
       if (state.activeExamId === ex.id) {
         state.activeExamId = state.exams[0]?.id || null;
@@ -3479,10 +3580,19 @@ function populatePackAndStyleUI() {
 
     card.append(grp, nm, aud);
     card.addEventListener('click', () => {
+      // While a sample is open, show the sample for the new exam (or the note that there is none yet).
+      const current = getActiveExam();
+      const sampleSet = getBenchmarkSetForExam(current);
+      const wantedSets = getBenchmarkSetsForPack(p.id);
+      if (sampleSet && wantedSets.length > 0 && !wantedSets.includes(sampleSet)) {
+        const opened = state.exams.find((e) => wantedSets.includes(getBenchmarkSetForExam(e)));
+        if (opened) state.activeExamId = opened.id;
+        else selectBenchmarkExam(wantedSets[0].groupId, 'mid', true);
+      }
       state.activePackId = p.id;
       populatePackAndStyleUI();
-      $('activePackLabel').textContent = p.shortName;
-      showToast(`已切換目標：${p.name}`);
+      renderAll();
+      showToast(trFmt('已切換目標：{0}', tr(p.name)));
     });
     cards.appendChild(card);
   });
@@ -3522,15 +3632,15 @@ function showTemplateText(field, text) {
 
 function renderCustomTemplateText(rawExam, tplBody) {
   const exam = localizeExam(rawExam);
-  const pack = SKILL_PACKS[exam.packId] || SKILL_PACKS['gsat-en'];
+  const pack = resolvePack(exam.packId);
   const r = exam.result || {};
-  const dimsText = (r.dimensions || []).map((d) => (state.lang === 'zh-TW' ? `- ${d.label}：${d.score}/${d.max}（${d.note || ''}）` : `- ${tr(d.label)}: ${d.score}/${d.max} (${d.note || ''})`)).join('\n');
+  const dimsText = (r.dimensions || []).map((d) => (state.lang === 'zh-TW' ? `- ${d.label}：${d.score}/${d.max}（${d.note || ''}）` : `- ${d.label}: ${d.score}/${d.max} (${d.note || ''})`)).join('\n');
   const improveText = (r.howToImprove || []).map((t, i) => `${i + 1}. ${t}`).join('\n');
   const issuesText = (r.issues || [])
-    .map((iss, i) => tr(`${i + 1}. [${iss.shortTag || iss.category}] ${iss.original} → ${iss.fix}\n   說明：${iss.reason}`))
+    .map((iss, i) => trFmt('{0}. [{1}] {2} → {3}\n   說明：{4}', i + 1, iss.shortTag || iss.category, iss.original, iss.fix, iss.reason))
     .join('\n');
   const upgradesText = (r.upgrades || [])
-    .map((up, i) => tr(`A${i + 1}. [${up.shortTag || up.category}] 原句：${up.original}\n    更好的說法：${up.upgraded}\n    原因：${up.reason}`))
+    .map((up, i) => trFmt('A{0}. [{1}] 原句：{2}\n    更好的說法：{3}\n    原因：{4}', i + 1, up.shortTag || up.category, up.original, up.upgraded, up.reason))
     .join('\n');
   const leftPreviewText = $('modifiedProse')?.textContent || r.minimalFixText || '';
 
@@ -3553,7 +3663,7 @@ function renderCustomTemplateText(rawExam, tplBody) {
 
   let out = showTemplateText('body', tplBody || TEMPLATE_PRESETS.school.body);
   Object.entries(map).forEach(([k, v]) => {
-    out = out.replaceAll(`{{${k}}}`, v);
+    out = out.replaceAll(`{{${k}}}`, () => v);
   });
   return out;
 }
@@ -3561,8 +3671,11 @@ function renderCustomTemplateText(rawExam, tplBody) {
 function buildPrintableHtmlDocument(rawExam) {
   const exam = localizeExam(rawExam);
   const mode = $('exportFormatSelect').value;
-  const pack = SKILL_PACKS[exam.packId] || SKILL_PACKS['gsat-en'];
+  const pack = resolvePack(exam.packId);
   const r = exam.result || {};
+  // Text from the user's own essay goes into the file exactly as saved; only the fixed wording around it is translated.
+  const keep = getBenchmarkSetForExam(exam) ? '' : ' data-no-translate';
+  const own = (value, fallback = '') => (value ? `<span${keep}>${escapeHtml(value)}</span>` : escapeHtml(fallback));
   const titleText = `EssayDot_${exam.studentName || 'Exam'}_#${exam.number}`;
 
   if (mode === 'custom-template') {
@@ -3574,7 +3687,7 @@ function buildPrintableHtmlDocument(rawExam) {
   pre { white-space: pre-wrap; word-break: break-word; font-family: "Noto Sans TC", -apple-system, sans-serif; font-size: 13.5px; line-height: 1.75; margin: 0; }
   .head-note { font-size: 11px; color: #71717a; border-bottom: 1px solid #e4e4e0; padding-bottom: 6px; margin-bottom: 14px; display:flex; justify-content:space-between; }
 </style></head><body>
-<div class="head-note"><span>EssayDot 依自訂格式輸出：${escapeHtml(state.customTemplate.name)}</span><span>#${escapeHtml(exam.number)} ${escapeHtml(exam.studentName || '')}</span></div>
+<div class="head-note"><span>EssayDot 依自訂格式輸出：${escapeHtml(state.customTemplate.name)}</span><span>#${escapeHtml(exam.number)} ${own(exam.studentName)}</span></div>
 <pre data-no-translate>${escapeHtml(filled)}</pre>
 </body></html>`;
   }
@@ -3590,14 +3703,14 @@ function buildPrintableHtmlDocument(rawExam) {
     ? `<section class="box">
         <div class="top-row">
           <div>
-            <div class="meta">#${escapeHtml(exam.number)} · ${escapeHtml(exam.studentName || '未命名學生')} · ${escapeHtml(pack.name)} · ${escapeHtml(exam.createdAt)}</div>
-            <div class="prompt">題目：${escapeHtml(exam.examPrompt || '自由短文練習')}</div>
+            <div class="meta">#${escapeHtml(exam.number)} · ${own(exam.studentName, '未命名學生')} · <span>${escapeHtml(pack.name)}</span> · ${escapeHtml(exam.createdAt)}</div>
+            <div class="prompt"><span>題目：</span>${state.lang === 'en' || state.lang === 'ko' ? ' ' : ''}${own(exam.examPrompt, '自由短文練習')}</div>
           </div>
           <div class="score">${escapeHtml(r.score)} <span>/ ${escapeHtml(r.maxScore)} ${escapeHtml(tr(pack.unit))}</span></div>
         </div>
-        <p class="reason">${escapeHtml(r.scoreReason || '')}</p>
-        <div class="dims">${(r.dimensions || []).map((d) => `<div class="dim"><b>${escapeHtml(d.label)} ${escapeHtml(d.score)}/${escapeHtml(d.max)}</b><div>${escapeHtml(d.note || '')}</div></div>`).join('')}</div>
-        <div class="tips"><strong>這次最優先改善：</strong><ol>${(r.howToImprove || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ol></div>
+        <p class="reason">${own(r.scoreReason)}</p>
+        <div class="dims">${(r.dimensions || []).map((d) => `<div class="dim"><b>${own(d.label)} ${escapeHtml(d.score)}/${escapeHtml(d.max)}</b><div>${own(d.note)}</div></div>`).join('')}</div>
+        <div class="tips"><strong>這次最優先改善：</strong><ol>${(r.howToImprove || []).map((t) => `<li>${own(t)}</li>`).join('')}</ol></div>
       </section>`
     : '';
 
@@ -3606,11 +3719,11 @@ function buildPrintableHtmlDocument(rawExam) {
         <div class="cols">
           <div>
             <h3>Comparison（原文紅筆與進階標記）</h3>
-            <div class="prose">${$('originalProse').innerHTML}</div>
+            <div class="prose" data-no-translate>${$('originalProse').innerHTML}</div>
           </div>
           <div>
             <h3>${escapeHtml($('leftPaneTitle').textContent)}</h3>
-            <div class="prose">${$('modifiedProse').innerHTML}</div>
+            <div class="prose" data-no-translate>${$('modifiedProse').innerHTML}</div>
           </div>
         </div>
         ${inkDataUrl ? `<img src="${inkDataUrl}" class="ink-overlay" alt="Apple Pencil 筆跡" />` : ''}
@@ -3624,9 +3737,9 @@ function buildPrintableHtmlDocument(rawExam) {
           ${r.issues
             .map(
               (iss, i) => `<div class="item">
-                <div><span class="b-red">${i + 1}</span> <b>${escapeHtml(iss.category || '文法必改')}</b> ${iss.shortTag ? `<span class="tag-r">${escapeHtml(iss.shortTag)}</span>` : ''}</div>
+                <div><span class="b-red">${i + 1}</span> <b>${own(iss.category, '文法必改')}</b> ${iss.shortTag ? `<span class="tag-r">${own(iss.shortTag)}</span>` : ''}</div>
                 <div class="diff"><span class="old">${escapeHtml(iss.original)}</span> → <span class="new">${escapeHtml(iss.fix)}</span></div>
-                <div class="note">${escapeHtml(iss.reason || '')}${iss.example ? `<br/>例句：${escapeHtml(iss.example)}` : ''}</div>
+                <div class="note">${own(iss.reason)}${iss.example ? `<br/><span>例句：</span>${own(iss.example)}` : ''}</div>
               </div>`
             )
             .join('')}
@@ -3640,9 +3753,9 @@ function buildPrintableHtmlDocument(rawExam) {
           ${r.upgrades
             .map(
               (up, i) => `<div class="item">
-                <div><span class="b-teal">A${i + 1}</span> <b>${escapeHtml(up.shortTag || up.category || '表達升級')}</b></div>
-                <div class="diff">原句：${escapeHtml(up.original)}<br/>升級：<span class="upg">${escapeHtml(up.upgraded)}</span></div>
-                <div class="note">${escapeHtml(up.reason || '')}${up.tip ? `<br/>套用：${escapeHtml(up.tip)}` : ''}</div>
+                <div><span class="b-teal">A${i + 1}</span> <b>${own(up.shortTag || up.category, '表達升級')}</b></div>
+                <div class="diff"><span>原句：</span>${own(up.original)}<br/>升級：<span class="upg">${own(up.upgraded)}</span></div>
+                <div class="note">${own(up.reason)}${up.tip ? `<br/><span>套用：</span>${own(up.tip)}` : ''}</div>
               </div>`
             )
             .join('')}

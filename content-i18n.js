@@ -5639,5 +5639,685 @@ export const CONTENT = {
     "Quick picture guide and FAQ",
     "図解ガイドとよくある質問",
     "그림으로 보는 빠른 안내와 자주 묻는 질문"
+  ],
+  "IELTS 範例｜Band 8.0": [
+    "IELTS Sample｜Band 8.0",
+    "IELTS サンプル｜Band 8.0",
+    "IELTS 예시｜Band 8.0"
+  ],
+  "紮實的 Band 8.0 作答。用具體機制完整回應正反兩面（省下通勤時間、留住要照顧家人的員工、帶新人），全文立場清楚又有層次，學術搭配詞自然道地，文法幾乎零失誤。": [
+    "Strong Band 8.0 response. Fully addresses both sides with concrete mechanisms (commute recovery, caregiver retention, junior onboarding), maintains a clear nuanced stance throughout, and uses natural, idiomatic academic collocations with virtually error-free grammar.",
+    "しっかりした Band 8.0 の答案です。通勤時間の削減、介護や育児を担う社員の定着、新人の受け入れといった具体例で両方の立場に十分答え、全体を通して立場が明確です。学術的なコロケーションも自然で、文法ミスはほぼありません。",
+    "탄탄한 Band 8.0 답안이에요. 통근 시간 절약, 돌봄을 맡은 직원의 근속, 신입 적응처럼 구체적인 근거로 양쪽 입장을 충분히 다뤘고, 글 전체에서 입장이 분명해요. 학술적인 연어 표현도 자연스럽고 문법 실수가 거의 없어요."
+  ],
+  "題目回應": [
+    "Task Response",
+    "課題への応答",
+    "과제 수행"
+  ],
+  "正反兩面都用真實的職場例子充分展開，結論清楚而且平衡。": [
+    "Both perspectives thoroughly developed with realistic workplace examples and a clear balanced conclusion.",
+    "両方の立場を現実的な職場の例で十分に展開し、結論も明確でバランスが取れています。",
+    "양쪽 입장을 현실적인 직장 사례로 충분히 전개했고, 결론도 분명하고 균형 있어요."
+  ],
+  "連貫與銜接": [
+    "Coherence & Cohesion",
+    "一貫性とつながり",
+    "일관성과 연결성"
+  ],
+  "四段推進順暢，前後指代自然（\"those quick check-ins\"、\"this gap\"）。": [
+    "Smooth progression across all 4 paragraphs with natural referencing (\"those quick check-ins\", \"this gap\").",
+    "4段落の流れがなめらかで、前の内容の受け方も自然です（\"those quick check-ins\"、\"this gap\"）。",
+    "네 단락이 매끄럽게 이어지고, 앞 내용을 받는 표현도 자연스러워요(\"those quick check-ins\", \"this gap\")."
+  ],
+  "詞彙運用": [
+    "Lexical Resource",
+    "語彙力",
+    "어휘력"
+  ],
+  "搭配詞精準（erodes team cohesion、stall momentum、spontaneous contact），沒有硬塞術語。": [
+    "Precise collocations (erodes team cohesion, stall momentum, spontaneous contact) without forced jargon.",
+    "コロケーションが的確で（erodes team cohesion、stall momentum、spontaneous contact）、無理な専門用語もありません。",
+    "연어 표현이 정확하고(erodes team cohesion, stall momentum, spontaneous contact) 억지스러운 전문 용어가 없어요."
+  ],
+  "文法準確度": [
+    "Grammar Accuracy",
+    "文法の正確さ",
+    "문법 정확성"
+  ],
+  "句型有變化，子句和標點都掌握得很準確。": [
+    "Varied sentence structures and accurate control of clauses and punctuation.",
+    "文構造に変化があり、節や句読点も正確に使えています。",
+    "문장 구조가 다양하고 절과 문장 부호도 정확하게 썼어요."
+  ],
+  "保持現在這種自然語氣就好；用字已經精準到 Band 8，不必再硬塞罕見慣用語。": [
+    "Maintain this exact natural register; avoid over-stuffing rare idioms when clear precision already reads at Band 8.",
+    "今の自然な文体をそのまま保ちましょう。的確な言葉づかいで既に Band 8 に届いているので、珍しい慣用句を詰め込む必要はありません。",
+    "지금의 자연스러운 문체를 그대로 유지하세요. 정확한 표현만으로 이미 Band 8 수준이라 드문 관용구를 억지로 넣을 필요가 없어요."
+  ],
+  "想衝 Band 8.5 以上，可以簡短承認一個反例（例如靠清楚的書面紀錄跨時區順利運作的全遠距團隊）。": [
+    "To push toward Band 8.5+, you can briefly acknowledge a counter-case (e.g., fully distributed teams that thrive across time zones with clear written documentation).",
+    "Band 8.5 以上を狙うなら、反対の例に短く触れてみましょう（例：明確な文書記録により、時差があってもうまく機能している完全リモートのチーム）。",
+    "Band 8.5 이상을 노린다면 반대 사례를 짧게 인정해 보세요(예: 명확한 문서 기록 덕분에 시차가 있어도 잘 돌아가는 완전 원격 팀)."
+  ],
+  "動詞選擇": [
+    "verb choice",
+    "動詞の選び方",
+    "동사 선택"
+  ],
+  "搭配詞潤飾": [
+    "Collocation Polish",
+    "コロケーションの調整",
+    "연어 다듬기"
+  ],
+  "文法沒錯，不過 \"in-person sessions\" 搭配 \"schedules\" 或 \"reserves\" 會更好。": [
+    "Grammatically fine, though \"schedules\" or \"reserves\" pairs even better with \"in-person sessions\".",
+    "文法は正しいですが、\"in-person sessions\" には \"schedules\" や \"reserves\" のほうがよく合います。",
+    "문법은 맞지만 \"in-person sessions\"에는 \"schedules\"나 \"reserves\"가 더 잘 어울려요."
+  ],
+  "Band 8 到 8.5 的小潤飾：\"schedules\" 和 \"sessions\" 的搭配比 \"sets\" 更自然。": [
+    "Minor Band 8->8.5 polish: \"schedules\" pairs more naturally with \"sessions\" than \"sets\".",
+    "Band 8 から 8.5 への小さな調整です。\"sessions\" には \"sets\" より \"schedules\" のほうが自然に合います。",
+    "Band 8에서 8.5로 가는 작은 다듬기예요. \"sessions\"에는 \"sets\"보다 \"schedules\"가 더 자연스러워요."
+  ],
+  "收尾更精簡": [
+    "Concise close",
+    "簡潔な締め",
+    "간결한 마무리"
+  ],
+  "學術語氣": [
+    "Academic Tone",
+    "学術的な文体",
+    "학술적 어조"
+  ],
+  "用精準的分析語氣直接點出利弊取捨。": [
+    "Directly frames the tradeoff in precise analytical terms.",
+    "利点と欠点の兼ね合いを、的確で分析的な言葉で直接示しています。",
+    "장단점의 균형을 정확하고 분석적인 말로 바로 짚어 줘요."
+  ],
+  "很好用的收尾對比：\"the benefits for ___ outweigh the coordination costs.\"": [
+    "Great closing contrast: \"the benefits for ___ outweigh the coordination costs.\"",
+    "締めに使える対比の型です：\"the benefits for ___ outweigh the coordination costs.\"",
+    "마무리에 쓰기 좋은 대비 표현이에요: \"the benefits for ___ outweigh the coordination costs.\""
+  ],
+  "Band 8.5 範文": [
+    "Band 8.5 Model",
+    "Band 8.5 模範文",
+    "Band 8.5 모범 글"
+  ],
+  "精簡的分詞片語，讀起來像真人寫的，又保有學術感。": [
+    "Concise participial phrase that sounds genuinely human and academic.",
+    "簡潔な分詞句で、人が書いた自然さと学術的な響きを両立しています。",
+    "간결한 분사구라서 사람이 쓴 듯 자연스러우면서도 학술적인 느낌이 나요."
+  ],
+  "IELTS 範例｜Band 6.5": [
+    "IELTS Sample｜Band 6.5",
+    "IELTS サンプル｜Band 6.5",
+    "IELTS 예시｜Band 6.5"
+  ],
+  "全文立場清楚，正反兩面討論平衡，四段結構安排得當（Band 6.5）。卡在 Band 7 以下的原因是兩個經典文法失誤（不可數的 \"informations\"、\"which slow down\" 的主謂一致），加上重複使用基礎詞彙（\"very popular\"、\"a lot of benefits\"）。": [
+    "Clear position throughout, balanced discussion of both sides, and well-organized 4-paragraph structure (Band 6.5). Held back from Band 7+ by two classic grammar slips (uncountable \"informations\", subject-verb agreement in \"which slow down\") and basic repeated vocabulary (\"very popular\", \"a lot of benefits\").",
+    "全体を通して立場が明確で、両方の立場をバランスよく論じ、4段落の構成も整っています（Band 6.5）。Band 7 以上に届かない理由は、よくある文法ミス2つ（不可算の \"informations\"、\"which slow down\" の主語と動詞の一致）と、基本語彙の繰り返し（\"very popular\"、\"a lot of benefits\"）です。",
+    "글 전체에서 입장이 분명하고 양쪽을 균형 있게 다뤘으며 네 단락 구성도 좋아요(Band 6.5). Band 7 이상으로 못 올라간 이유는 흔한 문법 실수 두 가지(셀 수 없는 \"informations\", \"which slow down\"의 주어·동사 일치)와 기초 어휘 반복(\"very popular\", \"a lot of benefits\")이에요."
+  ],
+  "兩種觀點都有回應，也用具體例子清楚說明自己的看法。": [
+    "Addresses both views and states a clear opinion with concrete examples.",
+    "両方の意見に触れ、具体例とともに自分の意見をはっきり述べています。",
+    "두 관점을 모두 다루고, 구체적인 예와 함께 자기 의견을 분명히 밝혔어요."
+  ],
+  "四段推進合邏輯；轉折清楚，只是稍微公式化。": [
+    "Logical four-paragraph flow; transitions are clear though slightly formulaic.",
+    "4段落の流れは論理的です。つなぎ方も明確ですが、少し型どおりです。",
+    "네 단락의 흐름이 논리적이에요. 연결도 분명하지만 조금 틀에 박힌 느낌이에요."
+  ],
+  "用字好讀，但 \"informations\" 是不可數名詞錯誤，\"very popular\" 這類說法也偏基礎。": [
+    "Readable wording, but \"informations\" is an uncountable error and phrases like \"very popular\" are basic.",
+    "読みやすい言葉づかいですが、\"informations\" は不可算名詞のミスで、\"very popular\" のような表現は初歩的です。",
+    "읽기 쉬운 표현이지만 \"informations\"는 셀 수 없는 명사 오류이고, \"very popular\" 같은 표현은 기초적이에요."
+  ],
+  "子句運用有變化，但被主謂一致（\"which slow down\"）和單複數失誤拖累。": [
+    "Good mix of clauses, held back by agreement (\"which slow down\") and singular/plural slips.",
+    "節をうまく使い分けていますが、主語と動詞の一致（\"which slow down\"）と単数・複数のミスで伸び悩んでいます。",
+    "절을 다양하게 썼지만 주어·동사 일치(\"which slow down\")와 단수·복수 실수가 점수를 깎았어요."
+  ],
+  "修正不可數名詞：\"information\" 永遠不加 -s（寫 \"useful information\"）。": [
+    "Fix uncountable nouns: \"information\" never takes -s (write \"useful information\").",
+    "不可算名詞を直しましょう。\"information\" に -s は付きません（\"useful information\" と書きます）。",
+    "셀 수 없는 명사를 고치세요. \"information\"에는 절대 -s를 붙이지 않아요(\"useful information\"으로 쓰기)."
+  ],
+  "檢查關係子句的動詞一致：\"a long chain of emails\" 是單數，要寫 \"which slows down\"。": [
+    "Check relative clause verb agreement: \"a long chain of emails\" is singular, so write \"which slows down\".",
+    "関係詞節の動詞の一致を確認しましょう。\"a long chain of emails\" は単数なので \"which slows down\" と書きます。",
+    "관계절의 동사 일치를 확인하세요. \"a long chain of emails\"는 단수라서 \"which slows down\"으로 써요."
+  ],
+  "把 \"very popular\"、\"a lot of benefits\" 這類基礎說法換成自然搭配詞，就有機會上 Band 7.5 以上。": [
+    "Replace basic fillers like \"very popular\" and \"a lot of benefits\" with natural collocations to reach Band 7.5+.",
+    "\"very popular\" や \"a lot of benefits\" のような初歩的な表現を自然なコロケーションに替えると、Band 7.5 以上が見えてきます。",
+    "\"very popular\", \"a lot of benefits\" 같은 기초 표현을 자연스러운 연어로 바꾸면 Band 7.5 이상을 노릴 수 있어요."
+  ],
+  "desk 要複數": [
+    "plural desks",
+    "desks と複数形",
+    "desks 복수형"
+  ],
+  "單複數": [
+    "Singular / Plural",
+    "単数・複数",
+    "단수·복수"
+  ],
+  "每位同事都有自己的桌子，那 \"desk\" 該用單數還是複數？": [
+    "Each coworker has their own desk, so should \"desk\" be singular or plural?",
+    "同僚にはそれぞれ自分の机があります。\"desk\" は単数と複数のどちらでしょう？",
+    "동료마다 자기 책상이 있어요. 그럼 \"desk\"는 단수일까요, 복수일까요?"
+  ],
+  "\"each other's\" 指的是好幾位同事，用複數 \"desks\" 更自然準確。": [
+    "With \"each other's\" referring to multiple colleagues, plural \"desks\" sounds more natural and accurate.",
+    "\"each other's\" は複数の同僚を指すので、複数形の \"desks\" のほうが自然で正確です。",
+    "\"each other's\"는 여러 동료를 가리키므로 복수형 \"desks\"가 더 자연스럽고 정확해요."
+  ],
+  "要寫 slows": [
+    "slows",
+    "slows にする",
+    "slows로 쓰기"
+  ],
+  "主謂一致": [
+    "Subject-Verb Agreement",
+    "主語と動詞の一致",
+    "주어·동사 일치"
+  ],
+  "拖慢專案的是 \"emails\"，還是單數的 \"long chain\"？": [
+    "What slows down the project: \"emails\" or the singular \"long chain\"?",
+    "プロジェクトを遅らせているのは \"emails\" でしょうか、それとも単数の \"long chain\" でしょうか？",
+    "프로젝트를 늦추는 건 \"emails\"일까요, 단수인 \"long chain\"일까요?"
+  ],
+  "\"which\" 指單數名詞 \"chain\"（或前面整件事），所以動詞要用單數：\"slows down\"。": [
+    "\"which\" refers to the singular noun \"chain\" (or the whole previous clause), so the verb must be singular: \"slows down\".",
+    "\"which\" は単数名詞の \"chain\"（または前の節全体）を指すので、動詞は単数形の \"slows down\" にします。",
+    "\"which\"는 단수 명사 \"chain\"(또는 앞 절 전체)을 가리키므로 동사도 단수형 \"slows down\"이어야 해요."
+  ],
+  "不可數": [
+    "uncountable",
+    "不可算",
+    "셀 수 없음"
+  ],
+  "不可數名詞": [
+    "Uncountable Noun",
+    "不可算名詞",
+    "셀 수 없는 명사"
+  ],
+  "英文的 \"information\" 可以加複數 -s 嗎？": [
+    "Can \"information\" take a plural -s in English?",
+    "英語の \"information\" に複数の -s は付けられるでしょうか？",
+    "영어에서 \"information\"에 복수 -s를 붙일 수 있을까요?"
+  ],
+  "\"Information\" 在英文是不可數名詞，永遠不加 -s。": [
+    "\"Information\" is an uncountable noun in English and never takes -s.",
+    "\"Information\" は英語では不可算名詞で、-s は付きません。",
+    "\"Information\"은 영어에서 셀 수 없는 명사라서 절대 -s를 붙이지 않아요."
+  ],
+  "Band 7+ 詞彙": [
+    "Band 7+ vocab",
+    "Band 7+ の語彙",
+    "Band 7+ 어휘"
+  ],
+  "自然搭配詞": [
+    "Natural Collocation",
+    "自然なコロケーション",
+    "자연스러운 연어"
+  ],
+  "文法沒錯，但 \"very popular\" 是 Band 6 的基礎說法。\"A standard arrangement\" 自然又精準。": [
+    "Grammatically fine, but \"very popular\" is basic Band 6 phrasing. \"A standard arrangement\" sounds natural and precise.",
+    "文法は正しいですが、\"very popular\" は Band 6 レベルの初歩的な表現です。\"A standard arrangement\" なら自然で的確です。",
+    "문법은 맞지만 \"very popular\"는 Band 6 수준의 기초 표현이에요. \"A standard arrangement\"가 자연스럽고 정확해요."
+  ],
+  "把 \"very popular\" 換成 \"widely adopted\" 或 \"a standard arrangement\"。": [
+    "Swap \"very popular\" with \"widely adopted\" or \"a standard arrangement\".",
+    "\"very popular\" を \"widely adopted\" や \"a standard arrangement\" に替えましょう。",
+    "\"very popular\"를 \"widely adopted\"나 \"a standard arrangement\"로 바꿔 보세요."
+  ],
+  "收尾更有力": [
+    "Stronger close",
+    "力強い締め",
+    "더 힘 있는 마무리"
+  ],
+  "精簡語氣": [
+    "Concise Tone",
+    "簡潔な文体",
+    "간결한 어조"
+  ],
+  "結尾寫成 \"outweigh that drawback\"，就能俐落回應題目要的利弊衡量。": [
+    "Framing the closing sentence as \"outweigh that drawback\" directly answers the balancing prompt cleanly.",
+    "最後の文を \"outweigh that drawback\" とまとめると、利点と欠点を比べる課題にすっきり答えられます。",
+    "마지막 문장을 \"outweigh that drawback\"으로 정리하면 장단점을 견주라는 문제에 깔끔하게 답할 수 있어요."
+  ],
+  "實用收尾句型：\"the gains in ___ outweigh that drawback.\"": [
+    "Useful closing pattern: \"the gains in ___ outweigh that drawback.\"",
+    "締めに使える型：\"the gains in ___ outweigh that drawback.\"",
+    "쓸모 있는 마무리 문형: \"the gains in ___ outweigh that drawback.\""
+  ],
+  "Band 8 範文": [
+    "Band 8 Model",
+    "Band 8 模範文",
+    "Band 8 모범 글"
+  ],
+  "自然的學術搭配詞，取代 \"lose teamwork\"。": [
+    "Natural academic collocation replacing \"lose teamwork\".",
+    "\"lose teamwork\" に代わる、自然で学術的なコロケーションです。",
+    "\"lose teamwork\"를 대신하는 자연스러운 학술 연어예요."
+  ],
+  "俐落的動詞＋名詞搭配，取代 \"slows down the whole project\"。": [
+    "Crisp verb + noun pairing for \"slows down the whole project\".",
+    "\"slows down the whole project\" を言い換えた、歯切れのよい「動詞＋名詞」の組み合わせです。",
+    "\"slows down the whole project\"를 바꿔 쓴 깔끔한 '동사+명사' 조합이에요."
+  ],
+  "IELTS 範例｜Band 5.0": [
+    "IELTS Sample｜Band 5.0",
+    "IELTS サンプル｜Band 5.0",
+    "IELTS 예시｜Band 5.0"
+  ],
+  "看得懂題目，也試著寫正反兩面，但離 250 字的要求差很多（只有約 142 字），基礎文法錯誤也多（漏冠詞、不可數的 \"many time\"、漏助動詞、第三人稱漏 -s）。每個主體段補一個具體的職場例子，再修好主謂一致，就能到 Band 6.0。": [
+    "Understands the topic and tries to cover both sides, but falls significantly short of the 250-word requirement (only ~142 words) and shows frequent basic grammar errors (missing articles, uncountable \"many time\", missing auxiliary verbs, third-person -s drops). Expanding each body paragraph with one specific workplace example and fixing verb agreement will lift this to Band 6.0.",
+    "課題を理解し、両方の立場を書こうとしていますが、250語の条件に大きく届かず（約142語）、基本的な文法ミスも目立ちます（冠詞の抜け、不可算の \"many time\"、助動詞の抜け、三単現の -s の抜け）。本論の各段落に具体的な職場の例を1つ足し、動詞の一致を直せば Band 6.0 に届きます。",
+    "주제를 이해하고 양쪽을 다루려 했지만 250단어 기준에 크게 못 미치고(약 142단어) 기초 문법 실수도 잦아요(관사 빠짐, 셀 수 없는 \"many time\", 조동사 빠짐, 3인칭 단수 -s 빠짐). 본문 단락마다 구체적인 직장 사례를 하나씩 넣고 동사 일치를 고치면 Band 6.0까지 올라갈 수 있어요."
+  ],
+  "離 250 字目標差很多；想法切題但沒有展開，主旨也模糊。": [
+    "Far under the 250-word target; ideas are relevant but undeveloped and thesis is vague.",
+    "目標の250語に大きく届きません。内容は課題に合っていますが掘り下げが足りず、主張もあいまいです。",
+    "목표인 250단어에 크게 못 미쳐요. 내용은 주제에 맞지만 전개가 부족하고 주장도 모호해요."
+  ],
+  "基本分段清楚（First / Second / In conclusion），但轉折比較機械。": [
+    "Clear basic paragraphing (First / Second / In conclusion), though transitions are mechanical.",
+    "基本的な段落分けは明確ですが（First / Second / In conclusion）、つなぎ方が機械的です。",
+    "기본 단락 구분은 분명하지만(First / Second / In conclusion) 연결이 기계적이에요."
+  ],
+  "詞彙很有限又基礎（\"good point\"、\"work in home\"、\"many time\"）。": [
+    "Very limited basic vocabulary (\"good point\", \"work in home\", \"many time\").",
+    "語彙がとても限られ、初歩的です（\"good point\"、\"work in home\"、\"many time\"）。",
+    "어휘가 매우 제한적이고 기초적이에요(\"good point\", \"work in home\", \"many time\")."
+  ],
+  "主謂不一致頻繁，need 後面漏 \"to\"，進行式也漏 \"is/are\"。": [
+    "Frequent subject-verb errors, missing \"to\" after need, and missing \"is/are\" in progressive clauses.",
+    "主語と動詞の不一致が多く、need の後の \"to\" や進行形の \"is/are\" も抜けています。",
+    "주어·동사 불일치가 잦고, need 뒤의 \"to\"와 진행형의 \"is/are\"도 빠졌어요."
+  ],
+  "先寫到 250 字：每個主體段各補一個具體例子（例如通勤時數、帶新人）。": [
+    "Hit the 250-word minimum: add one concrete example to each body paragraph (e.g., commuting hours vs onboarding new staff).",
+    "まず250語に届かせましょう。本論の各段落に具体例を1つずつ足します（例：通勤時間、新人の受け入れ）。",
+    "먼저 250단어를 채우세요. 본문 단락마다 구체적인 예를 하나씩 넣어요(예: 통근 시간, 신입 적응)."
+  ],
+  "修正數量詞和介系詞：寫 \"work from home\"（不是 \"in home\"）和 \"a lot of time\"（不是 \"many time\"）。": [
+    "Fix uncountable quantifiers and prepositions: write \"work from home\" (not \"in home\") and \"a lot of time\" (not \"many time\").",
+    "数量を表す語と前置詞を直しましょう。\"work from home\"（\"in home\" は誤り）、\"a lot of time\"（\"many time\" は誤り）と書きます。",
+    "수량 표현과 전치사를 고치세요. \"work from home\"(\"in home\" 아님), \"a lot of time\"(\"many time\" 아님)으로 써요."
+  ],
+  "第三人稱單數動詞一定要檢查：\"This makes them happy\"、\"everyone stays\"、\"the work becomes\"。": [
+    "Always check singular third-person verbs: \"This makes them happy\", \"everyone stays\", \"the work becomes\".",
+    "三人称単数の動詞は必ず確認しましょう：\"This makes them happy\"、\"everyone stays\"、\"the work becomes\"。",
+    "3인칭 단수 동사는 꼭 확인하세요: \"This makes them happy\", \"everyone stays\", \"the work becomes\"."
+  ],
+  "複數／from home": [
+    "plural / from home",
+    "複数形／from home",
+    "복수형 / from home"
+  ],
+  "複數與介系詞": [
+    "Plural & Preposition",
+    "複数形と前置詞",
+    "복수형과 전치사"
+  ],
+  "\"many\" 後面接複數名詞；\"work ___ home\" 該填哪個介系詞？": [
+    "\"many\" takes a plural noun, and what preposition pairs with \"work ___ home\"?",
+    "\"many\" の後は複数名詞です。では \"work ___ home\" に入る前置詞は？",
+    "\"many\" 뒤에는 복수 명사가 와요. 그럼 \"work ___ home\"에 들어갈 전치사는 뭘까요?"
+  ],
+  "\"many\" 後面用複數 \"workers\"；標準說法是 \"work from home\"（或 \"work at home\"），不會說 \"work in home\"。": [
+    "Use plural \"workers\" after \"many\", and the standard English phrase is \"work from home\" (or \"work at home\"), never \"work in home\".",
+    "\"many\" の後は複数形の \"workers\" です。標準的な言い方は \"work from home\"（または \"work at home\"）で、\"work in home\" とは言いません。",
+    "\"many\" 뒤에는 복수형 \"workers\"를 써요. 표준 표현은 \"work from home\"(또는 \"work at home\")이고 \"work in home\"이라고는 하지 않아요."
+  ],
+  "動名詞／much time": [
+    "gerund / much time",
+    "動名詞／much time",
+    "동명사 / much time"
+  ],
+  "\"time\" 是不可數名詞！該用 \"many\" 還是 \"a lot of\"？": [
+    "\"time\" is uncountable! Should you use \"many\" or \"a lot of\"?",
+    "\"time\" は不可算名詞です！\"many\" と \"a lot of\" のどちらを使うでしょう？",
+    "\"time\"은 셀 수 없는 명사예요! \"many\"와 \"a lot of\" 중 무엇을 써야 할까요?"
+  ],
+  "句子主詞用動名詞（\"working\"）；不可數的 \"time\" 要搭配 \"a lot of\" 或 \"much\"，不能用 \"many\"。": [
+    "Use a gerund (\"working\") as the sentence subject, and pair uncountable \"time\" with \"a lot of\" or \"much\", not \"many\".",
+    "文の主語には動名詞（\"working\"）を使います。不可算の \"time\" には \"many\" ではなく \"a lot of\" か \"much\" を合わせます。",
+    "문장의 주어로는 동명사(\"working\")를 써요. 셀 수 없는 \"time\"에는 \"many\"가 아니라 \"a lot of\"나 \"much\"를 써요."
+  ],
+  "要寫 need to take": [
+    "need to take",
+    "need to take にする",
+    "need to take로 쓰기"
+  ],
+  "不定詞錯誤": [
+    "Infinitive Error",
+    "不定詞のミス",
+    "to부정사 오류"
+  ],
+  "\"do not need\" 後面、動詞 \"take\" 前面要加哪個字？": [
+    "After \"do not need\", what word comes before the verb \"take\"?",
+    "\"do not need\" の後、動詞 \"take\" の前に入る語は？",
+    "\"do not need\" 뒤, 동사 \"take\" 앞에 어떤 단어가 와야 할까요?"
+  ],
+  "\"do not need\" 後面一定接「to＋原形動詞」（\"need to take\"），名詞也要有冠詞（\"a bus\" 或 \"the bus\"）。": [
+    "When using \"do not need\", always follow it with \"to + base verb\" (\"need to take\") and include an article (\"a bus\" or \"the bus\").",
+    "\"do not need\" の後は必ず「to＋動詞の原形」（\"need to take\"）です。名詞には冠詞も付けます（\"a bus\" または \"the bus\"）。",
+    "\"do not need\" 뒤에는 항상 'to+동사원형'(\"need to take\")이 와요. 명사에는 관사도 붙여요(\"a bus\" 또는 \"the bus\")."
+  ],
+  "漏了 are": [
+    "missing are",
+    "are の抜け",
+    "are 빠짐"
+  ],
+  "漏助動詞": [
+    "Missing Auxiliary Verb",
+    "助動詞の抜け",
+    "조동사 빠짐"
+  ],
+  "\"coworkers ___ doing\" 少了一個 be 動詞！": [
+    "\"coworkers ___ doing\" is missing a \"be\" verb!",
+    "\"coworkers ___ doing\" には be 動詞が足りません！",
+    "\"coworkers ___ doing\"에 be동사가 빠졌어요!"
+  ],
+  "現在進行式要用「is/are＋V-ing」（\"what their coworkers are doing\"）。": [
+    "Present continuous tense requires \"is/are + V-ing\" (\"what their coworkers are doing\").",
+    "現在進行形は「is/are＋V-ing」の形にします（\"what their coworkers are doing\"）。",
+    "현재진행형은 'is/are+V-ing' 형태로 써요(\"what their coworkers are doing\")."
+  ],
+  "清楚的 IELTS 主旨句": [
+    "Clear IELTS thesis",
+    "明確な IELTS の主張文",
+    "분명한 IELTS 주제문"
+  ],
+  "IELTS 考官喜歡引言就有清楚立場，不要只寫模糊的 \"good point and bad point\"。": [
+    "IELTS examiners reward a clear position in the introduction instead of a vague \"good point and bad point\".",
+    "IELTS の採点官は、あいまいな \"good point and bad point\" より、導入で立場をはっきり示す答案を評価します。",
+    "IELTS 채점관은 모호한 \"good point and bad point\"보다 서론에서 입장을 분명히 밝힌 글을 높게 평가해요."
+  ],
+  "在引言最後一句清楚說出你的立場。": [
+    "State a clear stance right at the end of your introduction.",
+    "導入の最後で、自分の立場をはっきり述べましょう。",
+    "서론 마지막에 자기 입장을 분명히 밝히세요."
+  ],
+  "目標 Band 6.5 升級版": [
+    "Band 6.5 Target Upgrade",
+    "目標 Band 6.5 の改善版",
+    "목표 Band 6.5 업그레이드"
+  ],
+  "\"do not know what their coworker doing\" 的自然升級說法。": [
+    "Natural upgrade for \"do not know what their coworker doing\".",
+    "\"do not know what their coworker doing\" を自然に言い換えた表現です。",
+    "\"do not know what their coworker doing\"을 자연스럽게 바꾼 표현이에요."
+  ],
+  "優秀的 2026 TOEFL 學術討論作答（5.5/6）。直接回應同學對過度依賴的擔心，用生動的歷史研討課例子提出具體的課堂做法，學術文字俐落自然，字數也遠超過 120 字的目標。": [
+    "Excellent 2026 TOEFL Academic Discussion response (5.5/6). Directly engages classmates' over-reliance concern, proposes a concrete classroom policy with a vivid history seminar example, and maintains crisp, natural academic prose well above the 120-word target.",
+    "優れた 2026 年版 TOEFL アカデミック・ディスカッションの答案です（5.5/6）。頼りすぎを心配するクラスメートの意見に直接答え、歴史ゼミの生き生きとした例で具体的な授業方針を提案しています。学術的な文章は簡潔で自然で、目標の120語も大きく超えています。",
+    "훌륭한 2026 TOEFL 학술 토론 답안이에요(5.5/6). 지나친 의존을 걱정하는 친구의 의견에 바로 답하고, 생생한 역사 세미나 사례로 구체적인 수업 방침을 제안했어요. 학술적인 글이 깔끔하고 자연스러우며 목표인 120단어도 훌쩍 넘겼어요."
+  ],
+  "任務達成": [
+    "Task Fulfillment",
+    "課題の達成度",
+    "과제 완성도"
+  ],
+  "直接回答教授，也用貼近現實的例子回應同學的擔心。": [
+    "Directly answers professor and engages classmates' concern with a realistic example.",
+    "教授の問いに直接答え、クラスメートの心配にも現実的な例で応じています。",
+    "교수의 질문에 바로 답하고, 친구의 걱정에도 현실적인 예로 답했어요."
+  ],
+  "組織與流暢度": [
+    "Organization & Flow",
+    "構成と流れ",
+    "구성과 흐름"
+  ],
+  "單篇學術討論的結構緊湊，推論步驟清楚。": [
+    "Tight single-post academic discussion structure with clean logical steps.",
+    "1つの投稿としてよくまとまった構成で、論理の運びも明快です。",
+    "하나의 토론 글로서 구성이 탄탄하고 논리 전개가 깔끔해요."
+  ],
+  "語言與文法": [
+    "Language & Grammar",
+    "言葉と文法",
+    "언어와 문법"
+  ],
+  "複雜句型準確，學術動詞道地（imposing a blanket ban、wrestle with evidence）。": [
+    "Accurate complex syntax and idiomatic academic verbs (imposing a blanket ban, wrestle with evidence).",
+    "複雑な構文が正確で、学術的な動詞表現も自然です（imposing a blanket ban、wrestle with evidence）。",
+    "복잡한 구문이 정확하고 학술 동사 표현도 자연스러워요(imposing a blanket ban, wrestle with evidence)."
+  ],
+  "已經接近滿分；想拿 6.0，要讓每個論點都扣回「老師怎麼確認是學生自己寫的」。": [
+    "Strong near-perfect response; to hit a flat 6.0, ensure every claim ties cleanly to how instructors can verify authentic student authorship.",
+    "満点に近い答案です。6.0 を取るには、どの主張も「学生本人が書いたことを教員がどう確かめるか」にきちんと結び付けましょう。",
+    "거의 만점에 가까운 답안이에요. 6.0을 받으려면 모든 주장을 '학생이 직접 썼는지 교수가 어떻게 확인할까'와 분명히 연결하세요."
+  ],
+  "收尾更俐落": [
+    "Sharper closing",
+    "より的確な締め",
+    "더 또렷한 마무리"
+  ],
+  "把修改怎麼實際幫助學生寫作，講得更具體一點。": [
+    "Slightly more concrete about how editing actually improves student writing.",
+    "推敲が学生の文章を実際にどう良くするのかを、少し具体的に示しています。",
+    "수정 과정이 학생의 글을 실제로 어떻게 좋게 하는지 조금 더 구체적으로 보여 줘요."
+  ],
+  "點明確切階段（\"during revision\"），學術例子會更清楚。": [
+    "Specify the exact stage (\"during revision\") to make academic examples sharper.",
+    "具体的な段階（\"during revision\"）を示すと、学術的な例がより明確になります。",
+    "정확한 단계(\"during revision\")를 밝히면 학술적인 예가 더 또렷해져요."
+  ],
+  "TOEFL 6.0 範文": [
+    "TOEFL 6.0 Model",
+    "TOEFL 6.0 模範文",
+    "TOEFL 6.0 모범 글"
+  ],
+  "表達「全面禁止」的自然學術說法。": [
+    "Natural academic phrase for a complete prohibition.",
+    "「全面禁止」を表す自然で学術的な言い方です。",
+    "'전면 금지'를 뜻하는 자연스러운 학술 표현이에요."
+  ],
+  "以 2026 TOEFL 評分來看，是穩健的 4.0/6。觀點清楚，有回應同學的擔心，也舉了切題的親身例子。沒到 5.0 以上，是因為兩個文法失誤（\"allow students using\"、不可數的 \"feedbacks\"）和用字稍微籠統。": [
+    "Solid 4.0/6 response on the 2026 TOEFL scale. Clear opinion, acknowledges classmates' concern, and provides a relevant personal example. Held back from 5.0+ by two grammar slips (\"allow students using\", uncountable \"feedbacks\") and slightly general phrasing.",
+    "2026年版 TOEFL の基準で、安定した 4.0/6 の答案です。意見が明確で、クラスメートの心配にも触れ、課題に合った自分の例も挙げています。5.0 以上に届かないのは、文法ミス2つ（\"allow students using\"、不可算の \"feedbacks\"）と、やや大まかな表現のためです。",
+    "2026 TOEFL 기준으로 안정적인 4.0/6 답안이에요. 의견이 분명하고 친구의 걱정도 다뤘으며 알맞은 개인 사례도 있어요. 5.0 이상을 못 받은 건 문법 실수 두 가지(\"allow students using\", 셀 수 없는 \"feedbacks\")와 조금 막연한 표현 때문이에요."
+  ],
+  "立場清楚，也直接回應過度依賴的擔心。": [
+    "Clear stance and responds directly to over-reliance concerns.",
+    "立場が明確で、頼りすぎへの心配にも直接答えています。",
+    "입장이 분명하고, 지나친 의존에 대한 걱정에도 바로 답했어요."
+  ],
+  "推進合邏輯，連接詞清楚（However、For example、Therefore）。": [
+    "Logical flow with clear linking words (However, For example, Therefore).",
+    "流れが論理的で、つなぎの言葉も明確です（However、For example、Therefore）。",
+    "흐름이 논리적이고 연결어도 분명해요(However, For example, Therefore)."
+  ],
+  "\"allow students using\" 和複數 \"feedbacks\" 需要修正。": [
+    "\"allow students using\" and plural \"feedbacks\" need fixing.",
+    "\"allow students using\" と複数形の \"feedbacks\" は直しが必要です。",
+    "\"allow students using\"과 복수형 \"feedbacks\"는 고쳐야 해요."
+  ],
+  "使用不定詞句型：\"allow someone to do something\"（寫 \"allow students to use\"）。": [
+    "Use the infinitive structure: \"allow someone to do something\" (write \"allow students to use\").",
+    "不定詞の形を使いましょう：\"allow someone to do something\"（\"allow students to use\" と書きます）。",
+    "to부정사 구조를 쓰세요: \"allow someone to do something\"(\"allow students to use\"로 쓰기)."
+  ],
+  "\"Feedback\" 在英文是不可數名詞，永遠不加 -s。": [
+    "\"Feedback\" is uncountable in English and never takes -s.",
+    "\"Feedback\" は英語では不可算名詞で、-s は付きません。",
+    "\"Feedback\"은 영어에서 셀 수 없는 명사라서 절대 -s를 붙이지 않아요."
+  ],
+  "把你的課堂做法寫得更具體一點（例如和作文一起交大綱或筆記）。": [
+    "Make your classroom solution slightly more concrete (e.g., submitting an outline or notes alongside the essay).",
+    "授業での解決策をもう少し具体的にしましょう（例：作文と一緒にアウトラインやメモを提出する）。",
+    "수업에서의 해결책을 조금 더 구체적으로 쓰세요(예: 에세이와 함께 개요나 메모 제출하기)."
+  ],
+  "動詞句型": [
+    "Verb Pattern",
+    "動詞の型",
+    "동사 구문"
+  ],
+  "\"allow＋人\" 後面接 V-ing，還是「to＋動詞」？": [
+    "Does \"allow + person\" take V-ing or \"to + verb\"?",
+    "\"allow＋人\" の後は V-ing でしょうか、「to＋動詞」でしょうか？",
+    "\"allow+사람\" 뒤에는 V-ing일까요, 'to+동사'일까요?"
+  ],
+  "\"Allow＋受詞\" 後面一定接「to＋原形動詞」（\"allow students to use\"）。": [
+    "\"Allow + object\" must be followed by \"to + base verb\" (\"allow students to use\").",
+    "\"Allow＋目的語\" の後は必ず「to＋動詞の原形」です（\"allow students to use\"）。",
+    "\"Allow+목적어\" 뒤에는 반드시 'to+동사원형'이 와요(\"allow students to use\")."
+  ],
+  "\"feedback\" 可以加複數 -s 嗎？": [
+    "Can \"feedback\" take a plural -s?",
+    "\"feedback\" に複数の -s は付けられるでしょうか？",
+    "\"feedback\"에 복수 -s를 붙일 수 있을까요?"
+  ],
+  "\"Feedback\" 不可數，永遠不加 -s。": [
+    "\"Feedback\" is uncountable and never takes -s.",
+    "\"Feedback\" は不可算で、-s は付きません。",
+    "\"Feedback\"은 셀 수 없어서 절대 -s를 붙이지 않아요."
+  ],
+  "主詞更自然": [
+    "More natural subject",
+    "より自然な主語",
+    "더 자연스러운 주어"
+  ],
+  "搭配詞": [
+    "Collocation",
+    "コロケーション",
+    "연어"
+  ],
+  "工作本身不會「使用工具」，人和職場才會。改用 \"workplaces\" 當主詞，讀起來俐落很多。": [
+    "Jobs don't literally \"use tools\"—people and workplaces do. Making \"workplaces\" the subject sounds much sharper.",
+    "仕事そのものが「道具を使う」わけではなく、使うのは人や職場です。\"workplaces\" を主語にすると、ぐっと引き締まります。",
+    "일자리 자체가 '도구를 쓰는' 게 아니라 사람과 직장이 쓰는 거예요. \"workplaces\"를 주어로 하면 훨씬 또렷해져요."
+  ],
+  "主詞要配合理的動詞（\"workplaces expect\" 比 \"jobs use\" 好）。": [
+    "Match subjects with realistic verbs (\"workplaces expect\" > \"jobs use\").",
+    "主語には現実に合う動詞を組み合わせましょう（\"jobs use\" より \"workplaces expect\"）。",
+    "주어에 어울리는 동사를 쓰세요(\"jobs use\"보다 \"workplaces expect\")."
+  ],
+  "TOEFL 5.5 升級版": [
+    "TOEFL 5.5 Upgrade",
+    "TOEFL 5.5 の改善版",
+    "TOEFL 5.5 업그레이드"
+  ],
+  "對比鮮明，直接命中題目重點。": [
+    "Sharp contrast that nails the prompt.",
+    "対比がはっきりしていて、課題の核心をついています。",
+    "대비가 또렷해서 문제의 핵심을 정확히 짚어요."
+  ],
+  "有表達清楚的看法，但篇幅太短（約 57 字，不到建議 120 字的一半），沒有具體例子，也常漏掉複數、冠詞，還有不完整句（\"Because AI is very fast...\"）。補一個具體的課堂例子，再把不完整句併起來，就能跳到 4.0 以上。": [
+    "States a clear opinion but is far too brief (~57 words, less than half of the 120-word guideline), lacks a concrete example, and has frequent missing plurals/articles and sentence fragments (\"Because AI is very fast...\"). Expanding with one specific class example and combining fragments will jump this to 4.0+.",
+    "意見は明確ですが、短すぎます（約57語で、目安の120語の半分以下）。具体例がなく、複数形や冠詞の抜け、不完全な文（\"Because AI is very fast...\"）も目立ちます。授業での具体例を1つ加え、不完全な文をつなげれば 4.0 以上に上がります。",
+    "의견은 분명하지만 너무 짧아요(약 57단어로 권장 120단어의 절반도 안 돼요). 구체적인 예가 없고 복수형·관사 빠짐과 불완전한 문장(\"Because AI is very fast...\")도 잦아요. 구체적인 수업 사례를 하나 넣고 끊긴 문장을 이으면 4.0 이상으로 뛰어오를 수 있어요."
+  ],
+  "太短，也沒有真正回應同學對過度依賴的擔心。": [
+    "Too brief and does not meaningfully address classmates' over-reliance concern.",
+    "短すぎて、頼りすぎを心配するクラスメートの意見にきちんと答えていません。",
+    "너무 짧고, 지나친 의존을 걱정하는 친구의 의견에 제대로 답하지 못했어요."
+  ],
+  "逗號拼接和不完整句打斷了流暢度。": [
+    "Comma splice and fragment break up the flow.",
+    "コンマだけでつないだ文と不完全な文が、流れを途切れさせています。",
+    "쉼표로만 이은 문장과 불완전한 문장이 흐름을 끊어요."
+  ],
+  "重複出現的名詞漏了複數 -s（\"student\"、\"tool\"、\"mistake\"），也有主謂不一致。": [
+    "Missing plural -s on repeated nouns (\"student\", \"tool\", \"mistake\") and verb agreement errors.",
+    "繰り返し出てくる名詞に複数の -s が抜け（\"student\"、\"tool\"、\"mistake\"）、動詞の一致のミスもあります。",
+    "반복해서 나온 명사에 복수 -s가 빠졌고(\"student\", \"tool\", \"mistake\") 동사 일치 오류도 있어요."
+  ],
+  "至少寫 120 字：補一個親身例子，說明你怎麼用 AI，又不讓它代寫作文。": [
+    "Write at least 120 words: add one concrete personal example of how you use AI without letting it write your essay.",
+    "120語以上書きましょう。AI に作文を書かせずにどう使っているか、自分の具体例を1つ加えます。",
+    "120단어 이상 쓰세요. AI에게 글을 대신 쓰게 하지 않으면서 어떻게 활용하는지 구체적인 개인 사례를 하나 넣어요."
+  ],
+  "\"Because...\" 不要單獨成句，要接到前一個子句。": [
+    "Do not leave \"Because...\" as a standalone sentence—attach it to the previous clause.",
+    "\"Because...\" だけで1文にせず、前の節につなげましょう。",
+    "\"Because...\"만으로 문장을 끝내지 말고 앞 절에 이어 쓰세요."
+  ],
+  "泛指一般情況時記得加複數 -s（\"universities\"、\"students\"、\"AI tools\"、\"grammar mistakes\"）。": [
+    "Remember plural -s when speaking generally (\"universities\", \"students\", \"AI tools\", \"grammar mistakes\").",
+    "一般的なことを述べるときは複数の -s を忘れずに（\"universities\"、\"students\"、\"AI tools\"、\"grammar mistakes\"）。",
+    "일반적인 이야기를 할 때는 복수 -s를 잊지 마세요(\"universities\", \"students\", \"AI tools\", \"grammar mistakes\")."
+  ],
+  "複數／不完整句": [
+    "plural / fragment",
+    "複数形／不完全な文",
+    "복수형 / 불완전한 문장"
+  ],
+  "複數與不完整句": [
+    "Plural & Fragment",
+    "複数形と不完全な文",
+    "복수형과 불완전한 문장"
+  ],
+  "把 \"because\" 子句接回主句，泛指的名詞改成複數！": [
+    "Attach the \"because\" clause and make general nouns plural!",
+    "\"because\" の節を主節につなげ、一般的な意味の名詞は複数形にしましょう！",
+    "\"because\" 절을 주절에 잇고, 일반적인 뜻의 명사는 복수형으로 바꾸세요!"
+  ],
+  "\"because\" 子句不能單獨成句；泛指一般概念的可數名詞要用複數。": [
+    "A \"because\" clause cannot stand alone as a sentence; general plural concepts require plural nouns.",
+    "\"because\" の節だけでは文になりません。一般的なことを指す可算名詞は複数形にします。",
+    "\"because\" 절만으로는 문장이 될 수 없어요. 일반적인 개념을 가리키는 셀 수 있는 명사는 복수형으로 써요."
+  ],
+  "主謂一致／逗號拼接": [
+    "agreement / splice",
+    "動詞の一致／コンマのみの接続",
+    "동사 일치 / 쉼표 연결"
+  ],
+  "主謂一致與逗號拼接": [
+    "Subject-Verb & Comma Splice",
+    "動詞の一致とコンマのみの接続",
+    "주어·동사 일치와 쉼표 연결"
+  ],
+  "改成複數 \"students\"、單數動詞 \"makes\"，再用適當的轉折取代逗號拼接。": [
+    "Fix plural \"students\", singular \"makes\", and replace the comma splice with a proper transition.",
+    "複数形の \"students\"、単数の \"makes\" に直し、コンマだけの接続を適切なつなぎの言葉に替えましょう。",
+    "복수형 \"students\", 단수 동사 \"makes\"로 고치고, 쉼표로만 이은 부분은 알맞은 연결어로 바꾸세요."
+  ],
+  "單數 \"AI\" 搭配 \"makes\"；兩個獨立子句不能只用逗號連接。": [
+    "Singular \"AI\" takes \"makes\", and two independent clauses cannot be joined with only a comma.",
+    "単数の \"AI\" には \"makes\" を使います。独立した2つの節をコンマだけでつなぐことはできません。",
+    "단수 \"AI\"에는 \"makes\"를 써요. 독립된 두 절을 쉼표만으로 이을 수는 없어요."
+  ],
+  "語體": [
+    "Register",
+    "文体のレベル",
+    "격식 수준"
+  ],
+  "\"So don't...\" 這種祈使加縮寫的說法，對 TOEFL 學術討論來說太口語。": [
+    "Imperative contractions like \"So don't...\" are too casual for TOEFL Academic Discussion.",
+    "\"So don't...\" のような短縮形の命令文は、TOEFL のアカデミック・ディスカッションにはくだけすぎです。",
+    "\"So don't...\" 같은 축약형 명령문은 TOEFL 학술 토론에 쓰기에는 너무 구어적이에요."
+  ],
+  "TOEFL 發言用正式的總結句收尾：\"For these reasons, universities should...\"": [
+    "Close TOEFL posts with a formal summary clause: \"For these reasons, universities should...\"",
+    "TOEFL の投稿は改まったまとめの一文で締めましょう：\"For these reasons, universities should...\"",
+    "TOEFL 글은 격식 있는 정리 문장으로 마무리하세요: \"For these reasons, universities should...\""
+  ],
+  "TOEFL 4.5 升級版": [
+    "TOEFL 4.5 Upgrade",
+    "TOEFL 4.5 の改善版",
+    "TOEFL 4.5 업그레이드"
+  ],
+  "清楚自然的學術收尾。": [
+    "Clear, natural academic closing.",
+    "明確で自然な、学術的な締めくくりです。",
+    "분명하고 자연스러운 학술적 마무리예요."
+  ],
+  "用 allow＋to V": [
+    "allow + to V",
+    "allow＋to V",
+    "allow + to V"
+  ],
+  "已切換：": [
+    "Switched to: ",
+    "切り替えました：",
+    "전환됨: "
   ]
 };

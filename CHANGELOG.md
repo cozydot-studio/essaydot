@@ -1,5 +1,21 @@
 # Changelog
 
+## v9.6.2 (2026-12-30)
+
+### Fixed
+- IELTS and TOEFL samples: scores, feedback, error explanations and tips were written in English only, so they stayed in English in the Japanese, Korean and Chinese interfaces. They now follow the selected language. Samples already saved in your browser are updated too.
+- TOEFL 2026 now opens its own sample. The page used to say there was none.
+- Changing the exam inside the desk while a sample is open now switches the sample, or shows a note when that exam has no sample yet.
+- The message shown when you switch samples no longer mixes in Chinese.
+- Feedback you edited on a sample is kept when you reopen the sample or switch between high, mid and low.
+- Copied prompts no longer drop a word when one of your corrections is only a number.
+- Text in your own essays (labels, feedback, tips) is shown and exported as saved, never partly translated.
+
+### 繁體中文
+- 修正：IELTS、TOEFL 範例的評語、錯誤說明和建議原本只有英文，現在會跟著所選語言顯示，瀏覽器裡存過的舊範例也會更新。
+- 修正：TOEFL 2026 會開自己的範例；在批改桌換考試時，範例會跟著換，沒有範例的會註明。
+- 修正：切換範例的提示不再混入中文；改過的範例講評會保留；複製的指令不再漏字；自己作文的內容在畫面和匯出檔都照原樣顯示。
+
 ## v9.6.1 (2026-12-30)
 
 ### Fixed

@@ -765,7 +765,7 @@ export const BENCHMARK_SETS = [
         tier: 'high',
         tierLabel: 'Band 8.0',
         benchmarkGroupId: 'ielts-remote',
-        studentName: 'IELTS Sample｜Band 8.0',
+        studentName: 'IELTS 範例｜Band 8.0',
         packId: 'ielts-t2',
         examPrompt: PROMPT_BANK['ielts-t2'].prompts[0].prompt,
         createdAt: '2026-12-29 19:00',
@@ -778,36 +778,36 @@ export const BENCHMARK_SETS = [
           score: 8.0,
           maxScore: 9,
           scoreReason:
-            'Strong Band 8.0 response. Fully addresses both sides with concrete mechanisms (commute recovery, caregiver retention, junior onboarding), maintains a clear nuanced stance throughout, and uses natural, idiomatic academic collocations with virtually error-free grammar.',
+            '紮實的 Band 8.0 作答。用具體機制完整回應正反兩面（省下通勤時間、留住要照顧家人的員工、帶新人），全文立場清楚又有層次，學術搭配詞自然道地，文法幾乎零失誤。',
           dimensions: [
-            { key: 'tr', label: 'Task Response', score: 8.0, max: 9, note: 'Both perspectives thoroughly developed with realistic workplace examples and a clear balanced conclusion.' },
-            { key: 'cc', label: 'Coherence & Cohesion', score: 8.0, max: 9, note: 'Smooth progression across all 4 paragraphs with natural referencing ("those quick check-ins", "this gap").' },
-            { key: 'lr', label: 'Lexical Resource', score: 8.0, max: 9, note: 'Precise collocations (erodes team cohesion, stall momentum, spontaneous contact) without forced jargon.' },
-            { key: 'gra', label: 'Grammar Accuracy', score: 8.0, max: 9, note: 'Varied sentence structures and accurate control of clauses and punctuation.' }
+            { key: 'tr', label: '題目回應', score: 8.0, max: 9, note: '正反兩面都用真實的職場例子充分展開，結論清楚而且平衡。' },
+            { key: 'cc', label: '連貫與銜接', score: 8.0, max: 9, note: '四段推進順暢，前後指代自然（"those quick check-ins"、"this gap"）。' },
+            { key: 'lr', label: '詞彙運用', score: 8.0, max: 9, note: '搭配詞精準（erodes team cohesion、stall momentum、spontaneous contact），沒有硬塞術語。' },
+            { key: 'gra', label: '文法準確度', score: 8.0, max: 9, note: '句型有變化，子句和標點都掌握得很準確。' }
           ],
           howToImprove: [
-            'Maintain this exact natural register; avoid over-stuffing rare idioms when clear precision already reads at Band 8.',
-            'To push toward Band 8.5+, you can briefly acknowledge a counter-case (e.g., fully distributed teams that thrive across time zones with clear written documentation).'
+            '保持現在這種自然語氣就好；用字已經精準到 Band 8，不必再硬塞罕見慣用語。',
+            '想衝 Band 8.5 以上，可以簡短承認一個反例（例如靠清楚的書面紀錄跨時區順利運作的全遠距團隊）。'
           ],
           issues: [
             {
               original: 'sets regular in-person sessions',
-              shortTag: 'verb choice',
-              category: 'Collocation Polish',
-              hint: 'Grammatically fine, though "schedules" or "reserves" pairs even better with "in-person sessions".',
+              shortTag: '動詞選擇',
+              category: '搭配詞潤飾',
+              hint: '文法沒錯，不過 "in-person sessions" 搭配 "schedules" 或 "reserves" 會更好。',
               fix: 'schedules regular in-person sessions',
-              reason: 'Minor Band 8->8.5 polish: "schedules" pairs more naturally with "sessions" than "sets".',
+              reason: 'Band 8 到 8.5 的小潤飾："schedules" 和 "sessions" 的搭配比 "sets" 更自然。',
               example: 'The team schedules weekly in-person workshops to review design drafts.'
             }
           ],
           upgrades: [
             {
               original: 'its gains for employee well-being are too substantial to abandon.',
-              shortTag: 'Concise close',
-              category: 'Academic Tone',
+              shortTag: '收尾更精簡',
+              category: '學術語氣',
               upgraded: 'its benefits for employee well-being outweigh the coordination costs.',
-              reason: 'Directly frames the tradeoff in precise analytical terms.',
-              tip: 'Great closing contrast: "the benefits for ___ outweigh the coordination costs."'
+              reason: '用精準的分析語氣直接點出利弊取捨。',
+              tip: '很好用的收尾對比："the benefits for ___ outweigh the coordination costs."'
             }
           ],
           minimalFixText:
@@ -816,16 +816,16 @@ export const BENCHMARK_SETS = [
             'In recent years, remote work has moved from a rare perk to a standard arrangement across many industries. Supporters argue that skipping the office gives employees far better control over their daily lives, whereas critics warn that physical distance erodes team cohesion. In my view, remote work offers clear personal benefits, yet companies only capture those gains when they pair flexible schedules with intentional collaboration.\n\nThose who favor working from home point first to the hours reclaimed from daily commuting. Instead of sitting in congested traffic for two hours a day, employees can exercise, cook proper meals, or pick up their children from school. Because staff spend less energy on transit and office noise, many report lower burnout and sharper focus on deep analytical tasks. Flexibility also allows parents and caregivers to remain in full-time careers that would otherwise be difficult to manage.\n\nAt the same time, concerns about teamwork carry real weight. In a shared workspace, colleagues resolve minor misunderstandings in minutes through brief desk-side chats. Once a team disperses, those quick check-ins often turn into slow email chains or delayed replies that stall momentum. Junior employees feel this gap most sharply, since learning by observing experienced coworkers is much harder through scheduled video calls alone.\n\nOverall, while working apart does reduce spontaneous contact, its benefits for employee well-being outweigh the coordination costs. A hybrid model that reserves focused days for home work and schedules regular in-person sessions for brainstorming gives both individuals and teams the strongest foundation.',
           styleRewrites: {
             exam: {
-              label: 'Band 8.5 Model',
+              label: 'Band 8.5 範文',
               text:
                 'In recent years, remote work has moved from a rare perk to a standard arrangement across many industries. Supporters argue that skipping the office gives employees far better control over their daily lives, whereas critics warn that physical distance erodes team cohesion. In my view, remote work offers clear personal benefits, yet companies only capture those gains when they pair flexible schedules with intentional collaboration.\n\nThose who favor working from home point first to the hours reclaimed from daily commuting. Instead of sitting in congested traffic for two hours a day, employees can exercise, cook proper meals, or pick up their children from school. Because staff spend less energy on transit and office noise, many report lower burnout and sharper focus on deep analytical tasks. Flexibility also allows parents and caregivers to remain in full-time careers that would otherwise be difficult to manage.\n\nAt the same time, concerns about teamwork carry real weight. In a shared workspace, colleagues resolve minor misunderstandings in minutes through brief desk-side chats. Once a team disperses, those quick check-ins often turn into slow email chains or delayed replies that stall momentum. Junior employees feel this gap most sharply, since learning by observing experienced coworkers is much harder through scheduled video calls alone.\n\nOverall, while working apart does reduce spontaneous contact, its benefits for employee well-being outweigh the coordination costs. A hybrid model that reserves focused days for home work and schedules regular in-person sessions for brainstorming gives both individuals and teams the strongest foundation.',
               highlights: [
-                { phrase: 'hours reclaimed from daily commuting', note: 'Concise participial phrase that sounds genuinely human and academic.' }
+                { phrase: 'hours reclaimed from daily commuting', note: '精簡的分詞片語，讀起來像真人寫的，又保有學術感。' }
               ]
             }
           },
           highlights: [
-            { phrase: 'hours reclaimed from daily commuting', note: 'Concise participial phrase that sounds genuinely human and academic.' }
+            { phrase: 'hours reclaimed from daily commuting', note: '精簡的分詞片語，讀起來像真人寫的，又保有學術感。' }
           ]
         }
       },
@@ -835,7 +835,7 @@ export const BENCHMARK_SETS = [
         tier: 'mid',
         tierLabel: 'Band 6.5',
         benchmarkGroupId: 'ielts-remote',
-        studentName: 'IELTS Sample｜Band 6.5',
+        studentName: 'IELTS 範例｜Band 6.5',
         packId: 'ielts-t2',
         examPrompt: PROMPT_BANK['ielts-t2'].prompts[0].prompt,
         createdAt: '2026-12-29 19:00',
@@ -848,63 +848,63 @@ export const BENCHMARK_SETS = [
           score: 6.5,
           maxScore: 9,
           scoreReason:
-            'Clear position throughout, balanced discussion of both sides, and well-organized 4-paragraph structure (Band 6.5). Held back from Band 7+ by two classic grammar slips (uncountable "informations", subject-verb agreement in "which slow down") and basic repeated vocabulary ("very popular", "a lot of benefits").',
+            '全文立場清楚，正反兩面討論平衡，四段結構安排得當（Band 6.5）。卡在 Band 7 以下的原因是兩個經典文法失誤（不可數的 "informations"、"which slow down" 的主謂一致），加上重複使用基礎詞彙（"very popular"、"a lot of benefits"）。',
           dimensions: [
-            { key: 'tr', label: 'Task Response', score: 7.0, max: 9, note: 'Addresses both views and states a clear opinion with concrete examples.' },
-            { key: 'cc', label: 'Coherence & Cohesion', score: 7.0, max: 9, note: 'Logical four-paragraph flow; transitions are clear though slightly formulaic.' },
-            { key: 'lr', label: 'Lexical Resource', score: 6.0, max: 9, note: 'Readable wording, but "informations" is an uncountable error and phrases like "very popular" are basic.' },
-            { key: 'gra', label: 'Grammar Accuracy', score: 6.0, max: 9, note: 'Good mix of clauses, held back by agreement ("which slow down") and singular/plural slips.' }
+            { key: 'tr', label: '題目回應', score: 7.0, max: 9, note: '兩種觀點都有回應，也用具體例子清楚說明自己的看法。' },
+            { key: 'cc', label: '連貫與銜接', score: 7.0, max: 9, note: '四段推進合邏輯；轉折清楚，只是稍微公式化。' },
+            { key: 'lr', label: '詞彙運用', score: 6.0, max: 9, note: '用字好讀，但 "informations" 是不可數名詞錯誤，"very popular" 這類說法也偏基礎。' },
+            { key: 'gra', label: '文法準確度', score: 6.0, max: 9, note: '子句運用有變化，但被主謂一致（"which slow down"）和單複數失誤拖累。' }
           ],
           howToImprove: [
-            'Fix uncountable nouns: "information" never takes -s (write "useful information").',
-            'Check relative clause verb agreement: "a long chain of emails" is singular, so write "which slows down".',
-            'Replace basic fillers like "very popular" and "a lot of benefits" with natural collocations to reach Band 7.5+.'
+            '修正不可數名詞："information" 永遠不加 -s（寫 "useful information"）。',
+            '檢查關係子句的動詞一致："a long chain of emails" 是單數，要寫 "which slows down"。',
+            '把 "very popular"、"a lot of benefits" 這類基礎說法換成自然搭配詞，就有機會上 Band 7.5 以上。'
           ],
           issues: [
             {
               original: 'walking to each other\'s desk',
-              shortTag: 'plural desks',
-              category: 'Singular / Plural',
-              hint: 'Each coworker has their own desk, so should "desk" be singular or plural?',
+              shortTag: 'desk 要複數',
+              category: '單複數',
+              hint: '每位同事都有自己的桌子，那 "desk" 該用單數還是複數？',
               fix: 'walking to each other\'s desks',
-              reason: 'With "each other\'s" referring to multiple colleagues, plural "desks" sounds more natural and accurate.',
+              reason: '"each other\'s" 指的是好幾位同事，用複數 "desks" 更自然準確。',
               example: 'Coworkers often share quick ideas at each other\'s desks.'
             },
             {
               original: 'turns into a long chain of emails, which slow down the whole project',
-              shortTag: 'slows',
-              category: 'Subject-Verb Agreement',
-              hint: 'What slows down the project: "emails" or the singular "long chain"?',
+              shortTag: '要寫 slows',
+              category: '主謂一致',
+              hint: '拖慢專案的是 "emails"，還是單數的 "long chain"？',
               fix: 'turns into a long chain of emails, which slows down the whole project',
-              reason: '"which" refers to the singular noun "chain" (or the whole previous clause), so the verb must be singular: "slows down".',
+              reason: '"which" 指單數名詞 "chain"（或前面整件事），所以動詞要用單數："slows down"。',
               example: 'Unclear feedback creates extra revisions, which slows down delivery.'
             },
             {
               original: 'learn useful informations from experienced coworkers',
-              shortTag: 'uncountable',
-              category: 'Uncountable Noun',
-              hint: 'Can "information" take a plural -s in English?',
+              shortTag: '不可數',
+              category: '不可數名詞',
+              hint: '英文的 "information" 可以加複數 -s 嗎？',
               fix: 'learn useful information from experienced coworkers',
-              reason: '"Information" is an uncountable noun in English and never takes -s.',
+              reason: '"Information" 在英文是不可數名詞，永遠不加 -s。',
               example: 'Mentors share practical information during onboarding.'
             }
           ],
           upgrades: [
             {
               original: 'working from home has become very popular in many countries.',
-              shortTag: 'Band 7+ vocab',
-              category: 'Natural Collocation',
+              shortTag: 'Band 7+ 詞彙',
+              category: '自然搭配詞',
               upgraded: 'remote work has become a standard arrangement across many industries.',
-              reason: 'Grammatically fine, but "very popular" is basic Band 6 phrasing. "A standard arrangement" sounds natural and precise.',
-              tip: 'Swap "very popular" with "widely adopted" or "a standard arrangement".'
+              reason: '文法沒錯，但 "very popular" 是 Band 6 的基礎說法。"A standard arrangement" 自然又精準。',
+              tip: '把 "very popular" 換成 "widely adopted" 或 "a standard arrangement"。'
             },
             {
               original: 'its flexibility is too valuable to ignore.',
-              shortTag: 'Stronger close',
-              category: 'Concise Tone',
+              shortTag: '收尾更有力',
+              category: '精簡語氣',
               upgraded: 'the gains in daily flexibility outweigh that drawback.',
-              reason: 'Framing the closing sentence as "outweigh that drawback" directly answers the balancing prompt cleanly.',
-              tip: 'Useful closing pattern: "the gains in ___ outweigh that drawback."'
+              reason: '結尾寫成 "outweigh that drawback"，就能俐落回應題目要的利弊衡量。',
+              tip: '實用收尾句型："the gains in ___ outweigh that drawback."'
             }
           ],
           minimalFixText:
@@ -913,17 +913,17 @@ export const BENCHMARK_SETS = [
             'In recent years, remote work has become a standard arrangement across many industries. Supporters point to clear gains in personal well-being, whereas critics warn that distance can erode team cohesion. In my view, flexible work succeeds when organizations pair it with deliberate communication habits.\n\nFirst, eliminating the daily commute gives employees back hours of productive time. Rather than sitting in heavy traffic, staff can exercise, prepare nutritious meals, or spend time with family, which lowers burnout and sharpens focus during working hours.\n\nStill, working apart removes spontaneous problem-solving. In a shared office, a quick desk-side chat can settle a minor snag in minutes; remotely, the same question often stretches into an email thread that stalls momentum. Junior staff also miss the informal coaching that comes from observing seasoned colleagues.\n\nOverall, while remote setups reduce casual contact, the gains in daily flexibility outweigh that drawback. A hybrid schedule that pairs focused home days with regular in-person sessions offers the most sustainable balance.',
           styleRewrites: {
             exam: {
-              label: 'Band 8 Model',
+              label: 'Band 8 範文',
               text:
                 'In recent years, remote work has become a standard arrangement across many industries. Supporters point to clear gains in personal well-being, whereas critics warn that distance can erode team cohesion. In my view, flexible work succeeds when organizations pair it with deliberate communication habits.\n\nFirst, eliminating the daily commute gives employees back hours of productive time. Rather than sitting in heavy traffic, staff can exercise, prepare nutritious meals, or spend time with family, which lowers burnout and sharpens focus during working hours.\n\nStill, working apart removes spontaneous problem-solving. In a shared office, a quick desk-side chat can settle a minor snag in minutes; remotely, the same question often stretches into an email thread that stalls momentum. Junior staff also miss the informal coaching that comes from observing seasoned colleagues.\n\nOverall, while remote setups reduce casual contact, the gains in daily flexibility outweigh that drawback. A hybrid schedule that pairs focused home days with regular in-person sessions offers the most sustainable balance.',
               highlights: [
-                { phrase: 'erode team cohesion', note: 'Natural academic collocation replacing "lose teamwork".' },
-                { phrase: 'stalls momentum', note: 'Crisp verb + noun pairing for "slows down the whole project".' }
+                { phrase: 'erode team cohesion', note: '自然的學術搭配詞，取代 "lose teamwork"。' },
+                { phrase: 'stalls momentum', note: '俐落的動詞＋名詞搭配，取代 "slows down the whole project"。' }
               ]
             }
           },
           highlights: [
-            { phrase: 'erode team cohesion', note: 'Natural academic collocation replacing "lose teamwork".' }
+            { phrase: 'erode team cohesion', note: '自然的學術搭配詞，取代 "lose teamwork"。' }
           ]
         }
       },
@@ -933,7 +933,7 @@ export const BENCHMARK_SETS = [
         tier: 'low',
         tierLabel: 'Band 5.0',
         benchmarkGroupId: 'ielts-remote',
-        studentName: 'IELTS Sample｜Band 5.0',
+        studentName: 'IELTS 範例｜Band 5.0',
         packId: 'ielts-t2',
         examPrompt: PROMPT_BANK['ielts-t2'].prompts[0].prompt,
         createdAt: '2026-12-29 19:00',
@@ -946,64 +946,64 @@ export const BENCHMARK_SETS = [
           score: 5.0,
           maxScore: 9,
           scoreReason:
-            'Understands the topic and tries to cover both sides, but falls significantly short of the 250-word requirement (only ~142 words) and shows frequent basic grammar errors (missing articles, uncountable "many time", missing auxiliary verbs, third-person -s drops). Expanding each body paragraph with one specific workplace example and fixing verb agreement will lift this to Band 6.0.',
+            '看得懂題目，也試著寫正反兩面，但離 250 字的要求差很多（只有約 142 字），基礎文法錯誤也多（漏冠詞、不可數的 "many time"、漏助動詞、第三人稱漏 -s）。每個主體段補一個具體的職場例子，再修好主謂一致，就能到 Band 6.0。',
           dimensions: [
-            { key: 'tr', label: 'Task Response', score: 5.0, max: 9, note: 'Far under the 250-word target; ideas are relevant but undeveloped and thesis is vague.' },
-            { key: 'cc', label: 'Coherence & Cohesion', score: 5.5, max: 9, note: 'Clear basic paragraphing (First / Second / In conclusion), though transitions are mechanical.' },
-            { key: 'lr', label: 'Lexical Resource', score: 5.0, max: 9, note: 'Very limited basic vocabulary ("good point", "work in home", "many time").' },
-            { key: 'gra', label: 'Grammar Accuracy', score: 4.5, max: 9, note: 'Frequent subject-verb errors, missing "to" after need, and missing "is/are" in progressive clauses.' }
+            { key: 'tr', label: '題目回應', score: 5.0, max: 9, note: '離 250 字目標差很多；想法切題但沒有展開，主旨也模糊。' },
+            { key: 'cc', label: '連貫與銜接', score: 5.5, max: 9, note: '基本分段清楚（First / Second / In conclusion），但轉折比較機械。' },
+            { key: 'lr', label: '詞彙運用', score: 5.0, max: 9, note: '詞彙很有限又基礎（"good point"、"work in home"、"many time"）。' },
+            { key: 'gra', label: '文法準確度', score: 4.5, max: 9, note: '主謂不一致頻繁，need 後面漏 "to"，進行式也漏 "is/are"。' }
           ],
           howToImprove: [
-            'Hit the 250-word minimum: add one concrete example to each body paragraph (e.g., commuting hours vs onboarding new staff).',
-            'Fix uncountable quantifiers and prepositions: write "work from home" (not "in home") and "a lot of time" (not "many time").',
-            'Always check singular third-person verbs: "This makes them happy", "everyone stays", "the work becomes".'
+            '先寫到 250 字：每個主體段各補一個具體例子（例如通勤時數、帶新人）。',
+            '修正數量詞和介系詞：寫 "work from home"（不是 "in home"）和 "a lot of time"（不是 "many time"）。',
+            '第三人稱單數動詞一定要檢查："This makes them happy"、"everyone stays"、"the work becomes"。'
           ],
           issues: [
             {
               original: 'many worker want to work in home',
-              shortTag: 'plural / from home',
-              category: 'Plural & Preposition',
-              hint: '"many" takes a plural noun, and what preposition pairs with "work ___ home"?',
+              shortTag: '複數／from home',
+              category: '複數與介系詞',
+              hint: '"many" 後面接複數名詞；"work ___ home" 該填哪個介系詞？',
               fix: 'many workers want to work from home',
-              reason: 'Use plural "workers" after "many", and the standard English phrase is "work from home" (or "work at home"), never "work in home".',
+              reason: '"many" 後面用複數 "workers"；標準說法是 "work from home"（或 "work at home"），不會說 "work in home"。',
               example: 'Many workers prefer to work from home twice a week.'
             },
             {
               original: 'work in home can save many time',
-              shortTag: 'gerund / much time',
-              category: 'Uncountable Noun',
-              hint: '"time" is uncountable! Should you use "many" or "a lot of"?',
+              shortTag: '動名詞／much time',
+              category: '不可數名詞',
+              hint: '"time" 是不可數名詞！該用 "many" 還是 "a lot of"？',
               fix: 'working from home can save a lot of time',
-              reason: 'Use a gerund ("working") as the sentence subject, and pair uncountable "time" with "a lot of" or "much", not "many".',
+              reason: '句子主詞用動名詞（"working"）；不可數的 "time" 要搭配 "a lot of" 或 "much"，不能用 "many"。',
               example: 'Working from home saves a lot of commuting time.'
             },
             {
               original: 'do not need take bus',
-              shortTag: 'need to take',
-              category: 'Infinitive Error',
-              hint: 'After "do not need", what word comes before the verb "take"?',
+              shortTag: '要寫 need to take',
+              category: '不定詞錯誤',
+              hint: '"do not need" 後面、動詞 "take" 前面要加哪個字？',
               fix: 'do not need to take a bus',
-              reason: 'When using "do not need", always follow it with "to + base verb" ("need to take") and include an article ("a bus" or "the bus").',
+              reason: '"do not need" 後面一定接「to＋原形動詞」（"need to take"），名詞也要有冠詞（"a bus" 或 "the bus"）。',
               example: 'Remote workers do not need to take a crowded bus every morning.'
             },
             {
               original: 'do not know what their coworker doing',
-              shortTag: 'missing are',
-              category: 'Missing Auxiliary Verb',
-              hint: '"coworkers ___ doing" is missing a "be" verb!',
+              shortTag: '漏了 are',
+              category: '漏助動詞',
+              hint: '"coworkers ___ doing" 少了一個 be 動詞！',
               fix: 'do not know what their coworkers are doing',
-              reason: 'Present continuous tense requires "is/are + V-ing" ("what their coworkers are doing").',
+              reason: '現在進行式要用「is/are＋V-ing」（"what their coworkers are doing"）。',
               example: 'Managers sometimes worry about what remote teammates are working on.'
             }
           ],
           upgrades: [
             {
               original: 'I think work at home has good point and bad point.',
-              shortTag: 'Clear IELTS thesis',
-              category: 'Task Response',
+              shortTag: '清楚的 IELTS 主旨句',
+              category: '題目回應',
               upgraded: 'In my opinion, remote work benefits daily life, provided teams still meet regularly to stay connected.',
-              reason: 'IELTS examiners reward a clear position in the introduction instead of a vague "good point and bad point".',
-              tip: 'State a clear stance right at the end of your introduction.'
+              reason: 'IELTS 考官喜歡引言就有清楚立場，不要只寫模糊的 "good point and bad point"。',
+              tip: '在引言最後一句清楚說出你的立場。'
             }
           ],
           minimalFixText:
@@ -1012,16 +1012,16 @@ export const BENCHMARK_SETS = [
             'Nowadays, many employees prefer to work from home. While supporters say remote work improves personal life, critics worry that it weakens teamwork. In my view, remote work offers strong everyday benefits as long as teams still meet regularly.\n\nFirst, working from home saves a huge amount of commuting time. Instead of taking crowded buses or sitting in traffic every morning, employees can rest longer, exercise, and eat meals with their families. As a result, they feel less stressed and have more energy for their daily tasks.\n\nOn the other hand, staying apart makes face-to-face communication difficult. When a sudden problem comes up, workers have to send messages and wait for replies instead of solving it in a quick chat. Over time, some staff feel isolated and lose track of what their teammates are working on, which slows down projects.\n\nIn conclusion, working from home brings valuable flexibility, yet in-person contact remains essential for strong teamwork. A hybrid schedule that combines remote days with office meetings offers the best balance for both sides.',
           styleRewrites: {
             exam: {
-              label: 'Band 6.5 Target Upgrade',
+              label: '目標 Band 6.5 升級版',
               text:
                 'Nowadays, many employees prefer to work from home. While supporters say remote work improves personal life, critics worry that it weakens teamwork. In my view, remote work offers strong everyday benefits as long as teams still meet regularly.\n\nFirst, working from home saves a huge amount of commuting time. Instead of taking crowded buses or sitting in traffic every morning, employees can rest longer, exercise, and eat meals with their families. As a result, they feel less stressed and have more energy for their daily tasks.\n\nOn the other hand, staying apart makes face-to-face communication difficult. When a sudden problem comes up, workers have to send messages and wait for replies instead of solving it in a quick chat. Over time, some staff feel isolated and lose track of what their teammates are working on, which slows down projects.\n\nIn conclusion, working from home brings valuable flexibility, yet in-person contact remains essential for strong teamwork. A hybrid schedule that combines remote days with office meetings offers the best balance for both sides.',
               highlights: [
-                { phrase: 'lose track of what their teammates are working on', note: 'Natural upgrade for "do not know what their coworker doing".' }
+                { phrase: 'lose track of what their teammates are working on', note: '"do not know what their coworker doing" 的自然升級說法。' }
               ]
             }
           },
           highlights: [
-            { phrase: 'lose track of what their teammates are working on', note: 'Natural upgrade for "do not know what their coworker doing".' }
+            { phrase: 'lose track of what their teammates are working on', note: '"do not know what their coworker doing" 的自然升級說法。' }
           ]
         }
       }
@@ -1056,24 +1056,24 @@ export const BENCHMARK_SETS = [
           score: 5.5,
           maxScore: 6,
           scoreReason:
-            'Excellent 2026 TOEFL Academic Discussion response (5.5/6). Directly engages classmates\' over-reliance concern, proposes a concrete classroom policy with a vivid history seminar example, and maintains crisp, natural academic prose well above the 120-word target.',
+            '優秀的 2026 TOEFL 學術討論作答（5.5/6）。直接回應同學對過度依賴的擔心，用生動的歷史研討課例子提出具體的課堂做法，學術文字俐落自然，字數也遠超過 120 字的目標。',
           dimensions: [
-            { key: 'task', label: 'Task Fulfillment', score: 5.5, max: 6, note: 'Directly answers professor and engages classmates\' concern with a realistic example.' },
-            { key: 'org', label: 'Organization & Flow', score: 5.5, max: 6, note: 'Tight single-post academic discussion structure with clean logical steps.' },
-            { key: 'lang', label: 'Language & Grammar', score: 5.5, max: 6, note: 'Accurate complex syntax and idiomatic academic verbs (imposing a blanket ban, wrestle with evidence).' }
+            { key: 'task', label: '任務達成', score: 5.5, max: 6, note: '直接回答教授，也用貼近現實的例子回應同學的擔心。' },
+            { key: 'org', label: '組織與流暢度', score: 5.5, max: 6, note: '單篇學術討論的結構緊湊，推論步驟清楚。' },
+            { key: 'lang', label: '語言與文法', score: 5.5, max: 6, note: '複雜句型準確，學術動詞道地（imposing a blanket ban、wrestle with evidence）。' }
           ],
           howToImprove: [
-            'Strong near-perfect response; to hit a flat 6.0, ensure every claim ties cleanly to how instructors can verify authentic student authorship.'
+            '已經接近滿分；想拿 6.0，要讓每個論點都扣回「老師怎麼確認是學生自己寫的」。'
           ],
           issues: [],
           upgrades: [
             {
               original: 'gaining faster feedback on unclear phrasing.',
-              shortTag: 'Sharper closing',
-              category: 'Concise Tone',
+              shortTag: '收尾更俐落',
+              category: '精簡語氣',
               upgraded: 'catching awkward phrasing earlier in the revision process.',
-              reason: 'Slightly more concrete about how editing actually improves student writing.',
-              tip: 'Specify the exact stage ("during revision") to make academic examples sharper.'
+              reason: '把修改怎麼實際幫助學生寫作，講得更具體一點。',
+              tip: '點明確切階段（"during revision"），學術例子會更清楚。'
             }
           ],
           minimalFixText:
@@ -1082,16 +1082,16 @@ export const BENCHMARK_SETS = [
             'I believe universities should allow students to use AI tools for brainstorming and grammar feedback, rather than imposing a blanket ban. While I understand why classmates worry that students might let software write entire essays for them, banning the technology ignores how modern workplaces already operate. A far more practical approach is teaching students where AI support ends and independent analysis begins. For instance, in my history seminar, our professor lets us test counterarguments with an AI assistant during the outline stage, but requires us to submit our raw notes and cite primary sources ourselves. That way, we still wrestle with the evidence and build our own thesis, while catching awkward phrasing earlier in the revision process. Teaching responsible boundaries prepares graduates far better than pretending these tools do not exist.',
           styleRewrites: {
             exam: {
-              label: 'TOEFL 6.0 Model',
+              label: 'TOEFL 6.0 範文',
               text:
                 'I believe universities should allow students to use AI tools for brainstorming and grammar feedback, rather than imposing a blanket ban. While I understand why classmates worry that students might let software write entire essays for them, banning the technology ignores how modern workplaces already operate. A far more practical approach is teaching students where AI support ends and independent analysis begins. For instance, in my history seminar, our professor lets us test counterarguments with an AI assistant during the outline stage, but requires us to submit our raw notes and cite primary sources ourselves. That way, we still wrestle with the evidence and build our own thesis, while catching awkward phrasing earlier in the revision process. Teaching responsible boundaries prepares graduates far better than pretending these tools do not exist.',
               highlights: [
-                { phrase: 'imposing a blanket ban', note: 'Natural academic phrase for a complete prohibition.' }
+                { phrase: 'imposing a blanket ban', note: '表達「全面禁止」的自然學術說法。' }
               ]
             }
           },
           highlights: [
-            { phrase: 'imposing a blanket ban', note: 'Natural academic phrase for a complete prohibition.' }
+            { phrase: 'imposing a blanket ban', note: '表達「全面禁止」的自然學術說法。' }
           ]
         }
       },
@@ -1114,45 +1114,45 @@ export const BENCHMARK_SETS = [
           score: 4.0,
           maxScore: 6,
           scoreReason:
-            'Solid 4.0/6 response on the 2026 TOEFL scale. Clear opinion, acknowledges classmates\' concern, and provides a relevant personal example. Held back from 5.0+ by two grammar slips ("allow students using", uncountable "feedbacks") and slightly general phrasing.',
+            '以 2026 TOEFL 評分來看，是穩健的 4.0/6。觀點清楚，有回應同學的擔心，也舉了切題的親身例子。沒到 5.0 以上，是因為兩個文法失誤（"allow students using"、不可數的 "feedbacks"）和用字稍微籠統。',
           dimensions: [
-            { key: 'task', label: 'Task Fulfillment', score: 4.5, max: 6, note: 'Clear stance and responds directly to over-reliance concerns.' },
-            { key: 'org', label: 'Organization & Flow', score: 4.0, max: 6, note: 'Logical flow with clear linking words (However, For example, Therefore).' },
-            { key: 'lang', label: 'Language & Grammar', score: 3.5, max: 6, note: '"allow students using" and plural "feedbacks" need fixing.' }
+            { key: 'task', label: '任務達成', score: 4.5, max: 6, note: '立場清楚，也直接回應過度依賴的擔心。' },
+            { key: 'org', label: '組織與流暢度', score: 4.0, max: 6, note: '推進合邏輯，連接詞清楚（However、For example、Therefore）。' },
+            { key: 'lang', label: '語言與文法', score: 3.5, max: 6, note: '"allow students using" 和複數 "feedbacks" 需要修正。' }
           ],
           howToImprove: [
-            'Use the infinitive structure: "allow someone to do something" (write "allow students to use").',
-            '"Feedback" is uncountable in English and never takes -s.',
-            'Make your classroom solution slightly more concrete (e.g., submitting an outline or notes alongside the essay).'
+            '使用不定詞句型："allow someone to do something"（寫 "allow students to use"）。',
+            '"Feedback" 在英文是不可數名詞，永遠不加 -s。',
+            '把你的課堂做法寫得更具體一點（例如和作文一起交大綱或筆記）。'
           ],
           issues: [
             {
               original: 'allow students using AI tools',
-              shortTag: 'allow + to V',
-              category: 'Verb Pattern',
-              hint: 'Does "allow + person" take V-ing or "to + verb"?',
+              shortTag: '用 allow＋to V',
+              category: '動詞句型',
+              hint: '"allow＋人" 後面接 V-ing，還是「to＋動詞」？',
               fix: 'allow students to use AI tools',
-              reason: '"Allow + object" must be followed by "to + base verb" ("allow students to use").',
+              reason: '"Allow＋受詞" 後面一定接「to＋原形動詞」（"allow students to use"）。',
               example: 'The instructor allows students to use dictionaries during drafts.'
             },
             {
               original: 'waiting a week for feedbacks',
-              shortTag: 'uncountable',
-              category: 'Uncountable Noun',
-              hint: 'Can "feedback" take a plural -s?',
+              shortTag: '不可數',
+              category: '不可數名詞',
+              hint: '"feedback" 可以加複數 -s 嗎？',
               fix: 'waiting a week for feedback',
-              reason: '"Feedback" is uncountable and never takes -s.',
+              reason: '"Feedback" 不可數，永遠不加 -s。',
               example: 'Quick feedback helps writers spot recurring mistakes.'
             }
           ],
           upgrades: [
             {
               original: 'almost every job will use these tools in the future.',
-              shortTag: 'More natural subject',
-              category: 'Collocation',
+              shortTag: '主詞更自然',
+              category: '搭配詞',
               upgraded: 'most workplaces already expect graduates to work alongside these tools.',
-              reason: 'Jobs don\'t literally "use tools"—people and workplaces do. Making "workplaces" the subject sounds much sharper.',
-              tip: 'Match subjects with realistic verbs ("workplaces expect" > "jobs use").'
+              reason: '工作本身不會「使用工具」，人和職場才會。改用 "workplaces" 當主詞，讀起來俐落很多。',
+              tip: '主詞要配合理的動詞（"workplaces expect" 比 "jobs use" 好）。'
             }
           ],
           minimalFixText:
@@ -1161,16 +1161,16 @@ export const BENCHMARK_SETS = [
             'In my view, universities should allow students to use AI tools for brainstorming and editing instead of imposing a full ban. While my classmates rightly point out that some students could grow overly dependent on software, banning AI ignores the reality that most workplaces already expect graduates to work alongside these tools. For example, when I draft an essay, getting immediate grammar feedback helps me recognize patterns far faster than waiting a week for comments. If professors require students to submit their outlines and original notes, AI functions as a practical writing coach rather than a shortcut. Teaching clear rules is far more effective than a strict ban.',
           styleRewrites: {
             exam: {
-              label: 'TOEFL 5.5 Upgrade',
+              label: 'TOEFL 5.5 升級版',
               text:
                 'In my view, universities should allow students to use AI tools for brainstorming and editing instead of imposing a full ban. While my classmates rightly point out that some students could grow overly dependent on software, banning AI ignores the reality that most workplaces already expect graduates to work alongside these tools. For example, when I draft an essay, getting immediate grammar feedback helps me recognize patterns far faster than waiting a week for comments. If professors require students to submit their outlines and original notes, AI functions as a practical writing coach rather than a shortcut. Teaching clear rules is far more effective than a strict ban.',
               highlights: [
-                { phrase: 'functions as a practical writing coach rather than a shortcut', note: 'Sharp contrast that nails the prompt.' }
+                { phrase: 'functions as a practical writing coach rather than a shortcut', note: '對比鮮明，直接命中題目重點。' }
               ]
             }
           },
           highlights: [
-            { phrase: 'functions as a practical writing coach rather than a shortcut', note: 'Sharp contrast that nails the prompt.' }
+            { phrase: 'functions as a practical writing coach rather than a shortcut', note: '對比鮮明，直接命中題目重點。' }
           ]
         }
       },
@@ -1193,45 +1193,45 @@ export const BENCHMARK_SETS = [
           score: 2.5,
           maxScore: 6,
           scoreReason:
-            'States a clear opinion but is far too brief (~57 words, less than half of the 120-word guideline), lacks a concrete example, and has frequent missing plurals/articles and sentence fragments ("Because AI is very fast..."). Expanding with one specific class example and combining fragments will jump this to 4.0+.',
+            '有表達清楚的看法，但篇幅太短（約 57 字，不到建議 120 字的一半），沒有具體例子，也常漏掉複數、冠詞，還有不完整句（"Because AI is very fast..."）。補一個具體的課堂例子，再把不完整句併起來，就能跳到 4.0 以上。',
           dimensions: [
-            { key: 'task', label: 'Task Fulfillment', score: 2.5, max: 6, note: 'Too brief and does not meaningfully address classmates\' over-reliance concern.' },
-            { key: 'org', label: 'Organization & Flow', score: 2.5, max: 6, note: 'Comma splice and fragment break up the flow.' },
-            { key: 'lang', label: 'Language & Grammar', score: 2.5, max: 6, note: 'Missing plural -s on repeated nouns ("student", "tool", "mistake") and verb agreement errors.' }
+            { key: 'task', label: '任務達成', score: 2.5, max: 6, note: '太短，也沒有真正回應同學對過度依賴的擔心。' },
+            { key: 'org', label: '組織與流暢度', score: 2.5, max: 6, note: '逗號拼接和不完整句打斷了流暢度。' },
+            { key: 'lang', label: '語言與文法', score: 2.5, max: 6, note: '重複出現的名詞漏了複數 -s（"student"、"tool"、"mistake"），也有主謂不一致。' }
           ],
           howToImprove: [
-            'Write at least 120 words: add one concrete personal example of how you use AI without letting it write your essay.',
-            'Do not leave "Because..." as a standalone sentence—attach it to the previous clause.',
-            'Remember plural -s when speaking generally ("universities", "students", "AI tools", "grammar mistakes").'
+            '至少寫 120 字：補一個親身例子，說明你怎麼用 AI，又不讓它代寫作文。',
+            '"Because..." 不要單獨成句，要接到前一個子句。',
+            '泛指一般情況時記得加複數 -s（"universities"、"students"、"AI tools"、"grammar mistakes"）。'
           ],
           issues: [
             {
               original: 'university should let student use AI tool. Because AI is very fast',
-              shortTag: 'plural / fragment',
-              category: 'Plural & Fragment',
-              hint: 'Attach the "because" clause and make general nouns plural!',
+              shortTag: '複數／不完整句',
+              category: '複數與不完整句',
+              hint: '把 "because" 子句接回主句，泛指的名詞改成複數！',
               fix: 'universities should let students use AI tools because AI is fast',
-              reason: 'A "because" clause cannot stand alone as a sentence; general plural concepts require plural nouns.',
+              reason: '"because" 子句不能單獨成句；泛指一般概念的可數名詞要用複數。',
               example: 'Universities should let students use AI tools because they provide fast feedback.'
             },
             {
               original: 'Some student say AI make people lazy, I think maybe yes',
-              shortTag: 'agreement / splice',
-              category: 'Subject-Verb & Comma Splice',
-              hint: 'Fix plural "students", singular "makes", and replace the comma splice with a proper transition.',
+              shortTag: '主謂一致／逗號拼接',
+              category: '主謂一致與逗號拼接',
+              hint: '改成複數 "students"、單數動詞 "makes"，再用適當的轉折取代逗號拼接。',
               fix: 'Some students say AI makes people lazy, and that is a fair concern',
-              reason: 'Singular "AI" takes "makes", and two independent clauses cannot be joined with only a comma.',
+              reason: '單數 "AI" 搭配 "makes"；兩個獨立子句不能只用逗號連接。',
               example: 'Some students say AI makes learners lazy, and that is a fair worry.'
             }
           ],
           upgrades: [
             {
               original: 'So don\'t ban AI.',
-              shortTag: 'Academic tone',
-              category: 'Register',
+              shortTag: '學術語氣',
+              category: '語體',
               upgraded: 'For these reasons, universities should guide AI use instead of banning it.',
-              reason: 'Imperative contractions like "So don\'t..." are too casual for TOEFL Academic Discussion.',
-              tip: 'Close TOEFL posts with a formal summary clause: "For these reasons, universities should..."'
+              reason: '"So don\'t..." 這種祈使加縮寫的說法，對 TOEFL 學術討論來說太口語。',
+              tip: 'TOEFL 發言用正式的總結句收尾："For these reasons, universities should..."'
             }
           ],
           minimalFixText:
@@ -1240,16 +1240,16 @@ export const BENCHMARK_SETS = [
             'I believe universities should allow students to use AI tools for editing and brainstorming because they offer fast, helpful feedback on grammar mistakes. While some classmates worry that AI makes students lazy, professors can prevent cheating by asking students to submit their outlines and notes before turning in a final essay. When I use an AI tool only to check unclear sentences after writing my own draft, I learn much faster and remember my mistakes. For these reasons, universities should teach responsible AI habits instead of banning the technology altogether.',
           styleRewrites: {
             exam: {
-              label: 'TOEFL 4.5 Upgrade',
+              label: 'TOEFL 4.5 升級版',
               text:
                 'I believe universities should allow students to use AI tools for editing and brainstorming because they offer fast, helpful feedback on grammar mistakes. While some classmates worry that AI makes students lazy, professors can prevent cheating by asking students to submit their outlines and notes before turning in a final essay. When I use an AI tool only to check unclear sentences after writing my own draft, I learn much faster and remember my mistakes. For these reasons, universities should teach responsible AI habits instead of banning the technology altogether.',
               highlights: [
-                { phrase: 'teach responsible AI habits instead of banning the technology', note: 'Clear, natural academic closing.' }
+                { phrase: 'teach responsible AI habits instead of banning the technology', note: '清楚自然的學術收尾。' }
               ]
             }
           },
           highlights: [
-            { phrase: 'teach responsible AI habits instead of banning the technology', note: 'Clear, natural academic closing.' }
+            { phrase: 'teach responsible AI habits instead of banning the technology', note: '清楚自然的學術收尾。' }
           ]
         }
       }
@@ -1545,7 +1545,9 @@ export function getBenchmarkSetForExam(exam) {
 }
 
 export function getBenchmarkSetsForPack(packId) {
-  return BENCHMARK_SETS.filter((s) => s.packId === packId);
+  // The TOEFL samples use the id 'toefl-2026'; the exam list calls the same exam 'toefl-en'.
+  const same = (id) => (id === 'toefl-2026' ? 'toefl-en' : id);
+  return BENCHMARK_SETS.filter((s) => same(s.packId) === same(packId));
 }
 
 export function getAllBenchmarkExams() {

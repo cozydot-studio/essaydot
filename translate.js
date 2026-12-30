@@ -1,7 +1,7 @@
 // EssayDot content translator: Traditional Chinese is the source text; content-i18n.js holds [en, ja, ko] for every
 // sample, rubric label, toast and static page string that is not already in I18N. User-written text is never changed.
-import { CONTENT } from './content-i18n.js?v=9.7';
-import { I18N } from './i18n.js?v=9.7';
+import { CONTENT } from './content-i18n.js?v=9.8';
+import { I18N } from './i18n.js?v=9.8';
 
 const SLOT = { en: 0, ja: 1, ko: 2 };
 const HAN = /\p{Script=Han}/u;
@@ -80,6 +80,16 @@ export function trDeep(value, lang = currentLang) {
   if (value && typeof value === 'object') {
     return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, trDeep(v, lang)]));
   }
+  return value;
+}
+
+// Older versions stored the IELTS and TOEFL samples in English; map those strings back to the Chinese source text.
+const fromEnglish = new Map(Object.entries(CONTENT).map(([zh, row]) => [row[SLOT.en], zh]));
+if (fromEnglish.has('Academic Tone')) fromEnglish.set('Academic tone', fromEnglish.get('Academic Tone'));
+export function toSource(value) {
+  if (typeof value === 'string') return fromEnglish.get(value) ?? value;
+  if (Array.isArray(value)) return value.map(toSource);
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, toSource(v)]));
   return value;
 }
 

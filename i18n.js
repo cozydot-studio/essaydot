@@ -34,7 +34,9 @@ export function localizePrompt(prompt, lang = 'zh-TW', userTexts = []) {
   const name = { en: 'plain English', ja: '日本語', ko: '한국어' }[lang];
   if (!name) return prompt;
   const kept = userTexts.filter((x) => typeof x === 'string' && x.trim()).sort((a, b) => b.length - a.length);
-  const masked = kept.reduce((out, x, n) => out.split(x).join(`\u0000${n}\u0000`), prompt);
+  // One pass, so a short passage such as "3" can never match inside a mask that is already in place.
+  const anyKept = kept.length ? new RegExp(kept.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g') : null;
+  const masked = anyKept ? prompt.replace(anyKept, (x) => `\u0000${kept.indexOf(x)}\u0000`) : prompt;
   const body = masked
     .replace(/(?:台灣)?繁體中文(?:白話)?/g, name)
     .replace(/繁中/g, name)
