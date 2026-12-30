@@ -540,10 +540,10 @@ export const CONTENT = {
     "模擬問題 A（ペット）｜低得点サンプル (7/20)",
     "모의 문제 A (반려동물) | 저득점 예시 (7/20)"
   ],
-  "有看出圖片想表達的「把寵物當小孩養」與「養小孩太貴」這兩個重點，也分成兩段，屬於基礎起點（7 分）。扣分集中在幾處超經典的台式基礎錯誤：把「養寵物 keep/raise a pet」一直寫成「feed（餵食）」、Because 和 so 同時出現、複數主詞配單數動詞（many people likes）、以及字數偏短（僅約 112 字，未達學測 120 字門檻）。先把這幾個關鍵點救起來，立刻就能跳上 11–12 分！": [
-    "You spotted the two key ideas in the pictures, treating pets like children and the high cost of raising children, and you wrote two paragraphs. This is a basic starting level (7 points). The deductions come from a few very common beginner mistakes: using feed for keep/raise a pet throughout, using Because and so together, a plural subject with a singular verb (many people likes), and a short essay (only about 112 words, below the GSAT minimum of 120). Fix these key points first and you can jump to 11–12 points right away!",
-    "絵が伝えたい「ペットを子どものように育てる」「子育てはお金がかかりすぎる」という2つの要点をつかみ、2段落に分けられています。基礎のスタート地点です（7点）。減点は典型的な基本ミスに集中しています。「ペットを飼う keep/raise a pet」をずっと「feed（えさをやる）」と書いている、Because と so を同時に使っている、複数の主語に単数の動詞を使っている（many people likes）、そして語数が少ない（約112語で、台湾学測英語の120語に届いていない）点です。まずこの要点を直せば、すぐに11–12点に上がれます！",
-    "그림이 말하려는 '반려동물을 아이처럼 키운다'와 '아이 키우는 데 돈이 많이 든다'는 두 핵심을 알아봤고 문단도 둘로 나눴어요. 기초 출발점이에요(7점). 감점은 아주 흔한 기초 실수 몇 가지에 몰려 있어요. '반려동물을 키우다(keep/raise a pet)'를 계속 'feed(먹이를 주다)'로 썼고, Because와 so를 함께 썼고, 복수 주어에 단수 동사를 썼고(many people likes), 분량도 짧아요(약 112단어로 학측 기준 120단어 미달). 이 핵심만 먼저 바로잡아도 11–12점까지 바로 올라갈 수 있어요!"
+  "有看出圖片想表達的「把寵物當小孩養」與「養小孩太貴」這兩個重點，也分成兩段，屬於基礎起點（7 分）。扣分集中在幾處超經典的台式基礎錯誤：把「養寵物 keep/raise a pet」一直寫成「feed（餵食）」、Because 和 so 同時出現、複數主詞配單數動詞（many people likes）、以及字數偏短（僅約 110 字，未達學測 120 字門檻）。先把這幾個關鍵點救起來，立刻就能跳上 11–12 分！": [
+    "You spotted the two key ideas in the pictures, treating pets like children and the high cost of raising children, and you wrote two paragraphs. This is a basic starting level (7 points). The deductions come from a few very common beginner mistakes: using feed for keep/raise a pet throughout, using Because and so together, a plural subject with a singular verb (many people likes), and a short essay (only about 110 words, below the GSAT minimum of 120). Fix these key points first and you can jump to 11–12 points right away!",
+    "絵が伝えたい「ペットを子どものように育てる」「子育てはお金がかかりすぎる」という2つの要点をつかみ、2段落に分けられています。基礎のスタート地点です（7点）。減点は典型的な基本ミスに集中しています。「ペットを飼う keep/raise a pet」をずっと「feed（えさをやる）」と書いている、Because と so を同時に使っている、複数の主語に単数の動詞を使っている（many people likes）、そして語数が少ない（約110語で、台湾学測英語の120語に届いていない）点です。まずこの要点を直せば、すぐに11–12点に上がれます！",
+    "그림이 말하려는 '반려동물을 아이처럼 키운다'와 '아이 키우는 데 돈이 많이 든다'는 두 핵심을 알아봤고 문단도 둘로 나눴어요. 기초 출발점이에요(7점). 감점은 아주 흔한 기초 실수 몇 가지에 몰려 있어요. '반려동물을 키우다(keep/raise a pet)'를 계속 'feed(먹이를 주다)'로 썼고, Because와 so를 함께 썼고, 복수 주어에 단수 동사를 썼고(many people likes), 분량도 짧아요(약 110단어로 학측 기준 120단어 미달). 이 핵심만 먼저 바로잡아도 11–12점까지 바로 올라갈 수 있어요!"
   ],
   "大方向對，但字數不足 120 字，且結尾 I think this is good and bad 太籠統。": [
     "The main idea is right, but the essay is under 120 words and the ending I think this is good and bad is too vague.",
@@ -794,6 +794,536 @@ export const CONTENT = {
     "Concise wording",
     "簡潔な言い回し",
     "간결한 표현"
+  ],
+  "加複數": [
+    "Make it plural",
+    "複数形に",
+    "복수형으로"
+  ],
+  "主詞動詞一致": [
+    "Subject-verb agreement",
+    "主語と動詞の一致",
+    "주어-동사 일치"
+  ],
+  "名詞單複數與冠詞": [
+    "Plurals and articles",
+    "名詞の単複と冠詞",
+    "명사 단·복수와 관사"
+  ],
+  "更貼近日常": [
+    "Closer to daily life",
+    "より日常的に",
+    "더 일상적으로"
+  ],
+  "原句文法完全正確！tailored 偏向高級訂製服；想更貼近日常，可以換成 cozy outfits 或 cute little sweaters。": [
+    "The original is completely correct! tailored suggests custom-made clothes, so cozy outfits or cute little sweaters feels closer to daily life.",
+    "元の文は文法的にまったく正しいです！tailored は高級な仕立て服の印象があるので、日常的にしたいなら cozy outfits や cute little sweaters にできます。",
+    "원래 표현도 문법에 완전히 맞아요! tailored는 고급 맞춤복 느낌이라, 일상적으로 쓰려면 cozy outfits나 cute little sweaters로 바꿀 수 있어요."
+  ],
+  "描寫寵物日常穿著可用：cozy outfits / cute little sweaters": [
+    "For everyday pet clothes: cozy outfits / cute little sweaters",
+    "ペットの普段着を表すとき：cozy outfits / cute little sweaters",
+    "반려동물의 평소 옷차림: cozy outfits / cute little sweaters"
+  ],
+  "兩段結構清楚、切題完整，對三張圖片的對照與成因影響都有說到重點，屬於穩健的中上卷（13 分）。主要扣分點在不規則複數拼錯（childs）、拼字失誤（diference），以及 would rather 後面接 V-ing 的文法錯誤。修完這三處基本扣分點並把句首換掉重複的 In the...，分數立刻能衝上 16+！": [
+    "The two paragraphs are clear and fully on topic, and you cover the picture contrasts, causes and effects well. This is a solid upper-middle essay (13 points). The main deductions are the wrong irregular plural (childs), a spelling slip (diference), and V-ing after would rather. Fix these three basics and vary the repeated In the... openings, and you can reach 16+!",
+    "2段落の構成が明確で課題にもしっかり答えており、3枚の絵の対比と原因・影響の要点も押さえた、安定した中上位の答案です（13点）。主な減点は、不規則複数形の誤り（childs）、スペルミス（diference）、would rather の後の V-ing です。この3点を直し、繰り返しの In the... で始まる文に変化をつければ、16点以上をねらえます！",
+    "두 문단의 구조가 뚜렷하고 주제에도 충실하며, 세 그림의 대비와 원인·영향을 잘 짚은 탄탄한 중상위 답안이에요(13점). 주요 감점은 불규칙 복수형 오류(childs), 철자 실수(diference), would rather 뒤의 V-ing예요. 이 세 가지를 고치고 반복되는 In the... 시작을 바꾸면 16점 이상도 가능해요!"
+  ],
+  "childs 與 would rather raising...than having 扣分明顯。": [
+    "childs and would rather raising...than having cost clear points.",
+    "childs と would rather raising...than having による減点が目立ちます。",
+    "childs와 would rather raising...than having에서 감점이 커요."
+  ],
+  "cloth 指布料，衣服是 clothes（永遠複數）；dog 是可數名詞，泛指時用複數 dogs。": [
+    "cloth means fabric. Clothing is clothes (always plural). dog is countable, so use the plural dogs when you speak in general.",
+    "cloth は布のことで、服は clothes（常に複数形）です。dog は数えられる名詞なので、一般的に言うときは複数形 dogs にします。",
+    "cloth는 천이고, 옷은 clothes(항상 복수)예요. dog는 셀 수 있는 명사라 일반적으로 말할 때 복수형 dogs를 써요."
+  ],
+  "養寵物用 keep": [
+    "keep a pet",
+    "飼うは keep",
+    "기르다는 keep"
+  ],
+  "關鍵用字": [
+    "Key word choice",
+    "重要な語の選択",
+    "핵심 단어 선택"
+  ],
+  "過去對比現在": [
+    "Past vs. now",
+    "過去と現在の対比",
+    "과거와 현재 대비"
+  ],
+  "時態與句子連接": [
+    "Tense and linking",
+    "時制と文のつなぎ",
+    "시제와 문장 연결"
+  ],
+  "說「以前都會……，現在……」，過去的習慣用哪個片語？兩句中間還少了哪個連接詞？": [
+    "To say \"people did this before, but now...\", which phrase shows a past habit? Which linking word is missing?",
+    "「以前は〜していたが、今は…」と言うとき、過去の習慣を表す語句は？2つの文をつなぐ語も足りません。",
+    "'예전에는 ~했지만 지금은…'이라고 할 때 과거 습관을 나타내는 표현은? 두 문장을 잇는 접속사도 빠졌어요."
+  ],
+  "過去的習慣用 used to + 原形動詞；兩個完整句子要用 but 連接；「教功課」說 help with homework；baby、dog、spoon 泛指時用複數。": [
+    "Use used to + base verb for past habits. Join two full sentences with but. Say help with homework, not teach homework. Use plurals for baby, dog and spoon in general statements.",
+    "過去の習慣は used to + 動詞の原形で表します。2つの文は but でつなぎます。「宿題を見る」は help with homework です。baby、dog、spoon は一般的に言うとき複数形にします。",
+    "과거 습관은 used to + 동사원형으로 써요. 완전한 두 문장은 but으로 이어요. 숙제를 봐주는 것은 help with homework예요. baby, dog, spoon은 일반적으로 말할 때 복수형을 써요."
+  ],
+  "My parents used to read to me, but now I read to our dog. （以前爸媽念書給我聽，現在換我念給狗狗聽。）": [
+    "My parents used to read to me, but now I read to our dog.",
+    "My parents used to read to me, but now I read to our dog. （以前は両親が本を読んでくれましたが、今は私が犬に読んであげます。）",
+    "My parents used to read to me, but now I read to our dog. (예전에는 부모님이 책을 읽어 주셨지만 지금은 제가 강아지에게 읽어 줘요.)"
+  ],
+  "泛指所有寵物時，pet 要用單數還是複數？be 動詞也要跟著改。": [
+    "When you mean pets in general, should pet be singular or plural? The be verb changes too.",
+    "ペット全般を指すとき、pet は単数形と複数形のどちら？be 動詞も変わります。",
+    "반려동물 전체를 말할 때 pet은 단수일까요, 복수일까요? be동사도 바뀌어요."
+  ],
+  "pet 是可數名詞，泛指時用複數 pets，動詞改用 are。": [
+    "pet is countable, so use the plural pets with are when you speak in general.",
+    "pet は数えられる名詞なので、一般的に言うときは複数形 pets にし、動詞は are にします。",
+    "pet은 셀 수 있는 명사라 일반적으로 말할 때 복수형 pets와 are를 써요."
+  ],
+  "Pets are part of the family in many homes. （在很多家庭裡，寵物就是家人。）": [
+    "Pets are part of the family in many homes.",
+    "Pets are part of the family in many homes. （多くの家庭でペットは家族の一員です。）",
+    "Pets are part of the family in many homes. (많은 가정에서 반려동물은 가족이에요.)"
+  ],
+  "busy 的用法": [
+    "Using busy",
+    "busy の使い方",
+    "busy의 쓰임"
+  ],
+  "句型誤用": [
+    "Wrong sentence pattern",
+    "文型の誤り",
+    "문형 오류"
+  ],
+  "busy 是形容詞，前面要用哪個動詞？": [
+    "busy is an adjective. Which verb goes before it?",
+    "busy は形容詞です。前に置く動詞は？",
+    "busy는 형용사예요. 앞에 어떤 동사가 와야 할까요?"
+  ],
+  "busy 是形容詞，要搭配 be 動詞：be busy with work，不能寫 work very busy。": [
+    "busy is an adjective and needs a be verb: be busy with work. You cannot write work very busy.",
+    "busy は形容詞なので be 動詞と使い、be busy with work とします。work very busy とは書けません。",
+    "busy는 형용사라 be동사와 함께 be busy with work로 써요. work very busy라고는 쓸 수 없어요."
+  ],
+  "My parents are busy with work on weekdays. （我爸媽平日忙著工作。）": [
+    "My parents are busy with work on weekdays.",
+    "My parents are busy with work on weekdays. （両親は平日、仕事で忙しいです。）",
+    "My parents are busy with work on weekdays. (부모님은 평일에 일로 바쁘세요.)"
+  ],
+  "這裡是「養狗」，不是「餵狗」，該用哪個動詞？": [
+    "This means having a dog, not giving it food. Which verb fits?",
+    "ここは「犬を飼う」で「えさをやる」ではありません。どの動詞を使う？",
+    "여기서는 '개를 기르다'예요. '먹이를 주다'가 아니에요. 어떤 동사가 맞을까요?"
+  ],
+  "feed 只有「餵食」的意思；「養」要用 keep / have / raise。": [
+    "feed only means to give food. For having a pet, use keep / have / raise.",
+    "feed は「えさをやる」という意味だけです。「飼う」は keep / have / raise を使います。",
+    "feed는 '먹이를 주다'라는 뜻뿐이에요. '기르다'는 keep / have / raise를 써요."
+  ],
+  "If you keep a dog, you need to walk it every day. （如果養狗，就要每天帶牠散步。）": [
+    "If you keep a dog, you need to walk it every day.",
+    "If you keep a dog, you need to walk it every day. （犬を飼うなら、毎日散歩に連れて行く必要があります。）",
+    "If you keep a dog, you need to walk it every day. (개를 기르면 매일 산책시켜야 해요.)"
+  ],
+  "同樣是「養」寵物；pet 泛指時要用複數。": [
+    "Again, this means having a pet, and pet should be plural here.",
+    "ここも「飼う」です。pet は一般的に言うとき複数形にします。",
+    "여기도 '기르다'예요. pet은 일반적으로 말할 때 복수형을 써요."
+  ],
+  "「養寵物」是 keep pets；pet 是可數名詞，泛指時用複數。": [
+    "Having pets is keep pets. pet is countable, so use the plural in general statements.",
+    "「ペットを飼う」は keep pets です。pet は数えられる名詞なので、一般的に言うときは複数形です。",
+    "'반려동물을 기르다'는 keep pets예요. pet은 셀 수 있는 명사라 일반적으로 말할 때 복수형을 써요."
+  ],
+  "More people keep pets in big cities now. （現在大城市裡養寵物的人變多了。）": [
+    "More people keep pets in big cities now.",
+    "More people keep pets in big cities now. （今は大都市でペットを飼う人が増えています。）",
+    "More people keep pets in big cities now. (요즘 대도시에서 반려동물을 기르는 사람이 늘었어요.)"
+  ],
+  "英文「大雨」固定搭配 heavy rain（或 raining heavily），不用 big rain；wind 前面也要加 the，和 the rain 一致。": [
+    "English uses heavy rain (or raining heavily), not big rain. wind also needs the, to match the rain.",
+    "英語で「大雨」は heavy rain（または raining heavily）で、big rain とは言いません。wind の前にも the を付け、the rain とそろえます。",
+    "영어에서 '큰비'는 heavy rain(또는 raining heavily)이고 big rain이라고 하지 않아요. wind 앞에도 the를 붙여 the rain과 맞춰요."
+  ],
+  "冠詞／第三人稱": [
+    "Article / verb -s",
+    "冠詞／三単現の s",
+    "관사/3인칭 -s"
+  ],
+  "冠詞、動詞與拼字": [
+    "Article, verb and spelling",
+    "冠詞・動詞・つづり",
+    "관사·동사·철자"
+  ],
+  "① typhoon 是單數可數名詞，前面少了什麼？② come 要加什麼？③「有時候」怎麼拼？": [
+    "1) typhoon is singular and countable. What is missing before it? 2) What does come need? 3) How do you spell the word for \"now and then\"?",
+    "① typhoon は数えられる名詞の単数形です。前に何が必要？② come には何を付ける？③「ときどき」のつづりは？",
+    "① typhoon은 셀 수 있는 단수 명사예요. 앞에 무엇이 빠졌을까요? ② come에는 무엇을 붙일까요? ③ '가끔'의 철자는?"
+  ],
+  "單數可數名詞前要加 a；主詞是單數，動詞用 comes；「有時候」是 sometimes，sometime 是「某個時候」。": [
+    "A singular countable noun needs a. A singular subject takes comes. sometimes means now and then, while sometime means at some point.",
+    "数えられる名詞の単数形には a が必要です。主語が単数なので動詞は comes です。「ときどき」は sometimes で、sometime は「いつか」という意味です。",
+    "셀 수 있는 단수 명사 앞에는 a가 필요해요. 주어가 단수라 동사는 comes예요. '가끔'은 sometimes이고 sometime은 '언젠가'예요."
+  ],
+  "When a storm comes, we sometimes stay at school. （暴風雨來時，我們有時會留在學校。）": [
+    "When a storm comes, we sometimes stay at school.",
+    "When a storm comes, we sometimes stay at school. （嵐が来ると、私たちはときどき学校に残ります。）",
+    "When a storm comes, we sometimes stay at school. (폭풍이 오면 우리는 가끔 학교에 남아요.)"
+  ],
+  "afraid 是形容詞，前面少了哪個動詞？": [
+    "afraid is an adjective. Which verb is missing before it?",
+    "afraid は形容詞です。前に足りない動詞は？",
+    "afraid는 형용사예요. 앞에 어떤 동사가 빠졌을까요?"
+  ],
+  "afraid 是形容詞，前面要有 be 動詞；主詞是 people，所以用 are。": [
+    "afraid is an adjective and needs a be verb. The subject is people, so use are.",
+    "afraid は形容詞なので be 動詞が必要です。主語が people なので are を使います。",
+    "afraid는 형용사라 be동사가 필요해요. 주어가 people이라 are를 써요."
+  ],
+  "The children stay close and are afraid of the thunder. （孩子們靠在一起，很怕打雷。）": [
+    "The children stay close and are afraid of the thunder.",
+    "The children stay close and are afraid of the thunder. （子どもたちは寄り添い、雷を怖がっています。）",
+    "The children stay close and are afraid of the thunder. (아이들은 붙어 앉아 천둥을 무서워해요.)"
+  ],
+  "漏 there is": [
+    "Missing there is",
+    "there is の抜け",
+    "there is 누락"
+  ],
+  "這句沒有動詞！「沒有雨」的「有」英文怎麼說？": [
+    "This sentence has no verb! How do you say that something exists?",
+    "この文には動詞がありません！「雨がない」の「ある」は英語でどう言う？",
+    "이 문장에는 동사가 없어요! '비가 없다'의 '있다'는 영어로 어떻게 말할까요?"
+  ],
+  "英文句子一定要有動詞；表示「有／沒有」用 there is。": [
+    "Every English sentence needs a verb. Use there is to say that something exists or does not exist.",
+    "英語の文には必ず動詞が必要です。「ある／ない」は there is で表します。",
+    "영어 문장에는 반드시 동사가 있어야 해요. '있다/없다'는 there is로 써요."
+  ],
+  "There is no wind this morning. （今天早上沒有風。）": [
+    "There is no wind this morning.",
+    "There is no wind this morning. （今朝は風がありません。）",
+    "There is no wind this morning. (오늘 아침에는 바람이 없어요.)"
+  ],
+  "movie 和 department store 都可以數，泛指時要用什麼形式？": [
+    "You can count movie and department store. Which form do you need in a general statement?",
+    "movie も department store も数えられます。一般的に言うときの形は？",
+    "movie와 department store는 셀 수 있어요. 일반적으로 말할 때 어떤 형태일까요?"
+  ],
+  "可數名詞不能單獨用單數；泛指時用複數 movies、department stores。": [
+    "A singular countable noun cannot stand alone. Use the plurals movies and department stores in general statements.",
+    "数えられる名詞は単数形のままでは使えません。一般的に言うときは複数形 movies、department stores にします。",
+    "셀 수 있는 명사는 단수형만 홀로 쓸 수 없어요. 일반적으로 말할 때 복수형 movies, department stores를 써요."
+  ],
+  "On rainy days, people watch movies or visit museums. （下雨天，大家會看電影或逛博物館。）": [
+    "On rainy days, people watch movies or visit museums.",
+    "On rainy days, people watch movies or visit museums. （雨の日、人々は映画を見たり博物館に行ったりします。）",
+    "On rainy days, people watch movies or visit museums. (비 오는 날 사람들은 영화를 보거나 박물관에 가요.)"
+  ],
+  "game 可以數，泛指「玩電腦遊戲」時要加什麼？": [
+    "You can count game. What do you add when you mean playing them in general?",
+    "game は数えられます。「コンピューターゲームをする」と一般的に言うとき何を付ける？",
+    "game은 셀 수 있어요. 일반적으로 게임을 한다고 할 때 무엇을 붙일까요?"
+  ],
+  "game 是可數名詞，泛指時用複數 computer games。": [
+    "game is countable, so use the plural computer games in general statements.",
+    "game は数えられる名詞なので、一般的に言うときは複数形 computer games にします。",
+    "game은 셀 수 있는 명사라 일반적으로 말할 때 복수형 computer games를 써요."
+  ],
+  "We played board games all afternoon. （我們整個下午都在玩桌遊。）": [
+    "We played board games all afternoon.",
+    "We played board games all afternoon. （私たちは午後ずっとボードゲームをしました。）",
+    "We played board games all afternoon. (우리는 오후 내내 보드게임을 했어요.)"
+  ],
+  "原句文法正確！這是 Band 8 到 8.5 的小潤飾：\"schedules\" 和 \"sessions\" 的搭配比 \"sets\" 更自然。": [
+    "The original is grammatically correct! This is a small Band 8 to 8.5 polish: \"schedules\" pairs more naturally with \"sessions\" than \"sets\" does.",
+    "元の文は文法的に正しいです！これは Band 8 から 8.5 への小さな仕上げで、\"sessions\" には \"sets\" より \"schedules\" のほうが自然です。",
+    "원래 문장도 문법에 맞아요! Band 8에서 8.5로 가는 작은 다듬기로, \"sessions\"에는 \"sets\"보다 \"schedules\"가 더 자연스러워요."
+  ],
+  "常見搭配：\"schedule a session\" / \"schedule a meeting\"。": [
+    "Common pairings: \"schedule a session\" / \"schedule a meeting\".",
+    "よく使う組み合わせ：\"schedule a session\" / \"schedule a meeting\"。",
+    "자주 쓰는 조합: \"schedule a session\" / \"schedule a meeting\"."
+  ],
+  "\"do not need\" 後面一定接「to＋原形動詞」（\"need to take\"），可數名詞也要有冠詞（\"a bus\"、\"a car\"、\"the company\"）。": [
+    "\"do not need\" must be followed by to + base verb (\"need to take\"). Countable nouns also need articles (\"a bus\", \"a car\", \"the company\").",
+    "\"do not need\" の後は必ず「to＋動詞の原形」（\"need to take\"）です。数えられる名詞には冠詞も必要です（\"a bus\"、\"a car\"、\"the company\"）。",
+    "\"do not need\" 뒤에는 반드시 to + 동사원형(\"need to take\")이 와요. 셀 수 있는 명사에는 관사도 필요해요(\"a bus\", \"a car\", \"the company\")."
+  ],
+  "第三人稱 -s": [
+    "Verb needs -s",
+    "三単現の -s",
+    "3인칭 -s"
+  ],
+  "逗號拼接": [
+    "Comma splice",
+    "コンマでの文の接続",
+    "쉼표 연결 오류"
+  ],
+  "連接詞與拼字": [
+    "Linking word and spelling",
+    "接続詞とつづり",
+    "접속사와 철자"
+  ],
+  "兩個完整句子只用逗號連起來，中間少了哪個連接詞？\"teamwork\" 要分開寫嗎？": [
+    "Two full sentences are joined only by a comma. Which linking word is missing? Is \"teamwork\" one word or two?",
+    "2つの文がコンマだけでつながっています。足りない接続詞は？\"teamwork\" は2語に分ける？",
+    "완전한 두 문장이 쉼표로만 이어졌어요. 어떤 접속사가 빠졌을까요? \"teamwork\"는 띄어 쓸까요?"
+  ],
+  "兩個完整句子不能只用逗號連接，對比時加 \"while\"；\"teamwork\" 是一個字。": [
+    "A comma alone cannot join two full sentences. Add \"while\" for contrast. \"teamwork\" is one word.",
+    "2つの文をコンマだけでつなぐことはできません。対比には \"while\" を加えます。\"teamwork\" は1語です。",
+    "완전한 두 문장을 쉼표만으로 이을 수 없어요. 대비할 때는 \"while\"을 넣어요. \"teamwork\"는 한 단어예요."
+  ],
+  "優缺點通常不只一個，\"point\" 要加什麼？": [
+    "There is usually more than one advantage. What does \"point\" need?",
+    "長所や短所はふつう1つではありません。\"point\" に何を付ける？",
+    "장단점은 보통 하나가 아니에요. \"point\"에 무엇을 붙일까요?"
+  ],
+  "\"point\" 是可數名詞，不能單獨用單數；泛指優缺點時用複數。": [
+    "\"point\" is countable and cannot stand alone in the singular. Use the plural for pros and cons in general.",
+    "\"point\" は数えられる名詞で、単数形のままでは使えません。長所・短所を一般的に言うときは複数形にします。",
+    "\"point\"는 셀 수 있는 명사라 단수형만 홀로 쓸 수 없어요. 장단점을 일반적으로 말할 때 복수형을 써요."
+  ],
+  "主詞 \"This\" 是單數，\"make\" 要怎麼改？": [
+    "The subject \"This\" is singular. How should \"make\" change?",
+    "主語 \"This\" は単数です。\"make\" はどう変わる？",
+    "주어 \"This\"는 단수예요. \"make\"를 어떻게 바꿀까요?"
+  ],
+  "單數主詞 \"This\" 搭配 \"makes\"。": [
+    "The singular subject \"This\" takes \"makes\".",
+    "単数の主語 \"This\" には \"makes\" を使います。",
+    "단수 주어 \"This\"에는 \"makes\"를 써요."
+  ],
+  "\"everyone\" 看起來是很多人，但文法上是單數還是複數？": [
+    "\"everyone\" sounds like many people, but is it singular or plural in grammar?",
+    "\"everyone\" は大勢に見えますが、文法上は単数と複数のどちら？",
+    "\"everyone\"은 여러 명 같지만 문법으로는 단수일까요, 복수일까요?"
+  ],
+  "\"everyone\" 文法上是單數，動詞要加 -s。": [
+    "\"everyone\" is grammatically singular, so the verb needs -s.",
+    "\"everyone\" は文法上単数なので、動詞に -s が必要です。",
+    "\"everyone\"은 문법상 단수라 동사에 -s가 필요해요."
+  ],
+  "複數／冠詞": [
+    "Plural / article",
+    "複数形／冠詞",
+    "복수형/관사"
+  ],
+  "\"message\" 可以數，要用什麼形式？\"long time\" 前面少了哪個字？": [
+    "You can count \"message\". Which form fits? Which word is missing before \"long time\"?",
+    "\"message\" は数えられます。どの形にする？\"long time\" の前に足りない語は？",
+    "\"message\"는 셀 수 있어요. 어떤 형태일까요? \"long time\" 앞에 빠진 단어는?"
+  ],
+  "\"message\" 是可數名詞，泛指時用複數；固定說法是 \"a long time\"。": [
+    "\"message\" is countable, so use the plural in general statements. The set phrase is \"a long time\".",
+    "\"message\" は数えられる名詞なので、一般的に言うときは複数形です。決まった言い方は \"a long time\" です。",
+    "\"message\"는 셀 수 있는 명사라 일반적으로 말할 때 복수형을 써요. 굳어진 표현은 \"a long time\"이에요."
+  ],
+  "'s／第三人稱": [
+    "'s / verb -s",
+    "'s／三単現の s",
+    "'s/3인칭 -s"
+  ],
+  "所有格與主詞動詞一致": [
+    "Possessive and agreement",
+    "所有格と主語・動詞の一致",
+    "소유격과 주어-동사 일치"
+  ],
+  "「公司的工作」要怎麼表示「的」？\"work\" 是單數，\"become\" 要改嗎？": [
+    "How do you show that the work belongs to the company? \"work\" is singular, so does \"become\" change?",
+    "「会社の仕事」の「の」はどう表す？\"work\" は単数なので \"become\" は変わる？",
+    "'회사의 일'에서 '의'는 어떻게 나타낼까요? \"work\"는 단수인데 \"become\"은 바뀔까요?"
+  ],
+  "所有格用 \"company's\"；\"work\" 是不可數名詞，動詞用單數 \"becomes\"。": [
+    "Use the possessive \"company's\". \"work\" is uncountable, so the verb is singular: \"becomes\".",
+    "所有格は \"company's\" です。\"work\" は数えられない名詞なので、動詞は単数の \"becomes\" です。",
+    "소유격은 \"company's\"예요. \"work\"는 셀 수 없는 명사라 동사는 단수형 \"becomes\"예요."
+  ],
+  "漏了 the": [
+    "Missing the",
+    "the の抜け",
+    "the 누락"
+  ],
+  "冠詞遺漏": [
+    "Missing article",
+    "冠詞の抜け",
+    "관사 누락"
+  ],
+  "\"office\" 是單數可數名詞，前面少了什麼？": [
+    "\"office\" is singular and countable. What is missing before it?",
+    "\"office\" は数えられる名詞の単数形です。前に何が必要？",
+    "\"office\"는 셀 수 있는 단수 명사예요. 앞에 무엇이 빠졌을까요?"
+  ],
+  "單數可數名詞前要有冠詞，這裡指上班的辦公室，用 \"the office\"。": [
+    "A singular countable noun needs an article. This means the workplace, so use \"the office\".",
+    "数えられる名詞の単数形には冠詞が必要です。ここは職場のことなので \"the office\" とします。",
+    "셀 수 있는 단수 명사에는 관사가 필요해요. 여기서는 일하는 사무실이라 \"the office\"를 써요."
+  ],
+  "泛指所有公司和員工時，這兩個名詞要用什麼形式？": [
+    "When you mean companies and workers in general, which form do both nouns need?",
+    "会社や社員を一般的に言うとき、2つの名詞はどの形にする？",
+    "회사와 직원을 일반적으로 말할 때 두 명사는 어떤 형태일까요?"
+  ],
+  "可數名詞泛指時用複數：\"companies\"、\"workers\"。": [
+    "Use plurals for countable nouns in general statements: \"companies\", \"workers\".",
+    "数えられる名詞を一般的に言うときは複数形にします：\"companies\"、\"workers\"。",
+    "셀 수 있는 명사를 일반적으로 말할 때 복수형을 써요: \"companies\", \"workers\"."
+  ],
+  "更精準的用字": [
+    "More precise words",
+    "より正確な語",
+    "더 정확한 단어"
+  ],
+  "原句文法正確！\"isolated\" 更能說出遠距工作和同事疏離的感覺。": [
+    "The original is grammatically correct! \"isolated\" better describes feeling cut off from coworkers in remote work.",
+    "元の文は文法的に正しいです！\"isolated\" のほうが、在宅勤務で同僚と離れてしまう感覚をよく表せます。",
+    "원래 문장도 문법에 맞아요! \"isolated\"가 재택근무에서 동료와 멀어진 느낌을 더 잘 나타내요."
+  ],
+  "談遠距工作的缺點可用：\"feel isolated from the team\"。": [
+    "For a drawback of remote work: \"feel isolated from the team\".",
+    "在宅勤務の短所を述べるとき：\"feel isolated from the team\"。",
+    "재택근무의 단점을 말할 때: \"feel isolated from the team\"."
+  ],
+  "改成複數 \"students\"、單數動詞 \"makes\"；兩個完整句子之間，逗號要換成什麼標點？": [
+    "Use the plural \"students\" and the singular verb \"makes\". What should replace the comma between two full sentences?",
+    "複数形 \"students\" と単数の動詞 \"makes\" に直します。2つの文の間のコンマは何に変える？",
+    "복수형 \"students\"와 단수 동사 \"makes\"로 고쳐요. 완전한 두 문장 사이의 쉼표는 무엇으로 바꿀까요?"
+  ],
+  "單數 \"AI\" 搭配 \"makes\"；兩個獨立子句不能只用逗號連接，可以改用句點。": [
+    "The singular \"AI\" takes \"makes\". A comma alone cannot join two independent clauses, so use a period.",
+    "単数の \"AI\" には \"makes\" を使います。2つの独立した節はコンマだけではつなげないので、ピリオドにします。",
+    "단수 \"AI\"에는 \"makes\"를 써요. 독립된 두 절은 쉼표만으로 이을 수 없으니 마침표를 써요."
+  ],
+  "\"student\" 和 \"mistake\" 都可以數，泛指時要用什麼形式？": [
+    "You can count \"student\" and \"mistake\". Which form do you need in a general statement?",
+    "\"student\" も \"mistake\" も数えられます。一般的に言うときの形は？",
+    "\"student\"와 \"mistake\"는 셀 수 있어요. 일반적으로 말할 때 어떤 형태일까요?"
+  ],
+  "可數名詞泛指時用複數：\"students\"、\"mistakes\"。": [
+    "Use plurals for countable nouns in general statements: \"students\", \"mistakes\".",
+    "数えられる名詞を一般的に言うときは複数形にします：\"students\"、\"mistakes\"。",
+    "셀 수 있는 명사를 일반적으로 말할 때 복수형을 써요: \"students\", \"mistakes\"."
+  ],
+  "泛指老師時，\"teacher\" 要用單數還是複數？": [
+    "When you mean teachers in general, should \"teacher\" be singular or plural?",
+    "先生全般を指すとき、\"teacher\" は単数形と複数形のどちら？",
+    "선생님 전체를 말할 때 \"teacher\"는 단수일까요, 복수일까요?"
+  ],
+  "\"teacher\" 是可數名詞，泛指時用複數 \"teachers\"。": [
+    "\"teacher\" is countable, so use the plural \"teachers\" in general statements.",
+    "\"teacher\" は数えられる名詞なので、一般的に言うときは複数形 \"teachers\" にします。",
+    "\"teacher\"는 셀 수 있는 명사라 일반적으로 말할 때 복수형 \"teachers\"를 써요."
+  ],
+  "動詞 \"use\" 沒有加 -s，主詞應該是單數還是複數？": [
+    "The verb \"use\" has no -s. Should the subject be singular or plural?",
+    "動詞 \"use\" に -s がありません。主語は単数と複数のどちら？",
+    "동사 \"use\"에 -s가 없어요. 주어는 단수일까요, 복수일까요?"
+  ],
+  "泛指學生用複數 \"students\"，也剛好搭配動詞 \"use\"。": [
+    "Use the plural \"students\" for students in general. It also matches the verb \"use\".",
+    "学生全般を指すときは複数形 \"students\" を使います。動詞 \"use\" とも合います。",
+    "학생 전체를 말할 때 복수형 \"students\"를 써요. 동사 \"use\"와도 맞아요."
+  ],
+  "前面用了 talked，後面的 feel 要用什麼時態？": [
+    "You wrote talked earlier, so which tense should feel use?",
+    "前に talked とあるので、feel はどの時制にする？",
+    "앞에 talked를 썼으니 feel은 어떤 시제일까요?"
+  ],
+  "felt 要和前面的 talked 一樣用過去式。": [
+    "felt should be in the past tense, like talked.",
+    "felt は前の talked に合わせて過去形にします。",
+    "felt는 앞의 talked처럼 과거형으로 써요."
+  ],
+  "更常見的搭配": [
+    "More common pairing",
+    "よりよく使う組み合わせ",
+    "더 흔한 조합"
+  ],
+  "原句可以成立！upcoming exam 是更常見的搭配。": [
+    "The original works! upcoming exam is the more common pairing.",
+    "元の表現でも通じます！upcoming exam のほうがよく使われます。",
+    "원래 표현도 괜찮아요! upcoming exam이 더 흔한 조합이에요."
+  ],
+  "快到的考試或活動：upcoming exam / upcoming trip": [
+    "For exams or events coming soon: upcoming exam / upcoming trip",
+    "もうすぐある試験や行事：upcoming exam / upcoming trip",
+    "곧 다가올 시험이나 행사: upcoming exam / upcoming trip"
+  ],
+  "英文慣例把自己放後面（Lily and I）；描述已發生的事用過去式 went。": [
+    "English usually puts yourself last (Lily and I). Use the past tense went for something that already happened.",
+    "英語では自分を後に置くのが普通です（Lily and I）。すでに起きたことは過去形 went を使います。",
+    "영어에서는 보통 자신을 뒤에 둬요(Lily and I). 이미 일어난 일은 과거형 went를 써요."
+  ],
+  "過去進行式": [
+    "Past continuous",
+    "過去進行形",
+    "과거진행형"
+  ],
+  "你們到的時候，大家「正在」排隊，要用什麼時態？": [
+    "People were in the middle of waiting when you arrived. Which tense fits?",
+    "着いたとき、みんなは並んでいる最中でした。どの時制を使う？",
+    "도착했을 때 사람들이 기다리는 중이었어요. 어떤 시제일까요?"
+  ],
+  "描述過去某個時間正在進行的事，用 were + V-ing。": [
+    "Use were + V-ing for something in progress at a past time.",
+    "過去のある時点で進行中だったことは were + V-ing で表します。",
+    "과거 어느 때 진행 중이던 일은 were + V-ing로 써요."
+  ],
+  "Some students were waiting outside the library. （有些學生在圖書館外面等。）": [
+    "Some students were waiting outside the library.",
+    "Some students were waiting outside the library. （図書館の外で待っている学生がいました。）",
+    "Some students were waiting outside the library. (몇몇 학생이 도서관 밖에서 기다리고 있었어요.)"
+  ],
+  "飲料是剛剛喝的，is 要改成什麼？": [
+    "You already had the drink. What should is become?",
+    "飲み物はもう飲んだので、is はどう変わる？",
+    "음료는 이미 마셨어요. is는 어떻게 바뀔까요?"
+  ],
+  "整篇日記都在寫過去的事，is 要改成 was。": [
+    "The whole diary entry is about the past, so change is to was.",
+    "日記全体が過去の話なので、is を was にします。",
+    "일기 전체가 과거 이야기라 is를 was로 바꿔요."
+  ],
+  "The soup was hot and tasty. （那碗湯又熱又好喝。）": [
+    "The soup was hot and tasty.",
+    "The soup was hot and tasty. （そのスープは熱くておいしかったです。）",
+    "The soup was hot and tasty. (그 수프는 뜨겁고 맛있었어요.)"
+  ],
+  "這是今天放學後的心情，am 要改成什麼？": [
+    "This is how you felt after school today. What should am become?",
+    "これは今日の放課後の気持ちです。am はどう変わる？",
+    "오늘 방과 후의 기분이에요. am은 어떻게 바뀔까요?"
+  ],
+  "和前面的過去式一致，am 要改成 was。": [
+    "Match the past tense in the rest of the entry and change am to was.",
+    "前の過去形に合わせて、am を was にします。",
+    "앞의 과거형에 맞춰 am을 was로 바꿔요."
+  ],
+  "I was happy to see my old classmates. （看到老同學我很開心。）": [
+    "I was happy to see my old classmates.",
+    "I was happy to see my old classmates. （昔の同級生に会えてうれしかったです。）",
+    "I was happy to see my old classmates. (옛 친구들을 만나서 기뻤어요.)"
+  ],
+  "更有情緒": [
+    "More feeling",
+    "気持ちが伝わる",
+    "감정이 살아나요"
+  ],
+  "very yummy 沒有錯！說 totally worth it（超值得）更能呼應前面排隊很久、腳又痠。": [
+    "very yummy is correct! totally worth it links better to the long wait and sore feet.",
+    "very yummy は正しい表現です！totally worth it（並んだかいがあった）なら、長く待って足が痛かった話とよくつながります。",
+    "very yummy도 맞는 표현이에요! totally worth it(완전 보람 있었다)이 오래 기다리고 발이 아팠던 앞 내용과 더 잘 이어져요."
+  ],
+  "排隊之後的好評：It was totally worth it.": [
+    "After a long wait: It was totally worth it.",
+    "長く待った後の感想：It was totally worth it.",
+    "오래 기다린 뒤의 호평: It was totally worth it."
   ],
   "更精煉": [
     "Tighter",
@@ -5885,10 +6415,10 @@ export const CONTENT = {
     "IELTS サンプル｜Band 5.0",
     "IELTS 예시｜Band 5.0"
   ],
-  "看得懂題目，也試著寫正反兩面，但離 250 字的要求差很多（只有約 142 字），基礎文法錯誤也多（漏冠詞、不可數的 \"many time\"、漏助動詞、第三人稱漏 -s）。每個主體段補一個具體的職場例子，再修好主謂一致，就能到 Band 6.0。": [
-    "Understands the topic and tries to cover both sides, but falls significantly short of the 250-word requirement (only ~142 words) and shows frequent basic grammar errors (missing articles, uncountable \"many time\", missing auxiliary verbs, third-person -s drops). Expanding each body paragraph with one specific workplace example and fixing verb agreement will lift this to Band 6.0.",
-    "課題を理解し、両方の立場を書こうとしていますが、250語の条件に大きく届かず（約142語）、基本的な文法ミスも目立ちます（冠詞の抜け、不可算の \"many time\"、助動詞の抜け、三単現の -s の抜け）。本論の各段落に具体的な職場の例を1つ足し、動詞の一致を直せば Band 6.0 に届きます。",
-    "주제를 이해하고 양쪽을 다루려 했지만 250단어 기준에 크게 못 미치고(약 142단어) 기초 문법 실수도 잦아요(관사 빠짐, 셀 수 없는 \"many time\", 조동사 빠짐, 3인칭 단수 -s 빠짐). 본문 단락마다 구체적인 직장 사례를 하나씩 넣고 동사 일치를 고치면 Band 6.0까지 올라갈 수 있어요."
+  "看得懂題目，也試著寫正反兩面，但離 250 字的要求差很多（只有約 134 字），基礎文法錯誤也多（漏冠詞、不可數的 \"many time\"、漏助動詞、第三人稱漏 -s）。每個主體段補一個具體的職場例子，再修好主謂一致，就能到 Band 6.0。": [
+    "Understands the topic and tries to cover both sides, but falls significantly short of the 250-word requirement (only ~134 words) and shows frequent basic grammar errors (missing articles, uncountable \"many time\", missing auxiliary verbs, third-person -s drops). Expanding each body paragraph with one specific workplace example and fixing verb agreement will lift this to Band 6.0.",
+    "課題を理解し、両方の立場を書こうとしていますが、250語の条件に大きく届かず（約134語）、基本的な文法ミスも目立ちます（冠詞の抜け、不可算の \"many time\"、助動詞の抜け、三単現の -s の抜け）。本論の各段落に具体的な職場の例を1つ足し、動詞の一致を直せば Band 6.0 に届きます。",
+    "주제를 이해하고 양쪽을 다루려 했지만 250단어 기준에 크게 못 미치고(약 134단어) 기초 문법 실수도 잦아요(관사 빠짐, 셀 수 없는 \"many time\", 조동사 빠짐, 3인칭 단수 -s 빠짐). 본문 단락마다 구체적인 직장 사례를 하나씩 넣고 동사 일치를 고치면 Band 6.0까지 올라갈 수 있어요."
   ],
   "離 250 字目標差很多；想法切題但沒有展開，主旨也模糊。": [
     "Far under the 250-word target; ideas are relevant but undeveloped and thesis is vague.",
@@ -6180,10 +6710,10 @@ export const CONTENT = {
     "対比がはっきりしていて、課題の核心をついています。",
     "대비가 또렷해서 문제의 핵심을 정확히 짚어요."
   ],
-  "有表達清楚的看法，但篇幅太短（約 57 字，不到建議 120 字的一半），沒有具體例子，也常漏掉複數、冠詞，還有不完整句（\"Because AI is very fast...\"）。補一個具體的課堂例子，再把不完整句併起來，就能跳到 4.0 以上。": [
-    "States a clear opinion but is far too brief (~57 words, less than half of the 120-word guideline), lacks a concrete example, and has frequent missing plurals/articles and sentence fragments (\"Because AI is very fast...\"). Expanding with one specific class example and combining fragments will jump this to 4.0+.",
-    "意見は明確ですが、短すぎます（約57語で、目安の120語の半分以下）。具体例がなく、複数形や冠詞の抜け、不完全な文（\"Because AI is very fast...\"）も目立ちます。授業での具体例を1つ加え、不完全な文をつなげれば 4.0 以上に上がります。",
-    "의견은 분명하지만 너무 짧아요(약 57단어로 권장 120단어의 절반도 안 돼요). 구체적인 예가 없고 복수형·관사 빠짐과 불완전한 문장(\"Because AI is very fast...\")도 잦아요. 구체적인 수업 사례를 하나 넣고 끊긴 문장을 이으면 4.0 이상으로 뛰어오를 수 있어요."
+  "有表達清楚的看法，但篇幅太短（約 52 字，不到建議 120 字的一半），沒有具體例子，也常漏掉複數、冠詞，還有不完整句（\"Because AI is very fast...\"）。補一個具體的課堂例子，再把不完整句併起來，就能跳到 4.0 以上。": [
+    "States a clear opinion but is far too brief (~52 words, less than half of the 120-word guideline), lacks a concrete example, and has frequent missing plurals/articles and sentence fragments (\"Because AI is very fast...\"). Expanding with one specific class example and combining fragments will jump this to 4.0+.",
+    "意見は明確ですが、短すぎます（約52語で、目安の120語の半分以下）。具体例がなく、複数形や冠詞の抜け、不完全な文（\"Because AI is very fast...\"）も目立ちます。授業での具体例を1つ加え、不完全な文をつなげれば 4.0 以上に上がります。",
+    "의견은 분명하지만 너무 짧아요(약 52단어로 권장 120단어의 절반도 안 돼요). 구체적인 예가 없고 복수형·관사 빠짐과 불완전한 문장(\"Because AI is very fast...\")도 잦아요. 구체적인 수업 사례를 하나 넣고 끊긴 문장을 이으면 4.0 이상으로 뛰어오를 수 있어요."
   ],
   "太短，也沒有真正回應同學對過度依賴的擔心。": [
     "Too brief and does not meaningfully address classmates' over-reliance concern.",

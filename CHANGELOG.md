@@ -9,14 +9,18 @@
 - The grading checker no longer fails an essay for having no errors. One test case wrongly listed "make people buy" as an error; it is corrected, and four new test essays list correct English that should be left alone.
 
 ### Fixed
-- Typhoon samples: "the rain had barely drizzled" is correct, so it moved from errors to suggestions. In the low-score sample, the correction now changes only what is wrong, and the word count is right. Samples already saved in your browser are updated.
+- Typhoon samples: "the rain had barely drizzled" is correct, so it moved from errors to suggestions. In the low-score sample, the correction now changes only what is wrong, and the word count is right.
+- Other samples (pets, IELTS, TOEFL, bubble tea diary): four correct phrases, such as "tailored outfits" and "each other's desk", are no longer listed as errors. The low-score samples now list every error they correct, and the corrected text changes only what is wrong.
+- Saved copies of all 15 samples update themselves. Feedback and text you wrote stay as they are.
 - The Skill downloads on the website now always give the latest version. The full package (.zip) button was broken and works again.
 
 ### 繁體中文
 **🆕 Skill 檔案有更新。以前安裝過的人，請重新下載並換掉舊檔。**
 - 新增防誤判規則，Skill 和網站複製的批改指令都有：AI 要說得出規則才能判錯，美式和英式英文都接受，風格和語氣只當建議，沒有錯就回報零錯誤。AI 還是可能判錯，所以結果頁和報告都加了提醒。
 - 修正檢查工具：作文沒有錯不再算不合格。有一題測試把正確的 “make people buy” 列為錯誤，已更正，另外加了四篇測試作文，標出不該被判錯的正確英文。
-- 修正颱風範例：“the rain had barely drizzled” 是正確的，改列為建議；低分範例只改真正錯的地方，字數也已更正。瀏覽器裡存過的舊範例會自動更新。
+- 修正颱風範例：“the rain had barely drizzled” 是正確的，改列為建議；低分範例只改真正錯的地方，字數也已更正。
+- 修正其他範例（寵物、IELTS、TOEFL、珍奶日記）：四處正確的英文，例如 “tailored outfits” 和 “each other's desk”，不再列為錯誤；低分範例的錯誤清單補齊，修正版也只改真正錯的地方。
+- 瀏覽器裡存過的 15 篇舊範例都會自動更新，你自己寫的講評和文字會保留。
 - 修正：網站的 Skill 下載連結，現在永遠會拿到最新版。「下載完整包 (.zip)」按鈕原本打不開，也修好了。
 
 ## v9.6.3 (2026-12-30)

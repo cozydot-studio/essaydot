@@ -168,18 +168,16 @@ export const BENCHMARK_SETS = [
             '【保持優勢】你的「先寫具體畫面、再用身邊親友例子帶出社會現象」寫法非常穩健，完全避開空泛口號。',
             '【精雕細節】若想衝 19–20 分滿分區，可把第二段結尾的 smaller workforce 再扣回年輕世代如何平衡生活與生育壓力，觀點會更有層次。'
           ],
-          issues: [
+          issues: [],
+          upgrades: [
             {
               original: 'tailored outfits',
-              shortTag: '用字略正式',
+              shortTag: '更貼近日常',
               category: '語氣微調',
-              hint: 'tailored 通常指訂製西裝，形容狗狗穿的衣服換哪個字更貼近日常？',
-              fix: 'cozy outfits',
-              reason: '文法完全正確，但 tailored 偏向高級訂製服；換成 cozy outfits 或 cute little sweaters 更符合圖片中柴犬穿衣的溫馨日常感。',
-              example: 'Many owners dress their dogs in cozy outfits during winter walks. （許多飼主冬天散步會替狗狗穿上保暖衣服。）'
-            }
-          ],
-          upgrades: [
+              upgraded: 'cozy outfits',
+              reason: '原句文法完全正確！tailored 偏向高級訂製服；想更貼近日常，可以換成 cozy outfits 或 cute little sweaters。',
+              tip: '描寫寵物日常穿著可用：cozy outfits / cute little sweaters'
+            },
             {
               original: 'a striking contrast has emerged as well.',
               shortTag: '更洗鍊銜接',
@@ -198,7 +196,7 @@ export const BENCHMARK_SETS = [
             }
           ],
           minimalFixText:
-            'In recent years, pets have moved from backyards to the very center of family life in Taiwan. On a sunny afternoon in the park, it is now common to see dogs riding comfortably in strollers or resting on their owners\' shoulders right beside parents pushing baby carriages. Inside many homes, a striking contrast has emerged as well. Whereas families once gathered around dining tables to feed infants and check homework, many households today pamper dogs with spoon-fed meals, cozy outfits, soft beds, and tall cat trees.\n\nFrom my own observation, this shift comes from both economic pressure and a deeper need for companionship. With housing prices climbing and work hours staying long, many young adults hesitate to raise children, choosing instead to adopt pets that offer warmth without the lifelong cost of schooling. My older cousin, for example, works late every weekday and says her corgi keeps her apartment from feeling empty. While this trend fuels a booming pet industry and brings real emotional comfort, it also reflects Taiwan\'s declining birth rate. If more young people turn to pets instead of starting families, society will soon have to prepare for a smaller workforce and a much older population.',
+            'In recent years, pets have moved from backyards to the very center of family life in Taiwan. On a sunny afternoon in the park, it is now common to see dogs riding comfortably in strollers or resting on their owners\' shoulders right beside parents pushing baby carriages. Inside many homes, a striking contrast has emerged as well. Whereas families once gathered around dining tables to feed infants and check homework, many households today pamper dogs with spoon-fed meals, tailored outfits, soft beds, and tall cat trees.\n\nFrom my own observation, this shift comes from both economic pressure and a deeper need for companionship. With housing prices climbing and work hours staying long, many young adults hesitate to raise children, choosing instead to adopt pets that offer warmth without the lifelong cost of schooling. My older cousin, for example, works late every weekday and says her corgi keeps her apartment from feeling empty. While this trend fuels a booming pet industry and brings real emotional comfort, it also reflects Taiwan\'s declining birth rate. If more young people turn to pets instead of starting families, society will soon have to prepare for a smaller workforce and a much older population.',
           upgradedText:
             'In recent years, pets have moved from backyards to the very center of family life in Taiwan. On a sunny afternoon in the park, it is now common to see dogs riding comfortably in strollers or resting on their owners\' shoulders right beside parents pushing baby carriages. The same shift is just as visible behind closed doors. Whereas families once gathered around dining tables to feed infants and check homework, many households today pamper dogs with spoon-fed meals, cozy outfits, soft beds, and tall cat trees.\n\nFrom my own observation, this shift comes from both economic pressure and a deeper need for companionship. With housing prices climbing and work hours staying long, many young adults hesitate to raise children, choosing instead to adopt pets that offer warmth without the lifelong cost of schooling. My older cousin, for example, works late every weekday and says her corgi keeps her apartment from feeling empty. While this trend fuels a booming pet industry and brings real emotional comfort, it also highlights Taiwan\'s shrinking birth rate. If more young people turn to pets instead of starting families, society will soon have to prepare for a smaller workforce and a much older population.',
           styleRewrites: {
@@ -245,11 +243,11 @@ export const BENCHMARK_SETS = [
           score: 13.0,
           maxScore: 20,
           scoreReason:
-            '兩段結構清楚、切題完整，對三張圖片的對照與成因影響都有說到重點，屬於穩健的中上卷（13 分）。主要扣分點在不規則複數拼錯（childs）、拼字失誤（diference）、介系詞 like 後直接接完整子句（just like parents take care of），以及 would rather 後面接 V-ing 的文法錯誤。修完這四處基本扣分點並把句首換掉重複的 In the...，分數立刻能衝上 16+！',
+            '兩段結構清楚、切題完整，對三張圖片的對照與成因影響都有說到重點，屬於穩健的中上卷（13 分）。主要扣分點在不規則複數拼錯（childs）、拼字失誤（diference），以及 would rather 後面接 V-ing 的文法錯誤。修完這三處基本扣分點並把句首換掉重複的 In the...，分數立刻能衝上 16+！',
           dimensions: [
             { key: 'content', label: '內容切題', score: 3.5, max: 5, note: '三張圖的現象、兩個成因與少子化影響皆有涵蓋，內容紮實。' },
             { key: 'organization', label: '組織結構', score: 3.5, max: 5, note: '段落分工明確，First / Second / Therefore 脈絡順暢。' },
-            { key: 'grammar', label: '文法句構', score: 3.0, max: 5, note: 'childs、like 接子句與 would rather raising...than having 扣分明顯。' },
+            { key: 'grammar', label: '文法句構', score: 3.0, max: 5, note: 'childs 與 would rather raising...than having 扣分明顯。' },
             { key: 'vocabulary', label: '字彙拼字', score: 3.0, max: 5, note: '能用 phenomenon / warm company，但 diference 漏寫一個 f。' }
           ],
           howToImprove: [
@@ -266,15 +264,6 @@ export const BENCHMARK_SETS = [
               fix: 'treat them like their own children',
               reason: 'child 的複數形式為 children，寫成 childs 是大考閱卷老師一眼就會扣分的基本錯。',
               example: 'Many couples treat their pets like their own children. （許多夫妻把寵物當成親生孩子照顧。）'
-            },
-            {
-              original: 'just like parents take care of babies',
-              shortTag: 'like 改 as',
-              category: '連接詞與介系詞',
-              hint: '後面有完整主詞動詞 parents take care of，正式書面語該用 as 還是改成名詞片語？',
-              fix: 'just as parents care for babies',
-              reason: '正式作文中 like 通常當介系詞接名詞，若後面要接「主詞＋動詞」子句，改用連接詞 as 更正確道地。',
-              example: 'He listens closely to his dog, just as parents watch over young kids. （他細心留意狗狗，就像父母照看小孩一樣。）'
             },
             {
               original: 'a big diference between traditional families',
@@ -314,7 +303,7 @@ export const BENCHMARK_SETS = [
             }
           ],
           minimalFixText:
-            'Nowadays, keeping pets is becoming more and more popular in Taiwan, and people treat them like their own children. In the first picture, we can see people pushing dogs in strollers or carrying them on their shoulders in a park, just as parents care for babies. In the other two pictures, there is a big difference between traditional families and modern pet owners. In the past, parents spent time feeding babies with bottles and helping kids with homework. Today, however, many people use spoons to feed their dogs and buy cute clothes and big cat trees for them.\n\nThere are two main reasons why this phenomenon happens. First, raising a child costs too much money and time, so many young couples would rather raise a dog or a cat than have a baby. Second, modern people often feel lonely after work, and pets can give them warm company without judging them. In my opinion, although pets bring a lot of joy to our life, this trend may make Taiwan\'s low birth rate get even worse in the future. Therefore, the government should think about how to help young people afford both pets and families.',
+            'Nowadays, keeping pets is becoming more and more popular in Taiwan, and people treat them like their own children. In the first picture, we can see people pushing dogs in strollers or carrying them on their shoulders in a park, just like parents take care of babies. In the other two pictures, there is a big difference between traditional families and modern pet owners. In the past, parents spent time feeding babies with bottles and helping kids with homework. Today, however, many people use spoons to feed their dogs and buy cute clothes and big cat trees for them.\n\nThere are two main reasons why this phenomenon happens. First, raising a child costs too much money and time, so many young couples would rather raise a dog or a cat than have a baby. Second, modern people often feel lonely after work, and pets can give them warm company without judging them. In my opinion, although pets bring a lot of joy to our life, this trend may make Taiwan\'s low birth rate get even worse in the future. Therefore, the government should think about how to help young people afford both pets and families.',
           upgradedText:
             'Keeping pets has become increasingly common in Taiwan, with many owners treating their animals like family members. In parks across Taiwan, dogs now ride in strollers or rest on their owners\' shoulders right beside parents pushing baby carriages. Inside many homes, the contrast with the past is just as striking. Whereas parents once spent evenings bottle-feeding infants and checking homework, many households today pamper their dogs with spoon-fed meals, cute outfits, and tall cat trees.\n\nTwo main factors drive this shift. First, the high cost of housing and education leads many young couples to choose pets rather than raise children. Second, busy city workers often come home exhausted and lonely, and pets offer unconditional warmth after a long day. While this trend brings genuine comfort to individuals, it may further deepen Taiwan\'s declining birth rate. Going forward, society needs stronger support so young adults do not have to choose between financial stability and starting a family.',
           styleRewrites: {
@@ -361,7 +350,7 @@ export const BENCHMARK_SETS = [
           score: 7.0,
           maxScore: 20,
           scoreReason:
-            '有看出圖片想表達的「把寵物當小孩養」與「養小孩太貴」這兩個重點，也分成兩段，屬於基礎起點（7 分）。扣分集中在幾處超經典的台式基礎錯誤：把「養寵物 keep/raise a pet」一直寫成「feed（餵食）」、Because 和 so 同時出現、複數主詞配單數動詞（many people likes）、以及字數偏短（僅約 112 字，未達學測 120 字門檻）。先把這幾個關鍵點救起來，立刻就能跳上 11–12 分！',
+            '有看出圖片想表達的「把寵物當小孩養」與「養小孩太貴」這兩個重點，也分成兩段，屬於基礎起點（7 分）。扣分集中在幾處超經典的台式基礎錯誤：把「養寵物 keep/raise a pet」一直寫成「feed（餵食）」、Because 和 so 同時出現、複數主詞配單數動詞（many people likes）、以及字數偏短（僅約 110 字，未達學測 120 字門檻）。先把這幾個關鍵點救起來，立刻就能跳上 11–12 分！',
           dimensions: [
             { key: 'content', label: '內容切題', score: 2.0, max: 5, note: '大方向對，但字數不足 120 字，且結尾 I think this is good and bad 太籠統。' },
             { key: 'organization', label: '組織結構', score: 2.0, max: 5, note: '有分兩段，但句與句之間偏零碎，缺少明確的轉折詞。' },
@@ -388,27 +377,72 @@ export const BENCHMARK_SETS = [
               shortTag: '推車／冠詞',
               category: '用字與冠詞',
               hint: '「嬰兒推車／寵物推車」不是汽車 car，英文叫什麼？單數可數名詞前少了什麼？',
-              fix: 'push their dogs in strollers like babies',
+              fix: 'push dogs in strollers like babies',
               reason: '推車是 stroller（汽車才是 car）；dogs / babies 補上複數或冠詞才合文法。',
               example: 'Some owners push older dogs in strollers at the park. （有些飼主會在公園用推車推年老的狗狗。）'
+            },
+            {
+              original: 'before parents feed baby and teach homework, now people feed dog with spoon',
+              shortTag: '過去對比現在',
+              category: '時態與句子連接',
+              hint: '說「以前都會……，現在……」，過去的習慣用哪個片語？兩句中間還少了哪個連接詞？',
+              fix: 'parents used to feed babies and help with homework, but now people feed dogs with spoons',
+              reason: '過去的習慣用 used to + 原形動詞；兩個完整句子要用 but 連接；「教功課」說 help with homework；baby、dog、spoon 泛指時用複數。',
+              example: 'My parents used to read to me, but now I read to our dog. （以前爸媽念書給我聽，現在換我念給狗狗聽。）'
             },
             {
               original: 'give dog cloth to wear',
               shortTag: 'cloth≠衣服',
               category: '易混字彙',
               hint: 'cloth 是「一塊布」，「衣服」要怎麼拼？',
-              fix: 'dress their dogs in cute clothes',
-              reason: 'cloth 指布料，衣服是 clothes（永遠複數）；「替狗狗穿衣服」最自然說法是 dress their dogs in clothes。',
+              fix: 'give dogs clothes to wear',
+              reason: 'cloth 指布料，衣服是 clothes（永遠複數）；dog 是可數名詞，泛指時用複數 dogs。',
               example: 'She loves to dress her puppy in warm clothes. （她喜歡替小狗穿保暖的衣服。）'
+            },
+            {
+              original: 'pet is very important',
+              shortTag: '加複數',
+              category: '名詞單複數與冠詞',
+              hint: '泛指所有寵物時，pet 要用單數還是複數？be 動詞也要跟著改。',
+              fix: 'pets are very important',
+              reason: 'pet 是可數名詞，泛指時用複數 pets，動詞改用 are。',
+              example: 'Pets are part of the family in many homes. （在很多家庭裡，寵物就是家人。）'
             },
             {
               original: 'Because have baby need very much money, so young people don\'t want have baby',
               shortTag: 'Because/so 擇一',
               category: '連接詞與不定詞',
               hint: '① Because 和 so 不能同時用；② want 後面接動詞中間要加什麼？',
-              fix: 'Because raising a baby costs a lot of money, young people do not want to have children',
+              fix: 'Because raising a baby costs a lot of money, young people don\'t want to have babies',
               reason: '英文句子中 Because 與 so 只能留一個；當主詞的動作改用動名詞 raising；want 後接動詞必須加 to（want to have）。',
               example: 'Because living costs are high, many couples wait to have children. （因為生活費高，許多夫妻延後生育。）'
+            },
+            {
+              original: 'They work very busy every day',
+              shortTag: 'busy 的用法',
+              category: '句型誤用',
+              hint: 'busy 是形容詞，前面要用哪個動詞？',
+              fix: 'They are very busy with work every day',
+              reason: 'busy 是形容詞，要搭配 be 動詞：be busy with work，不能寫 work very busy。',
+              example: 'My parents are busy with work on weekdays. （我爸媽平日忙著工作。）'
+            },
+            {
+              original: 'If they feed a dog',
+              shortTag: '養寵物用 keep',
+              category: '關鍵用字',
+              hint: '這裡是「養狗」，不是「餵狗」，該用哪個動詞？',
+              fix: 'If they keep a dog',
+              reason: 'feed 只有「餵食」的意思；「養」要用 keep / have / raise。',
+              example: 'If you keep a dog, you need to walk it every day. （如果養狗，就要每天帶牠散步。）'
+            },
+            {
+              original: 'more people feed pet',
+              shortTag: '養寵物用 keep',
+              category: '關鍵用字',
+              hint: '同樣是「養」寵物；pet 泛指時要用複數。',
+              fix: 'more people keep pets',
+              reason: '「養寵物」是 keep pets；pet 是可數名詞，泛指時用複數。',
+              example: 'More people keep pets in big cities now. （現在大城市裡養寵物的人變多了。）'
             },
             {
               original: 'have less baby in the future',
@@ -431,7 +465,7 @@ export const BENCHMARK_SETS = [
             }
           ],
           minimalFixText:
-            'In Taiwan, many people like to keep dogs and cats now. In the park, some people push their dogs in strollers like babies. At home, parents used to feed babies and help with homework, but now people feed dogs with spoons and dress their dogs in cute clothes. So pets are very important now.\n\nBecause raising a baby costs a lot of money, young people do not want to have children. They are very busy with work every day and feel lonely. If they keep a dog, the dog can play with them and make them happy. Because more people keep pets, Taiwan may have fewer babies in the future. I think this has both good and bad sides.',
+            'In Taiwan, many people like to keep dogs and cats now. In the park, some people push dogs in strollers like babies. And at home, parents used to feed babies and help with homework, but now people feed dogs with spoons and give dogs clothes to wear. So pets are very important now.\n\nBecause raising a baby costs a lot of money, young people don\'t want to have babies. They are very busy with work every day and feel lonely. If they keep a dog, the dog can play with them and make them happy. Because more people keep pets, maybe Taiwan will have fewer babies in the future. I think this is good and bad.',
           upgradedText:
             'In Taiwan, keeping dogs and cats has become very popular. At the park, many owners push their dogs in strollers just like parents with babies. At home, families once spent their time bottle-feeding infants and checking homework, but today many people spoon-feed their pets and dress them in cute clothes. Clearly, pets have become beloved family members.\n\nOne big reason for this change is money. Because raising a child costs so much, many young adults choose to adopt a pet instead. In addition, busy workers often feel lonely after long workdays, and coming home to a friendly dog makes them feel much happier. While pets bring real comfort to modern life, Taiwan may also face fewer babies in the future, so society needs to support young families too.',
           styleRewrites: {
@@ -662,13 +696,49 @@ export const BENCHMARK_SETS = [
           ],
           issues: [
             {
-              original: 'the rain is very big',
+              original: 'When typhoon come to Taiwan, sometime we',
+              shortTag: '冠詞／第三人稱',
+              category: '冠詞、動詞與拼字',
+              hint: '① typhoon 是單數可數名詞，前面少了什麼？② come 要加什麼？③「有時候」怎麼拼？',
+              fix: 'When a typhoon comes to Taiwan, sometimes we',
+              reason: '單數可數名詞前要加 a；主詞是單數，動詞用 comes；「有時候」是 sometimes，sometime 是「某個時候」。',
+              example: 'When a storm comes, we sometimes stay at school. （暴風雨來時，我們有時會留在學校。）'
+            },
+            {
+              original: 'the rain is very big and wind is strong',
               shortTag: '大雨用 heavy',
               category: '中式直譯',
               hint: '英文形容「雨很大」不用 big，要用哪個形容詞？',
-              fix: 'the rain is very heavy',
-              reason: '英文「大雨」固定搭配 heavy rain（或 raining heavily），不用 big rain。',
+              fix: 'the rain is very heavy and the wind is strong',
+              reason: '英文「大雨」固定搭配 heavy rain（或 raining heavily），不用 big rain；wind 前面也要加 the，和 the rain 一致。',
               example: 'Heavy rain flooded several streets last night. （昨晚的大雨淹沒了幾條街道。）'
+            },
+            {
+              original: 'and very afraid',
+              shortTag: '漏 be 動詞',
+              category: '句構缺動詞',
+              hint: 'afraid 是形容詞，前面少了哪個動詞？',
+              fix: 'and are very afraid',
+              reason: 'afraid 是形容詞，前面要有 be 動詞；主詞是 people，所以用 are。',
+              example: 'The children stay close and are afraid of the thunder. （孩子們靠在一起，很怕打雷。）'
+            },
+            {
+              original: 'no rain and no wind',
+              shortTag: '漏 there is',
+              category: '句構缺動詞',
+              hint: '這句沒有動詞！「沒有雨」的「有」英文怎麼說？',
+              fix: 'there is no rain and no wind',
+              reason: '英文句子一定要有動詞；表示「有／沒有」用 there is。',
+              example: 'There is no wind this morning. （今天早上沒有風。）'
+            },
+            {
+              original: 'watch movie and go shopping in department store',
+              shortTag: '加複數',
+              category: '名詞單複數與冠詞',
+              hint: 'movie 和 department store 都可以數，泛指時要用什麼形式？',
+              fix: 'watch movies and go shopping in department stores',
+              reason: '可數名詞不能單獨用單數；泛指時用複數 movies、department stores。',
+              example: 'On rainy days, people watch movies or visit museums. （下雨天，大家會看電影或逛博物館。）'
             },
             {
               original: 'I very like typhoon day',
@@ -678,6 +748,15 @@ export const BENCHMARK_SETS = [
               fix: 'I really like typhoon days',
               reason: '修飾動詞不能寫 very like，必須寫 really like 或 like ... very much。',
               example: 'I really like staying home on rainy weekends. （我真的很喜歡下雨週末待在家。）'
+            },
+            {
+              original: 'play computer game',
+              shortTag: '加複數',
+              category: '名詞單複數與冠詞',
+              hint: 'game 可以數，泛指「玩電腦遊戲」時要加什麼？',
+              fix: 'play computer games',
+              reason: 'game 是可數名詞，泛指時用複數 computer games。',
+              example: 'We played board games all afternoon. （我們整個下午都在玩桌遊。）'
             },
             {
               original: 'Last year we have typhoon day, I eat instant noodle with my brother and we are very happy',
@@ -718,7 +797,7 @@ export const BENCHMARK_SETS = [
             }
           ],
           minimalFixText:
-            'When a typhoon comes to Taiwan, sometimes we do not have to go to school. In one picture, the rain is very heavy and the wind is strong, so people stay at home and feel afraid. In another picture, there is no rain and no wind, so many people go to watch movies and go shopping in department stores. This is very funny.\n\nI really like typhoon days because I can sleep late and play computer games. Last year, when we had a typhoon day, I ate instant noodles with my brother and we were very happy. Although a typhoon day is good, sometimes the rain is dangerous. So we must be careful and stay home.',
+            'When a typhoon comes to Taiwan, sometimes we don\'t go to school. In one picture, the rain is very heavy and the wind is strong, so people stay at home and are very afraid. In another picture, there is no rain and no wind, so many people go to watch movies and go shopping in department stores. This is very funny.\n\nI really like typhoon days because I can sleep late and play computer games. Last year, when we had a typhoon day, I ate instant noodles with my brother and we were very happy. Although a typhoon day is good, sometimes the rain is dangerous. So we must be careful and stay home.',
           upgradedText:
             'When a typhoon approaches Taiwan, schools and offices sometimes close for safety, yet the weather can look completely different from what people expect. On some typhoon days, heavy rain and strong winds sweep across the streets, forcing everyone to stay indoors. On other days, however, the sky stays calm and dry, so crowds head out to movie theaters and department stores as if it were a holiday. These two scenes show how unpredictable typhoons can be.\n\nLike many students, I really enjoy an unexpected typhoon day because I can sleep late and take a break from homework. Last year, when we had a day off, my brother and I cooked instant noodles together and watched movies all afternoon. Still, I know that typhoons can turn dangerous very quickly. Even when the weather seems fine, we must be careful and treat a typhoon day as a time to stay safe at home.',
           styleRewrites: {
@@ -778,18 +857,16 @@ export const BENCHMARK_SETS = [
             '保持現在這種自然語氣就好；用字已經精準到 Band 8，不必再硬塞罕見慣用語。',
             '想衝 Band 8.5 以上，可以簡短承認一個反例（例如靠清楚的書面紀錄跨時區順利運作的全遠距團隊）。'
           ],
-          issues: [
+          issues: [],
+          upgrades: [
             {
               original: 'sets regular in-person sessions',
               shortTag: '動詞選擇',
               category: '搭配詞潤飾',
-              hint: '文法沒錯，不過 "in-person sessions" 搭配 "schedules" 或 "reserves" 會更好。',
-              fix: 'schedules regular in-person sessions',
-              reason: 'Band 8 到 8.5 的小潤飾："schedules" 和 "sessions" 的搭配比 "sets" 更自然。',
-              example: 'The team schedules weekly in-person workshops to review design drafts.'
-            }
-          ],
-          upgrades: [
+              upgraded: 'schedules regular in-person sessions',
+              reason: '原句文法正確！這是 Band 8 到 8.5 的小潤飾："schedules" 和 "sessions" 的搭配比 "sets" 更自然。',
+              tip: '常見搭配："schedule a session" / "schedule a meeting"。'
+            },
             {
               original: 'its gains for employee well-being are too substantial to abandon.',
               shortTag: '收尾更精簡',
@@ -800,7 +877,7 @@ export const BENCHMARK_SETS = [
             }
           ],
           minimalFixText:
-            'In recent years, remote work has moved from a rare perk to a standard arrangement across many industries. Supporters argue that skipping the office gives employees far better control over their daily lives, whereas critics warn that physical distance erodes team cohesion. In my view, remote work offers clear personal benefits, yet companies only capture those gains when they pair flexible schedules with intentional collaboration.\n\nThose who favor working from home point first to the hours reclaimed from daily commuting. Instead of sitting in congested traffic for two hours a day, employees can exercise, cook proper meals, or pick up their children from school. Because staff spend less energy on transit and office noise, many report lower burnout and sharper focus on deep analytical tasks. Flexibility also allows parents and caregivers to remain in full-time careers that would otherwise be difficult to manage.\n\nAt the same time, concerns about teamwork carry real weight. In a shared workspace, colleagues resolve minor misunderstandings in minutes through brief desk-side chats. Once a team disperses, those quick check-ins often turn into slow email chains or delayed replies that stall momentum. Junior employees feel this gap most sharply, since learning by observing experienced coworkers is much harder through scheduled video calls alone.\n\nOverall, while working apart does reduce spontaneous contact, its gains for employee well-being are too substantial to abandon. A hybrid model that reserves focused days for home work and schedules regular in-person sessions for brainstorming gives both individuals and teams the strongest foundation.',
+            'In recent years, remote work has moved from a rare perk to a standard arrangement across many industries. Supporters argue that skipping the office gives employees far better control over their daily lives, whereas critics warn that physical distance erodes team cohesion. In my view, remote work offers clear personal benefits, yet companies only capture those gains when they pair flexible schedules with intentional collaboration.\n\nThose who favor working from home point first to the hours reclaimed from daily commuting. Instead of sitting in congested traffic for two hours a day, employees can exercise, cook proper meals, or pick up their children from school. Because staff spend less energy on transit and office noise, many report lower burnout and sharper focus on deep analytical tasks. Flexibility also allows parents and caregivers to remain in full-time careers that would otherwise be difficult to manage.\n\nAt the same time, concerns about teamwork carry real weight. In a shared workspace, colleagues resolve minor misunderstandings in minutes through brief desk-side chats. Once a team disperses, those quick check-ins often turn into slow email chains or delayed replies that stall momentum. Junior employees feel this gap most sharply, since learning by observing experienced coworkers is much harder through scheduled video calls alone.\n\nOverall, while working apart does reduce spontaneous contact, its gains for employee well-being are too substantial to abandon. A hybrid model that reserves focused days for home work and sets regular in-person sessions for brainstorming gives both individuals and teams the strongest foundation.',
           upgradedText:
             'In recent years, remote work has moved from a rare perk to a standard arrangement across many industries. Supporters argue that skipping the office gives employees far better control over their daily lives, whereas critics warn that physical distance erodes team cohesion. In my view, remote work offers clear personal benefits, yet companies only capture those gains when they pair flexible schedules with intentional collaboration.\n\nThose who favor working from home point first to the hours reclaimed from daily commuting. Instead of sitting in congested traffic for two hours a day, employees can exercise, cook proper meals, or pick up their children from school. Because staff spend less energy on transit and office noise, many report lower burnout and sharper focus on deep analytical tasks. Flexibility also allows parents and caregivers to remain in full-time careers that would otherwise be difficult to manage.\n\nAt the same time, concerns about teamwork carry real weight. In a shared workspace, colleagues resolve minor misunderstandings in minutes through brief desk-side chats. Once a team disperses, those quick check-ins often turn into slow email chains or delayed replies that stall momentum. Junior employees feel this gap most sharply, since learning by observing experienced coworkers is much harder through scheduled video calls alone.\n\nOverall, while working apart does reduce spontaneous contact, its benefits for employee well-being outweigh the coordination costs. A hybrid model that reserves focused days for home work and schedules regular in-person sessions for brainstorming gives both individuals and teams the strongest foundation.',
           styleRewrites: {
@@ -851,15 +928,6 @@ export const BENCHMARK_SETS = [
           ],
           issues: [
             {
-              original: 'walking to each other\'s desk',
-              shortTag: 'desk 要複數',
-              category: '單複數',
-              hint: '每位同事都有自己的桌子，那 "desk" 該用單數還是複數？',
-              fix: 'walking to each other\'s desks',
-              reason: '"each other\'s" 指的是好幾位同事，用複數 "desks" 更自然準確。',
-              example: 'Coworkers often share quick ideas at each other\'s desks.'
-            },
-            {
               original: 'turns into a long chain of emails, which slow down the whole project',
               shortTag: '要寫 slows',
               category: '主謂一致',
@@ -897,7 +965,7 @@ export const BENCHMARK_SETS = [
             }
           ],
           minimalFixText:
-            'In recent years, working from home has become very popular in many countries. Some people think it brings a lot of benefits for personal life, while others worry that companies will lose teamwork. In my opinion, remote work is helpful as long as teams set clear communication rules.\n\nOn the one hand, remote work saves employees a huge amount of commuting time. Instead of spending two hours in traffic every day, workers can use that time to exercise, cook healthy meals, or stay with their family. Because of this, many people feel less stressed and more focused when they finish their tasks.\n\nOn the other hand, working separately makes casual discussion much harder. In an office, colleagues can solve a small problem in two minutes by walking to each other\'s desks. When everyone works at home, a simple question often turns into a long chain of emails, which slows down the whole project. New employees also find it difficult to learn useful information from experienced coworkers.\n\nIn conclusion, although remote work can reduce daily interaction among staff, its flexibility is too valuable to ignore. If companies combine remote days with regular in-person meetings, both workers and teams can benefit.',
+            'In recent years, working from home has become very popular in many countries. Some people think it brings a lot of benefits for personal life, while others worry that companies will lose teamwork. In my opinion, remote work is helpful as long as teams set clear communication rules.\n\nOn the one hand, remote work saves employees a huge amount of commuting time. Instead of spending two hours in traffic every day, workers can use that time to exercise, cook healthy meals, or stay with their family. Because of this, many people feel less stressed and more focused when they finish their tasks.\n\nOn the other hand, working separately makes casual discussion much harder. In an office, colleagues can solve a small problem in two minutes by walking to each other\'s desk. When everyone works at home, a simple question often turns into a long chain of emails, which slows down the whole project. New employees also find it difficult to learn useful information from experienced coworkers.\n\nIn conclusion, although remote work can reduce daily interaction among staff, its flexibility is too valuable to ignore. If companies combine remote days with regular in-person meetings, both workers and teams can benefit.',
           upgradedText:
             'In recent years, remote work has become a standard arrangement across many industries. Supporters point to clear gains in personal well-being, whereas critics warn that distance can erode team cohesion. In my view, flexible work succeeds when organizations pair it with deliberate communication habits.\n\nFirst, eliminating the daily commute gives employees back hours of productive time. Rather than sitting in heavy traffic, staff can exercise, prepare nutritious meals, or spend time with family, which lowers burnout and sharpens focus during working hours.\n\nStill, working apart removes spontaneous problem-solving. In a shared office, a quick desk-side chat can settle a minor snag in minutes; remotely, the same question often stretches into an email thread that stalls momentum. Junior staff also miss the informal coaching that comes from observing seasoned colleagues.\n\nOverall, while remote setups reduce casual contact, the gains in daily flexibility outweigh that drawback. A hybrid schedule that pairs focused home days with regular in-person sessions offers the most sustainable balance.',
           styleRewrites: {
@@ -935,7 +1003,7 @@ export const BENCHMARK_SETS = [
           score: 5.0,
           maxScore: 9,
           scoreReason:
-            '看得懂題目，也試著寫正反兩面，但離 250 字的要求差很多（只有約 142 字），基礎文法錯誤也多（漏冠詞、不可數的 "many time"、漏助動詞、第三人稱漏 -s）。每個主體段補一個具體的職場例子，再修好主謂一致，就能到 Band 6.0。',
+            '看得懂題目，也試著寫正反兩面，但離 250 字的要求差很多（只有約 134 字），基礎文法錯誤也多（漏冠詞、不可數的 "many time"、漏助動詞、第三人稱漏 -s）。每個主體段補一個具體的職場例子，再修好主謂一致，就能到 Band 6.0。',
           dimensions: [
             { key: 'tr', label: '題目回應', score: 5.0, max: 9, note: '離 250 字目標差很多；想法切題但沒有展開，主旨也模糊。' },
             { key: 'cc', label: '連貫與銜接', score: 5.5, max: 9, note: '基本分段清楚（First / Second / In conclusion），但轉折比較機械。' },
@@ -958,6 +1026,24 @@ export const BENCHMARK_SETS = [
               example: 'Many workers prefer to work from home twice a week.'
             },
             {
+              original: 'good for life, other people say it is bad for team work',
+              shortTag: '逗號拼接',
+              category: '連接詞與拼字',
+              hint: '兩個完整句子只用逗號連起來，中間少了哪個連接詞？"teamwork" 要分開寫嗎？',
+              fix: 'good for life, while other people say it is bad for teamwork',
+              reason: '兩個完整句子不能只用逗號連接，對比時加 "while"；"teamwork" 是一個字。',
+              example: 'Some staff enjoy quiet mornings, while others miss office chats.'
+            },
+            {
+              original: 'good point and bad point',
+              shortTag: '加複數',
+              category: '名詞單複數與冠詞',
+              hint: '優缺點通常不只一個，"point" 要加什麼？',
+              fix: 'good points and bad points',
+              reason: '"point" 是可數名詞，不能單獨用單數；泛指優缺點時用複數。',
+              example: 'Every work schedule has good points and bad points.'
+            },
+            {
               original: 'work in home can save many time',
               shortTag: '動名詞／much time',
               category: '不可數名詞',
@@ -967,13 +1053,40 @@ export const BENCHMARK_SETS = [
               example: 'Working from home saves a lot of commuting time.'
             },
             {
-              original: 'do not need take bus',
+              original: 'do not need take bus or drive car to company',
               shortTag: '要寫 need to take',
               category: '不定詞錯誤',
               hint: '"do not need" 後面、動詞 "take" 前面要加哪個字？',
-              fix: 'do not need to take a bus',
-              reason: '"do not need" 後面一定接「to＋原形動詞」（"need to take"），名詞也要有冠詞（"a bus" 或 "the bus"）。',
+              fix: 'do not need to take a bus or drive a car to the company',
+              reason: '"do not need" 後面一定接「to＋原形動詞」（"need to take"），可數名詞也要有冠詞（"a bus"、"a car"、"the company"）。',
               example: 'Remote workers do not need to take a crowded bus every morning.'
+            },
+            {
+              original: 'This make them',
+              shortTag: '第三人稱 -s',
+              category: '主詞動詞一致',
+              hint: '主詞 "This" 是單數，"make" 要怎麼改？',
+              fix: 'This makes them',
+              reason: '單數主詞 "This" 搭配 "makes"。',
+              example: 'A short walk makes the afternoon easier.'
+            },
+            {
+              original: 'everyone stay at home',
+              shortTag: '第三人稱 -s',
+              category: '主詞動詞一致',
+              hint: '"everyone" 看起來是很多人，但文法上是單數還是複數？',
+              fix: 'everyone stays at home',
+              reason: '"everyone" 文法上是單數，動詞要加 -s。',
+              example: 'Everyone joins the meeting on Monday.'
+            },
+            {
+              original: 'must send message and wait long time',
+              shortTag: '複數／冠詞',
+              category: '名詞單複數與冠詞',
+              hint: '"message" 可以數，要用什麼形式？"long time" 前面少了哪個字？',
+              fix: 'must send messages and wait a long time',
+              reason: '"message" 是可數名詞，泛指時用複數；固定說法是 "a long time"。',
+              example: 'Remote staff send messages and sometimes wait a long time for replies.'
             },
             {
               original: 'do not know what their coworker doing',
@@ -983,20 +1096,47 @@ export const BENCHMARK_SETS = [
               fix: 'do not know what their coworkers are doing',
               reason: '現在進行式要用「is/are＋V-ing」（"what their coworkers are doing"）。',
               example: 'Managers sometimes worry about what remote teammates are working on.'
+            },
+            {
+              original: 'the company work become slow',
+              shortTag: '\'s／第三人稱',
+              category: '所有格與主詞動詞一致',
+              hint: '「公司的工作」要怎麼表示「的」？"work" 是單數，"become" 要改嗎？',
+              fix: 'the company\'s work becomes slow',
+              reason: '所有格用 "company\'s"；"work" 是不可數名詞，動詞用單數 "becomes"。',
+              example: 'The team\'s work becomes easier with clear notes.'
+            },
+            {
+              original: 'but office is also important',
+              shortTag: '漏了 the',
+              category: '冠詞遺漏',
+              hint: '"office" 是單數可數名詞，前面少了什麼？',
+              fix: 'but the office is also important',
+              reason: '單數可數名詞前要有冠詞，這裡指上班的辦公室，用 "the office"。',
+              example: 'Home is quiet, but the office is better for teamwork.'
+            },
+            {
+              original: 'Company should let worker choose',
+              shortTag: '加複數',
+              category: '名詞單複數與冠詞',
+              hint: '泛指所有公司和員工時，這兩個名詞要用什麼形式？',
+              fix: 'Companies should let workers choose',
+              reason: '可數名詞泛指時用複數："companies"、"workers"。',
+              example: 'Companies should let workers set their own hours.'
             }
           ],
           upgrades: [
             {
-              original: 'I think work at home has good point and bad point.',
-              shortTag: '清楚的 IELTS 主旨句',
-              category: '題目回應',
-              upgraded: 'In my opinion, remote work benefits daily life, provided teams still meet regularly to stay connected.',
-              reason: 'IELTS 考官喜歡引言就有清楚立場，不要只寫模糊的 "good point and bad point"。',
-              tip: '在引言最後一句清楚說出你的立場。'
+              original: 'Sometimes people feel lonely',
+              shortTag: '更精準的用字',
+              category: '自然搭配詞',
+              upgraded: 'Over time, some staff feel isolated',
+              reason: '原句文法正確！"isolated" 更能說出遠距工作和同事疏離的感覺。',
+              tip: '談遠距工作的缺點可用："feel isolated from the team"。'
             }
           ],
           minimalFixText:
-            'Nowadays many workers want to work from home. Some people say this is good for personal life, while other people say it is bad for teamwork. I think working from home has good points and bad points.\n\nFirst, working from home can save a lot of time. People do not need to take a bus or drive a car to the company. So they can sleep more and eat with their families. This makes them happier and less tired.\n\nSecond, if everyone stays at home, they cannot talk face to face. When there is a problem, they must send messages and wait a long time. Sometimes people feel lonely and do not know what their coworkers are doing. So the company\'s work becomes slow.\n\nIn conclusion, working from home is convenient, but the office is also important. Companies should let workers choose what fits them best.',
+            'Nowadays many workers want to work from home. Some people say this is good for life, while other people say it is bad for teamwork. I think work at home has good points and bad points.\n\nFirst, working from home can save a lot of time. People do not need to take a bus or drive a car to the company. So they can sleep more and eat with family. This makes them happy and not tired.\n\nSecond, if everyone stays at home, they cannot talk face to face. When there is a problem, they must send messages and wait a long time. Sometimes people feel lonely and do not know what their coworkers are doing. So the company\'s work becomes slow.\n\nIn conclusion, work at home is convenient, but the office is also important. Companies should let workers choose what they want.',
           upgradedText:
             'Nowadays, many employees prefer to work from home. While supporters say remote work improves personal life, critics worry that it weakens teamwork. In my view, remote work offers strong everyday benefits as long as teams still meet regularly.\n\nFirst, working from home saves a huge amount of commuting time. Instead of taking crowded buses or sitting in traffic every morning, employees can rest longer, exercise, and eat meals with their families. As a result, they feel less stressed and have more energy for their daily tasks.\n\nOn the other hand, staying apart makes face-to-face communication difficult. When a sudden problem comes up, workers have to send messages and wait for replies instead of solving it in a quick chat. Over time, some staff feel isolated and lose track of what their teammates are working on, which slows down projects.\n\nIn conclusion, working from home brings valuable flexibility, yet in-person contact remains essential for strong teamwork. A hybrid schedule that combines remote days with office meetings offers the best balance for both sides.',
           styleRewrites: {
@@ -1182,7 +1322,7 @@ export const BENCHMARK_SETS = [
           score: 2.5,
           maxScore: 6,
           scoreReason:
-            '有表達清楚的看法，但篇幅太短（約 57 字，不到建議 120 字的一半），沒有具體例子，也常漏掉複數、冠詞，還有不完整句（"Because AI is very fast..."）。補一個具體的課堂例子，再把不完整句併起來，就能跳到 4.0 以上。',
+            '有表達清楚的看法，但篇幅太短（約 52 字，不到建議 120 字的一半），沒有具體例子，也常漏掉複數、冠詞，還有不完整句（"Because AI is very fast..."）。補一個具體的課堂例子，再把不完整句併起來，就能跳到 4.0 以上。',
           dimensions: [
             { key: 'task', label: '任務達成', score: 2.5, max: 6, note: '太短，也沒有真正回應同學對過度依賴的擔心。' },
             { key: 'org', label: '組織與流暢度', score: 2.5, max: 6, note: '逗號拼接和不完整句打斷了流暢度。' },
@@ -1199,18 +1339,45 @@ export const BENCHMARK_SETS = [
               shortTag: '複數／不完整句',
               category: '複數與不完整句',
               hint: '把 "because" 子句接回主句，泛指的名詞改成複數！',
-              fix: 'universities should let students use AI tools because AI is fast',
+              fix: 'universities should let students use AI tools because AI is very fast',
               reason: '"because" 子句不能單獨成句；泛指一般概念的可數名詞要用複數。',
               example: 'Universities should let students use AI tools because they provide fast feedback.'
+            },
+            {
+              original: 'help student check grammar mistake',
+              shortTag: '加複數',
+              category: '名詞單複數與冠詞',
+              hint: '"student" 和 "mistake" 都可以數，泛指時要用什麼形式？',
+              fix: 'help students check grammar mistakes',
+              reason: '可數名詞泛指時用複數："students"、"mistakes"。',
+              example: 'AI tools help students check spelling mistakes.'
             },
             {
               original: 'Some student say AI make people lazy, I think maybe yes',
               shortTag: '主謂一致／逗號拼接',
               category: '主謂一致與逗號拼接',
-              hint: '改成複數 "students"、單數動詞 "makes"，再用適當的轉折取代逗號拼接。',
-              fix: 'Some students say AI makes people lazy, and that is a fair concern',
-              reason: '單數 "AI" 搭配 "makes"；兩個獨立子句不能只用逗號連接。',
-              example: 'Some students say AI makes learners lazy, and that is a fair worry.'
+              hint: '改成複數 "students"、單數動詞 "makes"；兩個完整句子之間，逗號要換成什麼標點？',
+              fix: 'Some students say AI makes people lazy. I think maybe yes',
+              reason: '單數 "AI" 搭配 "makes"；兩個獨立子句不能只用逗號連接，可以改用句點。',
+              example: 'Some students say AI makes learners lazy. I partly agree.'
+            },
+            {
+              original: 'but teacher can check',
+              shortTag: '加複數',
+              category: '名詞單複數與冠詞',
+              hint: '泛指老師時，"teacher" 要用單數還是複數？',
+              fix: 'but teachers can check',
+              reason: '"teacher" 是可數名詞，泛指時用複數 "teachers"。',
+              example: 'Teachers can check drafts in class.'
+            },
+            {
+              original: 'If student use AI',
+              shortTag: '加複數',
+              category: '名詞單複數與冠詞',
+              hint: '動詞 "use" 沒有加 -s，主詞應該是單數還是複數？',
+              fix: 'If students use AI',
+              reason: '泛指學生用複數 "students"，也剛好搭配動詞 "use"。',
+              example: 'If students use AI carefully, they can learn faster.'
             }
           ],
           upgrades: [
@@ -1224,7 +1391,7 @@ export const BENCHMARK_SETS = [
             }
           ],
           minimalFixText:
-            'I think universities should let students use AI tools because AI is very fast and can help students check grammar mistakes. Some students say AI makes people lazy, and that is a fair concern, but teachers can set clear rules. If students use AI to learn English, their writing will improve. Therefore, schools should not ban AI.',
+            'I think universities should let students use AI tools because AI is very fast and can help students check grammar mistakes. Some students say AI makes people lazy. I think maybe yes, but teachers can check. If students use AI to learn English, their writing will become good. So don\'t ban AI.',
           upgradedText:
             'I believe universities should allow students to use AI tools for editing and brainstorming because they offer fast, helpful feedback on grammar mistakes. While some classmates worry that AI makes students lazy, professors can prevent cheating by asking students to submit their outlines and notes before turning in a final essay. When I use an AI tool only to check unclear sentences after writing my own draft, I learn much faster and remember my mistakes. For these reasons, universities should teach responsible AI habits instead of banning the technology altogether.',
           styleRewrites: {
@@ -1363,12 +1530,12 @@ export const BENCHMARK_SETS = [
               example: 'The homemade pasta tasted even better than I expected. （手工義大利麵比我想像中更好吃。）'
             },
             {
-              original: 'our coming exam and feel much better',
-              shortTag: 'upcoming / 過去式',
+              original: 'feel much better',
+              shortTag: '改過去式',
               category: '時態不一致',
-              hint: '①「即將到來的考試」常用 upcoming；② feel 要跟前面的 talked 用相同的過去式。',
-              fix: 'our upcoming exam and felt much better',
-              reason: 'upcoming exam 是更道地的搭配詞；felt 與 talked 保持過去式一致。',
+              hint: '前面用了 talked，後面的 feel 要用什麼時態？',
+              fix: 'felt much better',
+              reason: 'felt 要和前面的 talked 一樣用過去式。',
               example: 'After chatting with my friend, I felt much calmer about the upcoming test. （跟朋友聊完後，面對快來的考試安心多了。）'
             }
           ],
@@ -1388,10 +1555,18 @@ export const BENCHMARK_SETS = [
               upgraded: 'Even though my feet were sore from standing in line',
               reason: '中文講「腳很痠」翻成 legs were tired 稍微直譯；英文母語者久站會說 my feet were sore！',
               tip: '久站腳痠地道說法：my feet were sore'
+            },
+            {
+              original: 'our coming exam',
+              shortTag: '更常見的搭配',
+              category: '道地搭配',
+              upgraded: 'our upcoming exam',
+              reason: '原句可以成立！upcoming exam 是更常見的搭配。',
+              tip: '快到的考試或活動：upcoming exam / upcoming trip'
             }
           ],
           minimalFixText:
-            'Today after school, I went to a new bubble tea shop with my friend Lily. The shop was very crowded, so we waited for twenty minutes. Although my legs were very tired, the brown sugar milk tea tasted really delicious! We talked a lot about our upcoming exam and felt much better.',
+            'Today after school, I went to a new bubble tea shop with my friend Lily. The shop was very crowded, so we waited for twenty minutes. Although my legs were very tired, the brown sugar milk tea tasted really delicious! We talked a lot about our coming exam and felt much better.',
           upgradedText:
             'After school today, I checked out a new bubble tea spot with my friend Lily. The line was packed, so we ended up waiting twenty minutes. My feet were sore by the time we got our drinks, but the brown sugar milk tea was totally worth it! Chatting about our upcoming exam over boba took a huge weight off my mind.',
           styleRewrites: {
@@ -1447,9 +1622,18 @@ export const BENCHMARK_SETS = [
               shortTag: '順序／過去式',
               category: '代名詞順序與時態',
               hint: '① 英文習慣把別人放前面（Lily and I）；② 今天放學去過了，go 要用過去式！',
-              fix: 'Lily and I went to get bubble tea',
-              reason: '英文慣例把自己放後面（Lily and I）；描述已發生的事用過去式 went，買飲料常說 go get / went to get。',
+              fix: 'Lily and I went to drink bubble tea',
+              reason: '英文慣例把自己放後面（Lily and I）；描述已發生的事用過去式 went。',
               example: 'Sam and I went to get iced coffee after class. （山姆和我下課後去買冰咖啡。）'
+            },
+            {
+              original: 'Many people wait there',
+              shortTag: '過去進行式',
+              category: '時態不一致',
+              hint: '你們到的時候，大家「正在」排隊，要用什麼時態？',
+              fix: 'Many people were waiting there',
+              reason: '描述過去某個時間正在進行的事，用 were + V-ing。',
+              example: 'Some students were waiting outside the library. （有些學生在圖書館外面等。）'
             },
             {
               original: 'we wait 20 minute',
@@ -1465,9 +1649,18 @@ export const BENCHMARK_SETS = [
               shortTag: '詞性錯誤',
               category: '詞性誤用',
               hint: 'pain 是名詞！形容兩隻腳很痠痛怎麼寫？',
-              fix: 'My feet were really sore',
+              fix: 'My feet were very sore',
               reason: '站久兩隻腳痠用複數 feet + 形容詞 sore（或動詞 hurt）。',
               example: 'My feet were sore after walking around the night market. （逛完夜市我腳好痠。）'
+            },
+            {
+              original: 'the drink is',
+              shortTag: '改過去式',
+              category: '時態不一致',
+              hint: '飲料是剛剛喝的，is 要改成什麼？',
+              fix: 'the drink was',
+              reason: '整篇日記都在寫過去的事，is 要改成 was。',
+              example: 'The soup was hot and tasty. （那碗湯又熱又好喝。）'
             },
             {
               original: 'We talk exam',
@@ -1477,20 +1670,29 @@ export const BENCHMARK_SETS = [
               fix: 'We talked about our exam',
               reason: '「聊到某事」必須寫 talk about + 事物，且改用過去式 talked。',
               example: 'We talked about our weekend plans during lunch. （我們午餐時聊了週末計畫。）'
+            },
+            {
+              original: 'I am happy',
+              shortTag: '改過去式',
+              category: '時態不一致',
+              hint: '這是今天放學後的心情，am 要改成什麼？',
+              fix: 'I was happy',
+              reason: '和前面的過去式一致，am 要改成 was。',
+              example: 'I was happy to see my old classmates. （看到老同學我很開心。）'
             }
           ],
           upgrades: [
             {
-              original: 'and I am happy.',
-              shortTag: '更有情緒層次',
+              original: 'very yummy',
+              shortTag: '更有情緒',
               category: '日常表達',
-              upgraded: 'and I felt much less stressed afterward.',
-              reason: '呼應前面聊考試，把「happy」換成「壓力小多了（felt much less stressed）」更有畫面感！',
-              tip: '紓壓實用句：I felt much less stressed afterward.'
+              upgraded: 'totally worth it',
+              reason: 'very yummy 沒有錯！說 totally worth it（超值得）更能呼應前面排隊很久、腳又痠。',
+              tip: '排隊之後的好評：It was totally worth it.'
             }
           ],
           minimalFixText:
-            'Today Lily and I went to get bubble tea after school. Many people were waiting there, so we waited for 20 minutes. My feet were really sore, but the drink was delicious. We talked about our exam and I felt happy.',
+            'Today Lily and I went to drink bubble tea after school. Many people were waiting there, so we waited for 20 minutes. My feet were very sore, but the drink was very yummy. We talked about our exam and I was happy.',
           upgradedText:
             'After school today, Lily and I went to grab bubble tea at a new shop. It was super crowded, so we waited for 20 minutes. Even though my feet were really sore, the drink was totally worth it. We talked about our upcoming exam and I felt much less stressed afterward.',
           styleRewrites: {

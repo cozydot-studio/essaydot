@@ -41,6 +41,7 @@ import {
 } from './model-patterns.js?v=9.10';
 
 import { I18N, LOCALE_CARD_ORDER, getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.10';
+import { textHash, RETIRED_COMMENTS, RETIRED_UPGRADES } from './retired-samples.js?v=9.10';
 import { tr, trDeep, trHtml, translateTree, setTranslateLang, toSource, watchTranslations } from './translate.js?v=9.10';
 
 const STORAGE_KEY = 'muse_v05_real_exams';
@@ -222,94 +223,30 @@ function countWords(text) {
 }
 
 // --- Persistence ---
-// Corrections in the typhoon samples that turned out to be wrong or misleading. Saved copies get the current version.
-// `issue` is what older versions showed at position `at`; `text` pairs are [older, current].
-const RETIRED_TYPHOON = {
-  'gsat-114-typhoon-high': {
-    at: 0,
-    issue: { original: 'the rain had barely drizzled', fix: 'only a light drizzle had fallen', category: '搭配詞微調', shortTag: '語意略重疊' },
-    text: [['「barely drizzled」語意上 slightly 重疊（drizzle 本身就是毛毛雨），改寫成 barely fallen 或 stayed a light drizzle 會更自然。', 'the rain had barely drizzled 文法沒有錯，只是 rain 和 drizzle 語意稍微重複；想更精煉，可以寫 only a light drizzle had fallen。']],
-    fixText: [['By noon, only a light drizzle had fallen', 'By noon, the rain had barely drizzled']]
-  },
-  'gsat-114-typhoon-mid': {
-    at: 2,
-    issue: { original: 'my school was canceled for two days', fix: 'classes were canceled for two days', category: '主詞搭配錯誤', shortTag: '改 classes' },
-    text: [
-      ['以及中式搭配（school was canceled / changes its way）', '以及直譯的搭配詞（changes its way）'],
-      ['但 changes its way 與 school was canceled 稍微中式。', '但 changes its way 是直譯，用字也偏基礎。'],
-      ['shifts course；「停課」說 classes were canceled（不是 school was canceled）。', 'shifts course，不說 changes its way。']
-    ],
-    fixText: [['Last year, classes were canceled for two days, and I stayed', 'Last year, my school was canceled for two days, and I stayed']]
-  },
-  'gsat-114-typhoon-low': {
-    at: 3,
-    issue: { original: 'Although typhoon day is good, but sometimes the rain is dangerous', fix: 'Although a typhoon day is relaxing, the storm can be dangerous', category: '連接詞重複', shortTag: 'Although/but 擇一' },
-    text: [['約 109 字未達 120 字', '約 106 字未達 120 字']],
-    fixText: [
-      ['Although a typhoon day is relaxing, the storm can be dangerous.', 'Although a typhoon day is good, sometimes the rain is dangerous.'],
-      ['go shopping in department stores. This is very surprising.', 'go shopping in department stores. This is very funny.']
-    ]
-  }
-};
-
-function mapFeedback(result, fn) {
-  return {
-    ...result,
-    scoreReason: fn(result.scoreReason),
-    dimensions: result.dimensions?.map((d) => ({ ...d, note: fn(d.note) })),
-    howToImprove: result.howToImprove?.map(fn)
-  };
-}
-
-const replacePairs = (text, pairs) => (typeof text === 'string' ? pairs.reduce((s, [from, to]) => s.replace(from, () => to), text) : text);
-
-function updateTyphoonSample(prev) {
-  const { tiers } = getBenchmarkSetForExam(prev);
-  let next = structuredClone(prev);
-
-  Object.values(tiers).forEach((freshExam) => {
-    const { at, issue, text } = RETIRED_TYPHOON[freshExam.id];
-    // The old default comment is not a user edit; it may sit on the open level or be parked while another level is open.
-    const oldResult = mapFeedback(freshExam.result, (s) => replacePairs(s, text.map(([older, now]) => [now, older])));
-    oldResult.issues = freshExam.result.issues.filter((iss) => iss.original !== issue.original);
-    oldResult.issues.splice(at, 0, issue);
-    oldResult.upgrades = freshExam.result.upgrades.filter((u) => u.original !== issue.original);
-    const oldExam = { ...freshExam, result: oldResult };
-    [next.id === freshExam.id ? next.commentsByTone : null, next.sampleComments?.[freshExam.id]].forEach((comments) => {
-      Object.entries(comments || {}).forEach(([tone, saved]) => {
-        if (saved === buildDefaultComment(oldExam, tone)) delete comments[tone];
-      });
-    });
-  });
-
-  const retired = RETIRED_TYPHOON[next.id];
-  if (!retired || !Array.isArray(next.result.issues)) return next;
-  const { issue, text, fixText } = retired;
-  const fresh = Object.values(tiers).find((e) => e.id === next.id).result;
-  const isRetired = (iss) => iss?.original === issue.original && iss?.fix === issue.fix;
-  if (!next.result.issues.some(isRetired)) return next;
-  const result = mapFeedback(next.result, (s) => replacePairs(s, text));
-  const freshIssue = fresh.issues.find((iss) => iss.original === issue.original);
-  const freshUpgrade = fresh.upgrades.find((u) => u.original === issue.original);
-  result.issues = result.issues.flatMap((iss) => (isRetired(iss) ? (freshIssue ? [structuredClone(freshIssue)] : []) : [iss]));
-  if (freshUpgrade) result.upgrades = [structuredClone(freshUpgrade), ...(result.upgrades || [])];
-  result.minimalFixText = replacePairs(result.minimalFixText, fixText);
-  next.result = result;
-  return next;
-}
-
-// Samples saved by v9.6.1 and earlier: IELTS and TOEFL feedback was stored in English. Text the user edited stays as it is.
+// Bring a saved sample up to date. The user can change the essay text, the name, the feedback and the suggestions;
+// everything else in a sample is ours and is always replaced.
 function upgradeStoredSample(prev) {
-  if (prev.benchmarkGroupId === 'gsat-114-typhoon') return updateTyphoonSample(prev);
-  if (!/^(ielts|toefl)/.test(prev.packId || '')) return prev;
-  const { commentsByTone, ...rest } = prev;
-  const next = toSource(rest);
-  if (!commentsByTone) return next;
-  // The old default comment is not a user edit, so let it be rebuilt in the chosen language.
-  const asOld = prev.packId === 'toefl-2026' ? { ...prev, packId: 'gsat-en' } : prev;
-  next.commentsByTone = Object.fromEntries(
-    Object.entries(commentsByTone).filter(([tone, text]) => text !== buildDefaultComment(asOld, tone))
-  );
+  const fresh = Object.values(getBenchmarkSetForExam(prev)?.tiers || {}).find((e) => e.id === prev.id);
+  if (!fresh) return prev;
+  const { commentsByTone, sampleComments, ...rest } = structuredClone(prev);
+  // v9.6.1 and earlier stored the IELTS and TOEFL samples in English.
+  const next = /^(ielts|toefl)/.test(prev.packId || '') ? toSource(rest) : rest;
+  const isOurs = (upgrades) => !Array.isArray(upgrades) || RETIRED_UPGRADES.has(textHash(JSON.stringify(upgrades)));
+  const { originalText, upgrades, styleRewrites } = next.result;
+  next.result = { ...next.result, ...structuredClone(fresh.result), originalText };
+  if (!isOurs(prev.result.upgrades) && !isOurs(upgrades)) next.result.upgrades = upgrades;
+  if (styleRewrites) next.result.styleRewrites = { ...next.result.styleRewrites, ...styleRewrites };
+
+  const ownComments = (comments) => {
+    const own = Object.entries(comments || {}).filter(([, text]) => {
+      if (typeof text !== 'string') return false;
+      const named = prev.studentName ? text.replaceAll(prev.studentName, '{name}') : text;
+      return !RETIRED_COMMENTS.has(textHash(text)) && !RETIRED_COMMENTS.has(textHash(named));
+    });
+    return Object.fromEntries(own);
+  };
+  if (commentsByTone) next.commentsByTone = ownComments(commentsByTone);
+  if (sampleComments) next.sampleComments = Object.fromEntries(Object.entries(sampleComments).map(([id, c]) => [id, ownComments(c)]));
   return next;
 }
 
