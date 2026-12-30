@@ -658,7 +658,7 @@
         if (m[0].includes('\n')) return true;
         const head = text.slice(0, m.index);
         // "Mr. Smith", "3 p.m.", "the U.S." and "etc." do not end a sentence for sure, so keep reading.
-        if (text[m.index] === '.' && /(?:^|[\s("'.])(?:[A-Za-z]|Mr|Mrs|Ms|Dr|Prof|St|vs|etc|No)$/.test(head)) return false;
+        if (text[m.index] === '.' && /(?:^|[\s(".])(?:[A-Za-z]|Mr|Mrs|Ms|Dr|Prof|St|vs|etc|No)$/.test(head)) return false;
         return !/^[a-z]/.test(text.slice(m.index + m[0].length));
       };
       const sentenceAt = (text, pos, len) => {
