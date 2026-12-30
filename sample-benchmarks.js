@@ -1,4 +1,4 @@
-// EssayDot v9.6 — 100% Original Copyright-Free Simulated Prompts & 3-Tier Benchmark Essays
+// EssayDot v9.7 — 100% Original Copyright-Free Simulated Prompts & 3-Tier Benchmark Essays
 // Legal Notice:
 // - ALL prompts, SVG practice sheets, and ALL 15 benchmark essays are 100% original creations by EssayDot.
 // - No third-party exam illustrations, past-paper text, or real student handwriting scans are included.
@@ -490,20 +490,18 @@ export const BENCHMARK_SETS = [
           ],
           howToImprove: [
             '【保持優勢】善用對比經驗（去年無風無雨 vs 兩年前強風吹倒路標）讓論點極有說服力。',
-            '【微調精進】「barely drizzled」語意上 slightly 重疊（drizzle 本身就是毛毛雨），改寫成 barely fallen 或 stayed a light drizzle 會更自然。'
+            '【微調精進】the rain had barely drizzled 文法沒有錯，只是 rain 和 drizzle 語意稍微重複；想更精煉，可以寫 only a light drizzle had fallen。'
           ],
-          issues: [
+          issues: [],
+          upgrades: [
             {
               original: 'the rain had barely drizzled',
-              shortTag: '語意略重疊',
-              category: '搭配詞微調',
-              hint: 'rain 搭配 drizzle 稍微重複，換成 barely fallen 或 only a light drizzle 更道地！',
-              fix: 'only a light drizzle had fallen',
-              reason: 'drizzle 本身就包含「下毛毛雨」的意思，主詞寫 rain 再接 drizzled 略顯重複；寫 only a light drizzle had fallen 更自然精煉。',
-              example: 'By noon, only a light drizzle had fallen across the city. （到了中午，整座城市只下了點毛毛雨。）'
-            }
-          ],
-          upgrades: [
+              shortTag: '更精煉',
+              category: '用字精煉',
+              upgraded: 'only a light drizzle had fallen',
+              reason: '原句完全正確！rain 和 drizzle 的意思稍微重複，改成 only a light drizzle had fallen 更精煉。',
+              tip: '描寫雨勢很小可用：only a light drizzle had fallen'
+            },
             {
               original: 'Weather predictions can never be 100 percent exact',
               shortTag: '更洗鍊書面語',
@@ -514,7 +512,7 @@ export const BENCHMARK_SETS = [
             }
           ],
           minimalFixText:
-            'Whenever a typhoon nears Taiwan, city governments must decide overnight whether to cancel work and classes, often leading to two completely different scenes the next morning. In one scenario, fierce winds bend street trees, torrential rain floods narrow alleys, and families huddle indoors beside flashlights and instant noodles, hoping the power stays on. In the other, however, the storm shifts course unexpectedly, leaving calm skies and dry streets. Instead of sheltering at home, crowds flock to shopping malls, karaoke lounges, and movie theaters, turning an emergency day off into an unscheduled holiday.\n\nAs a high school student, I have mixed feelings about typhoon days, though I still believe public safety must come first. Last autumn, our city called off classes when the forecast warned of dangerous gusts. By noon, only a light drizzle had fallen, and many classmates posted photos from crowded cafes. Even so, I remembered another typhoon two years earlier when a sudden squall toppled road signs along my bus route. Weather predictions can never be 100 percent exact, and asking officials to gamble with commuters\' lives is unfair. To me, a quiet typhoon day is not a wasted policy, provided people stay alert and treat it as a chance to rest safely at home.',
+            'Whenever a typhoon nears Taiwan, city governments must decide overnight whether to cancel work and classes, often leading to two completely different scenes the next morning. In one scenario, fierce winds bend street trees, torrential rain floods narrow alleys, and families huddle indoors beside flashlights and instant noodles, hoping the power stays on. In the other, however, the storm shifts course unexpectedly, leaving calm skies and dry streets. Instead of sheltering at home, crowds flock to shopping malls, karaoke lounges, and movie theaters, turning an emergency day off into an unscheduled holiday.\n\nAs a high school student, I have mixed feelings about typhoon days, though I still believe public safety must come first. Last autumn, our city called off classes when the forecast warned of dangerous gusts. By noon, the rain had barely drizzled, and many classmates posted photos from crowded cafes. Even so, I remembered another typhoon two years earlier when a sudden squall toppled road signs along my bus route. Weather predictions can never be 100 percent exact, and asking officials to gamble with commuters\' lives is unfair. To me, a quiet typhoon day is not a wasted policy, provided people stay alert and treat it as a chance to rest safely at home.',
           upgradedText:
             'Whenever a typhoon nears Taiwan, city governments must decide overnight whether to cancel work and classes, often leading to two starkly different scenes the next morning. In one scenario, fierce winds bend street trees, torrential rain floods narrow alleys, and families huddle indoors beside flashlights and instant noodles, hoping the power stays on. In the other, however, the storm shifts course unexpectedly, leaving calm skies and dry streets. Instead of sheltering at home, crowds flock to shopping malls, karaoke lounges, and movie theaters, turning an emergency day off into an unscheduled holiday.\n\nAs a high school student, I have mixed feelings about typhoon days, though I still believe public safety must come first. Last autumn, our city called off classes when the forecast warned of dangerous gusts. By noon, only a light drizzle had fallen, and many classmates posted photos from crowded cafes. Even so, I remembered another typhoon two years earlier when a sudden squall toppled road signs along my bus route. Forecasts always carry a margin of uncertainty, and asking officials to gamble with commuters\' lives is unfair. To me, a quiet typhoon day is never a wasted precaution, provided people stay alert and treat it as a chance to rest safely at home.',
           styleRewrites: {
@@ -650,7 +648,7 @@ export const BENCHMARK_SETS = [
           score: 7.0,
           maxScore: 20,
           scoreReason:
-            '有抓到兩張圖的對比（大風大雨 vs 無風無雨看電影）也寫了跟弟弟吃泡麵的可愛生活經驗，屬於基礎起點（7 分）。主要扣分在字數偏短（約 109 字未達 120 字）、非常典型的中式直譯（rain is very big / I very like）、Although 和 but 連用、漏掉 be 動詞（must careful）與過去式漏改（Last year we have）。先把這五個基本功補起來，分數馬上升級！',
+            '有抓到兩張圖的對比（大風大雨 vs 無風無雨看電影）也寫了跟弟弟吃泡麵的可愛生活經驗，屬於基礎起點（7 分）。主要扣分在字數偏短（約 106 字未達 120 字）、非常典型的中式直譯（rain is very big / I very like）、Although 和 but 連用、漏掉 be 動詞（must careful）與過去式漏改（Last year we have）。先把這五個基本功補起來，分數馬上升級！',
           dimensions: [
             { key: 'content', label: '內容切題', score: 2.0, max: 5, note: '兩段皆有回應題目，但字數略低於 120 字且看法較簡短。' },
             { key: 'organization', label: '組織結構', score: 2.0, max: 5, note: '兩段劃分清楚，但句子偏短，結尾較倉促。' },
@@ -695,8 +693,8 @@ export const BENCHMARK_SETS = [
               shortTag: 'Although/but 擇一',
               category: '連接詞重複',
               hint: '中文說「雖然……但是……」，但英文裡 Although 和 but 不能同時寫！',
-              fix: 'Although a typhoon day is relaxing, the storm can be dangerous',
-              reason: '英文中 Although 與 but 只能留一個，同時寫會被大考扣分。',
+              fix: 'Although a typhoon day is good, sometimes the rain is dangerous',
+              reason: '英文中 Although 與 but 只能留一個，同時寫會被大考扣分。typhoon day 是單數可數名詞，前面也要加 a。',
               example: 'Although the sky looks calm, strong winds may arrive later. （雖然天空看起來平靜，強風稍後可能會到。）'
             },
             {
@@ -720,7 +718,7 @@ export const BENCHMARK_SETS = [
             }
           ],
           minimalFixText:
-            'When a typhoon comes to Taiwan, sometimes we do not have to go to school. In one picture, the rain is very heavy and the wind is strong, so people stay at home and feel afraid. In another picture, there is no rain and no wind, so many people go to watch movies and go shopping in department stores. This is very surprising.\n\nI really like typhoon days because I can sleep late and play computer games. Last year, when we had a typhoon day, I ate instant noodles with my brother and we were very happy. Although a typhoon day is relaxing, the storm can be dangerous. So we must be careful and stay home.',
+            'When a typhoon comes to Taiwan, sometimes we do not have to go to school. In one picture, the rain is very heavy and the wind is strong, so people stay at home and feel afraid. In another picture, there is no rain and no wind, so many people go to watch movies and go shopping in department stores. This is very funny.\n\nI really like typhoon days because I can sleep late and play computer games. Last year, when we had a typhoon day, I ate instant noodles with my brother and we were very happy. Although a typhoon day is good, sometimes the rain is dangerous. So we must be careful and stay home.',
           upgradedText:
             'When a typhoon approaches Taiwan, schools and offices sometimes close for safety, yet the weather can look completely different from what people expect. On some typhoon days, heavy rain and strong winds sweep across the streets, forcing everyone to stay indoors. On other days, however, the sky stays calm and dry, so crowds head out to movie theaters and department stores as if it were a holiday. These two scenes show how unpredictable typhoons can be.\n\nLike many students, I really enjoy an unexpected typhoon day because I can sleep late and take a break from homework. Last year, when we had a day off, my brother and I cooked instant noodles together and watched movies all afternoon. Still, I know that typhoons can turn dangerous very quickly. Even when the weather seems fine, we must be careful and treat a typhoon day as a time to stay safe at home.',
           styleRewrites: {

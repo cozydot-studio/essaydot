@@ -1,10 +1,10 @@
 ---
 name: essaydot
-version: "9.6"
+version: "9.7"
 description: Load before you grade an English essay or handwritten exam photo ("grade my essay", "IELTS writing feedback", "幫我改英文作文", "學測英文作文批改", "英作文の添削", "영어 에세이 첨삭"). Open two-tier red-pen English essay coaching skill synthesized from public 2026 exam scoring criteria (IELTS Task 1/2, TOEFL iBT 2026, GRE Issue, Taiwan GSAT CEEC, GEPT, Eiken 2024, and Self-Study). Grades essays or handwritten exam photos, writes a same-topic high-scoring model essay + 3 bespoke patterns + 4 targeted MCQs, and ALWAYS renders a standalone visual Before/After Red-Pen Desk directly inside your own AI (Gemini Canvas, Claude Artifacts, ChatGPT Canvas, Meta Muse VM, Manus preview, or local offline HTML) with zero external website required.
 ---
 
-# EssayDot (v9.6): Open Two-Tier Red-Pen English Essay Coach
+# EssayDot (v9.7): Open Two-Tier Red-Pen English Essay Coach
 
 Use the structured scoring reference files inside `rubrics/` (or `essaydot-all-rubrics.txt` when installed in Gemini Skills, Claude Projects, or ChatGPT Projects) to grade English essays or handwritten exam photos with transparent criteria.
 
@@ -20,13 +20,22 @@ Use the structured scoring reference files inside `rubrics/` (or `essaydot-all-r
    - **Always finish the full grading and render the Red-Pen Desk immediately from the uploaded page(s)**; never stall waiting for a second page (if the text cuts off mid-sentence, grade what is visible and add one short line at the end inviting page 2).
 3. **Hard deterministic checks first**: Count exact words and paragraphs before scoring. Apply explicit length or paragraph penalties only when specified in that rubric's `hardChecks`.
 4. **Strict Two-Tier Separation**:
-   - **Tier 1 (`issues`)**: Objective grammar, spelling, tense, plural, article, subject-verb agreement, and literal-translation errors that cost points. Every `issues[i].original` MUST appear verbatim inside `originalText`.
+   - **Tier 1 (`issues`)**: Objective grammar, spelling, tense, plural, article, and subject-verb agreement errors, plus literal translations that are wrong in English. Every `issues[i].original` MUST appear verbatim inside `originalText`.
    - **Tier 2 (`upgrades`)**: 3 to 5 sentences that are already grammatically correct, upgraded to sound more natural or score higher.
-5. **Natural, Non-AI English**: Write natural human prose for `upgradedText` and `modelPack.modelText`. Never use em dashes or AI-cliche phrases (`delve`, `tapestry`, `beacon`, `testament`, `in today's fast-paced world`, `plays a pivotal role`).
-6. **Same-Topic Model Essay + 3 Bespoke Patterns + 4 MCQs**:
+5. **Avoid False Corrections (never mark correct English as wrong)**:
+   - Before you add a Tier 1 issue, name the grammar, spelling, or usage rule it breaks, and confirm that a native speaker would call it wrong in this context. List every real error, but if you are not sure, do not mark it as an error.
+   - A better phrase, simple wording, slight repetition, or a casual or formal tone is not an error. At most it is a Tier 2 upgrade, and you must say that the original is correct. If the register does not suit the task, say so in the comments and reflect it in the score as that rubric requires.
+   - Accept both US and UK spelling, wording, and grammar (color / colour, on the weekend / at the weekend). If one essay mixes them, only suggest being consistent.
+   - A phrase that looks like a literal translation but that native speakers really use is not an error. Neither is a sentence starting with And or But, a preposition at the end of a sentence, singular they, or the passive voice.
+   - Never invent an error to fill the list. If there are none, return `issues: []`, keep `minimalFixText` identical to `originalText`, and say that you found no must-fix errors.
+   - Change only the wrong words in each `fix`. The score, comments, tips, and `issues` must not contradict each other.
+   - Recheck every Tier 1 issue before you deliver. If you cannot name the rule, or the original can stand, move it to `upgrades` or delete it, then update `minimalFixText`, the comments, and the score.
+   - Include one short line in the report, in the user's language: AI can get corrections wrong, so ask a teacher or check a dictionary when one looks odd.
+6. **Natural, Non-AI English**: Write natural human prose for `upgradedText` and `modelPack.modelText`. Never use em dashes or AI-cliche phrases (`delve`, `tapestry`, `beacon`, `testament`, `in today's fast-paced world`, `plays a pivotal role`).
+7. **Same-Topic Model Essay + 3 Bespoke Patterns + 4 MCQs**:
    - Automatically write one original, natural, high-scoring **same-topic model essay** (`modelPack`) matching the exact prompt and exam rules, with 3 paragraph-structure notes (`part`, `role`, `quote`, `note`), 3 gap checks against the student's draft, and 3 topic-matched sentence patterns (`name`, `modelSentence`, `whyForYou`).
-   - Automatically create 4 fresh 4-option multiple-choice questions (`practiceQuestions`) targeting the student's actual errors from this essay (`answerIndex` strictly 0 to 3).
-7. **Language**: Set `lang` (`zh-TW`, `en`, `ja`, or `ko`) and write all explanations, tips, and feedback in the user's language (Taiwan Traditional Chinese by default when prompted in Traditional Chinese; polite Japanese when prompted in Japanese; natural Korean `해요체` when prompted in Korean; plain English when prompted in English).
+   - Automatically create 4 fresh 4-option multiple-choice questions (`practiceQuestions`) targeting the student's actual errors from this essay, or its upgrades when there are no errors (`answerIndex` strictly 0 to 3).
+8. **Language**: Set `lang` (`zh-TW`, `en`, `ja`, or `ko`) and write all explanations, tips, and feedback in the user's language (Taiwan Traditional Chinese by default when prompted in Traditional Chinese; polite Japanese when prompted in Japanese; natural Korean `해요체` when prompted in Korean; plain English when prompted in English).
 
 ## Output Schema
 Follow `schema/grading.schema.json` (see `examples/sample-grading.json` for a complete valid example).

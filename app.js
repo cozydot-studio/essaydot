@@ -1,4 +1,4 @@
-// EssayDot v9.6 — Open Two-Tier Red-Pen English Writing Workbench (100% Static, Zero-Key)
+// EssayDot v9.7 — Open Two-Tier Red-Pen English Writing Workbench (100% Static, Zero-Key)
 // Tier 1 (Basic Grammar Fixes) + Tier 2 (Advanced Better Expressions) + Standalone Skill Hub
 
 import {
@@ -27,7 +27,7 @@ import {
   buildDefaultComment,
   buildGrammarPracticePrompt,
   buildImprovementCommentPrompt
-} from './skill-packs.js?v=9.9';
+} from './skill-packs.js?v=9.10';
 
 import {
   DEFAULT_MODEL_LIBRARY,
@@ -38,10 +38,10 @@ import {
   buildSameTopicModelPrompt,
   buildPatternCheckPrompt,
   assemblePatternSentence
-} from './model-patterns.js?v=9.9';
+} from './model-patterns.js?v=9.10';
 
-import { I18N, LOCALE_CARD_ORDER, getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.9';
-import { tr, trDeep, trHtml, translateTree, setTranslateLang, toSource, watchTranslations } from './translate.js?v=9.9';
+import { I18N, LOCALE_CARD_ORDER, getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.10';
+import { tr, trDeep, trHtml, translateTree, setTranslateLang, toSource, watchTranslations } from './translate.js?v=9.10';
 
 const STORAGE_KEY = 'muse_v05_real_exams';
 const SETTINGS_KEY = 'muse_v01_settings';
@@ -222,46 +222,85 @@ function countWords(text) {
 }
 
 // --- Persistence ---
-// v9.6.2 and earlier marked "school was canceled" as a mistake in the typhoon sample. It is correct English, so remove it from saved copies.
-function dropRetiredCorrection(prev) {
-  const midId = 'gsat-114-typhoon-mid';
-  const retired = 'my school was canceled for two days';
-  const freshExam = getBenchmarkSetForExam(prev).tiers.mid;
-  const fresh = freshExam.result;
-  const next = structuredClone(prev);
+// Corrections in the typhoon samples that turned out to be wrong or misleading. Saved copies get the current version.
+// `issue` is what older versions showed at position `at`; `text` pairs are [older, current].
+const RETIRED_TYPHOON = {
+  'gsat-114-typhoon-high': {
+    at: 0,
+    issue: { original: 'the rain had barely drizzled', fix: 'only a light drizzle had fallen', category: '搭配詞微調', shortTag: '語意略重疊' },
+    text: [['「barely drizzled」語意上 slightly 重疊（drizzle 本身就是毛毛雨），改寫成 barely fallen 或 stayed a light drizzle 會更自然。', 'the rain had barely drizzled 文法沒有錯，只是 rain 和 drizzle 語意稍微重複；想更精煉，可以寫 only a light drizzle had fallen。']],
+    fixText: [['By noon, only a light drizzle had fallen', 'By noon, the rain had barely drizzled']]
+  },
+  'gsat-114-typhoon-mid': {
+    at: 2,
+    issue: { original: 'my school was canceled for two days', fix: 'classes were canceled for two days', category: '主詞搭配錯誤', shortTag: '改 classes' },
+    text: [
+      ['以及中式搭配（school was canceled / changes its way）', '以及直譯的搭配詞（changes its way）'],
+      ['但 changes its way 與 school was canceled 稍微中式。', '但 changes its way 是直譯，用字也偏基礎。'],
+      ['shifts course；「停課」說 classes were canceled（不是 school was canceled）。', 'shifts course，不說 changes its way。']
+    ],
+    fixText: [['Last year, classes were canceled for two days, and I stayed', 'Last year, my school was canceled for two days, and I stayed']]
+  },
+  'gsat-114-typhoon-low': {
+    at: 3,
+    issue: { original: 'Although typhoon day is good, but sometimes the rain is dangerous', fix: 'Although a typhoon day is relaxing, the storm can be dangerous', category: '連接詞重複', shortTag: 'Although/but 擇一' },
+    text: [['約 109 字未達 120 字', '約 106 字未達 120 字']],
+    fixText: [
+      ['Although a typhoon day is relaxing, the storm can be dangerous.', 'Although a typhoon day is good, sometimes the rain is dangerous.'],
+      ['go shopping in department stores. This is very surprising.', 'go shopping in department stores. This is very funny.']
+    ]
+  }
+};
 
-  // The old default comment is not a user edit; it may sit on the open level or be parked while high or low is open.
-  const issues = [...fresh.issues];
-  issues.splice(2, 0, { original: retired, category: '主詞搭配錯誤', shortTag: '改 classes' });
-  const oldExam = {
-    ...freshExam,
-    result: {
-      ...fresh,
-      issues,
-      scoreReason: fresh.scoreReason.replace('以及直譯的搭配詞（changes its way）', '以及中式搭配（school was canceled / changes its way）'),
-      howToImprove: [...fresh.howToImprove.slice(0, 2), '【道地升級】「颱風轉向」說 changes its path / shifts course；「停課」說 classes were canceled（不是 school was canceled）。']
-    }
+function mapFeedback(result, fn) {
+  return {
+    ...result,
+    scoreReason: fn(result.scoreReason),
+    dimensions: result.dimensions?.map((d) => ({ ...d, note: fn(d.note) })),
+    howToImprove: result.howToImprove?.map(fn)
   };
-  [next.id === midId ? next.commentsByTone : null, next.sampleComments?.[midId]].forEach((comments) => {
-    Object.entries(comments || {}).forEach(([tone, text]) => {
-      if (text === buildDefaultComment(oldExam, tone)) delete comments[tone];
+}
+
+const replacePairs = (text, pairs) => (typeof text === 'string' ? pairs.reduce((s, [from, to]) => s.replace(from, () => to), text) : text);
+
+function updateTyphoonSample(prev) {
+  const { tiers } = getBenchmarkSetForExam(prev);
+  let next = structuredClone(prev);
+
+  Object.values(tiers).forEach((freshExam) => {
+    const { at, issue, text } = RETIRED_TYPHOON[freshExam.id];
+    // The old default comment is not a user edit; it may sit on the open level or be parked while another level is open.
+    const oldResult = mapFeedback(freshExam.result, (s) => replacePairs(s, text.map(([older, now]) => [now, older])));
+    oldResult.issues = freshExam.result.issues.filter((iss) => iss.original !== issue.original);
+    oldResult.issues.splice(at, 0, issue);
+    oldResult.upgrades = freshExam.result.upgrades.filter((u) => u.original !== issue.original);
+    const oldExam = { ...freshExam, result: oldResult };
+    [next.id === freshExam.id ? next.commentsByTone : null, next.sampleComments?.[freshExam.id]].forEach((comments) => {
+      Object.entries(comments || {}).forEach(([tone, saved]) => {
+        if (saved === buildDefaultComment(oldExam, tone)) delete comments[tone];
+      });
     });
   });
 
-  if (next.id !== midId || !next.result.issues?.some((iss) => iss.original === retired)) return next;
-  const swap = (text, now) => (text?.includes('school was canceled') ? now : text);
-  const r = next.result;
-  r.issues = r.issues.filter((iss) => iss.original !== retired);
-  r.scoreReason = swap(r.scoreReason, fresh.scoreReason);
-  r.dimensions = r.dimensions?.map((d, i) => ({ ...d, note: swap(d.note, fresh.dimensions[i]?.note) }));
-  r.howToImprove = r.howToImprove?.map((tip, i) => swap(tip, fresh.howToImprove[i]));
-  r.minimalFixText = r.minimalFixText?.replace('Last year, classes were canceled for two days, and I stayed', 'Last year, my school was canceled for two days, and I stayed');
+  const retired = RETIRED_TYPHOON[next.id];
+  if (!retired || !Array.isArray(next.result.issues)) return next;
+  const { issue, text, fixText } = retired;
+  const fresh = Object.values(tiers).find((e) => e.id === next.id).result;
+  const isRetired = (iss) => iss?.original === issue.original && iss?.fix === issue.fix;
+  if (!next.result.issues.some(isRetired)) return next;
+  const result = mapFeedback(next.result, (s) => replacePairs(s, text));
+  const freshIssue = fresh.issues.find((iss) => iss.original === issue.original);
+  const freshUpgrade = fresh.upgrades.find((u) => u.original === issue.original);
+  result.issues = result.issues.flatMap((iss) => (isRetired(iss) ? (freshIssue ? [structuredClone(freshIssue)] : []) : [iss]));
+  if (freshUpgrade) result.upgrades = [structuredClone(freshUpgrade), ...(result.upgrades || [])];
+  result.minimalFixText = replacePairs(result.minimalFixText, fixText);
+  next.result = result;
   return next;
 }
 
 // Samples saved by v9.6.1 and earlier: IELTS and TOEFL feedback was stored in English. Text the user edited stays as it is.
 function upgradeStoredSample(prev) {
-  if (prev.benchmarkGroupId === 'gsat-114-typhoon') return dropRetiredCorrection(prev);
+  if (prev.benchmarkGroupId === 'gsat-114-typhoon') return updateTyphoonSample(prev);
   if (!/^(ielts|toefl)/.test(prev.packId || '')) return prev;
   const { commentsByTone, ...rest } = prev;
   const next = toSource(rest);
@@ -662,10 +701,10 @@ function applyLanguageUI() {
   setTranslateLang(state.lang);
   document.documentElement.lang = state.lang;
   document.title = {
-    'zh-TW': 'EssayDot. — 紅筆英文寫作教練 (v9.6)',
-    en: 'EssayDot — Red-Pen English Essay Coach (v9.6)',
-    ja: 'EssayDot — 赤ペン英作文コーチ (v9.6)',
-    ko: 'EssayDot — 빨간펜 영어 글쓰기 코치 (v9.6)'
+    'zh-TW': 'EssayDot. — 紅筆英文寫作教練 (v9.7)',
+    en: 'EssayDot — Red-Pen English Essay Coach (v9.7)',
+    ja: 'EssayDot — 赤ペン英作文コーチ (v9.7)',
+    ko: 'EssayDot — 빨간펜 영어 글쓰기 코치 (v9.7)'
   }[state.lang];
   if ($('lobbyLangSelect')) $('lobbyLangSelect').value = state.lang;
   if ($('deskLangSelect')) $('deskLangSelect').value = state.lang;
@@ -697,6 +736,8 @@ function applyLanguageUI() {
 
   // Report & Compare Desk Chrome
   if ($('scoreReasonHeading')) $('scoreReasonHeading').textContent = t.secScoreReason;
+  if ($('aiAccuracyNote')) $('aiAccuracyNote').textContent = t.aiAccuracyNote;
+  if ($('skillUpdatedNote')) $('skillUpdatedNote').textContent = t.skillUpdatedNote;
   if ($('howToImproveHeading')) $('howToImproveHeading').textContent = t.secHowToImprove;
   const detOpen = $('reportDetailsDrawer') && $('reportDetailsDrawer').style.display !== 'none';
   if ($('toggleReportDetailsBtn')) $('toggleReportDetailsBtn').textContent = detOpen ? t.btnReportDetailsOpen : t.btnReportDetails;
@@ -3926,7 +3967,7 @@ function initEvents() {
     $('copySkillInstructionsBtn').addEventListener('click', () => {
       const langRule = getAiLanguageInstruction(state.lang);
       const activePack = resolvePack(state.activePackId);
-      const instructions = `# EssayDot (v9.6): Open Two-Tier Red-Pen English Essay Coach
+      const instructions = `# EssayDot (v9.7): Open Two-Tier Red-Pen English Essay Coach
 
 Use the uploaded 'essaydot-all-rubrics.txt' knowledge file (9 public 2026 exam scoring criteria: IELTS Task 1/2, TOEFL 2026, GRE Issue, Taiwan GSAT CEEC, GEPT, Eiken 2024, and Self-Study) whenever the user sends an English essay or handwritten exam photo.
 Disclaimer: Independent open-source synthesis of publicly available exam criteria; not affiliated with any exam board.
@@ -3939,8 +3980,9 @@ Disclaimer: Independent open-source synthesis of publicly available exam criteri
 2. For handwritten photos: transcribe verbatim first (preserve spelling, tense, and grammar errors without silently fixing them). ALWAYS finish the full grading and render the interactive Red-Pen Desk immediately from the uploaded photo(s); never pause waiting for another page (if it ends mid-sentence, grade what is visible and add one short line at the end inviting page 2).
 3. Run word-count and paragraph checks before scoring (apply penalties only when stated in that rubric's hardChecks).
 4. Strictly separate two tiers:
-   - Tier 1 (Must-Fix Errors): objective grammar, spelling, tense, plural, article, and literal-translation errors that cost points. Every flagged 'original' substring MUST appear verbatim in the student's originalText.
+   - Tier 1 (Must-Fix Errors): objective grammar, spelling, tense, plural, and article errors, plus literal translations that are wrong in English. Every flagged 'original' substring MUST appear verbatim in the student's originalText.
    - Tier 2 (Advanced Upgrades): 3 to 5 grammatically correct sentences upgraded to sound more natural or score higher.
+   - Avoid false corrections: before flagging a Tier 1 error, name the rule it breaks and confirm that a native speaker would call it wrong in this context. If you are not sure, or it is only a matter of style, tone, simple wording, or US vs UK usage, it is not an error. List every real error, but never invent one: if there are none, say so and leave Tier 1 empty. Change only the wrong words in each fix, keep the score, comments, and Tier 1 list consistent, and recheck every Tier 1 item before you answer.
 5. Write natural, human high-scoring English. Never use em dashes or AI-cliche phrases (delve, tapestry, beacon, testament, in today's fast-paced world).
 6. Automatically include: (a) Before/After comparison, (b) one original same-topic high-scoring model essay + 3 paragraph-structure notes + 3 bespoke topic-matched sentence patterns, and (c) 4 fresh 4-option multiple-choice questions targeting this essay's errors.
 7. Standalone Visual Red-Pen Desk Web App (NO external website needed, NO plain-text Document Canvas, NO generated image, NO wall of plain Markdown): Keep chat text ultra-short (max 5 lines: score summary + top 3 fixes + 1-line reminder of the other 8 built-in exams: GSAT, IELTS Task 1/2, TOEFL 2026, GRE Issue, GEPT Int./High-Int., GEPT Elementary, Eiken 2024, Self-Study). NEVER dump the full OCR, Tier 1/2 lists, model essay, or quiz as plain chat Markdown, and NEVER open a plain-text Document editor or generate an image instead of HTML. ALWAYS immediately build ONE runnable, self-contained interactive <!DOCTYPE html>...</html> web app (in Gemini Canvas HTML/Code Preview, Claude Artifacts, or ChatGPT Canvas; in Gemini Web, if Canvas is not toggled on yet, put a 1-line reminder at the top and still emit the complete single-file HTML inside a \`\`\`html block) featuring:
@@ -3981,7 +4023,7 @@ ${langRule}`;
         teacherNote: customNote,
         includeWorkbenchJson: true
       });
-      const skillMd = `---\nname: essaydot-${pack.id}\nversion: "9.6"\ndescription: Custom EssayDot red-pen grading skill for ${pack.name} (${RUBRIC_FRAMEWORK_VERSION}).\n---\n\n# EssayDot Custom Skill: ${pack.name}\n\nWhenever the user uploads an exam photo or pastes an English essay, follow the public 2026 scoring criteria below (independent open-source synthesis; not affiliated with any exam board):\n\n${basePrompt}\n\n## Standalone Same-Topic Model Essay & Visual Desk\nAlways include one natural same-topic high-scoring model essay (no em dashes, no AI cliches), 3 structure notes, 3 topic-matched sentence patterns, and 4 targeted 4-choice quiz questions, rendered as a self-contained HTML Artifact/Canvas with a Save Standalone HTML button for PDF printing.\n`;
+      const skillMd = `---\nname: essaydot-${pack.id}\nversion: "9.7"\ndescription: Custom EssayDot red-pen grading skill for ${pack.name} (${RUBRIC_FRAMEWORK_VERSION}).\n---\n\n# EssayDot Custom Skill: ${pack.name}\n\nWhenever the user uploads an exam photo or pastes an English essay, follow the public 2026 scoring criteria below (independent open-source synthesis; not affiliated with any exam board):\n\n${basePrompt}\n\n## Standalone Same-Topic Model Essay & Visual Desk\nAlways include one natural same-topic high-scoring model essay (no em dashes, no AI cliches), 3 structure notes, 3 topic-matched sentence patterns, and 4 targeted 4-choice quiz questions, rendered as a self-contained HTML Artifact/Canvas with a Save Standalone HTML button for PDF printing.\n`;
       const blob = new Blob([skillMd], { type: 'text/markdown;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');

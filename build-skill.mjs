@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * EssayDot Single-Source-of-Truth Build Script (v9.6)
+ * EssayDot Single-Source-of-Truth Build Script (v9.7)
  * Regenerates all 9 rubrics/*.json, essaydot-all-rubrics.txt (skill + root),
  * root SKILL.md (for Gemini Skills Upload), examples/sample-report.html, and essaydot-skill.zip.
  * Pass `--install` to also sync into ~/.claude/skills/essaydot/.
@@ -11,9 +11,9 @@ import os from 'os';
 import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { execFileSync } from 'child_process';
-import { SKILL_PACKS, getOfficialMeta, RUBRIC_FRAMEWORK_VERSION } from './skill-packs.js';
+import { SKILL_PACKS, ACCURACY_RULES, getOfficialMeta, RUBRIC_FRAMEWORK_VERSION } from './skill-packs.js';
 
-const VERSION = '9.6';
+const VERSION = '9.7';
 const SEMVER = `${VERSION}.0`;
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 const skillDir = path.join(rootDir, 'skill-package', 'essaydot-skill');
@@ -29,6 +29,10 @@ const txtLines = [
   `Upload this single file alongside SKILL.md in Gemini Skills (Customize -> Skills), Claude Projects, or ChatGPT Projects.`,
   ''
 ];
+
+txtLines.push('Accuracy Rules for every exam (check before marking anything as an error):');
+for (const [i, r] of ACCURACY_RULES.entries()) txtLines.push(`  ${i + 1}. ${r}`);
+txtLines.push('');
 
 for (const [id, pack] of Object.entries(SKILL_PACKS)) {
   const meta = getOfficialMeta(id);
@@ -48,7 +52,8 @@ for (const [id, pack] of Object.entries(SKILL_PACKS)) {
     hardChecks: pack.hardChecks || {},
     dimensions: pack.dimensions || [],
     bandAnchors: meta.anchors || [],
-    calibrationRules: pack.calibrationRules || []
+    calibrationRules: pack.calibrationRules || [],
+    accuracyRules: ACCURACY_RULES
   };
   fs.writeFileSync(path.join(rubricsDir, `${id}.json`), JSON.stringify(rubricObj, null, 2) + '\n', 'utf8');
 

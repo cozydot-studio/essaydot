@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "EssayDot Grading Result (v9.6)",
+  "title": "EssayDot Grading Result (v9.7)",
   "type": "object",
   "required": ["originalText", "score", "maxScore", "scoreReason", "issues", "minimalFixText"],
   "properties": {
@@ -47,7 +47,7 @@
     "howToImprove": { "type": "array", "items": { "type": "string" } },
     "issues": {
       "type": "array",
-      "description": "Tier 1: objective grammar, spelling, tense, plural, article, or literal-translation errors",
+      "description": "Tier 1: objective errors that break a grammar, spelling, or usage rule. Use an empty array when there are none; never list correct English.",
       "items": {
         "type": "object",
         "required": ["original", "fix", "reason"],

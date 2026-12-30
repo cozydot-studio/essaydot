@@ -16,6 +16,8 @@ EssayDot turns your existing free AI (Google Gemini, Claude, ChatGPT, Meta Muse,
 
 ![EssayDot Red-Pen Desk](./docs/images/red-pen-desk.png)
 
+> **🆕 Skill updated: v9.7 (2026-12-30).** Your AI is now told not to mark correct English as wrong (US and UK usage, casual tone, or a sentence that is fine but could be better). If you installed EssayDot before, download `SKILL.md` and `essaydot-all-rubrics.txt` (or the `.zip`) again and replace the old files. See the [Changelog](./CHANGELOG.md).
+
 ## Two Ways to Use It
 
 | Mode | Best For | Speed | Needs Website After Setup? |

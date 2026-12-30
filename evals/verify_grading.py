@@ -4,7 +4,7 @@ EssayDot Lightweight Grading Regression Verifier (stdlib only, Python 3.8+)
 
 Validates any EssayDot grading JSON against the project's non-negotiable redlines:
   1. Valid JSON with zero NaN/Infinity and numeric (non-boolean) score
-  2. Strict two-tier separation (Tier 1 issues vs Tier 2 upgrades)
+  2. Strict two-tier separation (Tier 1 issues vs Tier 2 upgrades); zero errors is allowed
   3. Every issues[i].original appears verbatim in originalText
   4. Zero em dashes and zero banned AI-cliche phrases in upgradedText & modelText
   5. Exactly 4 practiceQuestions, each with 4 options and answerIndex in 0..3
@@ -59,8 +59,11 @@ def verify_grading(json_path: Path) -> list[str]:
     # 2. Strict two-tier separation & verbatim match
     issues = data.get("issues") or []
     upgrades = data.get("upgrades") or []
-    if not issues:
-        failures.append("Tier 1 issues list is empty")
+    # An essay with no real errors is valid: issues may be [], but then nothing may be "fixed".
+    if not isinstance(data.get("issues"), list):
+        failures.append("Tier 1 issues must be a list (use [] when there are no errors)")
+    elif not issues and str(data.get("minimalFixText") or "").split() != orig.split():
+        failures.append("issues is empty, so minimalFixText must match originalText")
     if not upgrades:
         failures.append("Tier 2 upgrades list is empty")
 
@@ -75,6 +78,8 @@ def verify_grading(json_path: Path) -> list[str]:
             failures.append(f"issues[{idx}].original is not verbatim in originalText: {sub!r}")
         if not reason:
             failures.append(f"issues[{idx}].reason is empty")
+        if sub and sub == str(item.get("fix") or ""):
+            failures.append(f"issues[{idx}] changes nothing: {sub!r}")
         issue_originals.add(sub.strip().lower())
 
     for idx, up in enumerate(upgrades):

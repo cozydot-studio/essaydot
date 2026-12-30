@@ -780,35 +780,30 @@ export const CONTENT = {
     "【強みをキープ】対照的な体験（去年は風も雨もなし、2年前は強風で標識が倒れた）をうまく使い、論点に強い説得力を持たせています。",
     "[강점 유지] 대비되는 경험(비바람이 없었던 작년 vs 강풍에 표지판이 쓰러진 2년 전)을 잘 활용해 주장에 설득력이 커요."
   ],
-  "【微調精進】「barely drizzled」語意上 slightly 重疊（drizzle 本身就是毛毛雨），改寫成 barely fallen 或 stayed a light drizzle 會更自然。": [
-    "[Fine-tuning] \"barely drizzled\" is slightly repetitive (a drizzle is already very light rain). barely fallen or stayed a light drizzle is more natural.",
-    "【さらに磨く】「barely drizzled」は意味がやや重なります（drizzle 自体が霧雨の意味）。barely fallen や stayed a light drizzle に書き換えるとより自然です。",
-    "[미세 조정] 'barely drizzled'는 의미가 살짝 겹쳐요(drizzle 자체가 이슬비예요). barely fallen이나 stayed a light drizzle로 바꾸면 더 자연스러워요."
+  "【微調精進】the rain had barely drizzled 文法沒有錯，只是 rain 和 drizzle 語意稍微重複；想更精煉，可以寫 only a light drizzle had fallen。": [
+    "[Fine-tuning] the rain had barely drizzled is grammatically correct, but rain and drizzle overlap a little. For a tighter sentence, write only a light drizzle had fallen.",
+    "【さらに磨く】the rain had barely drizzled は文法的に正しい文です。ただ rain と drizzle の意味が少し重なるので、引き締めたいなら only a light drizzle had fallen と書けます。",
+    "[미세 조정] the rain had barely drizzled는 문법에 맞는 문장이에요. 다만 rain과 drizzle의 의미가 살짝 겹치니, 더 간결하게 쓰려면 only a light drizzle had fallen이라고 해 보세요."
   ],
-  "語意略重疊": [
-    "Slight overlap",
-    "意味がやや重複",
-    "의미가 살짝 겹침"
+  "原句完全正確！rain 和 drizzle 的意思稍微重複，改成 only a light drizzle had fallen 更精煉。": [
+    "The original sentence is completely correct! rain and drizzle overlap a little in meaning, so only a light drizzle had fallen is tighter.",
+    "元の文はまったく正しいです！rain と drizzle の意味が少し重なるので、only a light drizzle had fallen にするとより引き締まります。",
+    "원래 문장도 완전히 맞아요! rain과 drizzle의 의미가 살짝 겹쳐서 only a light drizzle had fallen이 더 간결해요."
   ],
-  "搭配詞微調": [
-    "Collocation",
-    "コロケーションの微調整",
-    "연어 다듬기"
+  "用字精煉": [
+    "Concise wording",
+    "簡潔な言い回し",
+    "간결한 표현"
   ],
-  "rain 搭配 drizzle 稍微重複，換成 barely fallen 或 only a light drizzle 更道地！": [
-    "rain with drizzle repeats the idea a little. barely fallen or only a light drizzle is more natural!",
-    "rain と drizzle の組み合わせは少し重複気味です。barely fallen や only a light drizzle に変えるとより自然です！",
-    "rain과 drizzle을 함께 쓰면 조금 중복돼요. barely fallen이나 only a light drizzle이 더 자연스러워요!"
+  "更精煉": [
+    "Tighter",
+    "より簡潔に",
+    "더 간결하게"
   ],
-  "drizzle 本身就包含「下毛毛雨」的意思，主詞寫 rain 再接 drizzled 略顯重複；寫 only a light drizzle had fallen 更自然精煉。": [
-    "drizzle already means to rain lightly, so using rain as the subject before drizzled is a little repetitive. only a light drizzle had fallen is more natural and concise.",
-    "drizzle には「霧雨が降る」という意味が含まれるため、主語 rain に drizzled を続けるとやや重複します。only a light drizzle had fallen のほうが自然で引き締まります。",
-    "drizzle에는 이미 '이슬비가 내리다'라는 뜻이 있어서 주어 rain 뒤에 drizzled를 쓰면 살짝 중복돼요. only a light drizzle had fallen이 더 자연스럽고 간결해요."
-  ],
-  "By noon, only a light drizzle had fallen across the city. （到了中午，整座城市只下了點毛毛雨。）": [
-    "By noon, only a light drizzle had fallen across the city.",
-    "By noon, only a light drizzle had fallen across the city. （正午までに、街全体で小雨が降っただけでした。）",
-    "By noon, only a light drizzle had fallen across the city. (정오까지 도시에는 이슬비만 조금 내렸어요.)"
+  "描寫雨勢很小可用：only a light drizzle had fallen": [
+    "For very light rain: only a light drizzle had fallen",
+    "雨がごく弱いことを表すとき：only a light drizzle had fallen",
+    "비가 아주 약하게 올 때: only a light drizzle had fallen"
   ],
   "更洗鍊書面語": [
     "More polished",
@@ -1000,10 +995,10 @@ export const CONTENT = {
     "模擬問題 B（台風の日）｜低得点サンプル (7/20)",
     "모의 문제 B (태풍) | 저득점 예시 (7/20)"
   ],
-  "有抓到兩張圖的對比（大風大雨 vs 無風無雨看電影）也寫了跟弟弟吃泡麵的可愛生活經驗，屬於基礎起點（7 分）。主要扣分在字數偏短（約 109 字未達 120 字）、非常典型的中式直譯（rain is very big / I very like）、Although 和 but 連用、漏掉 be 動詞（must careful）與過去式漏改（Last year we have）。先把這五個基本功補起來，分數馬上升級！": [
-    "You caught the contrast between the two pictures (heavy wind and rain vs. calm weather and a movie) and added a sweet real-life memory of eating instant noodles with your brother. This is a basic starting level (7 points). The main deductions are a short essay (about 109 words, below 120), typical word-for-word translation (rain is very big / I very like), Although and but together, a missing be verb (must careful), and a past event left in the present (Last year we have). Fix these five basics first and your score will go up right away!",
-    "2枚の絵の対比（激しい風雨と、風も雨もなく映画を見る様子）をつかみ、弟とカップ麺を食べたほほえましい体験も書けています。基礎のスタート地点です（7点）。主な減点は、語数の少なさ（約109語で120語に届かない）、典型的な直訳表現（rain is very big / I very like）、Although と but の併用、be 動詞の抜け（must careful）、過去形への直し忘れ（Last year we have）です。まずこの5つの基本を補えば、点数はすぐに上がります！",
-    "두 그림의 대비(강한 비바람 vs 비바람 없이 영화 보기)를 잡았고, 남동생과 라면을 먹은 귀여운 경험도 썼어요. 기초 출발점이에요(7점). 주요 감점은 짧은 분량(약 109단어로 120단어 미달), 전형적인 직역투(rain is very big / I very like), Although와 but 중복, be동사 누락(must careful), 과거형 누락(Last year we have)이에요. 이 다섯 가지 기본기만 채우면 점수가 바로 올라가요!"
+  "有抓到兩張圖的對比（大風大雨 vs 無風無雨看電影）也寫了跟弟弟吃泡麵的可愛生活經驗，屬於基礎起點（7 分）。主要扣分在字數偏短（約 106 字未達 120 字）、非常典型的中式直譯（rain is very big / I very like）、Although 和 but 連用、漏掉 be 動詞（must careful）與過去式漏改（Last year we have）。先把這五個基本功補起來，分數馬上升級！": [
+    "You caught the contrast between the two pictures (heavy wind and rain vs. calm weather and a movie) and added a sweet real-life memory of eating instant noodles with your brother. This is a basic starting level (7 points). The main deductions are a short essay (about 106 words, below 120), typical word-for-word translation (rain is very big / I very like), Although and but together, a missing be verb (must careful), and a past event left in the present (Last year we have). Fix these five basics first and your score will go up right away!",
+    "2枚の絵の対比（激しい風雨と、風も雨もなく映画を見る様子）をつかみ、弟とカップ麺を食べたほほえましい体験も書けています。基礎のスタート地点です（7点）。主な減点は、語数の少なさ（約106語で120語に届かない）、典型的な直訳表現（rain is very big / I very like）、Although と but の併用、be 動詞の抜け（must careful）、過去形への直し忘れ（Last year we have）です。まずこの5つの基本を補えば、点数はすぐに上がります！",
+    "두 그림의 대비(강한 비바람 vs 비바람 없이 영화 보기)를 잡았고, 남동생과 라면을 먹은 귀여운 경험도 썼어요. 기초 출발점이에요(7점). 주요 감점은 짧은 분량(약 106단어로 120단어 미달), 전형적인 직역투(rain is very big / I very like), Although와 but 중복, be동사 누락(must careful), 과거형 누락(Last year we have)이에요. 이 다섯 가지 기본기만 채우면 점수가 바로 올라가요!"
   ],
   "兩段皆有回應題目，但字數略低於 120 字且看法較簡短。": [
     "Both paragraphs answer the prompt, but the essay is slightly under 120 words and the opinion is brief.",
@@ -1130,10 +1125,10 @@ export const CONTENT = {
     "「〜だけれども、しかし…」と重ねたくなりますが、英語では Although と but を同時に書けません！",
     "'비록 ~하지만'을 옮기다 보면 but까지 넣기 쉬워요. 하지만 영어에서는 Although와 but을 함께 쓸 수 없어요!"
   ],
-  "英文中 Although 與 but 只能留一個，同時寫會被大考扣分。": [
-    "Keep only one of Although and but. Using both costs points in exams.",
-    "英語では Although と but のどちらか1つだけを残します。両方書くと入試で減点されます。",
-    "영어에서는 Although와 but 중 하나만 남겨요. 함께 쓰면 시험에서 감점돼요."
+  "英文中 Although 與 but 只能留一個，同時寫會被大考扣分。typhoon day 是單數可數名詞，前面也要加 a。": [
+    "Keep only one of Although and but. Using both costs points in exams. typhoon day is a singular countable noun, so it also needs a.",
+    "英語では Although と but のどちらか1つだけを残します。両方書くと入試で減点されます。typhoon day は数えられる名詞の単数形なので、前に a も必要です。",
+    "영어에서는 Although와 but 중 하나만 남겨요. 함께 쓰면 시험에서 감점돼요. typhoon day는 셀 수 있는 단수 명사라 앞에 a도 필요해요."
   ],
   "Although the sky looks calm, strong winds may arrive later. （雖然天空看起來平靜，強風稍後可能會到。）": [
     "Although the sky looks calm, strong winds may arrive later.",

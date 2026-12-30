@@ -1,5 +1,5 @@
-// EssayDot v9.6 — Open 2026 Exam Scoring Criteria + Deterministic Checks + 4-Language AI Instruction
-import { getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.9';
+// EssayDot v9.7 — Open 2026 Exam Scoring Criteria + Deterministic Checks + 4-Language AI Instruction
+import { getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.10';
 
 export const MAX_SHORT_ESSAY_WORDS = 3000;
 
@@ -575,6 +575,18 @@ export function getOfficialMeta(packId) {
   return OFFICIAL_SOURCE_META[pack.id] || OFFICIAL_SOURCE_META['gsat-en'];
 }
 
+// Shared by every grading prompt and by the Skill files (build-skill.mjs), so the user's AI does not mark correct English as wrong.
+export const ACCURACY_RULES = [
+  '「語法必改」（issues）只放客觀錯誤：要說得出違反哪條文法、拼字或用法規則，而且母語者在同樣語境也會認為寫錯。真正的錯要全部列出；沒把握的不要判錯。',
+  '有更好的說法、用字簡單、語意稍微重複、偏口語或偏正式，都不算錯，最多放到「進階更好的說法」（upgrades），並說明原句沒有錯。文體或禮貌程度不合題目要求時，寫在評語裡，並依該考試的標準反映在分數上。',
+  '美式與英式的拼字、用字和文法都算正確（如 color / colour、on the weekend / at the weekend）；同一篇混用時只提醒統一。',
+  '看起來像直譯、但母語者真的會這樣說的句子不算錯。and、but 開頭的句子、句尾介系詞、單數 they、被動語態本身也不算錯。',
+  '沒有錯就不要硬湊：issues 留空陣列，minimalFixText 與原文相同，並直接說沒有發現必改的錯。',
+  'fix 只改真正錯的字，不順手換掉沒錯的字。評分、評語、建議和 issues 不可互相矛盾。',
+  '輸出前把每一條「語法必改」重看一次：說不出規則，或原句其實可以成立，就移到 upgrades 或刪掉，並同步更正 minimalFixText、評語和分數。'
+];
+const ACCURACY_BLOCK = `【防止誤判（判錯之前必查）】\n${ACCURACY_RULES.map((r, i) => `${i + 1}. ${r}`).join('\n')}`;
+
 export function buildStandaloneFrameworkPrompt(packId, lang = 'zh-TW') {
   const pack = resolvePack(packId);
   const meta = getOfficialMeta(pack.id);
@@ -593,6 +605,8 @@ ${langRule}
 
 【核心校準規則】
 ${pack.calibrationRules.map((r, i) => `${i + 1}. ${r}`).join('\n')}
+
+${ACCURACY_BLOCK}
 
 【使用方式】
 請依上方公開標準整理與兩層式批改原則（① 基本語法必改 ② 進階更好的說法）批改以下英文作文：
@@ -651,6 +665,8 @@ ${anchorLines}
 - 區分「語法必改（真正寫錯會扣分）」與「進階更好的說法（文法沒錯但能更自然高分）」。
 - 若為手寫考卷照片，請先忠實辨識原文並保留拼字錯，再批改。
 - 進階改寫請維持自然道地英文，不要用破折號（—）或生硬公版腔。
+
+${ACCURACY_BLOCK}
 ${hcBlock}${styleBlock}${noteBlock}
 【輸出語言】
 ${langRule}
@@ -699,6 +715,8 @@ ${langRule}
 
 【核心校準規則】
 ${pack.calibrationRules.map((r, i) => `${i + 1}. ${r}`).join('\n')}
+
+${ACCURACY_BLOCK}
 ${hardCheckBlock}${teacherDirectiveBlock}
 【整篇風格改寫指定風格】
 風格名稱：${styleMeta.shortLabel}（${styleMeta.desc}）
@@ -981,4 +999,4 @@ export {
   getBenchmarkSetForExam,
   getBenchmarkSetsForPack,
   getAllBenchmarkExams
-} from './sample-benchmarks.js?v=9.9';
+} from './sample-benchmarks.js?v=9.10';
