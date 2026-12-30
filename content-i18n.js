@@ -5785,10 +5785,10 @@ export const CONTENT = {
     "内蔵サンプルを戻す",
     "기본 예시 되돌리기"
   ],
-  "已恢復內建範例卷": [
-    "Built-in samples restored",
-    "内蔵サンプル答案を戻しました",
-    "기본 예시 답안을 되돌렸어요"
+  "已恢復內建範例，自己的作文都還在": [
+    "Samples restored. Your own essays are still here",
+    "内蔵サンプルを元に戻しました。自分の作文はそのまま残っています",
+    "기본 예시를 되돌렸어요. 내 글은 그대로 있어요"
   ],
   "考卷": [
     "Essay",
@@ -6110,10 +6110,10 @@ export const CONTENT = {
     "先にプレビュー枠に切り替えて、手動でコピーしてください",
     "미리보기 칸에서 직접 복사해 주세요"
   ],
-  "已重置為 3 份示範考卷": [
-    "Reset to 3 sample essays",
-    "3件のサンプル答案に戻しました",
-    "예시 답안 3개로 초기화했어요"
+  "要把內建範例恢復成原本的樣子嗎？你在範例上改過的內容會不見，自己的作文會保留。": [
+    "Restore the built-in samples? Your changes to the samples will be lost. Your own essays will be kept.",
+    "内蔵サンプルを元の状態に戻しますか？サンプルに加えた変更は消えますが、自分の作文は残ります。",
+    "기본 예시를 원래대로 되돌릴까요? 예시에서 고친 내용은 사라지고, 내 글은 그대로 남아요."
   ],
   "🟢 本機 / 自訂端點：{0}": [
     "🟢 Local / custom endpoint: {0}",
@@ -6475,10 +6475,15 @@ export const CONTENT = {
     "💾 履歴ファイルを保存しました！iPad では iCloud / Google Drive に直接保存できます",
     "💾 기록 파일을 내려받았어요! iPad에서는 iCloud / Google Drive에 바로 저장할 수 있어요"
   ],
-  "⚠️ 檔案超過 5 MB 上限，已拒絕匯入以保護瀏覽器": [
-    "⚠️ The file is over the 5 MB limit, so it was not imported, to protect your browser",
-    "⚠️ ファイルが上限の 5 MB を超えています。ブラウザを保護するため、読み込みを中止しました",
-    "⚠️ 파일이 5 MB를 넘어요. 브라우저 보호를 위해 가져오지 않았어요"
+  "⚠️ 檔案超過 20 MB 上限，已拒絕匯入以保護瀏覽器": [
+    "⚠️ The file is over the 20 MB limit, so it was not imported, to protect your browser",
+    "⚠️ ファイルが上限の 20 MB を超えています。ブラウザを保護するため、読み込みを中止しました",
+    "⚠️ 파일이 20 MB를 넘어요. 브라우저 보호를 위해 가져오지 않았어요"
+  ],
+  "⚠️ 原文不能是空白，這次沒有儲存。要刪除整篇，請到歷史紀錄。": [
+    "⚠️ The original text can't be empty, so nothing was saved. To delete the essay, go to History.",
+    "⚠️ 原文を空にはできないため、保存しませんでした。作文ごと削除するには「履歴」を開いてください。",
+    "⚠️ 원문은 비워 둘 수 없어서 저장하지 않았어요. 글을 통째로 지우려면 기록에서 삭제하세요."
   ],
   "文法修正": [
     "Grammar Fix",

@@ -27,7 +27,7 @@ import {
   buildDefaultComment,
   buildGrammarPracticePrompt,
   buildImprovementCommentPrompt
-} from './skill-packs.js?v=9.12';
+} from './skill-packs.js?v=9.13';
 
 import {
   DEFAULT_MODEL_LIBRARY,
@@ -38,11 +38,11 @@ import {
   buildSameTopicModelPrompt,
   buildPatternCheckPrompt,
   assemblePatternSentence
-} from './model-patterns.js?v=9.12';
+} from './model-patterns.js?v=9.13';
 
-import { I18N, LOCALE_CARD_ORDER, getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.12';
-import { textHash, RETIRED_COMMENTS, RETIRED_UPGRADES } from './retired-samples.js?v=9.12';
-import { tr, trDeep, trHtml, translateTree, setTranslateLang, toSource, watchTranslations } from './translate.js?v=9.12';
+import { I18N, LOCALE_CARD_ORDER, getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.13';
+import { textHash, RETIRED_COMMENTS, RETIRED_UPGRADES } from './retired-samples.js?v=9.13';
+import { tr, trDeep, trHtml, translateTree, setTranslateLang, toSource, watchTranslations } from './translate.js?v=9.13';
 
 const STORAGE_KEY = 'muse_v05_real_exams';
 const SETTINGS_KEY = 'muse_v01_settings';
@@ -141,8 +141,7 @@ const state = {
   practiceChecked: {},       // { [examId]: boolean }
   modelLibrary: [],          // User-imported + built-in model essays
   savedPatterns: [],         // User's personal sentence pattern notebook
-  patternDrafts: {},         // { [patternId]: { [slotKey]: string } }
-  patternReplies: {},        // { [patternId]: string }
+  patternDrafts: {},         // { [examId]: { [patternId]: { [slotKey]: string } } }
   modelPhotoDataUrl: null,   // Pending uploaded model photo for OCR
   roleMode: 'personal',      // Default clean Personal Mode; Teacher Beta hidden under ⋯ menu!
   showBasic: true,         // Tier 1: Basic Grammar Red-Pen (🔴)
@@ -165,7 +164,7 @@ const state = {
   selectedPerson: '',
   selectedKeyId: null,
   activeInlineAskId: null,   // Inline follow-up box right below each grammar/upgrade item
-  inlineAskReplies: {},      // { [keyId]: { q: string, a: string } }
+  inlineAskReplies: {},      // { [examId|keyId]: { q: string, a: string } }
   expandedGrammarIds: new Set(),
   revealedQuizIds: new Set(),
   selectedPhotoFiles: [],
@@ -247,8 +246,18 @@ function upgradeStoredSample(prev) {
   };
   if (commentsByTone) next.commentsByTone = ownComments(commentsByTone);
   if (sampleComments) next.sampleComments = Object.fromEntries(Object.entries(sampleComments).map(([id, c]) => [id, ownComments(c)]));
-  if (sampleLevels) next.sampleLevels = Object.fromEntries(Object.entries(sampleLevels).map(([id, level]) => [id, upgradeStoredSample(level)]));
+  const goodLevels = Object.entries(sampleLevels || {}).filter(([, level]) => typeof level?.result?.originalText === 'string');
+  if (goodLevels.length > 0) next.sampleLevels = Object.fromEntries(goodLevels.map(([id, level]) => [id, upgradeStoredSample(level)]));
   return next;
+}
+
+// One damaged sample must not stop the user's own essays from loading.
+function tryUpgradeStoredSample(prev) {
+  try {
+    return upgradeStoredSample(prev);
+  } catch {
+    return structuredClone(getBenchmarkSetForExam(prev).tiers.mid);
+  }
 }
 
 function loadState() {
@@ -292,13 +301,13 @@ function loadState() {
       const existingDemos = cleaned.filter((x) => Boolean(getBenchmarkSetForExam(x)));
       const mergedDemos = structuredClone(DEMO_EXAMS).map((freshDemo) => {
         const prev = existingDemos.find((e) => e.benchmarkGroupId === freshDemo.benchmarkGroupId);
-        return prev ? upgradeStoredSample(prev) : freshDemo;
+        return prev ? tryUpgradeStoredSample(prev) : freshDemo;
       });
       // Samples for the other exams are added when the user opens them; keep those too.
       const openedDemos = existingDemos
         .filter((e, i) => !DEMO_EXAMS.some((d) => d.benchmarkGroupId === getBenchmarkSetForExam(e).groupId)
           && existingDemos.findIndex((x) => getBenchmarkSetForExam(x) === getBenchmarkSetForExam(e)) === i)
-        .map(upgradeStoredSample);
+        .map(tryUpgradeStoredSample);
       state.exams = [...userOwned, ...mergedDemos, ...openedDemos];
       if (state.exams.length === 0) state.exams = structuredClone(DEMO_EXAMS);
     } else {
@@ -1388,7 +1397,8 @@ function renderModelsTab(exam) {
     fillSampleBtn.textContent = '✨ 填入示範靈感';
     bHead.append(bLabel, fillSampleBtn);
 
-    const draft = (state.patternDrafts[pat.id] = state.patternDrafts[pat.id] || {});
+    const drafts = (state.patternDrafts[exam.id] = state.patternDrafts[exam.id] || {});
+    const draft = (drafts[pat.id] = drafts[pat.id] || {});
     const slotsWrap = document.createElement('div');
     slotsWrap.className = 'pattern-slots-wrap';
     const preview = document.createElement('div');
@@ -1582,7 +1592,7 @@ function renderModelsTab(exam) {
       }
     };
 
-    const existingReview = (exam.patternReviews && exam.patternReviews[pat.id]) || state.patternReplies[pat.id];
+    const existingReview = exam.patternReviews?.[pat.id];
     if (existingReview) renderPatternReview(existingReview);
 
     applyCheckBtn.addEventListener('click', () => {
@@ -1604,7 +1614,6 @@ function renderModelsTab(exam) {
       } catch {}
       exam.patternReviews = exam.patternReviews || {};
       exam.patternReviews[pat.id] = savedReview;
-      state.patternReplies[pat.id] = savedReview;
       saveState();
       renderPatternReview(savedReview);
       pasteArea.value = '';
@@ -1640,7 +1649,6 @@ function renderModelsTab(exam) {
         } catch {}
         exam.patternReviews = exam.patternReviews || {};
         exam.patternReviews[pat.id] = savedReview;
-        state.patternReplies[pat.id] = savedReview;
         saveState();
         renderPatternReview(savedReview);
       } catch (err) {
@@ -1890,30 +1898,56 @@ function syncOcrEditor(exam) {
   }
 }
 
+// Same content, whatever the order of the keys; empty fields count as missing.
+function sameContent(a, b) {
+  const tidy = (k, v) =>
+    isPlainObject(v)
+      ? Object.fromEntries(Object.entries(v).filter(([, x]) => x != null && !(Array.isArray(x) && x.length === 0)).sort(([x], [y]) => (x < y ? -1 : 1)))
+      : v;
+  return JSON.stringify(a, tidy) === JSON.stringify(b, tidy);
+}
+
+// What the user changed on any level of a sample: the feedback, and the rest of the level (text, pen marks, name...).
+function collectSampleEdits(exam) {
+  const { sampleComments, sampleLevels, commentsByTone, ...level } = exam;
+  const levels = { ...sampleLevels };
+  const comments = { ...sampleComments };
+  const { commentsByTone: _, ...untouched } = Object.values(getBenchmarkSetForExam(exam).tiers).find((t) => t.id === exam.id) || {};
+  if (sameContent(level, untouched)) delete levels[exam.id];
+  else levels[exam.id] = level;
+  if (commentsByTone && Object.keys(commentsByTone).length > 0) comments[exam.id] = commentsByTone;
+  return { levels, comments };
+}
+
+// One level of a sample with the user's changes put back; changes on the other levels are carried along.
+function buildSample(tier, { levels, comments }) {
+  const { [tier.id]: own, ...others } = levels;
+  const exam = structuredClone(own || tier);
+  if (Object.keys(others).length > 0) exam.sampleLevels = others;
+  if (Object.keys(comments).length > 0) exam.sampleComments = comments;
+  if (comments[tier.id]) exam.commentsByTone = structuredClone(comments[tier.id]);
+  return exam;
+}
+
+// Puts the built-in samples back as they were. The user's own essays are never touched.
+function resetSamples() {
+  const isSample = (e) => Boolean(getBenchmarkSetForExam(e));
+  state.exams.filter(isSample).forEach(discardSampleDrafts);
+  state.exams = [...state.exams.filter((e) => !isSample(e)), ...structuredClone(DEMO_EXAMS)];
+  openDefaultSample();
+  saveState();
+  renderAll();
+  showToast('已恢復內建範例，自己的作文都還在');
+}
+
 function selectBenchmarkExam(groupId, tierKey = 'mid', silent = false) {
   const set = getBenchmarkSetByGroupId(groupId);
   if (!set) return;
   const target = set.tiers[tierKey] || set.tiers.mid || set.tiers.high;
   let chosen = structuredClone(target);
-  const existingIdx = state.exams.findIndex(
-    (e) => e.benchmarkGroupId === groupId || Object.values(set.tiers).some((t) => t.id === e.id)
-  );
+  const existingIdx = state.exams.findIndex((e) => getBenchmarkSetForExam(e) === set);
   if (existingIdx >= 0) {
-    // Keep what the user changed on any level of this sample: the feedback, and the rest of the level (text, pen marks, name...).
-    const prev = state.exams[existingIdx];
-    const { sampleComments, sampleLevels, commentsByTone, ...level } = prev;
-    const levels = { ...sampleLevels };
-    const { commentsByTone: _, ...untouched } = Object.values(set.tiers).find((t) => t.id === prev.id) || {};
-    if (JSON.stringify(level) === JSON.stringify(untouched)) delete levels[prev.id];
-    else levels[prev.id] = level;
-    if (levels[chosen.id]) chosen = structuredClone(levels[chosen.id]);
-    delete levels[chosen.id];
-    if (Object.keys(levels).length > 0) chosen.sampleLevels = levels;
-    const kept = { ...sampleComments, ...(commentsByTone ? { [prev.id]: commentsByTone } : {}) };
-    if (Object.keys(kept).length > 0) {
-      chosen.sampleComments = kept;
-      if (kept[chosen.id]) chosen.commentsByTone = structuredClone(kept[chosen.id]);
-    }
+    chosen = buildSample(target, collectSampleEdits(state.exams[existingIdx]));
     state.exams[existingIdx] = chosen;
   } else {
     state.exams.push(chosen);
@@ -1955,6 +1989,9 @@ function syncPasteDrafts(exam) {
     else pasteEdit.drafts.delete(pasteEdit.examId);
   }
   pasteEdit.examId = exam.id;
+  state.expandedGrammarIds.clear();
+  state.revealedQuizIds.clear();
+  state.activeInlineAskId = null;
   showPasteDraft(pasteEdit.drafts.get(exam.id));
 }
 
@@ -1967,12 +2004,9 @@ function discardDrafts(examId) {
   }
 }
 
-function discardAllDrafts() {
-  ocrEdit.drafts.clear();
-  showOcrEditor(null);
-  pasteEdit.drafts.clear();
-  pasteEdit.examId = null;
-  showPasteDraft(null);
+// A sample is one record with several levels, so drop the drafts of every level.
+function discardSampleDrafts(exam) {
+  Object.values(getBenchmarkSetForExam(exam)?.tiers || {}).forEach((t) => discardDrafts(t.id));
 }
 
 function renderBenchmarkSwitchBar(exam) {
@@ -2908,6 +2942,7 @@ function renderGrammarList(exam, styleHighlights = []) {
 }
 
 function buildInlineAskBox(exam, keyId, defaultQuestion) {
+  const askId = `${exam.id}|${keyId}`;
   const box = document.createElement('div');
   box.className = 'inline-ask-box';
 
@@ -2922,7 +2957,7 @@ function buildInlineAskBox(exam, keyId, defaultQuestion) {
   const input = document.createElement('input');
   input.type = 'text';
   input.className = 'inline-ask-input';
-  input.value = state.inlineAskReplies[keyId]?.q || defaultQuestion;
+  input.value = state.inlineAskReplies[askId]?.q || defaultQuestion;
 
   const sendBtn = document.createElement('button');
   sendBtn.type = 'button';
@@ -2938,7 +2973,7 @@ function buildInlineAskBox(exam, keyId, defaultQuestion) {
     const prompt = buildFollowUpPrompt(exam, q, state.lang);
     if (!state.extBridge.connected && (state.settings.provider === 'bridge' || !state.settings.apiKey)) {
       const ok = copyTextSyncFallback(prompt);
-      state.inlineAskReplies[keyId] = {
+      state.inlineAskReplies[askId] = {
         q,
         a: ok
           ? '📋 已複製這條文法的追問指令！直接貼到你的免費 Gemini / ChatGPT / Claude 即可看白話解說。'
@@ -2949,15 +2984,15 @@ function buildInlineAskBox(exam, keyId, defaultQuestion) {
       return;
     }
 
-    state.inlineAskReplies[keyId] = { q, a: '⏳ 正在呼叫你的 AI 家教思考中…' };
+    state.inlineAskReplies[askId] = { q, a: '⏳ 正在呼叫你的 AI 家教思考中…' };
     renderComparison(exam);
     try {
       const ans = await callUserAI({ promptText: prompt });
-      state.inlineAskReplies[keyId] = { q, a: ans.trim() };
+      state.inlineAskReplies[askId] = { q, a: ans.trim() };
       renderComparison(exam);
       if ($('autoSpeakToggle')?.checked) speakText(ans.trim(), 'zh-TW');
     } catch (err) {
-      state.inlineAskReplies[keyId] = { q, a: `⚠️ ${err.message}` };
+      state.inlineAskReplies[askId] = { q, a: `⚠️ ${err.message}` };
       renderComparison(exam);
     }
   };
@@ -2970,10 +3005,10 @@ function buildInlineAskBox(exam, keyId, defaultQuestion) {
   row.append(micBtn, input, sendBtn);
   box.appendChild(row);
 
-  if (state.inlineAskReplies[keyId]?.a) {
+  if (state.inlineAskReplies[askId]?.a) {
     const replyEl = document.createElement('div');
     replyEl.className = 'inline-ask-reply';
-    replyEl.textContent = state.inlineAskReplies[keyId].a;
+    replyEl.textContent = state.inlineAskReplies[askId].a;
     box.appendChild(replyEl);
   }
   return box;
@@ -3100,12 +3135,7 @@ function renderHistory() {
     restoreBtn.style.marginLeft = '8px';
     restoreBtn.textContent = '恢復內建範例';
     restoreBtn.addEventListener('click', () => {
-      state.exams = structuredClone(DEMO_EXAMS);
-      discardAllDrafts();
-      openDefaultSample();
-      saveState();
-      renderAll();
-      showToast('已恢復內建範例卷');
+      resetSamples();
     });
     emptyWrap.appendChild(restoreBtn);
     list.appendChild(emptyWrap);
@@ -3164,6 +3194,7 @@ function renderHistory() {
       if (!confirm(trFmt('確定要刪除「{0}」這筆紀錄嗎？', label))) return;
       state.exams = state.exams.filter((item) => item.id !== ex.id);
       discardDrafts(ex.id);
+      discardSampleDrafts(ex);
       if (state.activeExamId === ex.id) {
         state.activeExamId = state.exams[0]?.id || null;
         if (state.exams[0]) state.activePackId = state.exams[0].packId;
@@ -3461,11 +3492,16 @@ function extractJsonFromText(raw) {
       }
     }
   }
-  if (!parsed) {
+  const result = parsed && normalizeResult(parsed);
+  if (!result?.originalText) {
     throw new Error('找不到紅筆書桌 JSON 資料！請確認：① 複製提示詞時有勾選「尾端附紅筆書桌碼」；② 有複製到 AI 回覆最尾端以 {"originalText" 開頭的區塊。');
   }
 
-  // Filter out any half-truncated trailing items in issues/upgrades/dimensions
+  return result;
+}
+
+// Drops half-truncated items and fills in what is missing, for a pasted AI reply or an imported record.
+function normalizeResult(parsed) {
   const validIssues = (Array.isArray(parsed.issues) ? parsed.issues : []).filter(
     (it) => it && typeof it.original === 'string' && it.original.trim() && typeof it.fix === 'string'
   );
@@ -3876,7 +3912,7 @@ function buildPrintableHtmlDocument(rawExam) {
     ? `<section class="box">
         <div class="top-row">
           <div>
-            <div class="meta">#${escapeHtml(exam.number)} · ${own(exam.studentName, '未命名學生')} · <span>${escapeHtml(pack.name)}</span> · ${escapeHtml(exam.createdAt)}</div>
+            <div class="meta">#${escapeHtml(exam.number)} · ${own(exam.studentName, tr('未命名學生'))} · <span>${escapeHtml(pack.name)}</span> · ${escapeHtml(exam.createdAt)}</div>
             <div class="prompt"><span>題目：</span>${state.lang === 'en' || state.lang === 'ko' ? ' ' : ''}${own(exam.examPrompt, '自由短文練習')}</div>
           </div>
           <div class="score">${escapeHtml(r.score)} <span>/ ${escapeHtml(r.maxScore)} ${escapeHtml(tr(pack.unit))}</span></div>
@@ -4353,13 +4389,9 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
   });
 
   $('resetDemoBtn').addEventListener('click', () => {
-    state.exams = structuredClone(DEMO_EXAMS);
-    discardAllDrafts();
-    openDefaultSample();
-    saveState();
-    renderAll();
+    if (!confirm(tr('要把內建範例恢復成原本的樣子嗎？你在範例上改過的內容會不見，自己的作文會保留。'))) return;
     $('settingsDialog').close();
-    showToast('已重置為 3 份示範考卷');
+    resetSamples();
   });
 
   const syncIntakeBridgeLabels = () => {
@@ -4859,6 +4891,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
       $('modelPhotoStatus').textContent = `📷 已附範文照片：${f.name}（點「✨ 開始 X 光拆解與抽句型」交給你的 AI 自動 OCR 辨識）`;
     };
     reader.readAsDataURL(f);
+    e.target.value = '';
   });
   $('pickModelFileBtn').addEventListener('click', () => $('modelFileInput').click());
   $('modelFileInput').addEventListener('change', (e) => {
@@ -4871,6 +4904,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
       showToast(`已讀入範文檔：${f.name}`);
     };
     reader.readAsText(f);
+    e.target.value = '';
   });
   if ($('pasteModelJsonToggleBtn')) {
     $('pasteModelJsonToggleBtn').addEventListener('click', () => {
@@ -4880,6 +4914,9 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
   }
 
   const applyParsedModelPack = (exam, parsed) => {
+    // New patterns reuse the same ids, so the old practice no longer fits.
+    delete exam.patternReviews;
+    delete state.patternDrafts[exam.id];
     const title = parsed.modelTitle || $('modelTitleInput').value.trim() || '自訂匯入範文';
     const text = parsed.modelText || $('modelTextInput').value.trim() || getExamModelPack(exam).modelText;
     let modelId = `model-user-${Date.now()}`;
@@ -5237,6 +5274,10 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
   $('saveOcrEditBtn').addEventListener('click', () => {
     const exam = state.exams.find((e) => e.id === ocrEdit.examId);
     if (!exam) return;
+    if (!$('ocrEditorTextarea').value.trim()) {
+      showToast('⚠️ 原文不能是空白，這次沒有儲存。要刪除整篇，請到歷史紀錄。');
+      return;
+    }
     exam.result.originalText = $('ocrEditorTextarea').value;
     discardOcrDraft(exam.id);
     saveState();
@@ -5331,8 +5372,8 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
   $('importDataInput').addEventListener('change', (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
-    if (file.size > 5 * 1024 * 1024) {
-      showToast('⚠️ 檔案超過 5 MB 上限，已拒絕匯入以保護瀏覽器');
+    if (file.size > 20 * 1024 * 1024) {
+      showToast('⚠️ 檔案超過 20 MB 上限，已拒絕匯入以保護瀏覽器');
       e.target.value = '';
       return;
     }
@@ -5343,72 +5384,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
           k === '__proto__' || k === 'constructor' || k === 'prototype' ? undefined : v
         );
         const incomingExams = Array.isArray(data) ? data : Array.isArray(data.exams) ? data.exams : [];
-        let added = 0;
-        incomingExams.forEach((ex) => {
-          if (
-            !ex ||
-            typeof ex.id !== 'string' ||
-            !ex.result ||
-            typeof ex.result.originalText !== 'string' ||
-            !ex.result.originalText.trim() ||
-            state.exams.some((cur) => cur.id === ex.id)
-          ) {
-            return;
-          }
-          const safePhoto =
-            typeof ex.imageDataUrl === 'string' &&
-            (ex.imageDataUrl.startsWith('data:image/') || ex.imageDataUrl.startsWith('./demo-photos/'))
-              ? ex.imageDataUrl
-              : null;
-          const safeIssues = (Array.isArray(ex.result.issues) ? ex.result.issues : [])
-            .filter((it) => it && typeof it === 'object' && typeof it.original === 'string' && it.original.trim())
-            .map((it) => ({
-              type: String(it.type || '文法修正'),
-              original: String(it.original),
-              suggestion: String(it.suggestion || ''),
-              reason: String(it.reason || '')
-            }));
-          const safeUpgrades = (Array.isArray(ex.result.upgrades) ? ex.result.upgrades : [])
-            .filter((up) => up && typeof up === 'object' && typeof up.original === 'string' && up.original.trim())
-            .map((up) => ({
-              technique: String(up.technique || '進階表達'),
-              original: String(up.original),
-              upgraded: String(up.upgraded || ''),
-              whyBetter: String(up.whyBetter || '')
-            }));
-          const safeDims = (Array.isArray(ex.result.dimensions) ? ex.result.dimensions : [])
-            .filter((d) => d && typeof d === 'object' && (typeof d.label === 'string' || typeof d.name === 'string'))
-            .map((d) => ({
-              label: String(d.label || d.name),
-              score: Number(d.score) || 0,
-              max: Number(d.max ?? d.maxScore) || 5,
-              comment: String(d.comment || '')
-            }));
-          const safeHow = (Array.isArray(ex.result.howToImprove) ? ex.result.howToImprove : [])
-            .filter((s) => typeof s === 'string' && s.trim())
-            .map((s) => s.trim());
-          state.exams.push({
-            id: ex.id.slice(0, 80),
-            number: Number.isFinite(Number(ex.number)) ? Number(ex.number) : state.exams.length + 1,
-            studentName: String(ex.studentName || '').slice(0, 80),
-            packId: resolvePack(ex.packId).id,
-            examPrompt: String(ex.examPrompt || '').slice(0, 1000),
-            createdAt: String(ex.createdAt || '').slice(0, 40),
-            imageDataUrl: safePhoto,
-            strokes: Array.isArray(ex.strokes) ? ex.strokes.slice(0, 500) : [],
-            chatHistory: Array.isArray(ex.chatHistory) ? ex.chatHistory.slice(0, 100) : [],
-            result: {
-              ...ex.result,
-              score: Number(ex.result.score) || 0,
-              maxScore: Number(ex.result.maxScore) || 20,
-              issues: safeIssues,
-              upgrades: safeUpgrades,
-              dimensions: safeDims,
-              howToImprove: safeHow
-            }
-          });
-          added++;
-        });
+        const added = incomingExams.map(cleanImportedExam).filter((ex) => ex && mergeImportedExam(ex)).length;
         if (Array.isArray(data.modelLibrary)) {
           data.modelLibrary.forEach((m) => {
             if (
@@ -5422,6 +5398,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
                 id: m.id.slice(0, 80),
                 packId: resolvePack(m.packId).id,
                 title: String(m.title || '匯入範文').slice(0, 120),
+                source: String(m.source || '').slice(0, 120),
                 text: m.text.slice(0, 12000),
                 structureMap: Array.isArray(m.structureMap) ? m.structureMap : [],
                 patterns: Array.isArray(m.patterns) ? m.patterns : []
@@ -5480,6 +5457,98 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
     }
     });
   }
+}
+
+// --- Importing a record file ---
+function cleanImportedValue(v, depth = 0) {
+  if (typeof v === 'string') return v.slice(0, 20000);
+  if (v === null || typeof v === 'boolean' || Number.isFinite(v)) return v;
+  if (typeof v !== 'object' || depth > 8) return undefined;
+  if (Array.isArray(v)) return v.slice(0, 500).map((x) => cleanImportedValue(x, depth + 1)).filter((x) => x !== undefined);
+  return Object.fromEntries(Object.entries(v).slice(0, 200).map(([k, x]) => [k, cleanImportedValue(x, depth + 1)]).filter(([, x]) => x !== undefined));
+}
+
+const isPlainObject = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+const onlyObjects = (list) => (Array.isArray(list) ? list.filter(isPlainObject) : []);
+const onlyStrings = (obj) => Object.fromEntries(Object.entries(isPlainObject(obj) ? obj : {}).filter(([, v]) => typeof v === 'string'));
+
+function cleanImportedExam(ex) {
+  if (!isPlainObject(ex) || typeof ex.id !== 'string' || !isPlainObject(ex.result) || LEGACY_DEMO_IDS.has(ex.id)) return null;
+  if (typeof ex.result.originalText !== 'string' || !ex.result.originalText.trim()) return null;
+  const { imageDataUrl, strokes, sampleLevels, sampleComments, ...rest } = ex;
+  const next = cleanImportedValue(rest);
+  // Older files use other names for a few fields.
+  const raw = next.result;
+  raw.issues = onlyObjects(raw.issues).map((it) => ({ ...it, fix: it.fix ?? it.suggestion, category: it.category ?? it.type }));
+  raw.upgrades = onlyObjects(raw.upgrades).map((u) => ({ ...u, category: u.category ?? u.technique, reason: u.reason ?? u.whyBetter }));
+  raw.dimensions = onlyObjects(raw.dimensions).map((d) => ({ ...d, note: d.note ?? d.comment }));
+  next.result = normalizeResult(raw);
+  next.id = next.id.slice(0, 80);
+  next.number = Number.isFinite(Number(ex.number)) ? Number(ex.number) : state.exams.length + 1;
+  next.studentName = String(ex.studentName || '').slice(0, 80);
+  next.packId = resolvePack(ex.packId).id;
+  next.examPrompt = String(ex.examPrompt || '').slice(0, 1000);
+  next.createdAt = String(ex.createdAt || '').slice(0, 40);
+  next.imageDataUrl = typeof imageDataUrl === 'string' && /^(data:image\/|\.\/demo-photos\/)/.test(imageDataUrl) ? imageDataUrl : null;
+  next.strokes = onlyObjects(strokes).slice(0, 500);
+  next.chatHistory = onlyObjects(next.chatHistory).slice(0, 100);
+  if (next.commentsByTone) next.commentsByTone = onlyStrings(next.commentsByTone);
+  if (next.practiceQuestions) next.practiceQuestions = onlyObjects(next.practiceQuestions);
+  if (next.practiceQuestions?.length === 0) delete next.practiceQuestions;
+  if (!isPlainObject(next.patternReviews)) delete next.patternReviews;
+  if (isPlainObject(next.modelPack)) {
+    ['structureMap', 'highlights', 'gapChecks', 'patterns'].forEach((k) => {
+      next.modelPack[k] = k === 'gapChecks' && Array.isArray(next.modelPack[k]) ? next.modelPack[k] : onlyObjects(next.modelPack[k]);
+    });
+  } else delete next.modelPack;
+
+  if (!getBenchmarkSetForExam(ex)) {
+    delete next.benchmarkGroupId;
+    return next;
+  }
+  next.packId = ex.packId;
+  if (isPlainObject(sampleComments)) next.sampleComments = Object.fromEntries(Object.entries(sampleComments).map(([id, c]) => [id, onlyStrings(c)]));
+  if (isPlainObject(sampleLevels)) {
+    const levels = Object.values(sampleLevels).map(cleanImportedExam).filter(Boolean);
+    next.sampleLevels = Object.fromEntries(levels.map((level) => [level.id, level]));
+  }
+  return upgradeStoredSample(next);
+}
+
+// Adds an imported record to the history. What is already here is never overwritten. Returns whether anything was added.
+function mergeImportedExam(ex) {
+  const set = getBenchmarkSetForExam(ex);
+  if (set) {
+    const idx = state.exams.findIndex((e) => getBenchmarkSetForExam(e) === set);
+    const theirs = collectSampleEdits(ex);
+    if (idx < 0) {
+      state.exams.push(ex);
+      return true;
+    }
+    const mine = collectSampleEdits(state.exams[idx]);
+    const levels = { ...theirs.levels, ...mine.levels };
+    const comments = { ...theirs.comments, ...mine.comments };
+    const isNew = Object.keys(levels).length > Object.keys(mine.levels).length || Object.keys(comments).length > Object.keys(mine.comments).length;
+    if (!isNew) return false;
+    const untouched = Object.keys(mine.levels).length === 0 && Object.keys(mine.comments).length === 0;
+    const wasActive = state.activeExamId === state.exams[idx].id;
+    const shownId = untouched ? ex.id : state.exams[idx].id;
+    state.exams[idx] = buildSample(Object.values(set.tiers).find((t) => t.id === shownId), { levels, comments });
+    if (wasActive) state.activeExamId = shownId;
+    return true;
+  }
+  const idx = state.exams.findIndex((e) => e.id === ex.id);
+  if (idx < 0) {
+    state.exams.push(ex);
+    return true;
+  }
+  // Before v9.7.3 an import lost the corrections. Importing the same file again brings them back.
+  const cur = state.exams[idx];
+  const damaged = [...(cur.result.issues || []), ...(cur.result.upgrades || [])].some((x) => ('suggestion' in x && !('fix' in x)) || 'whyBetter' in x);
+  if (!damaged) return false;
+  const own = Object.fromEntries(Object.entries(cur).filter(([, v]) => v && (!Array.isArray(v) || v.length > 0)));
+  state.exams[idx] = { ...ex, ...own, result: { ...ex.result, originalText: cur.result.originalText } };
+  return true;
 }
 
 function addNewExam(packId, studentName, examPrompt, imageDataUrl, result) {

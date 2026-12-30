@@ -1,5 +1,30 @@
 # Changelog
 
+## v9.7.3 (2026-12-30)
+
+**The Skill files are the same as in v9.7.0, so there is no need to download them again.**
+
+### Fixed
+- Importing a record file now brings back everything: corrections and their explanations, score notes, model essays, practice questions, feedback and your changes to the samples. Record files saved by earlier versions are complete, so if an earlier import lost the corrections, import the same file again.
+- "Reset Sample Essays" now asks first and only resets the built-in samples. Before, it also deleted your own essays without asking.
+- Saving an empty original text is no longer possible. Before, the whole essay disappeared after a reload.
+- Sentence practice, its AI feedback and follow-up questions now stay with their own essay.
+- The same model essay file can be chosen for several essays in a row.
+- If the stored data of one sample is damaged, your own essays still open.
+- Record files can now be up to 20 MB, up from 5 MB.
+- Word files exported in English, Japanese or Korean no longer show Chinese when the student name is blank.
+
+### 繁體中文
+**Skill 檔案和 v9.7.0 相同，不用重新下載。**
+- 修正：匯入紀錄檔時，修正內容和解說、評分說明、範文、練習題、講評，以及改過的範例，都會完整回來。以前存的紀錄檔本身是完整的，如果之前匯入時少了修正內容，再匯入同一個檔案就會補回來。
+- 修正：「重置示範考卷」會先詢問，而且只恢復內建範例。之前會不問就連自己的作文一起刪掉。
+- 修正：校對時不能把原文存成空白。之前這樣做，重新整理後整篇會不見。
+- 修正：句型練習、AI 診斷和追問，現在只屬於原本那篇作文。
+- 修正：同一個範文檔可以連續用在好幾篇作文。
+- 修正：某一篇範例的存檔壞掉時，自己的作文還是打得開。
+- 修正：紀錄檔上限從 5 MB 提高到 20 MB。
+- 修正：英、日、韓文匯出的 Word 檔，沒填姓名時不再出現中文。
+
 ## v9.7.2 (2026-12-30)
 
 **The Skill files are the same as in v9.7.0, so there is no need to download them again.**
