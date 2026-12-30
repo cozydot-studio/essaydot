@@ -229,16 +229,22 @@ const isText = (v) => typeof v === 'string' || typeof v === 'number';
 
 function tidyQuestions(list) {
   return onlyObjects(list).map((q) => {
-    // Some AIs write the options as {"A": "...", "B": "..."} and the answer as a letter.
+    // Some AIs write the options as {"A": "...", "B": "..."} or [{"label": "A", "text": "..."}], and the answer as a letter or in full.
     const keys = isPlainObject(q.options) ? Object.keys(q.options) : [];
-    const options = (keys.length > 0 ? Object.values(q.options) : Array.isArray(q.options) ? q.options : []).map((o) => (isText(o) ? String(o) : ''));
-    let answerIndex = q.answerIndex;
+    const list = keys.length > 0 ? Object.values(q.options) : Array.isArray(q.options) ? q.options : [];
+    const options = list.map((o) => {
+      const text = isPlainObject(o) ? o.text ?? o.option ?? o.value : o;
+      return isText(text) ? String(text) : '';
+    });
+    let answerIndex = q.answerIndex ?? q.answer;
     if (typeof answerIndex === 'string') {
-      const letter = answerIndex.trim().toUpperCase();
+      const answer = answerIndex.trim();
+      const letter = answer.match(/^([A-Ha-h])(?=$|[.):、\s])/)?.[1].toUpperCase();
+      const exact = options.findIndex((o) => o.trim() === answer);
       const byKey = keys.findIndex((k) => k.trim().toUpperCase() === letter);
-      answerIndex = byKey >= 0 ? byKey : /^[A-H]$/.test(letter) ? letter.charCodeAt(0) - 65 : Number(letter);
+      answerIndex = exact >= 0 ? exact : byKey >= 0 ? byKey : letter ? letter.charCodeAt(0) - 65 : Number(answer);
     }
-    return { ...q, options, answerIndex };
+    return { ...q, prompt: q.prompt ?? q.question, options, answerIndex };
   });
 }
 
@@ -281,25 +287,54 @@ function tidyExam(exam) {
 // --- Persistence ---
 const unsavedKeys = new Set();
 
-// Saves one part of the data. While something could not be saved, a bar at the top says so.
-function storeJson(key, value) {
+function tryStore(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
     unsavedKeys.delete(key);
+    return true;
   } catch {
     unsavedKeys.add(key);
+    return false;
   }
+}
+
+// Saves one part of the data. While any part could not be saved, a bar at the bottom says so.
+function storeJson(key, value) {
+  const saved = tryStore(key, value);
+  // Space may have been freed: try again with whatever could not be saved before.
+  if (saved) {
+    const parts = { [STORAGE_KEY]: state.exams, [MODEL_LIB_KEY]: state.modelLibrary, [SAVED_PATTERNS_KEY]: state.savedPatterns };
+    [...unsavedKeys].forEach((k) => tryStore(k, parts[k]));
+  }
+  showStorageBar(unsavedKeys.size > 0);
+  return saved;
+}
+
+function showStorageBar(show) {
   let bar = $('storageFullBar');
-  if (!bar && unsavedKeys.size > 0) {
-    bar = document.createElement('div');
-    bar.id = 'storageFullBar';
-    bar.setAttribute('role', 'alert');
-    bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;padding:10px 16px;background:#b91c1c;color:#fff;font-size:0.88rem;font-weight:700;line-height:1.5;text-align:center;';
-    bar.textContent = '⚠️ 這台裝置的儲存空間已滿，剛才的內容沒有存起來。請先到「歷史紀錄」另存紀錄檔，再刪除舊紀錄。';
-    document.body.appendChild(bar);
+  if (!show) {
+    bar?.remove();
+    document.body.style.paddingBottom = '';
+    return;
   }
-  if (bar && unsavedKeys.size === 0) bar.remove();
-  return !unsavedKeys.has(key);
+  if (bar) return;
+  bar = document.createElement('div');
+  bar.id = 'storageFullBar';
+  bar.setAttribute('role', 'alert');
+  bar.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:1500;display:flex;align-items:center;gap:12px;padding:10px 16px;background:#b91c1c;color:#fff;font-size:0.88rem;font-weight:700;line-height:1.5;';
+  const msg = document.createElement('span');
+  msg.style.flex = '1';
+  msg.textContent = '⚠️ 這台裝置的儲存空間已滿，剛才的內容沒有存起來。請先到「歷史紀錄」另存紀錄檔，再刪除舊紀錄。';
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.textContent = '✕';
+  close.setAttribute('aria-label', tr('關閉'));
+  close.style.cssText = 'flex:none;min-width:36px;min-height:36px;border:1px solid rgba(255,255,255,0.6);border-radius:8px;background:transparent;color:#fff;font-size:1rem;cursor:pointer;';
+  close.addEventListener('click', () => showStorageBar(false));
+  bar.append(msg, close);
+  document.body.appendChild(bar);
+  // Leave room so the bar never hides the end of the page.
+  document.body.style.paddingBottom = `${bar.offsetHeight}px`;
 }
 
 // Bring a saved sample up to date. The user can change the essay text, the name, the feedback and the suggestions;
@@ -5202,6 +5237,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
       try {
         const parsed = extractAnyJsonFromText(raw);
         const questions = tidyQuestions(parsed.questions).filter((q) => q.options.length > 1 && isText(q.prompt));
+        if (questions.length === 0 && onlyObjects(parsed.questions).length > 0) throw new Error('題目格式不完整');
         if (questions.length === 0) {
           throw new Error('JSON 內找不到 questions 陣列，請確認貼的是出題回覆。');
         }
@@ -5457,11 +5493,11 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
     }
     const reader = new FileReader();
     reader.onload = () => {
+      const before = { exams: [...state.exams], modelLibrary: [...state.modelLibrary], savedPatterns: [...state.savedPatterns], activeExamId: state.activeExamId };
       try {
         const data = JSON.parse(String(reader.result || '{}'), (k, v) =>
           k === '__proto__' || k === 'constructor' || k === 'prototype' ? undefined : v
         );
-        const before = { exams: [...state.exams], modelLibrary: [...state.modelLibrary], savedPatterns: [...state.savedPatterns], activeExamId: state.activeExamId };
         const incomingExams = Array.isArray(data) ? data : Array.isArray(data.exams) ? data.exams : [];
         const added = incomingExams.map(cleanImportedExam).filter((ex) => ex && mergeImportedExam(ex)).length;
         if (Array.isArray(data.modelLibrary)) {
@@ -5519,6 +5555,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
         if (photosRemoved > 0) alert(trFmt('⚠️ 匯入完成，但儲存空間不夠，有 {0} 張匯入的照片沒有存進來。批改文字都在。', photosRemoved));
         showToast(`📂 智慧合併完成！新增 ${added} 篇歷史紀錄（原有紀錄安全保留）`);
       } catch (err) {
+        Object.assign(state, before);
         showToast(`⚠️ 紀錄檔格式無法讀取：${err.message}`);
       }
       e.target.value = '';
@@ -5583,6 +5620,7 @@ function cleanImportedExam(ex) {
     delete next.benchmarkGroupId;
     return next;
   }
+  if (!Object.values(getBenchmarkSetForExam(ex).tiers).some((t) => t.id === ex.id)) return null;
   next.packId = ex.packId;
   if (isPlainObject(sampleComments)) next.sampleComments = Object.fromEntries(Object.entries(sampleComments).map(([id, c]) => [id, onlyStrings(c)]));
   if (isPlainObject(sampleLevels)) {
