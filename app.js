@@ -1796,6 +1796,7 @@ function renderAll() {
   renderBenchmarkSwitchBar(exam);
   renderReport(exam);
   renderEssayIssueChips(exam);
+  syncOcrEditor(exam);
   renderComparison(exam);
   renderModelsTab(exam);
   renderPracticeTab(exam);
@@ -1833,18 +1834,52 @@ function renderBatchPills() {
 }
 
 // Opens the sample for the first exam of the current language, for people who have not picked one.
-function openDefaultSample() {
-  const packId = (LOCALE_CARD_ORDER[state.lang] || LOCALE_CARD_ORDER['zh-TW'])[0];
-  const set = getBenchmarkSetsForPack(packId)[0];
-  let exam = state.exams.find((e) => getBenchmarkSetForExam(e) === set);
+// With addMissing off (after a delete) it only picks from the samples still in the list.
+function openDefaultSample(addMissing = true) {
+  const sets = (LOCALE_CARD_ORDER[state.lang] || LOCALE_CARD_ORDER['zh-TW']).map((id) => getBenchmarkSetsForPack(id)[0]);
+  const stored = (set) => state.exams.find((e) => getBenchmarkSetForExam(e) === set);
+  let exam = addMissing ? stored(sets[0]) : sets.map(stored).find(Boolean) || state.exams[0];
   if (!exam) {
-    exam = structuredClone(set.tiers.mid);
+    exam = structuredClone(sets[0].tiers.mid);
     state.exams.push(exam);
   }
   state.activeExamId = exam.id;
   state.activePackId = exam.packId;
   state.selectedKeyId = null;
+  state.expandedGrammarIds.clear();
+  state.showOriginalPhoto = false;
   state.autoSampleId = exam.id;
+}
+
+// --- Proofreading box: a draft always belongs to the essay it was opened on ---
+const ocrEdit = { examId: null, startText: '', drafts: new Map() };
+
+function showOcrEditor(examId, text) {
+  ocrEdit.examId = examId;
+  $('ocrEditorBox').style.display = examId ? 'block' : 'none';
+  $('editOcrBtn').classList.toggle('active', Boolean(examId));
+  if (examId) $('ocrEditorTextarea').value = text;
+}
+
+function discardOcrDraft(examId) {
+  ocrEdit.drafts.delete(examId);
+  if (ocrEdit.examId === examId) showOcrEditor(null);
+}
+
+// When another essay is shown, put the unsaved draft aside and bring back that essay's own draft, if any.
+function syncOcrEditor(exam) {
+  if (ocrEdit.examId === exam.id) return;
+  if (ocrEdit.examId) {
+    const text = $('ocrEditorTextarea').value;
+    if (text !== ocrEdit.startText) ocrEdit.drafts.set(ocrEdit.examId, { text, startText: ocrEdit.startText });
+    else ocrEdit.drafts.delete(ocrEdit.examId);
+    showOcrEditor(null);
+  }
+  const draft = ocrEdit.drafts.get(exam.id);
+  if (draft) {
+    ocrEdit.startText = draft.startText;
+    showOcrEditor(exam.id, draft.text);
+  }
 }
 
 function selectBenchmarkExam(groupId, tierKey = 'mid', silent = false) {
@@ -3004,6 +3039,8 @@ function renderHistory() {
     restoreBtn.textContent = '恢復內建範例';
     restoreBtn.addEventListener('click', () => {
       state.exams = structuredClone(DEMO_EXAMS);
+      ocrEdit.drafts.clear();
+      showOcrEditor(null);
       openDefaultSample();
       saveState();
       renderAll();
@@ -3065,9 +3102,11 @@ function renderHistory() {
       const label = `#${ex.number} ${delName}`.trim();
       if (!confirm(trFmt('確定要刪除「{0}」這筆紀錄嗎？', label))) return;
       state.exams = state.exams.filter((item) => item.id !== ex.id);
+      discardOcrDraft(ex.id);
       if (state.activeExamId === ex.id) {
         state.activeExamId = state.exams[0]?.id || null;
         if (state.exams[0]) state.activePackId = state.exams[0].packId;
+        if (getBenchmarkSetForExam(state.exams[0])) openDefaultSample(false);
       }
       saveState();
       writeSyncBackupToFolder();
@@ -4254,6 +4293,8 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
 
   $('resetDemoBtn').addEventListener('click', () => {
     state.exams = structuredClone(DEMO_EXAMS);
+    ocrEdit.drafts.clear();
+    showOcrEditor(null);
     openDefaultSample();
     saveState();
     renderAll();
@@ -5124,28 +5165,23 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
   $('editOcrBtn').addEventListener('click', () => {
     const exam = getActiveExam();
     if (!exam) return;
-    const box = $('ocrEditorBox');
-    const opening = box.style.display === 'none';
-    box.style.display = opening ? 'block' : 'none';
-    $('editOcrBtn').classList.toggle('active', opening);
-    if (opening) {
-      $('ocrEditorTextarea').value = exam.result.originalText || '';
-      if (exam.imageDataUrl) {
-        $('examPhotoPreview').style.display = 'block';
-        $('togglePhotoBtn').classList.add('active');
-      }
+    if (ocrEdit.examId === exam.id) {
+      discardOcrDraft(exam.id);
+      return;
+    }
+    ocrEdit.startText = exam.result.originalText || '';
+    showOcrEditor(exam.id, ocrEdit.startText);
+    if (exam.imageDataUrl) {
+      $('examPhotoPreview').style.display = 'block';
+      $('togglePhotoBtn').classList.add('active');
     }
   });
-  $('cancelOcrEditBtn').addEventListener('click', () => {
-    $('ocrEditorBox').style.display = 'none';
-    $('editOcrBtn').classList.remove('active');
-  });
+  $('cancelOcrEditBtn').addEventListener('click', () => discardOcrDraft(ocrEdit.examId));
   $('saveOcrEditBtn').addEventListener('click', () => {
-    const exam = getActiveExam();
+    const exam = state.exams.find((e) => e.id === ocrEdit.examId);
     if (!exam) return;
     exam.result.originalText = $('ocrEditorTextarea').value;
-    $('ocrEditorBox').style.display = 'none';
-    $('editOcrBtn').classList.remove('active');
+    discardOcrDraft(exam.id);
     saveState();
     renderAll();
     showToast('✅ 已更新校正後的 OCR 原文！');

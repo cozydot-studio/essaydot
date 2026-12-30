@@ -10,6 +10,7 @@
 ### Fixed
 - On the home page, an exam picked from the full list of nine is now used by the sample, paste-and-grade and guide buttons. Before, they kept the previous exam.
 - Opening the grading desk directly, or switching language before picking a sample, now shows a sample for that language's first exam instead of the Taiwan GSAT one. A sample you picked yourself stays open.
+- If you opened another essay while proofreading the original text, saving could overwrite that other essay. A draft now stays with its own essay and comes back when you return to it.
 - The Japanese and Korean interfaces now use Japanese and Korean fonts, so punctuation sits where it should.
 
 ### 繁體中文
@@ -17,6 +18,7 @@
 - 新增：原本沒有範例的五種考試都補上了：日本英檢、IELTS Task 1、GRE、GEPT 初級和中級。每種都有高、中、低分三篇，評語有中、英、日、韓四種語言。之前選這些考試，看到的是別種考試的範例。題目和作文都是原創。
 - 修正：在首頁的「全部 9 種考試」選考試後，「先看範例」、貼上批改和使用說明的按鈕都會跟著換。之前還是停在原本的考試。
 - 修正：直接打開批改桌，或還沒選範例就切換語言時，會顯示該語言第一種考試的範例，不再都是台灣學測。自己選過的範例會留著。
+- 修正：校對原文時如果切到另一篇作文，按儲存可能蓋掉那一篇。現在草稿只屬於原本那篇，切回去還在。
 - 修正：日文和韓文介面改用自己的字型，標點位置不再跑掉。
 
 ## v9.7.0 (2026-12-30)
