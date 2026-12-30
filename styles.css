@@ -523,6 +523,25 @@ button, input, select, textarea {
 @media (max-width: 680px) {
   .topbar { flex-wrap: wrap; }
   .topbar-controls { width: 100%; justify-content: flex-end; }
+  /* Phones: both rows fit the screen. The help and Skill buttons show only their icon; a long exam name shortens instead of pushing the page wider. */
+  .brand-group { width: 100%; min-width: 0; flex-wrap: nowrap; }
+  .topbar .back-home-chip { flex: 0 0 auto; }
+  .topbar .top-context-pill { min-width: 0; }
+  .topbar #openGoalBtn { flex: 0 1 auto; }
+  .topbar #openGoalBtn > span { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar .ai-pill { flex: 0 0 auto; margin-left: auto; }
+  .topbar #activeAiBadge { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .topbar-controls { min-width: 0; flex-wrap: nowrap; }
+  .topbar-controls > * { flex: 0 0 auto; }
+  .topbar-controls .howto-nav-btn { display: flex; align-items: center; gap: 0; width: 38px; padding: 0; justify-content: center; text-align: center; margin-right: auto; font-size: 0; }
+  .topbar-controls .howto-nav-btn::before { content: '❓'; font-size: 0.95rem; }
+  .topbar .back-home-chip > span:last-child { display: none; }
+}
+@media (max-width: 360px) {
+  .topbar { padding: 8px 10px; }
+  .topbar-controls { gap: 5px; }
+  .topbar .lang-select { width: 82px; padding: 0 4px; }
+  .topbar .topbar-controls .btn { padding: 0 8px; font-size: 0.75rem; }
 }
 
 .control-select {

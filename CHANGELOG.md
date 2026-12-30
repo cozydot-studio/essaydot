@@ -1,12 +1,14 @@
 # Changelog
 
-## v9.6.3
+## v9.6.3 (2026-12-30)
 
 ### Fixed
 - The typhoon sample no longer marks "school was canceled" as a mistake. It is correct, common English. The same wrong advice was removed from the model-essay checklist, and samples already saved in your browser are updated.
+- On phones, the top bar of the grading desk no longer runs off the screen. The help and Skill buttons show only their icon there.
 
 ### 繁體中文
 - 修正：颱風範例不再把 “school was canceled” 判成錯誤，這是正確又常見的英文。範文區的錯誤清單也一起更正，瀏覽器裡存過的舊範例會自動更新。
+- 修正：手機上批改畫面最上面的按鈕不再超出螢幕，說明和 Skill 按鈕在手機上只顯示圖示。
 
 ## v9.6.2 (2026-12-30)
 

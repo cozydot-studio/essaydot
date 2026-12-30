@@ -224,26 +224,44 @@ function countWords(text) {
 // --- Persistence ---
 // v9.6.2 and earlier marked "school was canceled" as a mistake in the typhoon sample. It is correct English, so remove it from saved copies.
 function dropRetiredCorrection(prev) {
+  const midId = 'gsat-114-typhoon-mid';
   const retired = 'my school was canceled for two days';
-  if (!prev.result.issues?.some((iss) => iss.original === retired)) return prev;
-  const fresh = getBenchmarkSetForExam(prev).tiers.mid.result;
-  const swap = (text, now) => (text?.includes('school was canceled') ? now : text);
+  const freshExam = getBenchmarkSetForExam(prev).tiers.mid;
+  const fresh = freshExam.result;
   const next = structuredClone(prev);
+
+  // The old default comment is not a user edit; it may sit on the open level or be parked while high or low is open.
+  const issues = [...fresh.issues];
+  issues.splice(2, 0, { original: retired, category: '主詞搭配錯誤', shortTag: '改 classes' });
+  const oldExam = {
+    ...freshExam,
+    result: {
+      ...fresh,
+      issues,
+      scoreReason: fresh.scoreReason.replace('以及直譯的搭配詞（changes its way）', '以及中式搭配（school was canceled / changes its way）'),
+      howToImprove: [...fresh.howToImprove.slice(0, 2), '【道地升級】「颱風轉向」說 changes its path / shifts course；「停課」說 classes were canceled（不是 school was canceled）。']
+    }
+  };
+  [next.id === midId ? next.commentsByTone : null, next.sampleComments?.[midId]].forEach((comments) => {
+    Object.entries(comments || {}).forEach(([tone, text]) => {
+      if (text === buildDefaultComment(oldExam, tone)) delete comments[tone];
+    });
+  });
+
+  if (next.id !== midId || !next.result.issues?.some((iss) => iss.original === retired)) return next;
+  const swap = (text, now) => (text?.includes('school was canceled') ? now : text);
   const r = next.result;
   r.issues = r.issues.filter((iss) => iss.original !== retired);
   r.scoreReason = swap(r.scoreReason, fresh.scoreReason);
   r.dimensions = r.dimensions?.map((d, i) => ({ ...d, note: swap(d.note, fresh.dimensions[i]?.note) }));
   r.howToImprove = r.howToImprove?.map((tip, i) => swap(tip, fresh.howToImprove[i]));
   r.minimalFixText = r.minimalFixText?.replace('Last year, classes were canceled for two days, and I stayed', 'Last year, my school was canceled for two days, and I stayed');
-  Object.entries(next.commentsByTone || {}).forEach(([tone, text]) => {
-    if (text === buildDefaultComment(prev, tone)) delete next.commentsByTone[tone];
-  });
   return next;
 }
 
 // Samples saved by v9.6.1 and earlier: IELTS and TOEFL feedback was stored in English. Text the user edited stays as it is.
 function upgradeStoredSample(prev) {
-  if (prev.id === 'gsat-114-typhoon-mid') return dropRetiredCorrection(prev);
+  if (prev.benchmarkGroupId === 'gsat-114-typhoon') return dropRetiredCorrection(prev);
   if (!/^(ielts|toefl)/.test(prev.packId || '')) return prev;
   const { commentsByTone, ...rest } = prev;
   const next = toSource(rest);
