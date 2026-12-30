@@ -248,7 +248,8 @@ function tidyQuestions(list) {
         options.findIndex((o) => o.trim() === answer),
         letter ? keys.findIndex((k) => k.trim().toUpperCase() === letter) : -1,
         letter ? letter.charCodeAt(0) - 65 : -1,
-        options.findIndex((o) => plain(o) === plain(answer))
+        options.findIndex((o) => plain(o) === plain(answer)),
+        /^\d+$/.test(answer) && Number(answer) < options.length ? Number(answer) : -1
       ].find((n) => n >= 0);
       answerIndex = answer ? found : undefined;
     }
@@ -1814,8 +1815,9 @@ function renderPracticeTab(exam) {
   let rightCount = 0;
   qs.forEach((q, qi) => {
     const picked = ansMap[qi];
-    const isRight = isChecked && picked === q.answerIndex;
-    const isWrong = isChecked && picked !== q.answerIndex;
+    const hasAnswer = q.options?.[q.answerIndex] !== undefined;
+    const isRight = isChecked && hasAnswer && picked === q.answerIndex;
+    const isWrong = isChecked && hasAnswer && picked !== q.answerIndex;
     if (isRight) rightCount++;
 
     const card = document.createElement('div');
@@ -1845,7 +1847,7 @@ function renderPracticeTab(exam) {
       let cls = 'practice-opt-btn';
       if (isChecked) {
         if (oi === q.answerIndex) cls += ' is-right';
-        else if (picked === oi) cls += ' is-wrong';
+        else if (picked === oi) cls += hasAnswer ? ' is-wrong' : ' selected';
       } else if (picked === oi) {
         cls += ' selected';
       }
@@ -1865,7 +1867,7 @@ function renderPracticeTab(exam) {
     if (isChecked) {
       const exp = document.createElement('div');
       exp.style.cssText = 'font-size:0.84rem;line-height:1.55;padding:8px 10px;border-radius:8px;background:#ffffff;border:1px solid var(--border-hair);';
-      const prefix = document.createTextNode(isRight ? tr('✅ 答對了！') : trFmt('❌ 正確答案是 {0}。', String.fromCharCode(65 + q.answerIndex)));
+      const prefix = document.createTextNode(!hasAnswer ? tr('這題沒有附答案，不計分。') : isRight ? tr('✅ 答對了！') : trFmt('❌ 正確答案是 {0}。', String.fromCharCode(65 + q.answerIndex)));
       const expBody = document.createElement('span');
       expBody.textContent = q.explain || '';
       markOwnText(expBody, exam, q.explain);
@@ -1877,9 +1879,10 @@ function renderPracticeTab(exam) {
   });
 
   const scoreBadge = $('practiceScoreBadge');
-  if (isChecked && qs.length > 0) {
+  const scored = qs.filter((q) => q.options?.[q.answerIndex] !== undefined).length;
+  if (isChecked && scored > 0) {
     scoreBadge.style.display = 'inline-block';
-    scoreBadge.textContent = `答對 ${rightCount} / ${qs.length} 題`;
+    scoreBadge.textContent = `答對 ${rightCount} / ${scored} 題`;
   } else {
     scoreBadge.style.display = 'none';
   }
