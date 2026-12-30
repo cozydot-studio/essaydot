@@ -239,10 +239,17 @@ function tidyQuestions(list) {
     let answerIndex = q.answerIndex ?? q.answer;
     if (typeof answerIndex === 'string') {
       const answer = answerIndex.trim();
-      const letter = answer.match(/^([A-Ha-h])(?=$|[.):、\s])/)?.[1].toUpperCase();
-      const exact = options.findIndex((o) => o.trim() === answer);
-      const byKey = keys.findIndex((k) => k.trim().toUpperCase() === letter);
-      answerIndex = exact >= 0 ? exact : byKey >= 0 ? byKey : letter ? letter.charCodeAt(0) - 65 : Number(answer);
+      const plain = (t) => t.trim().toLowerCase().replace(/[.!?。！？]+$/, '');
+      const letter = answer.match(/^(?:option\s+|answer:?\s+)?\(?([A-H])(?:$|[.):、])/i)?.[1].toUpperCase();
+      const isNumber = /^\d+$/.test(answer) && q.answerIndex !== undefined;
+      const found = [
+        isNumber ? Number(answer) : -1,
+        letter ? keys.findIndex((k) => k.trim().toUpperCase() === letter) : -1,
+        options.findIndex((o) => o.trim() === answer),
+        letter ? letter.charCodeAt(0) - 65 : -1,
+        options.findIndex((o) => plain(o) === plain(answer))
+      ].find((n) => n >= 0);
+      answerIndex = found ?? Number(answer);
     }
     return { ...q, prompt: q.prompt ?? q.question, options, answerIndex };
   });
@@ -315,6 +322,7 @@ function showStorageBar(show) {
   if (!show) {
     bar?.remove();
     document.body.style.paddingBottom = '';
+    $('toast').style.bottom = '';
     return;
   }
   if (bar) return;
@@ -333,8 +341,12 @@ function showStorageBar(show) {
   close.addEventListener('click', () => showStorageBar(false));
   bar.append(msg, close);
   document.body.appendChild(bar);
-  // Leave room so the bar never hides the end of the page.
-  document.body.style.paddingBottom = `${bar.offsetHeight}px`;
+  // Keep the end of the page and the short messages clear of the bar, also when its height changes with the language.
+  new ResizeObserver(() => {
+    if (!bar.isConnected) return;
+    document.body.style.paddingBottom = `${bar.offsetHeight}px`;
+    $('toast').style.bottom = `${bar.offsetHeight + 20}px`;
+  }).observe(bar);
 }
 
 // Bring a saved sample up to date. The user can change the essay text, the name, the feedback and the suggestions;
@@ -1762,7 +1774,7 @@ function renderModelsTab(exam) {
         saveState();
         renderPatternReview(savedReview);
       } catch (err) {
-        renderPatternReview(`⚠️ ${err.message}`);
+        renderPatternReview(`⚠️ ${tr(err.message)}`);
       } finally {
         checkBtn.disabled = false;
         checkBtn.textContent = '✅ 讓你的 AI 驗收這句';
@@ -3102,7 +3114,7 @@ function buildInlineAskBox(exam, keyId, defaultQuestion) {
       renderComparison(exam);
       if ($('autoSpeakToggle')?.checked) speakText(ans.trim(), 'zh-TW');
     } catch (err) {
-      state.inlineAskReplies[askId] = { q, a: `⚠️ ${err.message}` };
+      state.inlineAskReplies[askId] = { q, a: `⚠️ ${tr(err.message)}` };
       renderComparison(exam);
     }
   };
@@ -3771,7 +3783,7 @@ async function runStyleOrDirectiveUpdate(triggerBtn) {
     applyUpgradePayloadToExam(exam, parsed);
     showToast(`✨ 已套用【${styleMeta.shortLabel}】與改善要求！`);
   } catch (err) {
-    showToast(`⚠️ ${err.message}`);
+    showToast(`⚠️ ${tr(err.message)}`);
   } finally {
     triggerBtn.disabled = false;
     triggerBtn.textContent = origLabel;
@@ -3825,7 +3837,7 @@ async function handleVoiceDiscuss() {
     saveState();
     renderChatLog(exam);
   } catch (err) {
-    pending.text = `⚠️ ${err.message}`;
+    pending.text = `⚠️ ${tr(err.message)}`;
     renderChatLog(exam);
   }
 }
@@ -4673,7 +4685,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
             : '✨ 已展開左右 Before / After 紅筆書桌，並存進累計歷史紀錄！'
         );
       } catch (err) {
-        setInlineStatus(`⚠️ ${err.message}`, true);
+        setInlineStatus(`⚠️ ${tr(err.message)}`, true);
       }
     });
   }
@@ -4888,9 +4900,9 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
         applyStatus.style.background = '#fef2f2';
         applyStatus.style.color = '#991b1b';
         applyStatus.style.border = '1px solid #fecaca';
-        applyStatus.textContent = `⚠️ 解析失敗：${err.message}`;
+        applyStatus.textContent = `⚠️ 解析失敗：${tr(err.message)}`;
       }
-      showToast(`⚠️ JSON 解析失敗：${err.message}`);
+      showToast(`⚠️ JSON 解析失敗：${tr(err.message)}`);
     }
   });
 
@@ -5096,7 +5108,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
       if (topRaw === raw) $('modelTextInput').value = '';
       if (st) st.style.display = 'none';
     } catch (err) {
-      showErr(`⚠️ ${err.message}`);
+      showErr(`⚠️ ${tr(err.message)}`);
     }
   });
 
@@ -5202,7 +5214,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
       renderPracticeTab(exam);
       showToast('✨ 已用你的 AI 出好全新 4 題對症練習！');
     } catch (err) {
-      showToast(`⚠️ ${err.message}`);
+      showToast(`⚠️ ${tr(err.message)}`);
     } finally {
       btn.disabled = false;
       btn.textContent = '✨ 請 AI 出 4 題全新四選一';
@@ -5251,7 +5263,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
         renderPracticeTab(exam);
         showToast(`✅ 已載入你的 AI 出的 ${questions.length} 題全新四選一！`);
       } catch (err) {
-        showErr(`⚠️ ${err.message}`);
+        showErr(`⚠️ ${tr(err.message)}`);
       }
     });
   }
@@ -5309,7 +5321,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
       renderCommentTab(exam);
       showToast('✨ 已用你的 AI 重寫評語！');
     } catch (err) {
-      showToast(`⚠️ ${err.message}`);
+      showToast(`⚠️ ${tr(err.message)}`);
     } finally {
       btn.disabled = false;
       btn.textContent = '✨ 用你的 AI 依語氣重寫';
@@ -5556,7 +5568,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
         showToast(`📂 智慧合併完成！新增 ${added} 篇歷史紀錄（原有紀錄安全保留）`);
       } catch (err) {
         Object.assign(state, before);
-        showToast(`⚠️ 紀錄檔格式無法讀取：${err.message}`);
+        showToast(`⚠️ 紀錄檔格式無法讀取：${tr(err.message)}`);
       }
       e.target.value = '';
     };
@@ -5579,7 +5591,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
       await writeSyncBackupToFolder();
       showToast(`🟢 已綁定「${state.syncDirHandle.name}」！未來每次批改都會自動存進此資料夾`);
     } catch (err) {
-      if (err.name !== 'AbortError') showToast(`⚠️ 無法綁定資料夾：${err.message}`);
+      if (err.name !== 'AbortError') showToast(`⚠️ 無法綁定資料夾：${tr(err.message)}`);
     }
     });
   }
