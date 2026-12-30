@@ -4,6 +4,12 @@
 
 [繁體中文版 README](./README.zh-TW.md) | [Live Showcase (`essaydot.cozydot.app`)](https://essaydot.cozydot.app/) | [Security Policy](./SECURITY.md) | [Built by CozyDot Studio](https://cozydot.app/en/)
 
+### 18-Second Live Demo (Click to Watch with Audio)
+
+[![Watch EssayDot 18-second live demo on YouTube](./docs/images/demo-video-cover-en.jpg)](https://youtu.be/b1pNrHoV8Hw)
+
+> Demo videos: [English (18s)](https://youtu.be/b1pNrHoV8Hw) · [繁體中文 (18s)](https://youtu.be/fNhqCDNfbBE) · [日本語 (18s)](https://youtu.be/xhQjfOeJrGA)
+
 ![EssayDot Lobby](./docs/images/lobby.png)
 
 EssayDot turns your existing free AI (Google Gemini, Claude, ChatGPT, Meta Muse, Manus, Antigravity, Claude Code, Cursor, or Codex) into an English essay coach. It grades against 9 public 2026 exam rubrics, separates real grammar errors from style upgrades, writes a natural same-topic model essay with 3 sentence patterns, and generates a 4-question practice quiz.

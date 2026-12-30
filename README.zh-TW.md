@@ -4,6 +4,12 @@
 
 [English README](./README.md) | [線上體驗與圖解教學 (`essaydot.cozydot.app`)](https://essaydot.cozydot.app/) | [資安與隱私聲明](./SECURITY.md) | [CozyDot Studio 官網](https://cozydot.app/)
 
+### 18 秒實機示範（點擊觀看有聲版）
+
+[![點擊觀看 EssayDot 18 秒實機示範](./docs/images/demo-video-cover-zh.jpg)](https://youtu.be/fNhqCDNfbBE)
+
+> 三語實機影片：[繁體中文（18 秒）](https://youtu.be/fNhqCDNfbBE) · [English（18s）](https://youtu.be/b1pNrHoV8Hw) · [日本語（18秒）](https://youtu.be/xhQjfOeJrGA)
+
 ![EssayDot 首頁](./docs/images/lobby.png)
 
 EssayDot 是一套開源的英文作文兩層式紅筆批改框架，支援 9 種 2026 公開考試評分標準（台灣學測英文、IELTS Task 1/2、TOEFL 2026、GRE Issue、GEPT 全民英檢中級／中高級／初級、日本英檢 Eiken 2024、自我精進自然英文）。
