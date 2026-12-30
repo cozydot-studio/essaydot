@@ -1,6 +1,6 @@
 // EssayDot v9.6 — Tab ② Level-Matched Sentence Patterns + Optional Model Essay X-Ray (100% Zero-Key Friendly)
-import { resolvePack } from './skill-packs.js?v=9.8';
-import { localizePrompt } from './i18n.js?v=9.8';
+import { resolvePack } from './skill-packs.js?v=9.9';
+import { localizePrompt } from './i18n.js?v=9.9';
 
 export function getProficiencyTier(exam) {
   const score = Number(exam?.result?.score || 0);
@@ -368,7 +368,7 @@ const GSAT_TYPHOON_PACK = {
     { phrase: "gamble with commuters' lives", tag: '觀點有力', color: 'blue', note: '「拿通勤族的性命當賭注」，立論瞬間很有份量。' }
   ],
   gapChecks: [
-    '📌 常見錯誤清單：大雨是 heavy rain（不是 big rain）、很喜歡是 really like（不是 very like）、停課是 classes were canceled（不是 school was canceled）。',
+    '📌 常見錯誤清單：大雨是 heavy rain（不是 big rain）、很喜歡是 really like（不是 very like）、颱風轉向是 changes its path（不是 changes its way）。',
     '📌 形容詞 -ed/-ing 與介系詞：人感到興奮用 excited；instead of 後面接 V-ing（instead of hanging out）。',
     '📌 讓觀點更立體：把「喜歡放假」和「安全／服務業辛苦」寫成對照，比單寫好玩有深度得多。'
   ],

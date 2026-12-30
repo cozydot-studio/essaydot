@@ -1,5 +1,5 @@
 // EssayDot v9.6 — Open 2026 Exam Scoring Criteria + Deterministic Checks + 4-Language AI Instruction
-import { getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.8';
+import { getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.9';
 
 export const MAX_SHORT_ESSAY_WORDS = 3000;
 
@@ -981,4 +981,4 @@ export {
   getBenchmarkSetForExam,
   getBenchmarkSetsForPack,
   getAllBenchmarkExams
-} from './sample-benchmarks.js?v=9.8';
+} from './sample-benchmarks.js?v=9.9';

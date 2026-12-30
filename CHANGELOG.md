@@ -1,5 +1,13 @@
 # Changelog
 
+## v9.6.3
+
+### Fixed
+- The typhoon sample no longer marks "school was canceled" as a mistake. It is correct, common English. The same wrong advice was removed from the model-essay checklist, and samples already saved in your browser are updated.
+
+### 繁體中文
+- 修正：颱風範例不再把 “school was canceled” 判成錯誤，這是正確又常見的英文。範文區的錯誤清單也一起更正，瀏覽器裡存過的舊範例會自動更新。
+
 ## v9.6.2 (2026-12-30)
 
 ### Fixed

@@ -27,7 +27,7 @@ import {
   buildDefaultComment,
   buildGrammarPracticePrompt,
   buildImprovementCommentPrompt
-} from './skill-packs.js?v=9.8';
+} from './skill-packs.js?v=9.9';
 
 import {
   DEFAULT_MODEL_LIBRARY,
@@ -38,10 +38,10 @@ import {
   buildSameTopicModelPrompt,
   buildPatternCheckPrompt,
   assemblePatternSentence
-} from './model-patterns.js?v=9.8';
+} from './model-patterns.js?v=9.9';
 
-import { I18N, LOCALE_CARD_ORDER, getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.8';
-import { tr, trDeep, trHtml, translateTree, setTranslateLang, toSource, watchTranslations } from './translate.js?v=9.8';
+import { I18N, LOCALE_CARD_ORDER, getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.9';
+import { tr, trDeep, trHtml, translateTree, setTranslateLang, toSource, watchTranslations } from './translate.js?v=9.9';
 
 const STORAGE_KEY = 'muse_v05_real_exams';
 const SETTINGS_KEY = 'muse_v01_settings';
@@ -222,8 +222,28 @@ function countWords(text) {
 }
 
 // --- Persistence ---
+// v9.6.2 and earlier marked "school was canceled" as a mistake in the typhoon sample. It is correct English, so remove it from saved copies.
+function dropRetiredCorrection(prev) {
+  const retired = 'my school was canceled for two days';
+  if (!prev.result.issues?.some((iss) => iss.original === retired)) return prev;
+  const fresh = getBenchmarkSetForExam(prev).tiers.mid.result;
+  const swap = (text, now) => (text?.includes('school was canceled') ? now : text);
+  const next = structuredClone(prev);
+  const r = next.result;
+  r.issues = r.issues.filter((iss) => iss.original !== retired);
+  r.scoreReason = swap(r.scoreReason, fresh.scoreReason);
+  r.dimensions = r.dimensions?.map((d, i) => ({ ...d, note: swap(d.note, fresh.dimensions[i]?.note) }));
+  r.howToImprove = r.howToImprove?.map((tip, i) => swap(tip, fresh.howToImprove[i]));
+  r.minimalFixText = r.minimalFixText?.replace('Last year, classes were canceled for two days, and I stayed', 'Last year, my school was canceled for two days, and I stayed');
+  Object.entries(next.commentsByTone || {}).forEach(([tone, text]) => {
+    if (text === buildDefaultComment(prev, tone)) delete next.commentsByTone[tone];
+  });
+  return next;
+}
+
 // Samples saved by v9.6.1 and earlier: IELTS and TOEFL feedback was stored in English. Text the user edited stays as it is.
 function upgradeStoredSample(prev) {
+  if (prev.id === 'gsat-114-typhoon-mid') return dropRetiredCorrection(prev);
   if (!/^(ielts|toefl)/.test(prev.packId || '')) return prev;
   const { commentsByTone, ...rest } = prev;
   const next = toSource(rest);

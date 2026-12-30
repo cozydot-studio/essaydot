@@ -840,10 +840,10 @@ export const CONTENT = {
     "模擬問題 B（台風の日）｜中得点サンプル (13/20)",
     "모의 문제 B (태풍) | 중간 점수 예시 (13/20)"
   ],
-  "結構完整、段落清楚，且除了寫自己的開心經驗，還能想到服務業辛苦與趕課壓力，想法很成熟（13 分）。主要扣分在幾個高中常見文法小陷阱：feel exciting（情緒形容詞 -ed / -ing 混淆）、instead of 後面漏改 V-ing（hang out）、以及中式搭配（school was canceled / changes its way）。把這幾處修乾淨就能輕鬆上 16 分！": [
-    "The structure is complete and the paragraphs are clear. Besides your own happy memories, you also thought of hard-working service staff and the pressure to catch up on lessons, which shows maturity (13 points). The main deductions are common high school grammar traps: feel exciting (mixing up -ed and -ing adjectives), forgetting V-ing after instead of (hang out), and unnatural collocations (school was canceled / changes its way). Clean these up and you can easily reach 16 points!",
-    "構成が整い、段落も明確です。自分の楽しい体験だけでなく、サービス業の人の苦労や授業の遅れを取り戻す負担にも目を向けた、大人びた考えです（13点）。主な減点は高校生に多い文法の落とし穴です。feel exciting（感情を表す形容詞の -ed / -ing の混同）、instead of の後を V-ing にしていない点（hang out）、直訳調のコロケーション（school was canceled / changes its way）。ここをきれいに直せば、楽に16点に届きます！",
-    "구조가 완전하고 문단도 또렷해요. 즐거웠던 경험뿐 아니라 서비스업 종사자의 수고와 진도 부담까지 떠올린 점이 성숙해요(13점). 주요 감점은 고등학생이 자주 빠지는 문법 함정이에요. feel exciting(감정 형용사 -ed / -ing 혼동), instead of 뒤를 V-ing로 바꾸지 않은 것(hang out), 직역한 연어(school was canceled / changes its way)예요. 이 부분만 깔끔히 고치면 16점은 무난해요!"
+  "結構完整、段落清楚，且除了寫自己的開心經驗，還能想到服務業辛苦與趕課壓力，想法很成熟（13 分）。主要扣分在幾個高中常見文法小陷阱：feel exciting（情緒形容詞 -ed / -ing 混淆）、instead of 後面漏改 V-ing（hang out）、以及直譯的搭配詞（changes its way）。把這幾處修乾淨就能輕鬆上 16 分！": [
+    "The structure is complete and the paragraphs are clear. Besides your own happy memories, you also thought of hard-working service staff and the pressure to catch up on lessons, which shows maturity (13 points). The main deductions are common high school grammar traps: feel exciting (mixing up -ed and -ing adjectives), forgetting V-ing after instead of (hang out), and a word-for-word collocation (changes its way). Clean these up and you can easily reach 16 points!",
+    "構成が整い、段落も明確です。自分の楽しい体験だけでなく、サービス業の人の苦労や授業の遅れを取り戻す負担にも目を向けた、大人びた考えです（13点）。主な減点は高校生に多い文法の落とし穴です。feel exciting（感情を表す形容詞の -ed / -ing の混同）、instead of の後を V-ing にしていない点（hang out）、直訳調のコロケーション（changes its way）。ここをきれいに直せば、楽に16点に届きます！",
+    "구조가 완전하고 문단도 또렷해요. 즐거웠던 경험뿐 아니라 서비스업 종사자의 수고와 진도 부담까지 떠올린 점이 성숙해요(13점). 주요 감점은 고등학생이 자주 빠지는 문법 함정이에요. feel exciting(감정 형용사 -ed / -ing 혼동), instead of 뒤를 V-ing로 바꾸지 않은 것(hang out), 직역한 연어(changes its way)예요. 이 부분만 깔끔히 고치면 16점은 무난해요!"
   ],
   "兩種情景、親身經驗與雙面看法都有交代，立論平衡。": [
     "Covers both scenes, personal experience and both sides of the issue. A balanced argument.",
@@ -860,10 +860,10 @@ export const CONTENT = {
     "feel exciting と instead of hang out が目立つ文法の減点ポイントです。",
     "feel exciting과 instead of hang out이 눈에 띄는 문법 감점 요인이에요."
   ],
-  "拼字全對！但 changes its way 與 school was canceled 稍微中式。": [
-    "All spelling is correct! But changes its way and school was canceled sound a little like word-for-word translation.",
-    "スペルはすべて正解！ただし changes its way と school was canceled は少し直訳調です。",
-    "철자는 모두 맞아요! 다만 changes its way와 school was canceled는 조금 직역투예요."
+  "拼字全對！但 changes its way 是直譯，用字也偏基礎。": [
+    "All spelling is correct! But changes its way is a word-for-word translation, and the vocabulary stays fairly basic.",
+    "スペルはすべて正解！ただし changes its way は直訳調で、語彙もやや初歩的です。",
+    "철자는 모두 맞아요! 다만 changes its way는 직역투이고 어휘도 조금 기초적이에요."
   ],
   "【基本必改】形容「人感到興奮」用 excited（-ed），形容「事情令人興奮」才用 exciting（-ing）。": [
     "[Must fix] Use excited (-ed) for how a person feels, and exciting (-ing) for the thing that causes the feeling.",
@@ -875,10 +875,10 @@ export const CONTENT = {
     "【基本の必須修正】instead of の of は前置詞なので、後ろの動詞には必ず -ing を付けます（instead of hanging out）。",
     "[필수 수정] instead of의 of는 전치사예요. 뒤의 동사에는 꼭 -ing를 붙이세요(instead of hanging out)."
   ],
-  "【道地升級】「颱風轉向」說 changes its path / shifts course；「停課」說 classes were canceled（不是 school was canceled）。": [
-    "[Sound natural] For a typhoon that turns, say changes its path / shifts course. For a day without lessons, say classes were canceled (not school was canceled).",
-    "【自然な表現へ】「台風の進路が変わる」は changes its path / shifts course、「休校」は classes were canceled と言います（school was canceled ではありません）。",
-    "[자연스럽게 업그레이드] '태풍이 방향을 틀다'는 changes its path / shifts course, '휴교하다'는 classes were canceled예요(school was canceled가 아니에요)."
+  "【道地升級】「颱風轉向」說 changes its path / shifts course，不說 changes its way。": [
+    "[Sound natural] For a typhoon that turns, say changes its path / shifts course, not changes its way.",
+    "【自然な表現へ】「台風の進路が変わる」は changes its path / shifts course と言います。changes its way とは言いません。",
+    "[자연스럽게 업그레이드] '태풍이 방향을 틀다'는 changes its path / shifts course예요. changes its way라고는 하지 않아요."
   ],
   "改 path/course": [
     "Use path/course",
@@ -929,31 +929,6 @@ export const CONTENT = {
     "Students often feel excited when a surprise holiday is announced.",
     "Students often feel excited when a surprise holiday is announced. （突然の休みが発表されると、生徒たちはよくわくわくします。）",
     "Students often feel excited when a surprise holiday is announced. (뜻밖의 휴일이 발표되면 학생들은 신이 나곤 해요.)"
-  ],
-  "改 classes": [
-    "Use classes",
-    "classes に",
-    "classes로"
-  ],
-  "主詞搭配錯誤": [
-    "Wrong subject",
-    "主語の組み合わせミス",
-    "주어 연어 오류"
-  ],
-  "被取消的是「課程」還是整間「學校建築」？": [
-    "What is canceled: the lessons, or the whole school building?",
-    "中止になるのは「授業」でしょうか、それとも「学校の建物」でしょうか？",
-    "취소된 것은 '수업'일까요, '학교 건물' 전체일까요?"
-  ],
-  "停課英文為 classes were canceled 或 school was closed（不說 school was canceled）。": [
-    "Say classes were canceled or school was closed (not school was canceled).",
-    "休校は英語で classes were canceled または school was closed と言います（school was canceled とは言いません）。",
-    "휴교는 classes were canceled 또는 school was closed예요(school was canceled라고 하지 않아요)."
-  ],
-  "Classes were canceled due to the approaching storm. （因暴風逼近，今日停課。）": [
-    "Classes were canceled due to the approaching storm.",
-    "Classes were canceled due to the approaching storm. （暴風雨の接近により、授業は休講になりました。）",
-    "Classes were canceled due to the approaching storm. (폭풍이 다가와 수업이 취소됐어요.)"
   ],
   "介系詞＋V-ing": [
     "Preposition + V-ing",
@@ -1915,10 +1890,10 @@ export const CONTENT = {
     "「通勤者の命を賭けにする」。主張に一気に重みが出ます。",
     "'출퇴근하는 사람들의 목숨을 걸고 도박하다'. 주장에 바로 무게가 실려요."
   ],
-  "📌 常見錯誤清單：大雨是 heavy rain（不是 big rain）、很喜歡是 really like（不是 very like）、停課是 classes were canceled（不是 school was canceled）。": [
-    "📌 Common mistakes: say heavy rain (not big rain), really like (not very like), and classes were canceled (not school was canceled).",
-    "📌 よくあるミス一覧：大雨は heavy rain（big rain ではない）、とても好きは really like（very like ではない）、休校は classes were canceled（school was canceled ではない）。",
-    "📌 흔한 실수 목록: 큰비는 heavy rain(big rain이 아니에요), 아주 좋아하다는 really like(very like가 아니에요), 휴교는 classes were canceled(school was canceled가 아니에요)."
+  "📌 常見錯誤清單：大雨是 heavy rain（不是 big rain）、很喜歡是 really like（不是 very like）、颱風轉向是 changes its path（不是 changes its way）。": [
+    "📌 Common mistakes: say heavy rain (not big rain), really like (not very like), and changes its path for a typhoon (not changes its way).",
+    "📌 よくあるミス一覧：大雨は heavy rain（big rain ではない）、とても好きは really like（very like ではない）、台風の進路変更は changes its path（changes its way ではない）。",
+    "📌 흔한 실수 목록: 큰비는 heavy rain(big rain이 아니에요), 아주 좋아하다는 really like(very like가 아니에요), 태풍의 진로 변경은 changes its path(changes its way가 아니에요)."
   ],
   "📌 形容詞 -ed/-ing 與介系詞：人感到興奮用 excited；instead of 後面接 V-ing（instead of hanging out）。": [
     "📌 -ed/-ing adjectives and prepositions: a person feels excited, and instead of takes V-ing (instead of hanging out).",

@@ -552,17 +552,17 @@ export const BENCHMARK_SETS = [
           score: 13.0,
           maxScore: 20,
           scoreReason:
-            '結構完整、段落清楚，且除了寫自己的開心經驗，還能想到服務業辛苦與趕課壓力，想法很成熟（13 分）。主要扣分在幾個高中常見文法小陷阱：feel exciting（情緒形容詞 -ed / -ing 混淆）、instead of 後面漏改 V-ing（hang out）、以及中式搭配（school was canceled / changes its way）。把這幾處修乾淨就能輕鬆上 16 分！',
+            '結構完整、段落清楚，且除了寫自己的開心經驗，還能想到服務業辛苦與趕課壓力，想法很成熟（13 分）。主要扣分在幾個高中常見文法小陷阱：feel exciting（情緒形容詞 -ed / -ing 混淆）、instead of 後面漏改 V-ing（hang out）、以及直譯的搭配詞（changes its way）。把這幾處修乾淨就能輕鬆上 16 分！',
           dimensions: [
             { key: 'content', label: '內容切題', score: 3.5, max: 5, note: '兩種情景、親身經驗與雙面看法都有交代，立論平衡。' },
             { key: 'organization', label: '組織結構', score: 3.5, max: 5, note: 'On the one hand / On the other hand / However 轉折清楚。' },
             { key: 'grammar', label: '文法句構', score: 3.0, max: 5, note: 'feel exciting 與 instead of hang out 是明顯文法扣分點。' },
-            { key: 'vocabulary', label: '字彙拼字', score: 3.0, max: 5, note: '拼字全對！但 changes its way 與 school was canceled 稍微中式。' }
+            { key: 'vocabulary', label: '字彙拼字', score: 3.0, max: 5, note: '拼字全對！但 changes its way 是直譯，用字也偏基礎。' }
           ],
           howToImprove: [
             '【基本必改】形容「人感到興奮」用 excited（-ed），形容「事情令人興奮」才用 exciting（-ing）。',
             '【基本必改】instead of 的 of 是介系詞，後面動詞一定要加 -ing（instead of hanging out）。',
-            '【道地升級】「颱風轉向」說 changes its path / shifts course；「停課」說 classes were canceled（不是 school was canceled）。'
+            '【道地升級】「颱風轉向」說 changes its path / shifts course，不說 changes its way。'
           ],
           issues: [
             {
@@ -582,15 +582,6 @@ export const BENCHMARK_SETS = [
               fix: 'feel very excited whenever the news announced',
               reason: '形容人的感受用過去分詞 excited；exciting 用來形容「令人興奮的事物」（如 an exciting day）。',
               example: 'Students often feel excited when a surprise holiday is announced. （宣布意外放假時學生常感到興奮。）'
-            },
-            {
-              original: 'my school was canceled for two days',
-              shortTag: '改 classes',
-              category: '主詞搭配錯誤',
-              hint: '被取消的是「課程」還是整間「學校建築」？',
-              fix: 'classes were canceled for two days',
-              reason: '停課英文為 classes were canceled 或 school was closed（不說 school was canceled）。',
-              example: 'Classes were canceled due to the approaching storm. （因暴風逼近，今日停課。）'
             },
             {
               original: 'instead of hang out carelessly',
@@ -621,7 +612,7 @@ export const BENCHMARK_SETS = [
             }
           ],
           minimalFixText:
-            'In Taiwan, typhoon days do not always look the same. On the one hand, when a strong typhoon really hits, there is heavy rain and strong wind outside. Streets become dangerous, trees fall down, and people have to stay at home to keep safe. On the other hand, sometimes the typhoon changes its path, so the weather is surprisingly calm and sunny. In this case, many people go out to department stores or movie theaters, and long lines appear everywhere just like a weekend.\n\nTo be honest, I used to feel very excited whenever the news announced a typhoon day. Last year, classes were canceled for two days, and I stayed home catching up on sleep and watching dramas with my family. However, I also know that typhoon days can bring inconvenience to service workers who still have to work in the rain. Also, if we miss too many classes, teachers will rush through the lessons before exams. Therefore, although I enjoy having an extra day to relax, I think people should stay home instead of hanging out carelessly during a typhoon day.',
+            'In Taiwan, typhoon days do not always look the same. On the one hand, when a strong typhoon really hits, there is heavy rain and strong wind outside. Streets become dangerous, trees fall down, and people have to stay at home to keep safe. On the other hand, sometimes the typhoon changes its path, so the weather is surprisingly calm and sunny. In this case, many people go out to department stores or movie theaters, and long lines appear everywhere just like a weekend.\n\nTo be honest, I used to feel very excited whenever the news announced a typhoon day. Last year, my school was canceled for two days, and I stayed home catching up on sleep and watching dramas with my family. However, I also know that typhoon days can bring inconvenience to service workers who still have to work in the rain. Also, if we miss too many classes, teachers will rush through the lessons before exams. Therefore, although I enjoy having an extra day to relax, I think people should stay home instead of hanging out carelessly during a typhoon day.',
           upgradedText:
             'In Taiwan, typhoon days can unfold in two completely opposite ways. When a severe storm strikes directly, heavy rain and fierce winds make the streets hazardous, forcing families to stay indoors for safety. Other times, however, the typhoon changes its path overnight, leaving calm and surprisingly sunny skies. Before long, department stores and movie theaters fill up as if it were an ordinary weekend.\n\nTo be honest, I used to feel thrilled whenever a typhoon day was announced. Last year, when classes were canceled for two days, I happily caught up on sleep and watched dramas with my family. Yet I have also come to realize that extra days off put pressure on service workers who still commute in harsh weather, and teachers have to squeeze extra material into every class before exams. While I appreciate an occasional pause to recharge, a typhoon day works best when people treat it as a precaution and stay safely at home.',
           styleRewrites: {
