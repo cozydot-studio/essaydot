@@ -80,6 +80,11 @@
     .opt-btn.selected { border-color: var(--teal); background: var(--teal-soft); font-weight: 600; }
     .opt-btn.right { border-color: #15803d; background: #dcfce7; font-weight: 700; }
     .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); }
+    .try-mark { background: var(--red-soft); color: var(--red-dark); border-bottom: 2px dashed var(--red); padding: 1px 3px; }
+    .try-input { width: 100%; min-height: 64px; margin-top: 8px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font: inherit; font-family: Georgia, "Times New Roman", serif; color: var(--ink); background: #fffefb; resize: vertical; }
+    .try-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .dim-notes { margin: 10px 0 0; padding-left: 18px; font-size: 0.86rem; }
+    @media screen { body.trying .after-try { display: none !important; } }
     .muted { color: var(--muted); font-size: 0.84rem; }
     @media print { .actions, .no-print, .notice-bar { display: none !important; } body { background: #fff; } .card { box-shadow: none; break-inside: avoid; } }
   </style>
@@ -115,16 +120,27 @@
           <h2 style="margin:0 0 4px;font-size:1.1rem;" id="examTitle"></h2>
           <div class="muted" id="scoreReason"></div>
           <div class="dims" id="dimsRow"></div>
+          <ul class="dim-notes" id="dimNotes"></ul>
         </div>
         <div style="text-align:right;">
           <div class="score-big" id="scoreBig">-</div>
           <div class="muted" id="wordCountLine"></div>
         </div>
       </div>
-      <div id="improveWrap" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);"></div>
+      <div id="improveWrap" class="after-try" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);"></div>
     </section>
 
-    <section class="card">
+    <section class="card" id="trySection" style="display:none;">
+      <h2 style="margin:0 0 4px;font-size:1.05rem;" id="tryHeading"></h2>
+      <div class="muted" id="tryIntro"></div>
+      <div class="list" id="tryList"></div>
+      <div class="try-actions no-print" id="tryActions">
+        <button type="button" class="btn btn-red" id="tryDoneBtn"></button>
+        <button type="button" class="btn" id="trySkipBtn"></button>
+      </div>
+    </section>
+
+    <section class="card after-try" id="compareSection">
       <h2 style="margin:0 0 12px;font-size:1.05rem;" id="compareHeading"></h2>
       <div class="grid-2">
         <div class="pane">
@@ -147,7 +163,7 @@
       <p id="aiAccuracyNote" style="margin:12px 0 0;font-size:0.8rem;color:#57534e;"></p>
     </section>
 
-    <section class="card" id="modelSection" style="display:none;">
+    <section class="card after-try" id="modelSection" style="display:none;">
       <h2 style="margin:0 0 10px;font-size:1.05rem;" id="modelHeading"></h2>
       <div class="grid-2">
         <div class="pane">
@@ -163,7 +179,7 @@
       <div class="list" id="patternsList" style="margin-top:14px;"></div>
     </section>
 
-    <section class="card" id="quizSection" style="display:none;">
+    <section class="card after-try" id="quizSection" style="display:none;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <h2 style="margin:0;font-size:1.05rem;" id="quizHeading"></h2>
         <div class="no-print" style="display:flex;gap:8px;">
@@ -194,6 +210,16 @@
       const UI = {
         'zh-TW': {
           title: '英文寫作紅筆批改報告',
+          tryHeading: "✏️ 先自己改改看",
+          tryIntro: "紅底的地方有錯。看提示，把句子改好，再看答案。改過一次會記得比較牢。",
+          tryHint: "提示：",
+          tryPlaceholder: "把整句改好寫在這裡",
+          tryDone: "我改好了，看答案",
+          trySkip: "直接看答案",
+          trySame: "你的改法和建議一樣。",
+          tryDifferent: "和建議的改法不同，但也可能是對的。請對照下面的理由。",
+          tryBlank: "這句沒有作答。",
+          tryFix: "建議改法：",
           btnJson: '💾 備份 JSON',
           btnHtml: '⬇️ 另存獨立網頁 (.html)',
           btnPdf: '📄 列印 / 另存 PDF',
@@ -238,6 +264,16 @@
         },
         en: {
           title: 'Red-Pen English Essay Report',
+          tryHeading: "✏️ Try fixing these first",
+          tryIntro: "The marked part has a mistake. Read the hint, fix the sentence, then check the answers. You remember more when you try first.",
+          tryHint: "Hint: ",
+          tryPlaceholder: "Write the whole corrected sentence here",
+          tryDone: "I'm done, show the answers",
+          trySkip: "Skip to the answers",
+          trySame: "Your fix matches the suggestion.",
+          tryDifferent: "Your fix is different from the suggestion, but it may still be right. Compare it with the reason below.",
+          tryBlank: "You left this one blank.",
+          tryFix: "Suggested fix: ",
           btnJson: '💾 Save JSON',
           btnHtml: '⬇️ Save Standalone HTML',
           btnPdf: '📄 Print / Save PDF',
@@ -282,6 +318,16 @@
         },
         ja: {
           title: '赤ペン英作文添削レポート',
+          tryHeading: "✏️ まず自分で直してみましょう",
+          tryIntro: "色のついた部分に間違いがあります。ヒントを読んで文を直してから、答えを見てください。先に自分で直すと、覚えやすくなります。",
+          tryHint: "ヒント：",
+          tryPlaceholder: "直した文をここに書いてください",
+          tryDone: "直したので答えを見る",
+          trySkip: "すぐに答えを見る",
+          trySame: "提案と同じ直し方です。",
+          tryDifferent: "提案とは違いますが、正しい可能性もあります。下の理由と比べてみてください。",
+          tryBlank: "この文は未回答です。",
+          tryFix: "直し方の提案：",
           btnJson: '💾 JSON 保存',
           btnHtml: '⬇️ 単体 HTML を保存',
           btnPdf: '📄 印刷 / PDF 保存',
@@ -326,6 +372,16 @@
         },
         ko: {
           title: '빨간펜 영작문 첨삭 리포트',
+          tryHeading: "✏️ 먼저 직접 고쳐 보세요",
+          tryIntro: "색칠된 부분에 틀린 곳이 있어요. 힌트를 읽고 문장을 고친 다음 답을 확인하세요. 먼저 고쳐 보면 더 오래 기억나요.",
+          tryHint: "힌트: ",
+          tryPlaceholder: "고친 문장 전체를 여기에 써 주세요",
+          tryDone: "다 고쳤어요, 답 보기",
+          trySkip: "바로 답 보기",
+          trySame: "제안과 똑같이 고쳤어요.",
+          tryDifferent: "제안과 다르지만 맞을 수도 있어요. 아래 이유와 비교해 보세요.",
+          tryBlank: "이 문장은 비워 두었어요.",
+          tryFix: "제안: ",
           btnJson: '💾 JSON 저장',
           btnHtml: '⬇️ 단독 HTML 저장',
           btnPdf: '📄 인쇄 / PDF 저장',
@@ -376,7 +432,7 @@
       document.title = `EssayDot. — ${t.title}`;
 
       // Clear all dynamic containers first so reopening a saved HTML file never duplicates nodes!
-      ['examPillsRow', 'dimsRow', 'improveWrap', 'issuesList', 'upgradesList', 'structureList', 'gapList', 'patternsList', 'quizList'].forEach((id) => {
+      ['examPillsRow', 'dimsRow', 'dimNotes', 'tryList', 'improveWrap', 'issuesList', 'upgradesList', 'structureList', 'gapList', 'patternsList', 'quizList'].forEach((id) => {
         if ($(id)) $(id).replaceChildren();
       });
       if ($('printNoticeBar')) { $('printNoticeBar').style.display = 'none'; $('printNoticeBar').textContent = ''; }
@@ -449,6 +505,13 @@
         s.className = 'dim-pill';
         s.textContent = `${d.name || d.label || ''}: ${d.score ?? '-'}/${d.max ?? d.maxScore ?? ''}`;
         $('dimsRow').appendChild(s);
+        if (d.note) {
+          const li = document.createElement('li');
+          const b = document.createElement('strong');
+          b.textContent = `${d.name || d.label || ''}: `;
+          li.append(b, document.createTextNode(d.note));
+          $('dimNotes').appendChild(li);
+        }
       });
 
       const tips = Array.isArray(data.howToImprove) ? data.howToImprove : (data.howToImprove ? [data.howToImprove] : []);
@@ -561,6 +624,102 @@
         $('upgradesList').appendChild(d);
       });
 
+      // Let the student fix up to 3 sentences before the answers appear.
+      const sentenceAt = (text, pos, len) => {
+        let start = 0;
+        const re = /[.!?]["'\u201d\u2019)]*\s+|\n+/g;
+        let m;
+        while ((m = re.exec(text)) && m.index + m[0].length <= pos) start = m.index + m[0].length;
+        re.lastIndex = pos + len;
+        const next = re.exec(text);
+        // An error that ends with the full stop itself must not pull in the next sentence.
+        const endsHere = /[.!?]$/.test(text.slice(pos, pos + len)) && /^\s|^$/.test(text.slice(pos + len, pos + len + 1));
+        const end = endsHere ? pos + len : (next ? next.index + next[0].trimEnd().length : text.length);
+        return { before: text.slice(start, pos), wrong: text.slice(pos, pos + len), after: text.slice(pos + len, end) };
+      };
+      const tidy = (s) => String(s || '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim();
+      const hasWords = (text, part) => {
+        for (let p = text.indexOf(part); p >= 0; p = text.indexOf(part, p + 1)) {
+          const l = text[p - 1] || ' ';
+          const r = text[p + part.length] || ' ';
+          if (!(/\w/.test(l) && /\w/.test(part[0])) && !(/\w/.test(r) && /\w/.test(part[part.length - 1]))) return true;
+        }
+        return false;
+      };
+      const sameFix = (answer, iss) => {
+        const a = tidy(answer), fix = tidy(iss.fix), wrong = tidy(iss.original);
+        if (!fix || !hasWords(a, fix)) return false;
+        return hasWords(fix, wrong) || !hasWords(a, wrong);
+      };
+      const original = String(data.originalText || '');
+      const triable = issues.filter((iss) => iss && iss.original && iss.fix && String(iss.hint || '').trim() && original.includes(iss.original));
+      const picked = [];
+      const seenRules = new Set();
+      triable.forEach((iss) => {
+        const key = iss.ruleKey || iss.category || iss.original;
+        if (picked.length < 3 && !seenRules.has(key)) { seenRules.add(key); picked.push(iss); }
+      });
+      triable.forEach((iss) => { if (picked.length < 3 && !picked.includes(iss)) picked.push(iss); });
+      document.body.classList.remove('trying');
+      $('trySection').style.display = 'none';
+      $('tryActions').style.display = '';
+      if (picked.length && data.tryFirst !== false && data.forOthers !== true) {
+        document.body.classList.add('trying');
+        $('trySection').style.display = 'block';
+        $('tryHeading').textContent = t.tryHeading;
+        $('tryIntro').textContent = t.tryIntro;
+        $('tryDoneBtn').textContent = t.tryDone;
+        $('trySkipBtn').textContent = t.trySkip;
+        const cards = picked.map((iss, i) => {
+          const card = document.createElement('div');
+          card.className = 'item';
+          const s = sentenceAt(original, original.indexOf(iss.original), iss.original.length);
+          const line = document.createElement('div');
+          line.style.cssText = 'font-family:Georgia,serif;line-height:1.7;';
+          const mark = document.createElement('span');
+          mark.className = 'try-mark';
+          mark.textContent = s.wrong;
+          line.append(document.createTextNode(`${i + 1}. ${s.before}`), mark, document.createTextNode(s.after));
+          const hint = document.createElement('div');
+          hint.className = 'muted';
+          hint.style.marginTop = '4px';
+          hint.textContent = t.tryHint + iss.hint;
+          const input = document.createElement('textarea');
+          input.className = 'try-input';
+          input.placeholder = t.tryPlaceholder;
+          input.setAttribute('aria-label', `${i + 1}. ${t.tryPlaceholder}`);
+          input.spellcheck = false;
+          card.append(line, hint, input);
+          $('tryList').appendChild(card);
+          return { card, input, iss };
+        });
+        const reveal = (compare) => {
+          document.body.classList.remove('trying');
+          $('tryActions').style.display = 'none';
+          if (!compare) { $('trySection').style.display = 'none'; $('compareSection').scrollIntoView({ block: 'start' }); return; }
+          cards.forEach(({ card, input, iss }) => {
+            input.readOnly = true;
+            const note = document.createElement('div');
+            note.style.cssText = 'margin-top:8px;font-size:0.88rem;';
+            const verdict = document.createElement('div');
+            verdict.style.fontWeight = '700';
+            verdict.textContent = !input.value.trim() ? t.tryBlank : (sameFix(input.value, iss) ? t.trySame : t.tryDifferent);
+            const fixLine = document.createElement('div');
+            const fix = document.createElement('span');
+            fix.className = 'fix';
+            fix.textContent = iss.fix;
+            fixLine.append(document.createTextNode(t.tryFix), fix);
+            const why = document.createElement('div');
+            why.className = 'muted';
+            why.textContent = iss.reason || '';
+            note.append(verdict, fixLine, why);
+            card.appendChild(note);
+          });
+        };
+        $('tryDoneBtn').onclick = () => reveal(true);
+        $('trySkipBtn').onclick = () => reveal(false);
+      }
+
       const mp = data.modelPack;
       if (mp && mp.modelText) {
         $('modelSection').style.display = 'block';
@@ -638,7 +797,7 @@
       const triggerHtmlDownload = () => {
         // Clone DOM and empty rendered containers so reopening the saved HTML file renders cleanly once!
         const clone = document.documentElement.cloneNode(true);
-        ['examPillsRow', 'dimsRow', 'improveWrap', 'beforeProse', 'afterProse', 'issuesList', 'upgradesList', 'modelProse', 'structureList', 'gapList', 'patternsList', 'quizList'].forEach((id) => {
+        ['examPillsRow', 'dimsRow', 'dimNotes', 'tryList', 'improveWrap', 'beforeProse', 'afterProse', 'issuesList', 'upgradesList', 'modelProse', 'structureList', 'gapList', 'patternsList', 'quizList'].forEach((id) => {
           const el = clone.querySelector('#' + id);
           if (el) el.innerHTML = '';
         });

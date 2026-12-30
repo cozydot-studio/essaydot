@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "EssayDot Grading Result (v9.7)",
+  "title": "EssayDot Grading Result (v9.8)",
   "type": "object",
   "required": ["originalText", "score", "maxScore", "scoreReason", "issues", "minimalFixText"],
   "properties": {
@@ -22,7 +22,15 @@
     },
     "score": { "type": "number" },
     "maxScore": { "type": "number" },
-    "scoreReason": { "type": "string", "minLength": 1 },
+    "scoreReason": { "type": "string", "minLength": 1, "description": "Shown before the student tries, so it must not contain corrected words" },
+    "tryFirst": {
+      "type": "boolean",
+      "description": "Default true: the report asks the student to fix up to 3 sentences before it shows the answers. Set false when the user wants the answers right away."
+    },
+    "forOthers": {
+      "type": "boolean",
+      "description": "Set true when a teacher or parent grades someone else's essay: no try-first step, and the essay is left out of the user's own learning record."
+    },
     "createdAt": { "type": "string" },
     "dimensions": {
       "type": "array",
@@ -40,7 +48,7 @@
           "score": { "type": "number" },
           "max": { "type": "number" },
           "maxScore": { "type": "number" },
-          "note": { "type": "string" }
+          "note": { "type": "string", "description": "Evidence quoted from the essay, then what is missing for the next band" }
         }
       }
     },
@@ -56,7 +64,13 @@
           "fix": { "type": "string" },
           "category": { "type": "string" },
           "shortTag": { "type": "string" },
-          "reason": { "type": "string" }
+          "ruleKey": {
+            "type": "string",
+            "enum": ["tense", "agreement", "article", "noun-number", "preposition", "word-form", "verb-pattern", "spelling", "punctuation", "sentence-structure", "word-choice", "other"],
+            "description": "Use the same key every time for the same kind of error, so recurring weaknesses can be found"
+          },
+          "hint": { "type": "string", "description": "Points to the rule without giving the corrected words" },
+          "reason": { "type": "string", "description": "Starts with the rule that is broken" }
         }
       }
     },

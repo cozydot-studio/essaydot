@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
-  <title>EssayDot. — 紅筆英文寫作教練 (v9.7)</title>
+  <title>EssayDot. — 紅筆英文寫作教練 (v9.8)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C8372D'/%3E%3Crect x='9' y='9' width='46' height='46' rx='9' fill='%23FCFBF8'/%3E%3Cpath d='M18 35 L29 45 L47 21' fill='none' stroke='%23C8372D' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='45' r='5' fill='%232A7B6F'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=9.13" />
+  <link rel="stylesheet" href="./styles.css?v=9.14" />
 </head>
 <body>
   <!-- ACT 1: Archival Library Card Lobby (Option B — Pick Exam Goal First!) -->
@@ -18,7 +18,7 @@
     <header class="lobby-nav">
       <div class="brand-group">
         <span class="brand-wordmark">EssayDot<span style="color:var(--red-pen);">.</span></span>
-        <span style="font-size:0.7rem;font-family:var(--font-mono);color:var(--ink-muted);margin-left:4px;font-weight:600;">v9.7</span>
+        <span style="font-size:0.7rem;font-family:var(--font-mono);color:var(--ink-muted);margin-left:4px;font-weight:600;">v9.8</span>
       </div>
       <div class="lobby-nav-right" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <button type="button" id="lobbyHowToBtn" class="howto-nav-btn">❓ 不會用請教我</button>
@@ -88,7 +88,7 @@
       <button type="button" class="back-home-chip" id="backToLobbyBtn" title="回首頁切換考試">
         <span class="back-arrow" aria-hidden="true">←</span>
         <span class="brand-wordmark">EssayDot<span style="color:var(--red-pen);">.</span></span>
-        <span style="font-size:0.65rem;font-family:var(--font-mono);color:var(--ink-muted);margin-left:2px;">v9.7</span>
+        <span style="font-size:0.65rem;font-family:var(--font-mono);color:var(--ink-muted);margin-left:2px;">v9.8</span>
       </button>
       <button type="button" class="top-context-pill" id="openGoalBtn" title="切換考試標準與查看公開評分原則">
         <span>🎯 <strong id="activePackLabel">學測英文 (20分)</strong></span>
@@ -748,7 +748,7 @@
           <a id="settingsDlZipLink" href="./essaydot-skill.zip" download="essaydot-skill.zip" class="btn btn-sm btn-accent" style="font-weight:700;text-decoration:none;display:none;">⬇️ 下載完整包 (.zip)</a>
           <a id="settingsGhLink" href="https://github.com/cozydot-studio/essaydot" target="_blank" rel="noopener" class="btn btn-sm btn-primary" style="text-decoration:none;display:none;">⭐ GitHub 原始碼 ↗</a>
         </div>
-        <div id="skillUpdatedNote" style="font-size:0.76rem;font-weight:700;line-height:1.55;color:var(--ink-primary);">🆕 Skill 已更新（v9.7，2026-12-30）：減少把正確英文判成錯。以前下載過的人，請重新下載並換掉舊檔。</div>
+        <div id="skillUpdatedNote" style="font-size:0.76rem;font-weight:700;line-height:1.55;color:var(--ink-primary);">🆕 Skill 已更新（v9.8，2026-12-31）：先讓學生自己改再看答案、每項分數都附上原文依據，也會留意重複犯的錯。以前下載過的人，請重新下載並換掉舊檔。</div>
         <div id="skillCopyStatus" style="display:none;font-size:0.76rem;font-weight:700;color:#0f766e;line-height:1.5;"></div>
 
         <ol id="skillGuideStepsList" style="margin:0;padding-left:20px;font-size:0.82rem;color:var(--ink-primary);line-height:1.7;display:flex;flex-direction:column;gap:8px;white-space:pre-line;border-top:1px dashed var(--accent-teal-border);padding-top:10px;"></ol>
@@ -1116,6 +1116,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=9.13"></script>
+  <script type="module" src="./app.js?v=9.14"></script>
 </body>
 </html>

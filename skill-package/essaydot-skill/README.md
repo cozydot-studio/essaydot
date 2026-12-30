@@ -1,16 +1,17 @@
-# EssayDot (v9.7): Full Skill Pack (`essaydot-skill`)
+# EssayDot (v9.8): Full Skill Pack (`essaydot-skill`)
 
 Bring EssayDot's open 2026 exam scoring framework directly into your own AI workspace. No API key input on any website, and no need to come back to an external site once installed.
 
-**New in v9.7 (2026-12-30):** accuracy rules that help stop the AI from marking correct English as wrong. If you installed an older version, replace all the old files with this folder.
+**New in v9.8 (2026-12-31):** students try first and see the answers after, every score quotes evidence from the essay, recurring mistakes are tracked on your own computer, and workarounds for current AI limits are now optional helper packs. If you installed an older version, replace all the old files with this folder.
 
 ## What's Inside
 - `SKILL.md`: Two-tier red-pen grading rules, automatic same-topic model essay, 3 bespoke patterns, 4 targeted MCQs, and standalone visual Red-Pen Desk instructions.
-- `essaydot-all-rubrics.txt`: All 9 structured 2026 scoring guides combined into one plain-text file (ready for 1-click upload to Google Gemini Skills, Claude Projects, and ChatGPT Projects).
+- `HELPERS.md`: Optional helper packs for current AI limits (showing a web page in a chat app, running the script, avoiding AI-sounding English). Each pack says when to skip it. You can delete this file.
+- `essaydot-all-rubrics.txt`: The helper packs, plus all 9 structured 2026 scoring guides combined into one plain-text file (ready for 1-click upload to Google Gemini Skills, Claude Projects, and ChatGPT Projects).
 - `rubrics/`: Individual JSON scoring guides for all 9 exams (`ielts-t2`, `ielts-t1`, `toefl-en`, `gre-en`, `gsat-en`, `gept-inter`, `gept-elem`, `eiken-jp`, `daily-en`), with band anchors, deterministic checks, and official reference URLs.
 - `schema/grading.schema.json`: JSON Schema defining every top-level and nested field used by the report template.
 - `templates/report-template.html`: Standalone offline 4-language Kyoto-paper Red-Pen Desk (Before/After diff, Grammar-Fix vs Upgraded toggle, same-topic model essay, interactive 4-choice quiz, sandbox-safe HTML/PDF export, and CSP `connect-src 'none'`).
-- `scripts/render_report.py`: Stdlib-only Python 3.8+ helper that validates the JSON via stdin or file, writes the HTML report to `~/EssayDot/reports/`, logs metadata-only history to `~/EssayDot/reports/history.json`, and opens it in your browser.
+- `scripts/render_report.py`: Stdlib-only Python 3.8+ helper that validates the JSON via stdin or file, writes the HTML report to `~/EssayDot/reports/`, logs history without any essay text to `~/EssayDot/reports/history.json` (date, exam, score, error types, and a short fingerprint so the same essay is not counted twice), and opens it in your browser. `--recent` lists recurring error types.
 - `examples/`: `sample-grading.json` and a pre-rendered `sample-report.html` you can open in any browser right away.
 
 ## 3-Step Setup by Platform (checked Dec 2026)

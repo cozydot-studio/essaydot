@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * EssayDot Single-Source-of-Truth Build Script (v9.7)
+ * EssayDot Single-Source-of-Truth Build Script (v9.8)
  * Regenerates all 9 rubrics/*.json, essaydot-all-rubrics.txt (skill + root),
  * root SKILL.md (for Gemini Skills Upload), examples/sample-report.html, and essaydot-skill.zip.
  * Pass `--install` to also sync into ~/.claude/skills/essaydot/.
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'url';
 import { execFileSync } from 'child_process';
 import { SKILL_PACKS, ACCURACY_RULES, getOfficialMeta, RUBRIC_FRAMEWORK_VERSION } from './skill-packs.js';
 
-const VERSION = '9.7';
+const VERSION = '9.8';
 const SEMVER = `${VERSION}.0`;
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 const skillDir = path.join(rootDir, 'skill-package', 'essaydot-skill');
@@ -71,6 +71,10 @@ for (const [id, pack] of Object.entries(SKILL_PACKS)) {
   for (const [i, r] of (pack.calibrationRules || []).entries()) txtLines.push(`  ${i + 1}. ${r}`);
   txtLines.push('');
 }
+
+// People who can only upload SKILL.md plus one text file still get the optional helper packs.
+txtLines.push('============================================================');
+txtLines.push(fs.readFileSync(path.join(skillDir, 'HELPERS.md'), 'utf8').trim(), '');
 
 const txtContent = txtLines.join('\n');
 fs.writeFileSync(path.join(skillDir, 'essaydot-all-rubrics.txt'), txtContent, 'utf8');

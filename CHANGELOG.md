@@ -1,5 +1,26 @@
 # Changelog
 
+## v9.8.0 (2026-12-31)
+
+**The Skill has changed. If you installed it before, download it again and replace the old files.**
+
+### Added
+- **Try first.** The report opens with up to 3 of the student's own sentences to fix, each with a hint. The corrections, rewrite, model essay and quiz appear after they try or choose to skip. Teachers and parents grading someone else's essay go straight to the answers.
+- **Evidence for every score.** Each scoring area quotes the essay and says what is missing for the next band. The report now shows these notes.
+- **Recurring mistakes.** With tools that can run scripts (such as Claude Code), the Skill can see which types of mistakes came back in recent essays and put them first in the tips and quiz. This record stays on your computer and contains no essay text.
+
+### Changed
+- `SKILL.md` is about 25% shorter. Long step-by-step instructions and word lists became clear principles.
+- Workarounds for current AI limits moved to `HELPERS.md`, also included at the end of `essaydot-all-rubrics.txt`. Each helper pack says when to skip it, so a more capable AI can ignore the ones it does not need.
+
+### 繁體中文
+**Skill 有更新。以前安裝過的人，請重新下載並換掉舊檔。**
+- 新增「先自己改」：報告一開始會挑最多 3 句學生自己的句子，附上提示，讓學生先改。改完或選擇跳過之後，才會出現修正、改寫、範文和練習題。老師或家長批改別人的作文時，會直接看到答案。
+- 新增評分依據：每個評分項目都會引用原文，並說明離下一級還差什麼，報告裡也看得到。
+- 新增重複錯誤提醒：使用能執行程式的工具（例如 Claude Code）時，Skill 會看出最近幾篇一再出現的錯誤類型，優先放進建議和練習題。紀錄只存在自己的電腦，不含作文內容。
+- 調整：`SKILL.md` 縮短約四分之一，過細的步驟和用字清單改成清楚的原則。
+- 調整：針對目前 AI 不足的步驟移到 `HELPERS.md`，`essaydot-all-rubrics.txt` 最後也有同樣內容。每個輔助包都寫明什麼情況可以跳過，AI 變強後就不用讀。
+
 ## v9.7.3 (2026-12-30)
 
 **The Skill files are the same as in v9.7.0, so there is no need to download them again.**

@@ -80,6 +80,11 @@
     .opt-btn.selected { border-color: var(--teal); background: var(--teal-soft); font-weight: 600; }
     .opt-btn.right { border-color: #15803d; background: #dcfce7; font-weight: 700; }
     .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); }
+    .try-mark { background: var(--red-soft); color: var(--red-dark); border-bottom: 2px dashed var(--red); padding: 1px 3px; }
+    .try-input { width: 100%; min-height: 64px; margin-top: 8px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font: inherit; font-family: Georgia, "Times New Roman", serif; color: var(--ink); background: #fffefb; resize: vertical; }
+    .try-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .dim-notes { margin: 10px 0 0; padding-left: 18px; font-size: 0.86rem; }
+    @media screen { body.trying .after-try { display: none !important; } }
     .muted { color: var(--muted); font-size: 0.84rem; }
     @media print { .actions, .no-print, .notice-bar { display: none !important; } body { background: #fff; } .card { box-shadow: none; break-inside: avoid; } }
   </style>
@@ -115,16 +120,27 @@
           <h2 style="margin:0 0 4px;font-size:1.1rem;" id="examTitle"></h2>
           <div class="muted" id="scoreReason"></div>
           <div class="dims" id="dimsRow"></div>
+          <ul class="dim-notes" id="dimNotes"></ul>
         </div>
         <div style="text-align:right;">
           <div class="score-big" id="scoreBig">-</div>
           <div class="muted" id="wordCountLine"></div>
         </div>
       </div>
-      <div id="improveWrap" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);"></div>
+      <div id="improveWrap" class="after-try" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);"></div>
     </section>
 
-    <section class="card">
+    <section class="card" id="trySection" style="display:none;">
+      <h2 style="margin:0 0 4px;font-size:1.05rem;" id="tryHeading"></h2>
+      <div class="muted" id="tryIntro"></div>
+      <div class="list" id="tryList"></div>
+      <div class="try-actions no-print" id="tryActions">
+        <button type="button" class="btn btn-red" id="tryDoneBtn"></button>
+        <button type="button" class="btn" id="trySkipBtn"></button>
+      </div>
+    </section>
+
+    <section class="card after-try" id="compareSection">
       <h2 style="margin:0 0 12px;font-size:1.05rem;" id="compareHeading"></h2>
       <div class="grid-2">
         <div class="pane">
@@ -147,7 +163,7 @@
       <p id="aiAccuracyNote" style="margin:12px 0 0;font-size:0.8rem;color:#57534e;"></p>
     </section>
 
-    <section class="card" id="modelSection" style="display:none;">
+    <section class="card after-try" id="modelSection" style="display:none;">
       <h2 style="margin:0 0 10px;font-size:1.05rem;" id="modelHeading"></h2>
       <div class="grid-2">
         <div class="pane">
@@ -163,7 +179,7 @@
       <div class="list" id="patternsList" style="margin-top:14px;"></div>
     </section>
 
-    <section class="card" id="quizSection" style="display:none;">
+    <section class="card after-try" id="quizSection" style="display:none;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <h2 style="margin:0;font-size:1.05rem;" id="quizHeading"></h2>
         <div class="no-print" style="display:flex;gap:8px;">
@@ -175,7 +191,7 @@
     </section>
   </div>
 
-  <script id="essaydot-data" type="application/json">{"lang": "en", "createdAt": "2026-12-29", "packId": "ielts-t2", "packName": "IELTS Writing Task 2 (Band 9)", "examPrompt": "Some people think governments should spend more money on public transportation rather than building new roads. To what extent do you agree or disagree?", "originalText": "In many big cities around the world, traffic jam have become a very serious problem for daily commuters. Some people argue that governments should invest more public budget into buses and subways instead of constructing new highways. I strongly agree with this view because better transit reduces congestion and protects the environment.\n\nFirst of all, expanding public transportation moves far more passengers than widening roads. Many studies shows that when a city builds a new highway, more residents simply buy cars, so the traffic returns within a few years. By contrast, a reliable subway line can carry thousands of people every hour without taking up extra urban space. In addition, public transit gives a useful information and predictable schedule to office workers who do not want to waste time looking for parking. Affordable transit passes also help students and lower-income families travel across the city safely every single day.\n\nSecond, prioritizing public transport is much more better for air quality and public health. Private vehicles release large amounts of carbon emissions, which makes urban pollution worse during rush hour. When cities improve electric buses and safe bike lanes around train stations, citizens are more willing to leave their cars at home. Although building new roads can help rural towns where train tracks are too expensive, most dense cities benefit far more from efficient transit networks.\n\nIn conclusion, while road maintenance remains necessary in remote regions, governments should put the largest share of transport funding into public transit. Doing so not only eases daily traffic pressure but also creates cleaner and healthier cities for future generations.", "score": 6.5, "maxScore": 9, "scoreReason": "This 264-word essay clearly meets the 250-word requirement and presents a well-structured position with a balanced concession. However, recurring grammar slips (subject-verb agreement, uncountable nouns, and double comparatives) and occasional informal phrasing keep Grammatical Range and Accuracy and Lexical Resource at Band 6.0 to 6.5.", "dimensions": [{"name": "Task Response", "score": 7.0, "max": 9, "note": "Clear thesis, relevant examples, and a balanced concession for rural regions."}, {"name": "Coherence & Cohesion", "score": 7.0, "max": 9, "note": "Logical 4-paragraph flow with smooth transitions between ideas."}, {"name": "Lexical Resource", "score": 6.5, "max": 9, "note": "Accurate topic vocabulary, though a few collocations remain basic or slightly imprecise."}, {"name": "Grammatical Range & Accuracy", "score": 6.0, "max": 9, "note": "Good mix of complex clauses, held back by avoidable agreement and noun-count errors."}], "howToImprove": ["Check subject-verb agreement carefully with plural subjects ('traffic jams have', 'Many studies show').", "Watch uncountable nouns like 'information' (never pair with 'a') and avoid double comparatives ('much more better').", "Replace repetitive intensifiers ('very serious', 'far more') with precise collocations ('chronic congestion', 'substantially higher capacity')."], "issues": [{"original": "traffic jam have become", "fix": "traffic jams have become", "category": "Subject-Verb Agreement", "shortTag": "plural", "reason": "The verb 'have' requires the plural subject 'traffic jams' (or 'traffic congestion has')."}, {"original": "Many studies shows", "fix": "Many studies show", "category": "Subject-Verb Agreement", "shortTag": "verb -s", "reason": "Plural subject 'Many studies' takes the base verb 'show', not 'shows'."}, {"original": "a useful information", "fix": "useful information", "category": "Uncountable Noun", "shortTag": "no 'a'", "reason": "'Information' is uncountable in English and cannot take the indefinite article 'a'."}, {"original": "predictable schedule", "fix": "predictable schedules", "category": "Countable Singular", "shortTag": "plural", "reason": "Singular countable 'schedule' needs an article ('a predictable schedule') or plural form ('predictable schedules')."}, {"original": "much more better", "fix": "much better", "category": "Double Comparative", "shortTag": "no 'more'", "reason": "'Better' is already comparative; adding 'more' creates a double comparative error."}], "upgrades": [{"original": "a very serious problem for daily commuters", "upgraded": "a chronic burden for daily commuters", "category": "Lexical Precision", "shortTag": "precision", "reason": "Your original phrase is grammatically fine, but 'chronic burden' sounds sharper and replaces the generic 'very serious'."}, {"original": "so the traffic returns within a few years", "upgraded": "causing congestion to rebound within a few years", "category": "Clause Variety", "shortTag": "participle", "reason": "Using a result participle clause ('causing ... to rebound') tightens sentence flow and lifts grammatical range."}, {"original": "makes urban pollution worse during rush hour", "upgraded": "exacerbates urban air pollution during peak commuting hours", "category": "Academic Collocation", "shortTag": "collocation", "reason": "'Exacerbates ... during peak commuting hours' is an idiomatic Band 7.5+ academic collocation."}], "minimalFixText": "In many big cities around the world, traffic jams have become a very serious problem for daily commuters. Some people argue that governments should invest more public budget into buses and subways instead of constructing new highways. I strongly agree with this view because better transit reduces congestion and protects the environment.\n\nFirst of all, expanding public transportation moves far more passengers than widening roads. Many studies show that when a city builds a new highway, more residents simply buy cars, so the traffic returns within a few years. By contrast, a reliable subway line can carry thousands of people every hour without taking up extra urban space. In addition, public transit gives useful information and predictable schedules to office workers who do not want to waste time looking for parking. Affordable transit passes also help students and lower-income families travel across the city safely every single day.\n\nSecond, prioritizing public transport is much better for air quality and public health. Private vehicles release large amounts of carbon emissions, which makes urban pollution worse during rush hour. When cities improve electric buses and safe bike lanes around train stations, citizens are more willing to leave their cars at home. Although building new roads can help rural towns where train tracks are too expensive, most dense cities benefit far more from efficient transit networks.\n\nIn conclusion, while road maintenance remains necessary in remote regions, governments should put the largest share of transport funding into public transit. Doing so not only eases daily traffic pressure but also creates cleaner and healthier cities for future generations.", "upgradedText": "In major cities worldwide, traffic congestion has become a chronic burden for daily commuters. Many argue that governments should direct a larger share of transport budgets toward buses and rail systems rather than building new highways. I strongly agree with this view because dependable public transit eases bottlenecks and protects urban air quality.\n\nFirst, expanding public transit moves far more passengers per square meter than widening roads. Urban transport research consistently shows that opening new highways encourages more residents to buy private cars, causing congestion to rebound within a few years. By contrast, a single rail line can transport tens of thousands of commuters each hour without consuming scarce urban land. Moreover, real-time arrival updates and dependable schedules free office workers from the stress of hunting for parking, while affordable transit passes give students and lower-income families safe, reliable mobility across the city.\n\nSecond, prioritizing public transportation brings measurable gains for air quality and public health. Private cars generate heavy tailpipe emissions, which exacerbates urban air pollution during peak commuting hours. When municipalities pair electric bus fleets with safe cycling paths around stations, residents become far more willing to leave their vehicles at home. While new roads remain sensible in sparsely populated rural regions where rail lines are financially impractical, densely populated cities gain far more from connected transit networks.\n\nIn conclusion, although targeted road upkeep is still needed outside urban centers, governments should allocate the majority of transport funding to public transit. Doing so relieves daily congestion while building cleaner, healthier cities for future generations.", "highlights": [{"phrase": "a chronic burden for daily commuters", "note": "Replaces 'very serious problem' with crisp, natural academic phrasing."}, {"phrase": "causing congestion to rebound within a few years", "note": "Concise participle result clause showing Band 7.5+ sentence control."}, {"phrase": "exacerbates urban air pollution during peak commuting hours", "note": "Strong natural academic collocation."}], "modelPack": {"modelTitle": "Same-Topic Band 8.0 Model Essay (278 words)", "modelText": "Across rapidly growing cities, worsening gridlock has forced policymakers to rethink how transport budgets are spent. While some still favor expanding highway networks, I strongly agree that governments should allocate the majority of transport funding to public transit because it delivers far higher capacity and lower environmental costs.\n\nThe primary advantage of mass transit is spatial efficiency. Widening roads often triggers induced demand: once a new lane eases delays, more residents decide to drive, and congestion quickly returns to previous levels. Rail corridors and dedicated bus lanes avoid this trap by moving thousands of commuters along a narrow footprint. In cities such as Tokyo and Taipei, punctual subway networks allow millions of residents to cross metropolitan areas reliably without needing a private car or urban parking space.\n\nEqually important is the long-term impact on public health and municipal finances. Private vehicles are a leading source of fine particulate pollution and greenhouse gases, imposing heavy healthcare costs on urban populations. Shifting commuters onto electric buses and metro lines cuts emissions per passenger sharply and makes streetscapes safer for pedestrians and cyclists. Admittedly, rural areas with scattered settlements still rely on well-maintained roads because rail construction cannot be justified there. Even so, the bulk of national commuting demand is concentrated in metropolitan corridors where public transit provides the highest social return.\n\nIn short, although targeted road upkeep remains essential in remote communities, prioritizing public transportation is the more sustainable choice. Investing in fast, affordable transit relieves daily bottlenecks and creates healthier cities over the long term.", "highlights": [{"phrase": "triggers induced demand", "note": "Accurate domain concept explained naturally in the next clause."}, {"phrase": "moving thousands of commuters along a narrow footprint", "note": "Concrete, visual contrast against wide highways."}, {"phrase": "Admittedly, rural areas with scattered settlements still rely on well-maintained roads", "note": "Natural, concise Band 8 concession without clunky templates."}], "structureMap": [{"part": "Introduction", "role": "Context + Clear Thesis", "quote": "I strongly agree that governments should allocate the majority of transport funding to public transit", "note": "Answers 'to what extent' directly and previews both body arguments in one sentence."}, {"part": "Body Paragraph 1", "role": "Mechanism + Real-World Proof", "quote": "Widening roads often triggers induced demand", "note": "Explains WHY new roads fail instead of only repeating 'cars cause traffic', then backs it up with Tokyo and Taipei."}, {"part": "Body Paragraph 2", "role": "Second Reason + Measured Concession", "quote": "Admittedly, rural areas with scattered settlements still rely on well-maintained roads", "note": "Acknowledges the exception briefly and pivots back smoothly with 'Even so'."}], "gapChecks": ["Your draft mentions that traffic returns, whereas the Band 8 model names the exact mechanism ('induced demand') and adds concrete city examples.", "Your draft repeats 'far more' three times; the model varies phrasing ('higher capacity', 'sharply', 'the highest social return').", "Your draft has 5 avoidable agreement and article slips; proofreading plural nouns and uncountable nouns alone pushes accuracy toward Band 7.0."], "patterns": [{"name": "Cause -> Participle Result Clause", "modelSentence": "Opening new highways encourages more residents to drive, causing congestion to rebound within a few years.", "whyForYou": "Replaces repetitive 'so ...' clauses in your Body 1 and demonstrates smoother Band 7+ complex grammar."}, {"name": "Measured Concession + Pivot ('Admittedly ... Even so ...')", "modelSentence": "Admittedly, rural towns still depend on well-maintained roads. Even so, dense cities gain far more from connected rail networks.", "whyForYou": "Gives your rural-road counterargument sharper rhetorical balance without sounding like a memorized template."}, {"name": "Concrete Metric Contrast ('per passenger' / 'along a narrow footprint')", "modelSentence": "Shifting commuters onto electric buses and metro lines cuts emissions per passenger sharply.", "whyForYou": "Replaces vague phrases like 'much better' with measurable comparisons that score higher in Task Response and Lexical Resource."}]}, "practiceQuestions": [{"focus": "Subject-Verb Agreement", "prompt": "Choose the grammatically correct sentence for your opening paragraph:", "options": ["Traffic jam have become a chronic burden for daily commuters.", "Traffic jams have become a chronic burden for daily commuters.", "Traffic jams has become a chronic burden for daily commuters.", "Traffic jam are becoming a chronic burden for daily commuters."], "answerIndex": 1, "explain": "Plural subject 'Traffic jams' pairs with plural auxiliary 'have' (or use uncountable 'Traffic congestion has')."}, {"focus": "Uncountable Nouns", "prompt": "Which sentence uses 'information' correctly?", "options": ["Public transit gives a useful information to office workers.", "Public transit gives many useful informations to office workers.", "Public transit provides useful information to office workers.", "Public transit provides an useful information to office workers."], "answerIndex": 2, "explain": "'Information' is uncountable: never use 'a/an' or add '-s'."}, {"focus": "Comparatives", "prompt": "Fix the double comparative error in Body Paragraph 2:", "options": ["Prioritizing public transport is much more better for air quality.", "Prioritizing public transport is more better for air quality.", "Prioritizing public transport is much better for air quality.", "Prioritizing public transport is very better for air quality."], "answerIndex": 2, "explain": "'Better' is already comparative; modify it with 'much' or 'far', never 'more' or 'very'."}, {"focus": "Subject-Verb Agreement", "prompt": "Complete the sentence accurately: 'Many urban transport studies ____ that widening roads rarely solves gridlock.'", "options": ["shows", "is showing", "show", "showing"], "answerIndex": 2, "explain": "'Many urban transport studies' is plural and requires the plural verb 'show'."}]}</script>
+  <script id="essaydot-data" type="application/json">{"lang": "en", "createdAt": "2026-12-29", "packId": "ielts-t2", "packName": "IELTS Writing Task 2 (Band 9)", "examPrompt": "Some people think governments should spend more money on public transportation rather than building new roads. To what extent do you agree or disagree?", "originalText": "In many big cities around the world, traffic jam have become a very serious problem for daily commuters. Some people argue that governments should invest more public budget into buses and subways instead of constructing new highways. I strongly agree with this view because better transit reduces congestion and protects the environment.\n\nFirst of all, expanding public transportation moves far more passengers than widening roads. Many studies shows that when a city builds a new highway, more residents simply buy cars, so the traffic returns within a few years. By contrast, a reliable subway line can carry thousands of people every hour without taking up extra urban space. In addition, public transit gives a useful information and predictable schedule to office workers who do not want to waste time looking for parking. Affordable transit passes also help students and lower-income families travel across the city safely every single day.\n\nSecond, prioritizing public transport is much more better for air quality and public health. Private vehicles release large amounts of carbon emissions, which makes urban pollution worse during rush hour. When cities improve electric buses and safe bike lanes around train stations, citizens are more willing to leave their cars at home. Although building new roads can help rural towns where train tracks are too expensive, most dense cities benefit far more from efficient transit networks.\n\nIn conclusion, while road maintenance remains necessary in remote regions, governments should put the largest share of transport funding into public transit. Doing so not only eases daily traffic pressure but also creates cleaner and healthier cities for future generations.", "score": 6.5, "maxScore": 9, "scoreReason": "This 264-word essay clearly meets the 250-word requirement and presents a well-structured position with a balanced concession. However, recurring grammar slips (subject-verb agreement, uncountable nouns, and double comparatives) and occasional informal phrasing keep Grammatical Range and Accuracy and Lexical Resource at Band 6.0 to 6.5.", "dimensions": [{"name": "Task Response", "score": 7.0, "max": 9, "note": "\"I strongly agree with this view\" states a clear position, and the point about rural towns is a fair concession. Next band: support the claims with a specific city or result instead of \"Many studies\"."}, {"name": "Coherence & Cohesion", "score": 7.0, "max": 9, "note": "\"By contrast\" and \"In addition\" link ideas clearly across 4 paragraphs. Next band: connect the second reason to the first instead of starting again with \"Second\"."}, {"name": "Lexical Resource", "score": 6.5, "max": 9, "note": "\"carbon emissions\" and \"rush hour\" are accurate topic words. Next band: replace general wording such as \"very serious problem\" with something more exact."}, {"name": "Grammatical Range & Accuracy", "score": 6.0, "max": 9, "note": "\"Although building new roads can help rural towns where...\" shows good complex sentences. Next band: remove basic slips such as \"studies shows\" and \"much more better\"."}], "howToImprove": ["Check subject-verb agreement carefully with plural subjects ('traffic jams have', 'Many studies show').", "Watch uncountable nouns like 'information' (never pair with 'a') and avoid double comparatives ('much more better').", "Replace repetitive intensifiers ('very serious', 'far more') with precise collocations ('chronic congestion', 'substantially higher capacity')."], "issues": [{"original": "traffic jam have become", "fix": "traffic jams have become", "category": "Subject-Verb Agreement", "shortTag": "plural", "ruleKey": "agreement", "hint": "Look at \"have\". Is the noun in front of it one thing or many?", "reason": "Subject-verb agreement: The verb 'have' requires the plural subject 'traffic jams' (or 'traffic congestion has')."}, {"original": "Many studies shows", "fix": "Many studies show", "category": "Subject-Verb Agreement", "shortTag": "verb -s", "ruleKey": "agreement", "hint": "\"Studies\" is plural. Which verb form goes with a plural subject?", "reason": "Subject-verb agreement: Plural subject 'Many studies' takes the base verb 'show', not 'shows'."}, {"original": "a useful information", "fix": "useful information", "category": "Uncountable Noun", "shortTag": "no 'a'", "ruleKey": "noun-number", "hint": "Can you count \"information\"? What does that mean for the small word at the start?", "reason": "Uncountable noun: 'Information' is uncountable in English and cannot take the indefinite article 'a'."}, {"original": "predictable schedule", "fix": "predictable schedules", "category": "Countable Singular", "shortTag": "plural", "ruleKey": "noun-number", "hint": "A singular noun you can count cannot stand alone. What is missing here?", "reason": "Countable noun: Singular countable 'schedule' needs an article ('a predictable schedule') or plural form ('predictable schedules')."}, {"original": "much more better", "fix": "much better", "category": "Double Comparative", "shortTag": "no 'more'", "ruleKey": "word-form", "hint": "One of these words already means \"more good\". Do you need both?", "reason": "Double comparative: 'Better' is already comparative; adding 'more' creates a double comparative error."}], "upgrades": [{"original": "a very serious problem for daily commuters", "upgraded": "a chronic burden for daily commuters", "category": "Lexical Precision", "shortTag": "precision", "reason": "Your original phrase is grammatically fine, but 'chronic burden' sounds sharper and replaces the generic 'very serious'."}, {"original": "so the traffic returns within a few years", "upgraded": "causing congestion to rebound within a few years", "category": "Clause Variety", "shortTag": "participle", "reason": "Using a result participle clause ('causing ... to rebound') tightens sentence flow and lifts grammatical range."}, {"original": "makes urban pollution worse during rush hour", "upgraded": "exacerbates urban air pollution during peak commuting hours", "category": "Academic Collocation", "shortTag": "collocation", "reason": "'Exacerbates ... during peak commuting hours' is an idiomatic Band 7.5+ academic collocation."}], "minimalFixText": "In many big cities around the world, traffic jams have become a very serious problem for daily commuters. Some people argue that governments should invest more public budget into buses and subways instead of constructing new highways. I strongly agree with this view because better transit reduces congestion and protects the environment.\n\nFirst of all, expanding public transportation moves far more passengers than widening roads. Many studies show that when a city builds a new highway, more residents simply buy cars, so the traffic returns within a few years. By contrast, a reliable subway line can carry thousands of people every hour without taking up extra urban space. In addition, public transit gives useful information and predictable schedules to office workers who do not want to waste time looking for parking. Affordable transit passes also help students and lower-income families travel across the city safely every single day.\n\nSecond, prioritizing public transport is much better for air quality and public health. Private vehicles release large amounts of carbon emissions, which makes urban pollution worse during rush hour. When cities improve electric buses and safe bike lanes around train stations, citizens are more willing to leave their cars at home. Although building new roads can help rural towns where train tracks are too expensive, most dense cities benefit far more from efficient transit networks.\n\nIn conclusion, while road maintenance remains necessary in remote regions, governments should put the largest share of transport funding into public transit. Doing so not only eases daily traffic pressure but also creates cleaner and healthier cities for future generations.", "upgradedText": "In major cities worldwide, traffic congestion has become a chronic burden for daily commuters. Many argue that governments should direct a larger share of transport budgets toward buses and rail systems rather than building new highways. I strongly agree with this view because dependable public transit eases bottlenecks and protects urban air quality.\n\nFirst, expanding public transit moves far more passengers per square meter than widening roads. Urban transport research consistently shows that opening new highways encourages more residents to buy private cars, causing congestion to rebound within a few years. By contrast, a single rail line can transport tens of thousands of commuters each hour without consuming scarce urban land. Moreover, real-time arrival updates and dependable schedules free office workers from the stress of hunting for parking, while affordable transit passes give students and lower-income families safe, reliable mobility across the city.\n\nSecond, prioritizing public transportation brings measurable gains for air quality and public health. Private cars generate heavy tailpipe emissions, which exacerbates urban air pollution during peak commuting hours. When municipalities pair electric bus fleets with safe cycling paths around stations, residents become far more willing to leave their vehicles at home. While new roads remain sensible in sparsely populated rural regions where rail lines are financially impractical, densely populated cities gain far more from connected transit networks.\n\nIn conclusion, although targeted road upkeep is still needed outside urban centers, governments should allocate the majority of transport funding to public transit. Doing so relieves daily congestion while building cleaner, healthier cities for future generations.", "highlights": [{"phrase": "a chronic burden for daily commuters", "note": "Replaces 'very serious problem' with crisp, natural academic phrasing."}, {"phrase": "causing congestion to rebound within a few years", "note": "Concise participle result clause showing Band 7.5+ sentence control."}, {"phrase": "exacerbates urban air pollution during peak commuting hours", "note": "Strong natural academic collocation."}], "modelPack": {"modelTitle": "Same-Topic Band 8.0 Model Essay (278 words)", "modelText": "Across rapidly growing cities, worsening gridlock has forced policymakers to rethink how transport budgets are spent. While some still favor expanding highway networks, I strongly agree that governments should allocate the majority of transport funding to public transit because it delivers far higher capacity and lower environmental costs.\n\nThe primary advantage of mass transit is spatial efficiency. Widening roads often triggers induced demand: once a new lane eases delays, more residents decide to drive, and congestion quickly returns to previous levels. Rail corridors and dedicated bus lanes avoid this trap by moving thousands of commuters along a narrow footprint. In cities such as Tokyo and Taipei, punctual subway networks allow millions of residents to cross metropolitan areas reliably without needing a private car or urban parking space.\n\nEqually important is the long-term impact on public health and municipal finances. Private vehicles are a leading source of fine particulate pollution and greenhouse gases, imposing heavy healthcare costs on urban populations. Shifting commuters onto electric buses and metro lines cuts emissions per passenger sharply and makes streetscapes safer for pedestrians and cyclists. Admittedly, rural areas with scattered settlements still rely on well-maintained roads because rail construction cannot be justified there. Even so, the bulk of national commuting demand is concentrated in metropolitan corridors where public transit provides the highest social return.\n\nIn short, although targeted road upkeep remains essential in remote communities, prioritizing public transportation is the more sustainable choice. Investing in fast, affordable transit relieves daily bottlenecks and creates healthier cities over the long term.", "highlights": [{"phrase": "triggers induced demand", "note": "Accurate domain concept explained naturally in the next clause."}, {"phrase": "moving thousands of commuters along a narrow footprint", "note": "Concrete, visual contrast against wide highways."}, {"phrase": "Admittedly, rural areas with scattered settlements still rely on well-maintained roads", "note": "Natural, concise Band 8 concession without clunky templates."}], "structureMap": [{"part": "Introduction", "role": "Context + Clear Thesis", "quote": "I strongly agree that governments should allocate the majority of transport funding to public transit", "note": "Answers 'to what extent' directly and previews both body arguments in one sentence."}, {"part": "Body Paragraph 1", "role": "Mechanism + Real-World Proof", "quote": "Widening roads often triggers induced demand", "note": "Explains WHY new roads fail instead of only repeating 'cars cause traffic', then backs it up with Tokyo and Taipei."}, {"part": "Body Paragraph 2", "role": "Second Reason + Measured Concession", "quote": "Admittedly, rural areas with scattered settlements still rely on well-maintained roads", "note": "Acknowledges the exception briefly and pivots back smoothly with 'Even so'."}], "gapChecks": ["Your draft mentions that traffic returns, whereas the Band 8 model names the exact mechanism ('induced demand') and adds concrete city examples.", "Your draft repeats 'far more' three times; the model varies phrasing ('higher capacity', 'sharply', 'the highest social return').", "Your draft has 5 avoidable agreement and article slips; proofreading plural nouns and uncountable nouns alone pushes accuracy toward Band 7.0."], "patterns": [{"name": "Cause -> Participle Result Clause", "modelSentence": "Opening new highways encourages more residents to drive, causing congestion to rebound within a few years.", "whyForYou": "Replaces repetitive 'so ...' clauses in your Body 1 and demonstrates smoother Band 7+ complex grammar."}, {"name": "Measured Concession + Pivot ('Admittedly ... Even so ...')", "modelSentence": "Admittedly, rural towns still depend on well-maintained roads. Even so, dense cities gain far more from connected rail networks.", "whyForYou": "Gives your rural-road counterargument sharper rhetorical balance without sounding like a memorized template."}, {"name": "Concrete Metric Contrast ('per passenger' / 'along a narrow footprint')", "modelSentence": "Shifting commuters onto electric buses and metro lines cuts emissions per passenger sharply.", "whyForYou": "Replaces vague phrases like 'much better' with measurable comparisons that score higher in Task Response and Lexical Resource."}]}, "practiceQuestions": [{"focus": "Subject-Verb Agreement", "prompt": "Choose the grammatically correct sentence for your opening paragraph:", "options": ["Traffic jam have become a chronic burden for daily commuters.", "Traffic jams have become a chronic burden for daily commuters.", "Traffic jams has become a chronic burden for daily commuters.", "Traffic jam are becoming a chronic burden for daily commuters."], "answerIndex": 1, "explain": "Plural subject 'Traffic jams' pairs with plural auxiliary 'have' (or use uncountable 'Traffic congestion has')."}, {"focus": "Uncountable Nouns", "prompt": "Which sentence uses 'information' correctly?", "options": ["Public transit gives a useful information to office workers.", "Public transit gives many useful informations to office workers.", "Public transit provides useful information to office workers.", "Public transit provides an useful information to office workers."], "answerIndex": 2, "explain": "'Information' is uncountable: never use 'a/an' or add '-s'."}, {"focus": "Comparatives", "prompt": "Fix the double comparative error in Body Paragraph 2:", "options": ["Prioritizing public transport is much more better for air quality.", "Prioritizing public transport is more better for air quality.", "Prioritizing public transport is much better for air quality.", "Prioritizing public transport is very better for air quality."], "answerIndex": 2, "explain": "'Better' is already comparative; modify it with 'much' or 'far', never 'more' or 'very'."}, {"focus": "Subject-Verb Agreement", "prompt": "Complete the sentence accurately: 'Many urban transport studies ____ that widening roads rarely solves gridlock.'", "options": ["shows", "is showing", "show", "showing"], "answerIndex": 2, "explain": "'Many urban transport studies' is plural and requires the plural verb 'show'."}]}</script>
   <script>
     (function () {
       const raw = document.getElementById('essaydot-data').textContent.trim();
@@ -194,6 +210,16 @@
       const UI = {
         'zh-TW': {
           title: '英文寫作紅筆批改報告',
+          tryHeading: "✏️ 先自己改改看",
+          tryIntro: "紅底的地方有錯。看提示，把句子改好，再看答案。改過一次會記得比較牢。",
+          tryHint: "提示：",
+          tryPlaceholder: "把整句改好寫在這裡",
+          tryDone: "我改好了，看答案",
+          trySkip: "直接看答案",
+          trySame: "你的改法和建議一樣。",
+          tryDifferent: "和建議的改法不同，但也可能是對的。請對照下面的理由。",
+          tryBlank: "這句沒有作答。",
+          tryFix: "建議改法：",
           btnJson: '💾 備份 JSON',
           btnHtml: '⬇️ 另存獨立網頁 (.html)',
           btnPdf: '📄 列印 / 另存 PDF',
@@ -238,6 +264,16 @@
         },
         en: {
           title: 'Red-Pen English Essay Report',
+          tryHeading: "✏️ Try fixing these first",
+          tryIntro: "The marked part has a mistake. Read the hint, fix the sentence, then check the answers. You remember more when you try first.",
+          tryHint: "Hint: ",
+          tryPlaceholder: "Write the whole corrected sentence here",
+          tryDone: "I'm done, show the answers",
+          trySkip: "Skip to the answers",
+          trySame: "Your fix matches the suggestion.",
+          tryDifferent: "Your fix is different from the suggestion, but it may still be right. Compare it with the reason below.",
+          tryBlank: "You left this one blank.",
+          tryFix: "Suggested fix: ",
           btnJson: '💾 Save JSON',
           btnHtml: '⬇️ Save Standalone HTML',
           btnPdf: '📄 Print / Save PDF',
@@ -282,6 +318,16 @@
         },
         ja: {
           title: '赤ペン英作文添削レポート',
+          tryHeading: "✏️ まず自分で直してみましょう",
+          tryIntro: "色のついた部分に間違いがあります。ヒントを読んで文を直してから、答えを見てください。先に自分で直すと、覚えやすくなります。",
+          tryHint: "ヒント：",
+          tryPlaceholder: "直した文をここに書いてください",
+          tryDone: "直したので答えを見る",
+          trySkip: "すぐに答えを見る",
+          trySame: "提案と同じ直し方です。",
+          tryDifferent: "提案とは違いますが、正しい可能性もあります。下の理由と比べてみてください。",
+          tryBlank: "この文は未回答です。",
+          tryFix: "直し方の提案：",
           btnJson: '💾 JSON 保存',
           btnHtml: '⬇️ 単体 HTML を保存',
           btnPdf: '📄 印刷 / PDF 保存',
@@ -326,6 +372,16 @@
         },
         ko: {
           title: '빨간펜 영작문 첨삭 리포트',
+          tryHeading: "✏️ 먼저 직접 고쳐 보세요",
+          tryIntro: "색칠된 부분에 틀린 곳이 있어요. 힌트를 읽고 문장을 고친 다음 답을 확인하세요. 먼저 고쳐 보면 더 오래 기억나요.",
+          tryHint: "힌트: ",
+          tryPlaceholder: "고친 문장 전체를 여기에 써 주세요",
+          tryDone: "다 고쳤어요, 답 보기",
+          trySkip: "바로 답 보기",
+          trySame: "제안과 똑같이 고쳤어요.",
+          tryDifferent: "제안과 다르지만 맞을 수도 있어요. 아래 이유와 비교해 보세요.",
+          tryBlank: "이 문장은 비워 두었어요.",
+          tryFix: "제안: ",
           btnJson: '💾 JSON 저장',
           btnHtml: '⬇️ 단독 HTML 저장',
           btnPdf: '📄 인쇄 / PDF 저장',
@@ -376,7 +432,7 @@
       document.title = `EssayDot. — ${t.title}`;
 
       // Clear all dynamic containers first so reopening a saved HTML file never duplicates nodes!
-      ['examPillsRow', 'dimsRow', 'improveWrap', 'issuesList', 'upgradesList', 'structureList', 'gapList', 'patternsList', 'quizList'].forEach((id) => {
+      ['examPillsRow', 'dimsRow', 'dimNotes', 'tryList', 'improveWrap', 'issuesList', 'upgradesList', 'structureList', 'gapList', 'patternsList', 'quizList'].forEach((id) => {
         if ($(id)) $(id).replaceChildren();
       });
       if ($('printNoticeBar')) { $('printNoticeBar').style.display = 'none'; $('printNoticeBar').textContent = ''; }
@@ -449,6 +505,13 @@
         s.className = 'dim-pill';
         s.textContent = `${d.name || d.label || ''}: ${d.score ?? '-'}/${d.max ?? d.maxScore ?? ''}`;
         $('dimsRow').appendChild(s);
+        if (d.note) {
+          const li = document.createElement('li');
+          const b = document.createElement('strong');
+          b.textContent = `${d.name || d.label || ''}: `;
+          li.append(b, document.createTextNode(d.note));
+          $('dimNotes').appendChild(li);
+        }
       });
 
       const tips = Array.isArray(data.howToImprove) ? data.howToImprove : (data.howToImprove ? [data.howToImprove] : []);
@@ -561,6 +624,102 @@
         $('upgradesList').appendChild(d);
       });
 
+      // Let the student fix up to 3 sentences before the answers appear.
+      const sentenceAt = (text, pos, len) => {
+        let start = 0;
+        const re = /[.!?]["'\u201d\u2019)]*\s+|\n+/g;
+        let m;
+        while ((m = re.exec(text)) && m.index + m[0].length <= pos) start = m.index + m[0].length;
+        re.lastIndex = pos + len;
+        const next = re.exec(text);
+        // An error that ends with the full stop itself must not pull in the next sentence.
+        const endsHere = /[.!?]$/.test(text.slice(pos, pos + len)) && /^\s|^$/.test(text.slice(pos + len, pos + len + 1));
+        const end = endsHere ? pos + len : (next ? next.index + next[0].trimEnd().length : text.length);
+        return { before: text.slice(start, pos), wrong: text.slice(pos, pos + len), after: text.slice(pos + len, end) };
+      };
+      const tidy = (s) => String(s || '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim();
+      const hasWords = (text, part) => {
+        for (let p = text.indexOf(part); p >= 0; p = text.indexOf(part, p + 1)) {
+          const l = text[p - 1] || ' ';
+          const r = text[p + part.length] || ' ';
+          if (!(/\w/.test(l) && /\w/.test(part[0])) && !(/\w/.test(r) && /\w/.test(part[part.length - 1]))) return true;
+        }
+        return false;
+      };
+      const sameFix = (answer, iss) => {
+        const a = tidy(answer), fix = tidy(iss.fix), wrong = tidy(iss.original);
+        if (!fix || !hasWords(a, fix)) return false;
+        return hasWords(fix, wrong) || !hasWords(a, wrong);
+      };
+      const original = String(data.originalText || '');
+      const triable = issues.filter((iss) => iss && iss.original && iss.fix && String(iss.hint || '').trim() && original.includes(iss.original));
+      const picked = [];
+      const seenRules = new Set();
+      triable.forEach((iss) => {
+        const key = iss.ruleKey || iss.category || iss.original;
+        if (picked.length < 3 && !seenRules.has(key)) { seenRules.add(key); picked.push(iss); }
+      });
+      triable.forEach((iss) => { if (picked.length < 3 && !picked.includes(iss)) picked.push(iss); });
+      document.body.classList.remove('trying');
+      $('trySection').style.display = 'none';
+      $('tryActions').style.display = '';
+      if (picked.length && data.tryFirst !== false && data.forOthers !== true) {
+        document.body.classList.add('trying');
+        $('trySection').style.display = 'block';
+        $('tryHeading').textContent = t.tryHeading;
+        $('tryIntro').textContent = t.tryIntro;
+        $('tryDoneBtn').textContent = t.tryDone;
+        $('trySkipBtn').textContent = t.trySkip;
+        const cards = picked.map((iss, i) => {
+          const card = document.createElement('div');
+          card.className = 'item';
+          const s = sentenceAt(original, original.indexOf(iss.original), iss.original.length);
+          const line = document.createElement('div');
+          line.style.cssText = 'font-family:Georgia,serif;line-height:1.7;';
+          const mark = document.createElement('span');
+          mark.className = 'try-mark';
+          mark.textContent = s.wrong;
+          line.append(document.createTextNode(`${i + 1}. ${s.before}`), mark, document.createTextNode(s.after));
+          const hint = document.createElement('div');
+          hint.className = 'muted';
+          hint.style.marginTop = '4px';
+          hint.textContent = t.tryHint + iss.hint;
+          const input = document.createElement('textarea');
+          input.className = 'try-input';
+          input.placeholder = t.tryPlaceholder;
+          input.setAttribute('aria-label', `${i + 1}. ${t.tryPlaceholder}`);
+          input.spellcheck = false;
+          card.append(line, hint, input);
+          $('tryList').appendChild(card);
+          return { card, input, iss };
+        });
+        const reveal = (compare) => {
+          document.body.classList.remove('trying');
+          $('tryActions').style.display = 'none';
+          if (!compare) { $('trySection').style.display = 'none'; $('compareSection').scrollIntoView({ block: 'start' }); return; }
+          cards.forEach(({ card, input, iss }) => {
+            input.readOnly = true;
+            const note = document.createElement('div');
+            note.style.cssText = 'margin-top:8px;font-size:0.88rem;';
+            const verdict = document.createElement('div');
+            verdict.style.fontWeight = '700';
+            verdict.textContent = !input.value.trim() ? t.tryBlank : (sameFix(input.value, iss) ? t.trySame : t.tryDifferent);
+            const fixLine = document.createElement('div');
+            const fix = document.createElement('span');
+            fix.className = 'fix';
+            fix.textContent = iss.fix;
+            fixLine.append(document.createTextNode(t.tryFix), fix);
+            const why = document.createElement('div');
+            why.className = 'muted';
+            why.textContent = iss.reason || '';
+            note.append(verdict, fixLine, why);
+            card.appendChild(note);
+          });
+        };
+        $('tryDoneBtn').onclick = () => reveal(true);
+        $('trySkipBtn').onclick = () => reveal(false);
+      }
+
       const mp = data.modelPack;
       if (mp && mp.modelText) {
         $('modelSection').style.display = 'block';
@@ -638,7 +797,7 @@
       const triggerHtmlDownload = () => {
         // Clone DOM and empty rendered containers so reopening the saved HTML file renders cleanly once!
         const clone = document.documentElement.cloneNode(true);
-        ['examPillsRow', 'dimsRow', 'improveWrap', 'beforeProse', 'afterProse', 'issuesList', 'upgradesList', 'modelProse', 'structureList', 'gapList', 'patternsList', 'quizList'].forEach((id) => {
+        ['examPillsRow', 'dimsRow', 'dimNotes', 'tryList', 'improveWrap', 'beforeProse', 'afterProse', 'issuesList', 'upgradesList', 'modelProse', 'structureList', 'gapList', 'patternsList', 'quizList'].forEach((id) => {
           const el = clone.querySelector('#' + id);
           if (el) el.innerHTML = '';
         });

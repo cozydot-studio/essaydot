@@ -1,5 +1,5 @@
 {
-  "version": "9.7",
+  "version": "9.8",
   "purpose": "Lightweight grading regression benchmark cases for EssayDot hard redlines (two-tier separation, verbatim substring match, deterministic word/paragraph penalties, zero em dashes, zero AI cliches, valid 4-option MCQs). mustNotFlag lists correct English (US, UK, casual, or unusual) that must never appear as a Tier 1 issue.",
   "cases": [
     {

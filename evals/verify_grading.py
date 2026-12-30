@@ -8,7 +8,8 @@ Validates any EssayDot grading JSON against the project's non-negotiable redline
   3. Every issues[i].original appears verbatim in originalText
   4. Zero em dashes and zero banned AI-cliche phrases in upgradedText & modelText
   5. Exactly 4 practiceQuestions, each with 4 options and answerIndex in 0..3
-  6. Clean end-to-end render via render_report.py with CSP connect-src 'none'
+  6. Every Tier 1 item has a known ruleKey and a hint that does not give the answer away
+  7. Clean end-to-end render via render_report.py with CSP connect-src 'none'
 
 Usage:
   python3 evals/verify_grading.py skill-package/essaydot-skill/examples/sample-grading.json
@@ -23,6 +24,10 @@ import sys
 import tempfile
 from pathlib import Path
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SCHEMA = json.loads((REPO_ROOT / "skill-package" / "essaydot-skill" / "schema" / "grading.schema.json").read_text(encoding="utf-8"))
+RULE_KEYS = SCHEMA["properties"]["issues"]["items"]["properties"]["ruleKey"]["enum"]
+
 BANNED_PHRASES = [
     "—",
     "delve",
@@ -36,6 +41,10 @@ BANNED_PHRASES = [
 
 def reject_non_standard(token: str) -> None:
     raise ValueError(f"Non-standard JSON constant not allowed: {token}")
+
+
+def has_words(text: str, part: str) -> bool:
+    return re.search(r"(?<!\w)" + re.escape(part.lower()) + r"(?!\w)", text.lower()) is not None
 
 
 def count_words(text: str) -> int:
@@ -81,6 +90,18 @@ def verify_grading(json_path: Path) -> list[str]:
         if sub and sub == str(item.get("fix") or ""):
             failures.append(f"issues[{idx}] changes nothing: {sub!r}")
         issue_originals.add(sub.strip().lower())
+        if item.get("ruleKey") not in RULE_KEYS:
+            failures.append(f"issues[{idx}].ruleKey is missing or unknown: {item.get('ruleKey')!r}")
+        hint = str(item.get("hint") or "").strip()
+        fix = str(item.get("fix") or "").strip()
+        if not hint:
+            failures.append(f"issues[{idx}].hint is empty")
+        elif fix and not has_words(sub, fix) and has_words(hint, fix):
+            failures.append(f"issues[{idx}].hint gives the answer away: {fix!r}")
+
+    for idx, dim in enumerate(data.get("dimensions") or []):
+        if not isinstance(dim, dict) or not str(dim.get("note") or "").strip():
+            failures.append(f"dimensions[{idx}].note is empty: every score needs evidence")
 
     for idx, up in enumerate(upgrades):
         if not isinstance(up, dict):
@@ -123,7 +144,7 @@ def verify_grading(json_path: Path) -> list[str]:
         if isinstance(ans, bool) or not isinstance(ans, int) or not (0 <= ans <= 3):
             failures.append(f"practiceQuestions[{idx}].answerIndex invalid: {ans!r}")
 
-    # 6. End-to-end render check via render_report.py
+    # 7. End-to-end render check via render_report.py
     repo_root = Path(__file__).resolve().parent.parent
     renderer = repo_root / "skill-package" / "essaydot-skill" / "scripts" / "render_report.py"
     with tempfile.TemporaryDirectory() as tmpdir:

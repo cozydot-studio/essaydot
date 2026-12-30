@@ -10,17 +10,67 @@ standalone interactive Red-Pen Desk HTML file into ~/EssayDot/reports
 Usage:
   cat grading.json | python3 /path/to/essaydot-skill/scripts/render_report.py
   python3 /path/to/essaydot-skill/scripts/render_report.py grading.json --no-open
+  python3 /path/to/essaydot-skill/scripts/render_report.py --recent   # recurring weaknesses, no essay text
 """
 
 from __future__ import annotations
 
 import argparse
 import datetime
+import hashlib
 import json
 import math
+import re
 import sys
 import webbrowser
 from pathlib import Path
+
+
+RULE_KEYS = (
+    "tense", "agreement", "article", "noun-number", "preposition", "word-form",
+    "verb-pattern", "spelling", "punctuation", "sentence-structure", "word-choice", "other",
+)
+
+
+def _has_words(text: str, part: str) -> bool:
+    return re.search(r"(?<!\w)" + re.escape(part.strip().lower()) + r"(?!\w)", text.lower()) is not None
+
+
+def rule_counts(issues: list) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for iss in issues:
+        key = iss.get("ruleKey")
+        if not key:
+            continue
+        key = key if key in RULE_KEYS else "other"
+        counts[key] = counts.get(key, 0) + 1
+    return counts
+
+
+def load_history(hist_path: Path) -> list:
+    try:
+        history = json.loads(hist_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return [h for h in history if isinstance(h, dict)] if isinstance(history, list) else []
+
+
+def print_recent(hist_path: Path, limit: int = 10) -> None:
+    """Summarize recurring rule keys, newest essay first. Prints no essay text."""
+    recent = [h for h in load_history(hist_path) if isinstance(h.get("ruleCounts"), dict)][:limit]
+    if not recent:
+        print("RECENT: no earlier essays with rule keys. Do not claim any history.")
+        return
+    print(f"RECENT: last {len(recent)} essays, newest first")
+    for h in recent:
+        found = ", ".join(f"{k} x{n}" for k, n in h["ruleCounts"].items()) or "no must-fix errors"
+        print(f"  - {h.get('createdAt', '')} | {h.get('packId', '')} | {h.get('score')}/{h.get('maxScore')} | {found}")
+    essays_with: dict[str, int] = {}
+    for h in recent:
+        for k in h["ruleCounts"]:
+            essays_with[k] = essays_with.get(k, 0) + 1
+    repeated = sorted((kv for kv in essays_with.items() if kv[1] > 1), key=lambda kv: -kv[1])
+    print("RECURRING: " + (", ".join(f"{k} in {n} of {len(recent)} essays" for k, n in repeated) or "none"))
 
 
 def _reject_json_constant(val: str) -> None:
@@ -53,6 +103,16 @@ def validate_payload(data: object) -> tuple[list[str], list[str]]:
                 errs.append(f"issues[{i}] must be an object with non-empty 'original', 'fix', and 'reason'")
             elif orig_text and iss["original"] not in orig_text:
                 warns.append(f"issues[{i}].original not found verbatim in originalText: {iss['original']!r}")
+            if isinstance(iss, dict):
+                hint, fix, orig = iss.get("hint"), iss.get("fix"), iss.get("original")
+                if iss.get("ruleKey") is None:
+                    warns.append(f"issues[{i}] has no 'ruleKey', so it cannot be tracked as a recurring weakness")
+                elif iss["ruleKey"] not in RULE_KEYS:
+                    warns.append(f"issues[{i}].ruleKey {iss['ruleKey']!r} is not one of: {', '.join(RULE_KEYS)}")
+                if not isinstance(hint, str) or not hint.strip():
+                    warns.append(f"issues[{i}] has no 'hint', so the student cannot try it first")
+                elif isinstance(fix, str) and fix.strip() and isinstance(orig, str) and not _has_words(orig, fix) and _has_words(hint, fix):
+                    warns.append(f"issues[{i}].hint gives the answer away: {fix!r}")
     if "practiceQuestions" in data and data["practiceQuestions"] is not None:
         if not isinstance(data["practiceQuestions"], list):
             errs.append("'practiceQuestions' must be an array")
@@ -75,7 +135,12 @@ def main() -> int:
     parser.add_argument("--out", default=default_out, help=f"Output directory (default: {default_out})")
     parser.add_argument("--output-file", help="Optional exact output HTML file path (skips history.json update)")
     parser.add_argument("--no-open", action="store_true", help="Do not automatically open the generated HTML in browser")
+    parser.add_argument("--recent", action="store_true", help="Print recurring weaknesses from local history and exit")
     args = parser.parse_args()
+
+    if args.recent:
+        print_recent(Path(args.out).expanduser() / "history.json")
+        return 0
 
     if args.json_file:
         p = Path(args.json_file).expanduser()
@@ -133,15 +198,26 @@ def main() -> int:
 
     # Append privacy-safe metadata-only history locally inside ~/EssayDot/reports/history.json
     hist_path = out_dir / "history.json"
-    history = []
-    if hist_path.exists():
+    if data.get("forOthers") is True:
+        print(f"REPORT_PATH={report_path}")
+        print("HISTORY_PATH=(not saved: this essay belongs to someone else)")
+        if not args.no_open:
+            webbrowser.open(report_path.as_uri())
+        return 0
+    # A short fingerprint, not the text: grading the same essay twice must not look like a recurring error.
+    essay_id = hashlib.sha256(" ".join(data["originalText"].split()).encode("utf-8")).hexdigest()[:16]
+    history = [h for h in load_history(hist_path) if h.get("essayId") != essay_id]
+    if not history and hist_path.exists():
         try:
-            history = json.loads(hist_path.read_text(encoding="utf-8"))
-            if not isinstance(history, list):
-                history = []
-        except Exception:
-            history = []
+            readable = isinstance(json.loads(hist_path.read_text(encoding="utf-8")), list)
+        except (OSError, ValueError):
+            readable = False
+        if not readable:
+            backup = out_dir / f"history-unreadable-{stamp}.json"
+            hist_path.replace(backup)
+            sys.stderr.write(f"Warning: history.json could not be read. Kept a copy at {backup}\n")
     history.insert(0, {
+        "essayId": essay_id,
         "createdAt": data["createdAt"],
         "packId": data.get("packId", ""),
         "packName": data.get("packName", ""),
@@ -149,6 +225,7 @@ def main() -> int:
         "maxScore": data.get("maxScore"),
         "reportFile": report_path.name,
         "topCategories": [iss.get("category", "") for iss in (data.get("issues") or [])[:5]],
+        "ruleCounts": rule_counts(data.get("issues") or []),
     })
     hist_path.write_text(json.dumps(history[:200], ensure_ascii=False, indent=2), encoding="utf-8")
 
