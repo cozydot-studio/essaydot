@@ -2,7 +2,7 @@
 
 **不用付月費、不用貼 API Key、零後端伺服器——用你自己的免費 AI，把英文作文或手寫考卷變成左右紅筆書桌。**
 
-[English README](./README.md) | [線上體驗與圖解教學 (`essaydot.cozydot.app`)](https://essaydot.cozydot.app/) | [資安與隱私聲明](./SECURITY.md)
+[English README](./README.md) | [線上體驗與圖解教學 (`essaydot.cozydot.app`)](https://essaydot.cozydot.app/) | [資安與隱私聲明](./SECURITY.md) | [CozyDot Studio 官網](https://cozydot.app/)
 
 ![EssayDot 首頁](./docs/images/lobby.png)
 

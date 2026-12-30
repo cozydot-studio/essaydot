@@ -2,7 +2,7 @@
 
 **Bring your own free AI. Grade English essays and handwritten exam photos with a two-tier red-pen desk, zero API keys, and zero servers.**
 
-[繁體中文版 README](./README.zh-TW.md) | [Live Showcase (`essaydot.cozydot.app`)](https://essaydot.cozydot.app/) | [Security Policy](./SECURITY.md)
+[繁體中文版 README](./README.zh-TW.md) | [Live Showcase (`essaydot.cozydot.app`)](https://essaydot.cozydot.app/) | [Security Policy](./SECURITY.md) | [Built by CozyDot Studio](https://cozydot.app/en/)
 
 ![EssayDot Lobby](./docs/images/lobby.png)
 
