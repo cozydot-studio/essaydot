@@ -1823,12 +1823,28 @@ function renderBatchPills() {
     btn.append(num, name, sc);
     btn.addEventListener('click', () => {
       state.activeExamId = ex.id;
+      state.autoSampleId = null;
       state.activePackId = ex.packId;
       state.selectedKeyId = null;
       renderAll();
     });
     container.appendChild(btn);
   });
+}
+
+// Opens the sample for the first exam of the current language, for people who have not picked one.
+function openDefaultSample() {
+  const packId = (LOCALE_CARD_ORDER[state.lang] || LOCALE_CARD_ORDER['zh-TW'])[0];
+  const set = getBenchmarkSetsForPack(packId)[0];
+  let exam = state.exams.find((e) => getBenchmarkSetForExam(e) === set);
+  if (!exam) {
+    exam = structuredClone(set.tiers.mid);
+    state.exams.push(exam);
+  }
+  state.activeExamId = exam.id;
+  state.activePackId = exam.packId;
+  state.selectedKeyId = null;
+  state.autoSampleId = exam.id;
 }
 
 function selectBenchmarkExam(groupId, tierKey = 'mid', silent = false) {
@@ -1852,6 +1868,7 @@ function selectBenchmarkExam(groupId, tierKey = 'mid', silent = false) {
   }
   state.activeExamId = chosen.id;
   state.activePackId = chosen.packId;
+  state.autoSampleId = null;
   state.selectedKeyId = null;
   state.expandedGrammarIds.clear();
   state.showOriginalPhoto = false;
@@ -2987,7 +3004,7 @@ function renderHistory() {
     restoreBtn.textContent = '恢復內建範例';
     restoreBtn.addEventListener('click', () => {
       state.exams = structuredClone(DEMO_EXAMS);
-      state.activeExamId = state.exams[0].id;
+      openDefaultSample();
       saveState();
       renderAll();
       showToast('已恢復內建範例卷');
@@ -3026,6 +3043,7 @@ function renderHistory() {
     btn.append(top, sub);
     btn.addEventListener('click', () => {
       state.activeExamId = ex.id;
+      state.autoSampleId = null;
       state.activePackId = ex.packId;
       state.selectedKeyId = null;
       state.activeDeskTab = 'analysis';
@@ -3642,6 +3660,7 @@ function populatePackAndStyleUI() {
         else selectBenchmarkExam(wantedSets[0].groupId, 'mid', true);
       }
       state.activePackId = p.id;
+      state.autoSampleId = null;
       state.lobbySelectedPack = p.id;
       renderLobbyAccordion();
       populatePackAndStyleUI();
@@ -4026,6 +4045,8 @@ ${langRule}`;
     localStorage.setItem('essaydot_lang', newLang);
     const order = LOCALE_CARD_ORDER[newLang] || LOCALE_CARD_ORDER['zh-TW'];
     state.lobbySelectedPack = order[0];
+    // A sample we opened ourselves follows the language; one the user picked stays.
+    if (state.autoSampleId && state.activeExamId === state.autoSampleId) openDefaultSample();
     applyLanguageUI();
     renderAll();
     translateTree(document.body);
@@ -4233,7 +4254,7 @@ ${JSON.stringify({ examNum: shown.number, studentName: shown.studentName, examPr
 
   $('resetDemoBtn').addEventListener('click', () => {
     state.exams = structuredClone(DEMO_EXAMS);
-    state.activeExamId = state.exams[0].id;
+    openDefaultSample();
     saveState();
     renderAll();
     $('settingsDialog').close();
@@ -5412,6 +5433,7 @@ loadModelAndPatternStores();
 const savedLang = localStorage.getItem('essaydot_lang');
 if (savedLang && I18N[savedLang]) state.lang = savedLang;
 state.lobbySelectedPack = (LOCALE_CARD_ORDER[state.lang] || LOCALE_CARD_ORDER['zh-TW'])[0];
+if (getBenchmarkSetForExam(getActiveExam())) openDefaultSample();
 state.view = location.hash === '#desk' ? 'desk' : 'lobby';
 populatePackAndStyleUI();
 populateVoiceList();
