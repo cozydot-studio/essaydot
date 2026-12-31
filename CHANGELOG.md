@@ -1,5 +1,16 @@
 # Changelog
 
+## v9.9.1 (2027-01-01)
+
+**Only the offline HTML report template changed. Download `essaydot-skill.zip` again if you want self-saving study notes inside saved HTML reports.**
+
+### Added
+- **Self-saving study notes and answers inside standalone HTML reports (`templates/report-template.html`).** Added a 4-language study notes card at the bottom of the report. Notes, try-first edits, and quiz answers auto-save to browser `localStorage` as a draft (with safe fallback inside sandboxed AI previews) and are embedded cleanly inside the report's JSON block when you click Save Standalone HTML, so reopening the saved `.html` file on another device restores your notes and answers with zero server required. Empty notes stay hidden when printing PDF.
+
+### 繁體中文
+**只更新了離線 HTML 報告模板。如果你想在另存的 HTML 報告裡寫復盤筆記並一起保存，請重新下載 `essaydot-skill.zip`。**
+- 離線紅筆書桌報告新增「我的復盤筆記」（四語同步）與「自包含存檔＋本機草稿防手殘」：在網頁裡寫的筆記、先自己改作答與 4 題選擇題答案，會自動暫存於瀏覽器 `localStorage` 防關錯分頁（沙盒預覽環境自動降級不報錯）；按「另存獨立網頁 (.html)」時會把最新筆記與作答安全寫回檔案內嵌 JSON，換電腦或離線雙擊重開也完整保留，列印 PDF 時若未寫筆記會自動隱藏不佔紙。
+
 ## v9.9.0 (2026-12-31)
 
 **The Skill has changed. If you installed it before, download it again and replace the old files.**

@@ -83,11 +83,17 @@
     .try-mark { background: var(--red-soft); color: var(--red-dark); border-bottom: 2px dashed var(--red); padding: 1px 3px; }
     .try-input { width: 100%; min-height: 64px; margin-top: 8px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font: inherit; font-family: Georgia, "Times New Roman", serif; color: var(--ink); background: #fffefb; resize: vertical; }
     .try-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .notes-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .notes-input { width: 100%; min-height: 110px; padding: 11px 13px; border: 1px solid var(--border); border-radius: 10px; font: inherit; font-size: 0.94rem; line-height: 1.7; color: var(--ink); background: #fffefb; resize: vertical; }
+    .notes-input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
+    .notes-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .notes-status { font-size: 0.8rem; color: var(--teal-dark); }
+    .notes-print { display: none; white-space: pre-wrap; font-size: 0.94rem; line-height: 1.7; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fffefb; }
     .dim-notes:empty { display: none; }
     .dim-notes { margin: 10px 0 0; padding-left: 18px; font-size: 0.86rem; }
     @media screen { body.trying .after-try { display: none !important; } }
     .muted { color: var(--muted); font-size: 0.84rem; }
-    @media print { .actions, .no-print, .notice-bar { display: none !important; } body { background: #fff; } .card { box-shadow: none; break-inside: avoid; } }
+    @media print { .actions, .no-print, .notice-bar, .notes-input { display: none !important; } .notes-print { display: block; } #notesSection.notes-empty { display: none !important; } body { background: #fff; } .card { box-shadow: none; break-inside: avoid; } }
   </style>
 </head>
 <body>
@@ -190,6 +196,19 @@
       </div>
       <div class="list" id="quizList"></div>
     </section>
+
+    <section class="card after-try notes-empty" id="notesSection">
+      <div class="notes-head">
+        <h2 style="margin:0;font-size:1.05rem;" id="notesHeading"></h2>
+        <span class="muted no-print" id="notesHint"></span>
+      </div>
+      <textarea class="notes-input" id="notesInput" spellcheck="false"></textarea>
+      <div class="notes-print" id="notesPrint"></div>
+      <div class="notes-foot no-print">
+        <span class="notes-status" id="notesStatus" aria-live="polite"></span>
+        <button type="button" class="btn btn-teal" id="saveNotesHtmlBtn"></button>
+      </div>
+    </section>
   </div>
 
   <script id="essaydot-data" type="application/json">{"lang": "en", "createdAt": "2026-12-29", "packId": "ielts-t2", "packName": "IELTS Writing Task 2 (Band 9)", "examPrompt": "Some people think governments should spend more money on public transportation rather than building new roads. To what extent do you agree or disagree?", "originalText": "In many big cities around the world, traffic jam have become a very serious problem for daily commuters. Some people argue that governments should invest more public budget into buses and subways instead of constructing new highways. I strongly agree with this view because better transit reduces congestion and protects the environment.\n\nFirst of all, expanding public transportation moves far more passengers than widening roads. Many studies shows that when a city builds a new highway, more residents simply buy cars, so the traffic returns within a few years. By contrast, a reliable subway line can carry thousands of people every hour without taking up extra urban space. In addition, public transit gives a useful information and predictable schedule to office workers who do not want to waste time looking for parking. Affordable transit passes also help students and lower-income families travel across the city safely every single day.\n\nSecond, prioritizing public transport is much more better for air quality and public health. Private vehicles release large amounts of carbon emissions, which makes urban pollution worse during rush hour. When cities improve electric buses and safe bike lanes around train stations, citizens are more willing to leave their cars at home. Although building new roads can help rural towns where train tracks are too expensive, most dense cities benefit far more from efficient transit networks.\n\nIn conclusion, while road maintenance remains necessary in remote regions, governments should put the largest share of transport funding into public transit. Doing so not only eases daily traffic pressure but also creates cleaner and healthier cities for future generations.", "score": 6.5, "maxScore": 9, "scoreReason": "This 264-word essay clearly meets the 250-word requirement and presents a well-structured position with a balanced concession. However, recurring grammar slips (subject-verb agreement, uncountable nouns, and double comparatives) and occasional informal phrasing keep Grammatical Range and Accuracy and Lexical Resource at Band 6.0 to 6.5.", "dimensions": [{"name": "Task Response", "score": 7.0, "max": 9, "note": "\"I strongly agree with this view\" states a clear position, and the point about rural towns is a fair concession. Next band: support the claims with a specific city or result instead of \"Many studies\"."}, {"name": "Coherence & Cohesion", "score": 7.0, "max": 9, "note": "\"By contrast\" and \"In addition\" link ideas clearly across 4 paragraphs. Next band: connect the second reason to the first instead of starting again with \"Second\"."}, {"name": "Lexical Resource", "score": 6.5, "max": 9, "note": "\"carbon emissions\" and \"rush hour\" are accurate topic words. Next band: replace general wording such as \"very serious problem\" with something more exact."}, {"name": "Grammatical Range & Accuracy", "score": 6.0, "max": 9, "note": "\"Although building new roads can help rural towns where...\" shows good complex sentences. Next band: remove basic slips such as \"studies shows\" and \"much more better\"."}], "howToImprove": ["Check subject-verb agreement carefully with plural subjects ('traffic jams have', 'Many studies show').", "Watch uncountable nouns like 'information' (never pair with 'a') and avoid double comparatives ('much more better').", "Replace repetitive intensifiers ('very serious', 'far more') with precise collocations ('chronic congestion', 'substantially higher capacity')."], "issues": [{"original": "traffic jam have become", "fix": "traffic jams have become", "category": "Subject-Verb Agreement", "shortTag": "plural", "ruleKey": "agreement", "hint": "Look at \"have\". Is the noun in front of it one thing or many?", "reason": "Subject-verb agreement: The verb 'have' requires the plural subject 'traffic jams' (or 'traffic congestion has')."}, {"original": "Many studies shows", "fix": "Many studies show", "category": "Subject-Verb Agreement", "shortTag": "verb -s", "ruleKey": "agreement", "hint": "\"Studies\" is plural. Which verb form goes with a plural subject?", "reason": "Subject-verb agreement: Plural subject 'Many studies' takes the base verb 'show', not 'shows'."}, {"original": "a useful information", "fix": "useful information", "category": "Uncountable Noun", "shortTag": "no 'a'", "ruleKey": "noun-number", "hint": "Can you count \"information\"? What does that mean for the small word at the start?", "reason": "Uncountable noun: 'Information' is uncountable in English and cannot take the indefinite article 'a'."}, {"original": "predictable schedule", "fix": "predictable schedules", "category": "Countable Singular", "shortTag": "plural", "ruleKey": "noun-number", "hint": "A singular noun you can count cannot stand alone. What is missing here?", "reason": "Countable noun: Singular countable 'schedule' needs an article ('a predictable schedule') or plural form ('predictable schedules')."}, {"original": "much more better", "fix": "much better", "category": "Double Comparative", "shortTag": "no 'more'", "ruleKey": "word-form", "hint": "One of these words already means \"more good\". Do you need both?", "reason": "Double comparative: 'Better' is already comparative; adding 'more' creates a double comparative error."}], "upgrades": [{"original": "a very serious problem for daily commuters", "upgraded": "a chronic burden for daily commuters", "category": "Lexical Precision", "shortTag": "precision", "reason": "Your original phrase is grammatically fine, but 'chronic burden' sounds sharper and replaces the generic 'very serious'."}, {"original": "so the traffic returns within a few years", "upgraded": "causing congestion to rebound within a few years", "category": "Clause Variety", "shortTag": "participle", "reason": "Using a result participle clause ('causing ... to rebound') tightens sentence flow and lifts grammatical range."}, {"original": "makes urban pollution worse during rush hour", "upgraded": "exacerbates urban air pollution during peak commuting hours", "category": "Academic Collocation", "shortTag": "collocation", "reason": "'Exacerbates ... during peak commuting hours' is an idiomatic Band 7.5+ academic collocation."}], "minimalFixText": "In many big cities around the world, traffic jams have become a very serious problem for daily commuters. Some people argue that governments should invest more public budget into buses and subways instead of constructing new highways. I strongly agree with this view because better transit reduces congestion and protects the environment.\n\nFirst of all, expanding public transportation moves far more passengers than widening roads. Many studies show that when a city builds a new highway, more residents simply buy cars, so the traffic returns within a few years. By contrast, a reliable subway line can carry thousands of people every hour without taking up extra urban space. In addition, public transit gives useful information and predictable schedules to office workers who do not want to waste time looking for parking. Affordable transit passes also help students and lower-income families travel across the city safely every single day.\n\nSecond, prioritizing public transport is much better for air quality and public health. Private vehicles release large amounts of carbon emissions, which makes urban pollution worse during rush hour. When cities improve electric buses and safe bike lanes around train stations, citizens are more willing to leave their cars at home. Although building new roads can help rural towns where train tracks are too expensive, most dense cities benefit far more from efficient transit networks.\n\nIn conclusion, while road maintenance remains necessary in remote regions, governments should put the largest share of transport funding into public transit. Doing so not only eases daily traffic pressure but also creates cleaner and healthier cities for future generations.", "upgradedText": "In major cities worldwide, traffic congestion has become a chronic burden for daily commuters. Many argue that governments should direct a larger share of transport budgets toward buses and rail systems rather than building new highways. I strongly agree with this view because dependable public transit eases bottlenecks and protects urban air quality.\n\nFirst, expanding public transit moves far more passengers per square meter than widening roads. Urban transport research consistently shows that opening new highways encourages more residents to buy private cars, causing congestion to rebound within a few years. By contrast, a single rail line can transport tens of thousands of commuters each hour without consuming scarce urban land. Moreover, real-time arrival updates and dependable schedules free office workers from the stress of hunting for parking, while affordable transit passes give students and lower-income families safe, reliable mobility across the city.\n\nSecond, prioritizing public transportation brings measurable gains for air quality and public health. Private cars generate heavy tailpipe emissions, which exacerbates urban air pollution during peak commuting hours. When municipalities pair electric bus fleets with safe cycling paths around stations, residents become far more willing to leave their vehicles at home. While new roads remain sensible in sparsely populated rural regions where rail lines are financially impractical, densely populated cities gain far more from connected transit networks.\n\nIn conclusion, although targeted road upkeep is still needed outside urban centers, governments should allocate the majority of transport funding to public transit. Doing so relieves daily congestion while building cleaner, healthier cities for future generations.", "highlights": [{"phrase": "a chronic burden for daily commuters", "note": "Replaces 'very serious problem' with crisp, natural academic phrasing."}, {"phrase": "causing congestion to rebound within a few years", "note": "Concise participle result clause showing Band 7.5+ sentence control."}, {"phrase": "exacerbates urban air pollution during peak commuting hours", "note": "Strong natural academic collocation."}], "modelPack": {"modelTitle": "Same-Topic Band 8.0 Model Essay (278 words)", "modelText": "Across rapidly growing cities, worsening gridlock has forced policymakers to rethink how transport budgets are spent. While some still favor expanding highway networks, I strongly agree that governments should allocate the majority of transport funding to public transit because it delivers far higher capacity and lower environmental costs.\n\nThe primary advantage of mass transit is spatial efficiency. Widening roads often triggers induced demand: once a new lane eases delays, more residents decide to drive, and congestion quickly returns to previous levels. Rail corridors and dedicated bus lanes avoid this trap by moving thousands of commuters along a narrow footprint. In cities such as Tokyo and Taipei, punctual subway networks allow millions of residents to cross metropolitan areas reliably without needing a private car or urban parking space.\n\nEqually important is the long-term impact on public health and municipal finances. Private vehicles are a leading source of fine particulate pollution and greenhouse gases, imposing heavy healthcare costs on urban populations. Shifting commuters onto electric buses and metro lines cuts emissions per passenger sharply and makes streetscapes safer for pedestrians and cyclists. Admittedly, rural areas with scattered settlements still rely on well-maintained roads because rail construction cannot be justified there. Even so, the bulk of national commuting demand is concentrated in metropolitan corridors where public transit provides the highest social return.\n\nIn short, although targeted road upkeep remains essential in remote communities, prioritizing public transportation is the more sustainable choice. Investing in fast, affordable transit relieves daily bottlenecks and creates healthier cities over the long term.", "highlights": [{"phrase": "triggers induced demand", "note": "Accurate domain concept explained naturally in the next clause."}, {"phrase": "moving thousands of commuters along a narrow footprint", "note": "Concrete, visual contrast against wide highways."}, {"phrase": "Admittedly, rural areas with scattered settlements still rely on well-maintained roads", "note": "Natural, concise Band 8 concession without clunky templates."}], "structureMap": [{"part": "Introduction", "role": "Context + Clear Thesis", "quote": "I strongly agree that governments should allocate the majority of transport funding to public transit", "note": "Answers 'to what extent' directly and previews both body arguments in one sentence."}, {"part": "Body Paragraph 1", "role": "Mechanism + Real-World Proof", "quote": "Widening roads often triggers induced demand", "note": "Explains WHY new roads fail instead of only repeating 'cars cause traffic', then backs it up with Tokyo and Taipei."}, {"part": "Body Paragraph 2", "role": "Second Reason + Measured Concession", "quote": "Admittedly, rural areas with scattered settlements still rely on well-maintained roads", "note": "Acknowledges the exception briefly and pivots back smoothly with 'Even so'."}], "gapChecks": ["Your draft mentions that traffic returns, whereas the Band 8 model names the exact mechanism ('induced demand') and adds concrete city examples.", "Your draft repeats 'far more' three times; the model varies phrasing ('higher capacity', 'sharply', 'the highest social return').", "Your draft has 5 avoidable agreement and article slips; proofreading plural nouns and uncountable nouns alone pushes accuracy toward Band 7.0."], "patterns": [{"name": "Cause -> Participle Result Clause", "modelSentence": "Opening new highways encourages more residents to drive, causing congestion to rebound within a few years.", "whyForYou": "Replaces repetitive 'so ...' clauses in your Body 1 and demonstrates smoother Band 7+ complex grammar."}, {"name": "Measured Concession + Pivot ('Admittedly ... Even so ...')", "modelSentence": "Admittedly, rural towns still depend on well-maintained roads. Even so, dense cities gain far more from connected rail networks.", "whyForYou": "Gives your rural-road counterargument sharper rhetorical balance without sounding like a memorized template."}, {"name": "Concrete Metric Contrast ('per passenger' / 'along a narrow footprint')", "modelSentence": "Shifting commuters onto electric buses and metro lines cuts emissions per passenger sharply.", "whyForYou": "Replaces vague phrases like 'much better' with measurable comparisons that score higher in Task Response and Lexical Resource."}]}, "practiceQuestions": [{"focus": "Subject-Verb Agreement", "prompt": "Choose the grammatically correct sentence for your opening paragraph:", "options": ["Traffic jam have become a chronic burden for daily commuters.", "Traffic jams have become a chronic burden for daily commuters.", "Traffic jams has become a chronic burden for daily commuters.", "Traffic jam are becoming a chronic burden for daily commuters."], "answerIndex": 1, "explain": "Plural subject 'Traffic jams' pairs with plural auxiliary 'have' (or use uncountable 'Traffic congestion has')."}, {"focus": "Uncountable Nouns", "prompt": "Which sentence uses 'information' correctly?", "options": ["Public transit gives a useful information to office workers.", "Public transit gives many useful informations to office workers.", "Public transit provides useful information to office workers.", "Public transit provides an useful information to office workers."], "answerIndex": 2, "explain": "'Information' is uncountable: never use 'a/an' or add '-s'."}, {"focus": "Comparatives", "prompt": "Fix the double comparative error in Body Paragraph 2:", "options": ["Prioritizing public transport is much more better for air quality.", "Prioritizing public transport is more better for air quality.", "Prioritizing public transport is much better for air quality.", "Prioritizing public transport is very better for air quality."], "answerIndex": 2, "explain": "'Better' is already comparative; modify it with 'much' or 'far', never 'more' or 'very'."}, {"focus": "Subject-Verb Agreement", "prompt": "Complete the sentence accurately: 'Many urban transport studies ____ that widening roads rarely solves gridlock.'", "options": ["shows", "is showing", "show", "showing"], "answerIndex": 2, "explain": "'Many urban transport studies' is plural and requires the plural verb 'show'."}]}</script>
@@ -245,6 +264,15 @@
           quizHeading: '✍️ 對症練習（依本篇盲點量身設計）',
           resetQuiz: '🔄 重新作答',
           checkQuiz: '✅ 交卷核對',
+          notesHeading: '📝 我的復盤筆記',
+          notesPlaceholder: '記下下次要特別注意的文法、好用的句型，或自己的複習提醒…',
+          notesSaveBtn: '💾 連同筆記與作答另存網頁 (.html)',
+          notesHintLocal: '輸入會自動暫存在這台瀏覽器；按「另存網頁」會把筆記與作答一起存進新檔案。',
+          notesHintNoLocal: '按「另存網頁」可把筆記與作答一起存進新的 .html 檔案。',
+          notesSavedLocal: '已暫存於本機瀏覽器（按另存網頁可存進新檔）',
+          notesRestoredLocal: '已還原這台瀏覽器上次暫存的筆記與作答',
+          notesRestoredFile: '已載入檔案裡保存的筆記與作答',
+          notesDownloaded: '已打包最新筆記與作答並下載新 .html 檔案',
           rightPrefix: '✅ 答對了！',
           wrongPrefix: (ch) => `❌ 正解為 ${ch}。`,
           wordUnit: (w) => `${w} 字`,
@@ -299,6 +327,15 @@
           quizHeading: '✍️ Targeted Practice Quiz',
           resetQuiz: '🔄 Reset',
           checkQuiz: '✅ Check Answers',
+          notesHeading: '📝 My Study Notes',
+          notesPlaceholder: 'Jot down rules to watch next time, useful phrases, or your own reminders...',
+          notesSaveBtn: '💾 Save HTML with Notes & Answers',
+          notesHintLocal: 'Drafts save automatically in this browser. Click Save HTML to keep notes and answers in a new file.',
+          notesHintNoLocal: 'Click Save HTML to keep your notes and answers inside a new .html file.',
+          notesSavedLocal: 'Draft saved in this browser (click Save HTML to keep in a file)',
+          notesRestoredLocal: 'Restored your browser draft for this report',
+          notesRestoredFile: 'Loaded notes and answers saved inside this file',
+          notesDownloaded: 'Saved a new .html file with your latest notes and answers',
           rightPrefix: '✅ Correct! ',
           wrongPrefix: (ch) => `❌ Correct answer: ${ch}. `,
           wordUnit: (w) => `${w} words`,
@@ -353,6 +390,15 @@
           quizHeading: '✍️ 弱点4択練習',
           resetQuiz: '🔄 やり直す',
           checkQuiz: '✅ 答え合わせ',
+          notesHeading: '📝 自分の復習メモ',
+          notesPlaceholder: '次回の注意点、使いたい表現、気づいたことなどを書いておきましょう…',
+          notesSaveBtn: '💾 メモと解答ごと HTML を保存',
+          notesHintLocal: '入力内容はこのブラウザに自動保存されます。「HTML を保存」でメモと解答ごと新しいファイルに残せます。',
+          notesHintNoLocal: '「HTML を保存」を押すと、メモと解答ごと新しい .html ファイルに保存できます。',
+          notesSavedLocal: 'このブラウザに一時保存しました（HTML 保存でファイル化できます）',
+          notesRestoredLocal: 'このブラウザに一時保存されていたメモと解答を復元しました',
+          notesRestoredFile: 'このファイルに保存されたメモと解答を読み込みました',
+          notesDownloaded: '最新のメモと解答を含めた新しい .html ファイルを保存しました',
           rightPrefix: '✅ 正解！',
           wrongPrefix: (ch) => `❌ 正解は ${ch} です。`,
           wordUnit: (w) => `${w} 語`,
@@ -407,6 +453,15 @@
           quizHeading: '✍️ 약점 4지선다 연습',
           resetQuiz: '🔄 다시 풀기',
           checkQuiz: '✅ 채점하기',
+          notesHeading: '📝 나의 복습 노트',
+          notesPlaceholder: '다음에 조심할 문법, 써먹고 싶은 표현, 스스로 정리한 메모를 적어 보세요...',
+          notesSaveBtn: '💾 노트와 답안 함께 HTML 저장',
+          notesHintLocal: '입력 내용은 이 브라우저에 자동 임시 저장돼요. HTML 저장을 누르면 노트와 답안이 새 파일에 함께 담겨요.',
+          notesHintNoLocal: 'HTML 저장을 누르면 노트와 답안이 새 .html 파일에 함께 저장돼요.',
+          notesSavedLocal: '이 브라우저에 임시 저장했어요 (HTML 저장으로 파일 보관 가능)',
+          notesRestoredLocal: '이 브라우저에 임시 저장된 노트와 답안을 불러왔어요',
+          notesRestoredFile: '이 파일에 저장된 노트와 답안을 불러왔어요',
+          notesDownloaded: '최신 노트와 답안을 담아 새 .html 파일을 저장했어요',
           rightPrefix: '✅ 정답이에요! ',
           wrongPrefix: (ch) => `❌ 정답은 ${ch}번이에요. `,
           wordUnit: (w) => `${w}단어`,
@@ -458,6 +513,106 @@
       $('quizHeading').textContent = t.quizHeading;
       $('resetQuizBtn').textContent = t.resetQuiz;
       $('checkQuizBtn').textContent = t.checkQuiz;
+      $('notesHeading').textContent = t.notesHeading;
+      $('notesInput').placeholder = t.notesPlaceholder;
+      $('notesInput').setAttribute('aria-label', t.notesHeading);
+      $('saveNotesHtmlBtn').textContent = t.notesSaveBtn;
+
+      // Self-saving notes + try-first/quiz state with safe localStorage draft fallback (works offline & inside sandboxed iframes).
+      const hashStr = (str) => {
+        let h1 = 0x811c9dc5, h2 = 0x811c9dc5;
+        for (let i = 0; i < str.length; i++) {
+          const c = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+          h2 = Math.imul(h2 ^ (c + i), 0x85ebca6b) >>> 0;
+        }
+        return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+      };
+      const storageKey = `essaydot_report_state_v1_${hashStr(`${data.packId || ''}|${data.createdAt || ''}|${data.originalText || ''}`)}`;
+      const cleanUserState = (rawState) => {
+        if (!rawState || typeof rawState !== 'object') return null;
+        const notes = typeof rawState.notes === 'string' ? rawState.notes.slice(0, 20000) : '';
+        const tryAnswers = Array.isArray(rawState.tryAnswers) ? rawState.tryAnswers.slice(0, 5).map((x) => (typeof x === 'string' ? x.slice(0, 2000) : '')) : [];
+        const tryState = ['open', 'checked', 'skipped'].includes(rawState.tryState) ? rawState.tryState : 'open';
+        const quizAnswers = {};
+        if (rawState.quizAnswers && typeof rawState.quizAnswers === 'object') {
+          Object.entries(rawState.quizAnswers).forEach(([k, v]) => {
+            if (/^\d+$/.test(k) && Number.isInteger(v) && v >= 0 && v < 10) quizAnswers[Number(k)] = v;
+          });
+        }
+        const quizChecked = Boolean(rawState.quizChecked);
+        const updatedAt = typeof rawState.updatedAt === 'string' ? rawState.updatedAt.slice(0, 40) : '';
+        return { notes, tryAnswers, tryState, quizAnswers, quizChecked, updatedAt };
+      };
+      const hasStateContent = (st) => Boolean(
+        st && (
+          st.notes.trim() ||
+          st.tryState !== 'open' ||
+          st.tryAnswers.some((x) => x.trim()) ||
+          Object.keys(st.quizAnswers).length > 0 ||
+          st.quizChecked
+        )
+      );
+      const parseTs = (iso) => {
+        const ms = Date.parse(iso || '');
+        return Number.isFinite(ms) ? ms : 0;
+      };
+      let localOk = false;
+      try {
+        const probe = '__essaydot_probe__';
+        window.localStorage.setItem(probe, '1');
+        window.localStorage.removeItem(probe);
+        localOk = true;
+      } catch {}
+      $('notesHint').textContent = localOk ? t.notesHintLocal : t.notesHintNoLocal;
+
+      const embeddedState = cleanUserState(data.userState);
+      let draftState = null;
+      if (localOk) {
+        try {
+          const saved = window.localStorage.getItem(storageKey);
+          if (saved) draftState = cleanUserState(JSON.parse(saved));
+        } catch {}
+      }
+      let userState = { notes: '', tryAnswers: [], tryState: 'open', quizAnswers: {}, quizChecked: false, updatedAt: '' };
+      let restoredSource = '';
+      if (embeddedState && draftState) {
+        if (parseTs(draftState.updatedAt) > parseTs(embeddedState.updatedAt)) {
+          userState = draftState;
+          restoredSource = 'local';
+        } else {
+          userState = embeddedState;
+          restoredSource = 'file';
+        }
+      } else if (draftState) {
+        userState = draftState;
+        restoredSource = 'local';
+      } else if (embeddedState) {
+        userState = embeddedState;
+        restoredSource = 'file';
+      }
+      const syncNotesPrint = () => {
+        const txt = userState.notes || '';
+        $('notesPrint').textContent = txt;
+        $('notesSection').classList.toggle('notes-empty', !txt.trim());
+      };
+      const persistUserState = (showSavedMsg) => {
+        userState.updatedAt = new Date().toISOString();
+        syncNotesPrint();
+        if (localOk) {
+          try { window.localStorage.setItem(storageKey, JSON.stringify(userState)); } catch {}
+          if (showSavedMsg) $('notesStatus').textContent = t.notesSavedLocal;
+        }
+      };
+      $('notesInput').value = userState.notes;
+      syncNotesPrint();
+      if (hasStateContent(userState)) {
+        $('notesStatus').textContent = restoredSource === 'local' ? t.notesRestoredLocal : t.notesRestoredFile;
+      }
+      $('notesInput').addEventListener('input', () => {
+        userState.notes = $('notesInput').value.slice(0, 20000);
+        persistUserState(true);
+      });
 
       // Render 9-Exam Switcher Strip so users inside AI apps always know all supported exams
       $('examStripTitle').textContent = t.examStripTitle;
@@ -721,14 +876,29 @@
           input.placeholder = t.tryPlaceholder;
           input.setAttribute('aria-label', `${i + 1}. ${t.tryPlaceholder}`);
           input.spellcheck = false;
+          if (typeof userState.tryAnswers[i] === 'string') input.value = userState.tryAnswers[i];
+          input.addEventListener('input', () => {
+            userState.tryAnswers[i] = input.value.slice(0, 2000);
+            persistUserState(false);
+          });
           card.append(line, hint, input);
           $('tryList').appendChild(card);
           return { card, input, iss };
         });
-        const reveal = (compare) => {
+        let tryRevealed = false;
+        const reveal = (compare, opts) => {
+          if (tryRevealed) return;
+          tryRevealed = true;
           document.body.classList.remove('trying');
           $('tryActions').style.display = 'none';
-          if (!compare) { $('trySection').style.display = 'none'; $('compareSection').scrollIntoView({ block: 'start' }); return; }
+          userState.tryState = compare ? 'checked' : 'skipped';
+          userState.tryAnswers = cards.map(({ input }) => input.value.slice(0, 2000));
+          if (!opts || opts.save !== false) persistUserState(false);
+          if (!compare) {
+            $('trySection').style.display = 'none';
+            if (!opts || opts.scroll !== false) $('compareSection').scrollIntoView({ block: 'start' });
+            return;
+          }
           cards.forEach(({ card, input, iss }) => {
             input.readOnly = true;
             const note = document.createElement('div');
@@ -750,6 +920,8 @@
         };
         $('tryDoneBtn').onclick = () => reveal(true);
         $('trySkipBtn').onclick = () => reveal(false);
+        if (userState.tryState === 'checked') reveal(true, { save: false, scroll: false });
+        else if (userState.tryState === 'skipped') reveal(false, { save: false, scroll: false });
       }
 
       const mp = data.modelPack;
@@ -783,7 +955,17 @@
       if (qs.length) {
         $('quizSection').style.display = 'block';
         const answers = {};
-        let checked = false;
+        qs.forEach((q, qi) => {
+          const optLen = Array.isArray(q.options) ? q.options.length : 0;
+          const prev = userState.quizAnswers[qi];
+          if (Number.isInteger(prev) && prev >= 0 && prev < optLen) answers[qi] = prev;
+        });
+        let checked = Boolean(userState.quizChecked);
+        const syncQuizState = () => {
+          userState.quizAnswers = { ...answers };
+          userState.quizChecked = checked;
+          persistUserState(false);
+        };
         const drawQuiz = () => {
           $('quizList').replaceChildren();
           qs.forEach((q, qi) => {
@@ -807,7 +989,7 @@
                 b.classList.add('selected');
               }
               b.textContent = `${String.fromCharCode(65 + oi)}. ${opt}`;
-              b.onclick = () => { if (!checked) { answers[qi] = oi; drawQuiz(); } };
+              b.onclick = () => { if (!checked) { answers[qi] = oi; syncQuizState(); drawQuiz(); } };
               opts.appendChild(b);
             });
             card.append(title, opts);
@@ -821,14 +1003,34 @@
             $('quizList').appendChild(card);
           });
         };
-        $('checkQuizBtn').onclick = () => { checked = true; drawQuiz(); };
-        $('resetQuizBtn').onclick = () => { checked = false; Object.keys(answers).forEach((k) => delete answers[k]); drawQuiz(); };
+        $('checkQuizBtn').onclick = () => { checked = true; syncQuizState(); drawQuiz(); };
+        $('resetQuizBtn').onclick = () => { checked = false; Object.keys(answers).forEach((k) => delete answers[k]); syncQuizState(); drawQuiz(); };
         drawQuiz();
       }
 
+      const buildExportData = () => {
+        const out = { ...data };
+        if (hasStateContent(userState) || userState.updatedAt) {
+          out.userState = {
+            notes: userState.notes,
+            tryAnswers: userState.tryAnswers,
+            tryState: userState.tryState,
+            quizAnswers: userState.quizAnswers,
+            quizChecked: userState.quizChecked,
+            updatedAt: userState.updatedAt || new Date().toISOString()
+          };
+        } else {
+          delete out.userState;
+        }
+        return out;
+      };
+
       const triggerHtmlDownload = () => {
-        // Clone DOM and empty rendered containers so reopening the saved HTML file renders cleanly once!
+        // Clone DOM, embed latest notes & quiz/try-first answers safely into JSON, and clear rendered nodes so reopening renders cleanly once.
+        const exportData = buildExportData();
         const clone = document.documentElement.cloneNode(true);
+        const cloneBody = clone.querySelector('body');
+        if (cloneBody) cloneBody.classList.remove('trying');
         ['examPillsRow', 'dimsRow', 'dimNotes', 'tryList', 'improveWrap', 'beforeProse', 'afterProse', 'issuesList', 'upgradesList', 'modelProse', 'structureList', 'gapList', 'patternsList', 'quizList'].forEach((id) => {
           const el = clone.querySelector('#' + id);
           if (el) el.innerHTML = '';
@@ -837,6 +1039,14 @@
           const el = clone.querySelector('#' + id);
           if (el) { el.style.display = 'none'; el.textContent = ''; }
         });
+        const cloneNotesInput = clone.querySelector('#notesInput');
+        if (cloneNotesInput) cloneNotesInput.textContent = '';
+        const cloneNotesPrint = clone.querySelector('#notesPrint');
+        if (cloneNotesPrint) cloneNotesPrint.textContent = '';
+        const cloneNotesStatus = clone.querySelector('#notesStatus');
+        if (cloneNotesStatus) cloneNotesStatus.textContent = '';
+        const cloneDataEl = clone.querySelector('#essaydot-data');
+        if (cloneDataEl) cloneDataEl.textContent = JSON.stringify(exportData).replace(/</g, '\\u003c');
         const htmlDoc = '<!DOCTYPE html>\n' + clone.outerHTML;
         const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
@@ -845,9 +1055,11 @@
         a.download = `essaydot-report-${new Date().toISOString().slice(0, 10)}.html`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 2500);
+        $('notesStatus').textContent = t.notesDownloaded;
       };
 
       $('downloadHtmlBtn').onclick = triggerHtmlDownload;
+      $('saveNotesHtmlBtn').onclick = triggerHtmlDownload;
 
       $('printPdfBtn').onclick = () => {
         const inIframe = (() => { try { return window.self !== window.top; } catch { return true; } })();
@@ -862,7 +1074,7 @@
       };
 
       $('downloadJsonBtn').onclick = () => {
-        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify(buildExportData(), null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;

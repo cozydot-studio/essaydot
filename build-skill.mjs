@@ -14,7 +14,7 @@ import { execFileSync } from 'child_process';
 import { SKILL_PACKS, ACCURACY_RULES, getOfficialMeta, RUBRIC_FRAMEWORK_VERSION } from './skill-packs.js';
 
 const VERSION = '9.9';
-const SEMVER = `${VERSION}.0`;
+const SEMVER = '9.9.1';
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 const skillDir = path.join(rootDir, 'skill-package', 'essaydot-skill');
 const rubricsDir = path.join(skillDir, 'rubrics');
