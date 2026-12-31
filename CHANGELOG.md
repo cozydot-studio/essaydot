@@ -2,14 +2,20 @@
 
 ## v9.9.1 (2027-01-01)
 
-**Only the offline HTML report template changed. Download `essaydot-skill.zip` again if you want self-saving study notes inside saved HTML reports.**
+**Only the offline HTML report template changed. Download `essaydot-skill.zip` again if you want self-saving study notes and whiteboard tools inside saved HTML reports.**
 
 ### Added
-- **Self-saving study notes and answers inside standalone HTML reports (`templates/report-template.html`).** Added a 4-language study notes card at the bottom of the report. Notes, try-first edits, and quiz answers auto-save to browser `localStorage` as a draft (with safe fallback inside sandboxed AI previews) and are embedded cleanly inside the report's JSON block when you click Save Standalone HTML, so reopening the saved `.html` file on another device restores your notes and answers with zero server required. Empty notes stay hidden when printing PDF.
+- **Self-saving study notes, answers, and A+B annotation tools inside standalone HTML reports (`templates/report-template.html`).**
+  - **Study notes & answers**: Added a 4-language study notes card at the bottom of the report. Notes, try-first edits, and quiz answers auto-save to browser `localStorage` as a draft (with safe fallback inside sandboxed AI previews) and are embedded inside the report's JSON block when you click Save Standalone HTML. Empty notes stay hidden when printing PDF.
+  - **Pinned review marks & text highlights (zero reflow drift)**: Every red-pen issue, upgrade, and model pattern now has one-click `✓ Got it` / `✗ Review` stamps, and selecting words in any essay box lets you apply yellow highlights or wavy red underlines pinned to character offsets across any screen size.
+  - **Freehand SVG whiteboard overlay**: Toggle Draw mode on to sketch checkmarks, crosses, circles, or highlights directly on the page with mouse, touch, or Apple Pencil (red pen, yellow highlighter, teal pen, undo, clear, and hide/show toggle). Strokes save inside the HTML file and stay crisp when printing to PDF.
 
 ### 繁體中文
-**只更新了離線 HTML 報告模板。如果你想在另存的 HTML 報告裡寫復盤筆記並一起保存，請重新下載 `essaydot-skill.zip`。**
-- 離線紅筆書桌報告新增「我的復盤筆記」（四語同步）與「自包含存檔＋本機草稿防手殘」：在網頁裡寫的筆記、先自己改作答與 4 題選擇題答案，會自動暫存於瀏覽器 `localStorage` 防關錯分頁（沙盒預覽環境自動降級不報錯）；按「另存獨立網頁 (.html)」時會把最新筆記與作答安全寫回檔案內嵌 JSON，換電腦或離線雙擊重開也完整保留，列印 PDF 時若未寫筆記會自動隱藏不佔紙。
+**只更新了離線 HTML 報告模板。如果你想在另存的 HTML 報告裡寫復盤筆記、打勾打叉與自由紅筆劃線，請重新下載 `essaydot-skill.zip`。**
+- 離線紅筆書桌報告新增「復盤筆記＋作答保存＋A/B 雙白板標記」（四語同步，0 伺服器）：
+  - **復盤筆記與作答保存**：筆記、先自己改與 4 題選擇題答案會自動暫存於瀏覽器 `localStorage` 防關錯分頁（沙盒預覽自動降級不報錯）；按「另存獨立網頁 (.html)」會安全寫回檔案內嵌 JSON，換電腦或離線重開完整保留，列印 PDF 時空筆記自動隱藏。
+  - **零跑版勾叉章與英文劃線**：每條紅筆錯誤、進階說法、範文句型旁皆可一鍵蓋「✓ 懂了／✗ 再複習」；在任一英文段落選字可上黃螢光或紅底線，依字元位置固定、跨手機與電腦不跑版。
+  - **自由手繪 SVG 白板**：一鍵開啟手繪模式即可用滑鼠、手指或 Apple Pencil 在整頁圈詞、打勾打叉與劃線（紅筆／螢光筆／青筆、復原、清空、隱藏／顯示），筆跡同存於 `.html` 檔並於 PDF 保持向量清晰。
 
 ## v9.9.0 (2026-12-31)
 

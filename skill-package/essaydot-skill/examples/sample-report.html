@@ -30,7 +30,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", sans-serif;
       line-height: 1.65;
     }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 18px 60px; display: flex; flex-direction: column; gap: 18px; }
+    .wrap { position: relative; max-width: 1100px; margin: 0 auto; padding: 24px 18px 60px; display: flex; flex-direction: column; gap: 18px; }
     .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
     .brand { font-family: Georgia, serif; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
     .brand .dot { color: var(--red); }
@@ -89,15 +89,36 @@
     .notes-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
     .notes-status { font-size: 0.8rem; color: var(--teal-dark); }
     .notes-print { display: none; white-space: pre-wrap; font-size: 0.94rem; line-height: 1.7; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fffefb; }
+    .wb-bar { position: sticky; top: 8px; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 12px; background: rgba(252, 251, 248, 0.96); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); }
+    .wb-sep { width: 1px; height: 20px; background: var(--border); margin: 0 2px; }
+    .wb-tools { display: none; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .wb-bar.drawing-on .wb-tools { display: flex; }
+    .btn-mini { padding: 4px 9px; font-size: 0.78rem; border-radius: 8px; }
+    .btn-mini.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .wb-hint { font-size: 0.76rem; color: var(--muted); flex-basis: 100%; }
+    .wb-scale-note { display: none; font-size: 0.76rem; color: var(--red-dark); background: var(--red-soft); border: 1px solid #fecaca; border-radius: 7px; padding: 3px 8px; flex-basis: 100%; }
+    .draw-overlay { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 25; pointer-events: none; overflow: visible; }
+    .wrap.drawing-mode .draw-overlay { pointer-events: auto; touch-action: none; cursor: crosshair; }
+    .wrap.hide-strokes .draw-overlay { display: none; }
+    .item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .item-main { flex: 1; min-width: 0; }
+    .mark-group { display: inline-flex; gap: 4px; flex-shrink: 0; }
+    .mark-btn { border: 1px solid var(--border); background: #faf9f6; color: var(--muted); border-radius: 999px; padding: 2px 8px; font-size: 0.74rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .mark-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .mark-btn.mark-ok.active { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark); }
+    .mark-btn.mark-flag.active { background: var(--red-soft); border-color: var(--red); color: var(--red-dark); }
+    mark.hl-yellow { background: #fef08a; color: inherit; padding: 1px 0; border-radius: 3px; }
+    .hl-redline { text-decoration: underline wavy var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
     .dim-notes:empty { display: none; }
     .dim-notes { margin: 10px 0 0; padding-left: 18px; font-size: 0.86rem; }
     @media screen { body.trying .after-try { display: none !important; } }
     .muted { color: var(--muted); font-size: 0.84rem; }
-    @media print { .actions, .no-print, .notice-bar, .notes-input { display: none !important; } .notes-print { display: block; } #notesSection.notes-empty { display: none !important; } body { background: #fff; } .card { box-shadow: none; break-inside: avoid; } }
+    @media print { .actions, .no-print, .notice-bar, .notes-input, .wb-bar, .mark-btn:not(.active) { display: none !important; } .notes-print { display: block; } #notesSection.notes-empty { display: none !important; } body { background: #fff; } .card { box-shadow: none; break-inside: avoid; } }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="wrap" id="reportWrap">
+    <svg class="draw-overlay" id="drawOverlay" aria-hidden="true"></svg>
     <header class="top">
       <div>
         <div class="brand">EssayDot<span class="dot">.</span> <span style="font-size:0.78rem;font-family:ui-monospace,monospace;color:var(--muted);">Red-Pen Desk</span></div>
@@ -111,6 +132,24 @@
     </header>
 
     <div class="notice-bar" id="printNoticeBar"></div>
+
+    <div class="wb-bar no-print" id="wbBar" role="toolbar" aria-label="Annotation tools">
+      <button type="button" class="btn btn-mini" id="wbToggleBtn"></button>
+      <div class="wb-tools" id="wbDrawTools">
+        <button type="button" class="btn btn-mini active" id="wbToolRed"></button>
+        <button type="button" class="btn btn-mini" id="wbToolHl"></button>
+        <button type="button" class="btn btn-mini" id="wbToolTeal"></button>
+        <button type="button" class="btn btn-mini" id="wbUndoBtn"></button>
+        <button type="button" class="btn btn-mini" id="wbClearBtn"></button>
+      </div>
+      <button type="button" class="btn btn-mini" id="wbVisBtn" style="display:none;"></button>
+      <span class="wb-sep" aria-hidden="true"></span>
+      <button type="button" class="btn btn-mini" id="hlYellowBtn"></button>
+      <button type="button" class="btn btn-mini" id="hlRedBtn"></button>
+      <button type="button" class="btn btn-mini" id="hlClearBtn"></button>
+      <div class="wb-hint" id="wbHint"></div>
+      <div class="wb-scale-note" id="wbScaleNote"></div>
+    </div>
 
     <nav class="exam-strip no-print" id="examSwitcherStrip" aria-label="Supported Exam Rubrics">
       <div class="exam-strip-head">
@@ -202,7 +241,7 @@
         <h2 style="margin:0;font-size:1.05rem;" id="notesHeading"></h2>
         <span class="muted no-print" id="notesHint"></span>
       </div>
-      <textarea class="notes-input" id="notesInput" spellcheck="false"></textarea>
+      <textarea class="notes-input" id="notesInput" maxlength="20000" spellcheck="false"></textarea>
       <div class="notes-print" id="notesPrint"></div>
       <div class="notes-foot no-print">
         <span class="notes-status" id="notesStatus" aria-live="polite"></span>
@@ -273,6 +312,22 @@
           notesRestoredLocal: '已還原這台瀏覽器上次暫存的筆記與作答',
           notesRestoredFile: '已載入檔案裡保存的筆記與作答',
           notesDownloaded: '已打包最新筆記與作答並下載新 .html 檔案',
+          wbToggleOff: '✏️ 開啟手繪白板',
+          wbToggleOn: '✏️ 結束手繪（回到捲動）',
+          wbRed: '🔴 紅筆',
+          wbHl: '🖍️ 螢光筆',
+          wbTeal: '🟢 青筆',
+          wbUndo: '↩️ 復原',
+          wbClear: '🧹 清空筆跡',
+          wbHide: '👁️ 隱藏筆跡',
+          wbShow: '👁️ 顯示筆跡',
+          wbHint: '拖曳選取英文句子可畫黃螢光或紅底線；開啟手繪可在整頁打勾打叉劃線。',
+          wbScaleNote: '手繪筆跡是在不同螢幕寬度畫的，位置可能略有偏移（勾叉章與文字螢光筆不受影響）。',
+          hlYellow: '🖍️ 黃螢光',
+          hlRed: '＿ 紅底線',
+          hlClear: '✕ 清劃線',
+          markOk: '✓ 懂了',
+          markFlag: '✗ 再複習',
           rightPrefix: '✅ 答對了！',
           wrongPrefix: (ch) => `❌ 正解為 ${ch}。`,
           wordUnit: (w) => `${w} 字`,
@@ -336,6 +391,22 @@
           notesRestoredLocal: 'Restored your browser draft for this report',
           notesRestoredFile: 'Loaded notes and answers saved inside this file',
           notesDownloaded: 'Saved a new .html file with your latest notes and answers',
+          wbToggleOff: '✏️ Draw on Page',
+          wbToggleOn: '✏️ Done Drawing',
+          wbRed: '🔴 Red',
+          wbHl: '🖍️ Highlighter',
+          wbTeal: '🟢 Teal',
+          wbUndo: '↩️ Undo',
+          wbClear: '🧹 Clear Ink',
+          wbHide: '👁️ Hide Ink',
+          wbShow: '👁️ Show Ink',
+          wbHint: 'Select words in any essay box to highlight or underline. Turn on Draw to sketch marks freely.',
+          wbScaleNote: 'Freehand ink was drawn at a different screen width, so strokes may shift slightly. Checkmarks and text highlights stay pinned.',
+          hlYellow: '🖍️ Highlight',
+          hlRed: '＿ Red Line',
+          hlClear: '✕ Clear',
+          markOk: '✓ Got it',
+          markFlag: '✗ Review',
           rightPrefix: '✅ Correct! ',
           wrongPrefix: (ch) => `❌ Correct answer: ${ch}. `,
           wordUnit: (w) => `${w} words`,
@@ -399,6 +470,22 @@
           notesRestoredLocal: 'このブラウザに一時保存されていたメモと解答を復元しました',
           notesRestoredFile: 'このファイルに保存されたメモと解答を読み込みました',
           notesDownloaded: '最新のメモと解答を含めた新しい .html ファイルを保存しました',
+          wbToggleOff: '✏️ 手書きペンを開く',
+          wbToggleOn: '✏️ 手書き終了',
+          wbRed: '🔴 赤ペン',
+          wbHl: '🖍️ 蛍光ペン',
+          wbTeal: '🟢 青緑ペン',
+          wbUndo: '↩️ 戻す',
+          wbClear: '🧹 線を消す',
+          wbHide: '👁️ 線を隠す',
+          wbShow: '👁️ 線を表示',
+          wbHint: '英文を選択してマーカーや赤下線を引けます。手書きをオンにすると自由に書き込めます。',
+          wbScaleNote: '手書きの線は別の画面幅で描かれたため少しずれることがあります（チェックと英文マーカーはそのままです）。',
+          hlYellow: '🖍️ 蛍光マーカー',
+          hlRed: '＿ 赤下線',
+          hlClear: '✕ 解除',
+          markOk: '✓ わかった',
+          markFlag: '✗ 要復習',
           rightPrefix: '✅ 正解！',
           wrongPrefix: (ch) => `❌ 正解は ${ch} です。`,
           wordUnit: (w) => `${w} 語`,
@@ -462,6 +549,22 @@
           notesRestoredLocal: '이 브라우저에 임시 저장된 노트와 답안을 불러왔어요',
           notesRestoredFile: '이 파일에 저장된 노트와 답안을 불러왔어요',
           notesDownloaded: '최신 노트와 답안을 담아 새 .html 파일을 저장했어요',
+          wbToggleOff: '✏️ 손글씨 펜 켜기',
+          wbToggleOn: '✏️ 그리기 끝',
+          wbRed: '🔴 빨간펜',
+          wbHl: '🖍️ 형광펜',
+          wbTeal: '🟢 청록펜',
+          wbUndo: '↩️ 되돌리기',
+          wbClear: '🧹 펜 지우기',
+          wbHide: '👁️ 펜 숨기기',
+          wbShow: '👁️ 펜 보이기',
+          wbHint: '영어 문장을 드래그해 형광펜이나 빨간 밑줄을 그을 수 있어요. 손글씨 펜을 켜면 자유롭게 표시할 수 있어요.',
+          wbScaleNote: '손글씨 선은 다른 화면 너비에서 그려져 위치가 조금 달라질 수 있어요. 체크와 문장 형광펜은 그대로 유지돼요.',
+          hlYellow: '🖍️ 노란 형광',
+          hlRed: '＿ 빨간 밑줄',
+          hlClear: '✕ 지우기',
+          markOk: '✓ 이해함',
+          markFlag: '✗ 복습 필요',
           rightPrefix: '✅ 정답이에요! ',
           wrongPrefix: (ch) => `❌ 정답은 ${ch}번이에요. `,
           wordUnit: (w) => `${w}단어`,
@@ -490,10 +593,10 @@
       const lang = detectLang();
       document.documentElement.lang = lang;
       const t = UI[lang] || UI.en;
-      document.title = `EssayDot. — ${t.title}`;
+      document.title = `EssayDot. ${t.title}`;
 
       // Clear all dynamic containers first so reopening a saved HTML file never duplicates nodes!
-      ['examPillsRow', 'dimsRow', 'dimNotes', 'tryList', 'improveWrap', 'issuesList', 'upgradesList', 'structureList', 'gapList', 'patternsList', 'quizList'].forEach((id) => {
+      ['examPillsRow', 'dimsRow', 'dimNotes', 'tryList', 'improveWrap', 'issuesList', 'upgradesList', 'structureList', 'gapList', 'patternsList', 'quizList', 'drawOverlay'].forEach((id) => {
         if ($(id)) $(id).replaceChildren();
       });
       if ($('printNoticeBar')) { $('printNoticeBar').style.display = 'none'; $('printNoticeBar').textContent = ''; }
@@ -517,8 +620,20 @@
       $('notesInput').placeholder = t.notesPlaceholder;
       $('notesInput').setAttribute('aria-label', t.notesHeading);
       $('saveNotesHtmlBtn').textContent = t.notesSaveBtn;
+      $('wbToggleBtn').textContent = t.wbToggleOff;
+      $('wbToolRed').textContent = t.wbRed;
+      $('wbToolHl').textContent = t.wbHl;
+      $('wbToolTeal').textContent = t.wbTeal;
+      $('wbUndoBtn').textContent = t.wbUndo;
+      $('wbClearBtn').textContent = t.wbClear;
+      $('wbVisBtn').textContent = t.wbHide;
+      $('hlYellowBtn').textContent = t.hlYellow;
+      $('hlRedBtn').textContent = t.hlRed;
+      $('hlClearBtn').textContent = t.hlClear;
+      $('wbHint').textContent = t.wbHint;
+      $('wbScaleNote').textContent = t.wbScaleNote;
 
-      // Self-saving notes + try-first/quiz state with safe localStorage draft fallback (works offline & inside sandboxed iframes).
+      // Self-saving notes, try-first/quiz answers, check/flag stamps, text highlights, and freehand ink with localStorage fallback.
       const hashStr = (str) => {
         let h1 = 0x811c9dc5, h2 = 0x811c9dc5;
         for (let i = 0; i < str.length; i++) {
@@ -529,10 +644,11 @@
         return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
       };
       const storageKey = `essaydot_report_state_v1_${hashStr(`${data.packId || ''}|${data.createdAt || ''}|${data.originalText || ''}`)}`;
+      const VALID_PANES = ['before', 'after-fix', 'after-upg', 'model'];
       const cleanUserState = (rawState) => {
         if (!rawState || typeof rawState !== 'object') return null;
         const notes = typeof rawState.notes === 'string' ? rawState.notes.slice(0, 20000) : '';
-        const tryAnswers = Array.isArray(rawState.tryAnswers) ? rawState.tryAnswers.slice(0, 5).map((x) => (typeof x === 'string' ? x.slice(0, 2000) : '')) : [];
+        const tryAnswers = Array.isArray(rawState.tryAnswers) ? rawState.tryAnswers.slice(0, 3).map((x) => (typeof x === 'string' ? x.slice(0, 2000) : '')) : [];
         const tryState = ['open', 'checked', 'skipped'].includes(rawState.tryState) ? rawState.tryState : 'open';
         const quizAnswers = {};
         if (rawState.quizAnswers && typeof rawState.quizAnswers === 'object') {
@@ -541,8 +657,47 @@
           });
         }
         const quizChecked = Boolean(rawState.quizChecked);
+        const marks = {};
+        if (rawState.marks && typeof rawState.marks === 'object') {
+          Object.entries(rawState.marks).slice(0, 200).forEach(([k, v]) => {
+            if (/^(?:issue|upgrade|pattern):\d+$/.test(k) && (v === 'ok' || v === 'flag')) marks[k] = v;
+          });
+        }
+        const textMarks = {};
+        if (rawState.textMarks && typeof rawState.textMarks === 'object') {
+          VALID_PANES.forEach((pk) => {
+            const list = rawState.textMarks[pk];
+            if (!Array.isArray(list)) return;
+            const cleaned = [];
+            list.slice(0, 120).forEach((m) => {
+              if (!m || typeof m !== 'object') return;
+              const start = Number(m.start), end = Number(m.end);
+              const style = m.style === 'red' ? 'red' : (m.style === 'yellow' ? 'yellow' : '');
+              if (style && Number.isInteger(start) && Number.isInteger(end) && start >= 0 && end > start && end <= 50000) {
+                cleaned.push({ start, end, style });
+              }
+            });
+            if (cleaned.length) textMarks[pk] = cleaned;
+          });
+        }
+        const strokes = [];
+        if (Array.isArray(rawState.strokes)) {
+          rawState.strokes.slice(0, 300).forEach((st) => {
+            if (!st || typeof st !== 'object') return;
+            const tool = ['red', 'hl', 'teal'].includes(st.tool) ? st.tool : 'red';
+            const w = Number(st.w), h = Number(st.h);
+            if (!Number.isFinite(w) || !Number.isFinite(h) || w < 50 || h < 50 || !Array.isArray(st.pts)) return;
+            const pts = [];
+            st.pts.slice(0, 800).forEach((pt) => {
+              if (Array.isArray(pt) && pt.length >= 2 && Number.isFinite(Number(pt[0])) && Number.isFinite(Number(pt[1]))) {
+                pts.push([Math.round(Number(pt[0]) * 10) / 10, Math.round(Number(pt[1]) * 10) / 10]);
+              }
+            });
+            if (pts.length >= 1) strokes.push({ tool, w: Math.round(w), h: Math.round(h), pts });
+          });
+        }
         const updatedAt = typeof rawState.updatedAt === 'string' ? rawState.updatedAt.slice(0, 40) : '';
-        return { notes, tryAnswers, tryState, quizAnswers, quizChecked, updatedAt };
+        return { notes, tryAnswers, tryState, quizAnswers, quizChecked, marks, textMarks, strokes, updatedAt };
       };
       const hasStateContent = (st) => Boolean(
         st && (
@@ -550,7 +705,10 @@
           st.tryState !== 'open' ||
           st.tryAnswers.some((x) => x.trim()) ||
           Object.keys(st.quizAnswers).length > 0 ||
-          st.quizChecked
+          st.quizChecked ||
+          Object.keys(st.marks).length > 0 ||
+          Object.keys(st.textMarks).length > 0 ||
+          st.strokes.length > 0
         )
       );
       const parseTs = (iso) => {
@@ -574,7 +732,7 @@
           if (saved) draftState = cleanUserState(JSON.parse(saved));
         } catch {}
       }
-      let userState = { notes: '', tryAnswers: [], tryState: 'open', quizAnswers: {}, quizChecked: false, updatedAt: '' };
+      let userState = { notes: '', tryAnswers: [], tryState: 'open', quizAnswers: {}, quizChecked: false, marks: {}, textMarks: {}, strokes: [], updatedAt: '' };
       let restoredSource = '';
       if (embeddedState && draftState) {
         if (parseTs(draftState.updatedAt) > parseTs(embeddedState.updatedAt)) {
@@ -603,6 +761,100 @@
           try { window.localStorage.setItem(storageKey, JSON.stringify(userState)); } catch {}
           if (showSavedMsg) $('notesStatus').textContent = t.notesSavedLocal;
         }
+      };
+      const makeMarkGroup = (key) => {
+        const grp = document.createElement('div');
+        grp.className = 'mark-group';
+        const okBtn = document.createElement('button');
+        okBtn.type = 'button';
+        okBtn.className = 'mark-btn mark-ok';
+        okBtn.textContent = t.markOk;
+        const flagBtn = document.createElement('button');
+        flagBtn.type = 'button';
+        flagBtn.className = 'mark-btn mark-flag';
+        flagBtn.textContent = t.markFlag;
+        const paint = () => {
+          const cur = userState.marks[key] || '';
+          okBtn.classList.toggle('active', cur === 'ok');
+          okBtn.setAttribute('aria-pressed', cur === 'ok' ? 'true' : 'false');
+          flagBtn.classList.toggle('active', cur === 'flag');
+          flagBtn.setAttribute('aria-pressed', cur === 'flag' ? 'true' : 'false');
+        };
+        okBtn.onclick = () => {
+          if (userState.marks[key] === 'ok') delete userState.marks[key];
+          else userState.marks[key] = 'ok';
+          paint();
+          persistUserState(false);
+        };
+        flagBtn.onclick = () => {
+          if (userState.marks[key] === 'flag') delete userState.marks[key];
+          else userState.marks[key] = 'flag';
+          paint();
+          persistUserState(false);
+        };
+        paint();
+        grp.append(okBtn, flagBtn);
+        return grp;
+      };
+      const proseTextNodes = (container) => {
+        const nodes = [];
+        const walk = (node) => {
+          if (node.nodeType === 3) {
+            if (node.nodeValue) nodes.push(node);
+            return;
+          }
+          if (node.nodeType === 1 && node.classList && node.classList.contains('badge')) return;
+          for (let c = node.firstChild; c; c = c.nextSibling) walk(c);
+        };
+        walk(container);
+        return nodes;
+      };
+      const applyTextMarks = (container, paneKey) => {
+        const list = userState.textMarks[paneKey];
+        if (!Array.isArray(list) || !list.length) return;
+        const ordered = [...list].sort((a, b) => a.start - b.start);
+        ordered.forEach((m) => {
+          const nodes = proseTextNodes(container);
+          let pos = 0;
+          nodes.forEach((tn) => {
+            const len = tn.nodeValue.length;
+            const nStart = pos, nEnd = pos + len;
+            pos = nEnd;
+            if (nEnd <= m.start || nStart >= m.end) return;
+            const s = Math.max(0, m.start - nStart);
+            const e = Math.min(len, m.end - nStart);
+            let target = tn;
+            if (s > 0) target = target.splitText(s);
+            if (e - s < target.nodeValue.length) target.splitText(e - s);
+            const wrap = document.createElement(m.style === 'yellow' ? 'mark' : 'span');
+            wrap.className = m.style === 'yellow' ? 'hl-yellow' : 'hl-redline';
+            target.parentNode.insertBefore(wrap, target);
+            wrap.appendChild(target);
+          });
+        });
+      };
+      const selectionOffsetsIn = (container, range) => {
+        if (!container.contains(range.startContainer) || !container.contains(range.endContainer)) return null;
+        const nodes = proseTextNodes(container);
+        let pos = 0, start = -1, end = -1;
+        for (const tn of nodes) {
+          const len = tn.nodeValue.length;
+          if (tn === range.startContainer) start = pos + range.startOffset;
+          if (tn === range.endContainer) end = pos + range.endOffset;
+          pos += len;
+        }
+        if (start < 0 || end < 0) {
+          const pre = document.createRange();
+          pre.selectNodeContents(container);
+          pre.setEnd(range.startContainer, range.startOffset);
+          const preFrag = pre.cloneContents();
+          preFrag.querySelectorAll('.badge').forEach((b) => b.remove());
+          start = (preFrag.textContent || '').length;
+          const selFrag = range.cloneContents();
+          selFrag.querySelectorAll('.badge').forEach((b) => b.remove());
+          end = start + (selFrag.textContent || '').length;
+        }
+        return end > start ? { start, end } : null;
       };
       $('notesInput').value = userState.notes;
       syncNotesPrint();
@@ -745,7 +997,11 @@
 
       const issues = Array.isArray(data.issues) ? data.issues : [];
       const upgrades = Array.isArray(data.upgrades) ? data.upgrades : [];
-      renderAnnotated($('beforeProse'), data.originalText || '', issues, 'del');
+      const drawBefore = () => {
+        renderAnnotated($('beforeProse'), data.originalText || '', issues, 'del');
+        applyTextMarks($('beforeProse'), 'before');
+      };
+      drawBefore();
 
       const hasFix = Boolean(data.minimalFixText);
       const hasUpg = Boolean(data.upgradedText);
@@ -760,8 +1016,10 @@
         if (useUpg) {
           const hl = Array.isArray(data.highlights) && data.highlights.length ? data.highlights : upgrades;
           renderAnnotated($('afterProse'), data.upgradedText, hl, 'upg');
+          applyTextMarks($('afterProse'), 'after-upg');
         } else {
           renderAnnotated($('afterProse'), data.minimalFixText || data.upgradedText || '', issues, 'fix');
+          applyTextMarks($('afterProse'), 'after-fix');
         }
       };
       $('tabFixBtn').onclick = () => { afterMode = 'fix'; drawAfter(); };
@@ -777,34 +1035,42 @@
       issues.forEach((iss, i) => {
         const d = document.createElement('div');
         d.className = 'item';
+        const head = document.createElement('div');
+        head.className = 'item-head';
         const top = document.createElement('div');
+        top.className = 'item-main';
         const b = document.createElement('span'); b.className = 'badge badge-r'; b.textContent = `#${i + 1}`;
         const del = document.createElement('span'); del.className = 'del'; del.textContent = iss.original || '';
         const arr = document.createTextNode(' → ');
         const fix = document.createElement('span'); fix.className = 'fix'; fix.textContent = iss.fix || '';
         top.append(b, del, arr, fix);
+        head.append(top, makeMarkGroup(`issue:${i}`));
         const r = document.createElement('div');
         r.className = 'muted';
         r.style.marginTop = '4px';
         r.textContent = `${iss.category ? '[' + iss.category + '] ' : ''}${iss.reason || ''}`;
-        d.append(top, r);
+        d.append(head, r);
         $('issuesList').appendChild(d);
       });
 
       upgrades.forEach((u, i) => {
         const d = document.createElement('div');
         d.className = 'item';
+        const head = document.createElement('div');
+        head.className = 'item-head';
         const top = document.createElement('div');
+        top.className = 'item-main';
         const b = document.createElement('span'); b.className = 'badge badge-t'; b.textContent = `A${i + 1}`;
         const orig = document.createElement('span'); orig.className = 'muted'; orig.textContent = u.original || '';
         const arr = document.createTextNode(' → ');
         const upg = document.createElement('span'); upg.className = 'upg'; upg.textContent = u.upgraded || '';
         top.append(b, orig, arr, upg);
+        head.append(top, makeMarkGroup(`upgrade:${i}`));
         const r = document.createElement('div');
         r.className = 'muted';
         r.style.marginTop = '4px';
         r.textContent = u.reason || '';
-        d.append(top, r);
+        d.append(head, r);
         $('upgradesList').appendChild(d);
       });
 
@@ -925,10 +1191,15 @@
       }
 
       const mp = data.modelPack;
+      const drawModel = () => {
+        if (!mp || !mp.modelText) return;
+        renderAnnotated($('modelProse'), mp.modelText, mp.highlights || [], 'upg');
+        applyTextMarks($('modelProse'), 'model');
+      };
       if (mp && mp.modelText) {
         $('modelSection').style.display = 'block';
         $('modelHeading').textContent = `📖 ${mp.modelTitle || t.modelDefault}`;
-        renderAnnotated($('modelProse'), mp.modelText, mp.highlights || [], 'upg');
+        drawModel();
         (mp.structureMap || []).forEach((st) => {
           const it = document.createElement('div');
           it.className = 'item';
@@ -940,13 +1211,16 @@
         (mp.gapChecks || []).forEach((g) => {
           const li = document.createElement('li'); li.textContent = g; $('gapList').appendChild(li);
         });
-        (mp.patterns || []).forEach((p) => {
+        (mp.patterns || []).forEach((p, pi) => {
           const it = document.createElement('div');
           it.className = 'item';
-          const h = document.createElement('div'); h.style.fontWeight = '700'; h.textContent = p.name || t.fallbackPattern;
+          const head = document.createElement('div');
+          head.className = 'item-head';
+          const h = document.createElement('div'); h.className = 'item-main'; h.style.fontWeight = '700'; h.textContent = p.name || t.fallbackPattern;
+          head.append(h, makeMarkGroup(`pattern:${pi}`));
           const m = document.createElement('div'); m.style.cssText = 'color:var(--teal);font-family:Georgia,serif;margin-top:4px;'; m.textContent = p.modelSentence || '';
           const w = document.createElement('div'); w.className = 'muted'; w.style.marginTop = '3px'; w.textContent = p.whyForYou || '';
-          it.append(h, m, w);
+          it.append(head, m, w);
           $('patternsList').appendChild(it);
         });
       }
@@ -1008,6 +1282,189 @@
         drawQuiz();
       }
 
+      // Method B: text highlight & red underline toolbar actions (keep selection alive on mousedown).
+      const paneEntries = () => [
+        { key: 'before', el: $('beforeProse'), redraw: drawBefore },
+        { key: (afterMode === 'upg' && hasUpg) ? 'after-upg' : 'after-fix', el: $('afterProse'), redraw: drawAfter },
+        { key: 'model', el: $('modelProse'), redraw: drawModel }
+      ];
+      const applySelectionStyle = (style) => {
+        const sel = window.getSelection && window.getSelection();
+        if (!sel || !sel.rangeCount || sel.isCollapsed) return;
+        const range = sel.getRangeAt(0);
+        for (const p of paneEntries()) {
+          if (!p.el) continue;
+          const off = selectionOffsetsIn(p.el, range);
+          if (!off) continue;
+          const prev = Array.isArray(userState.textMarks[p.key]) ? userState.textMarks[p.key] : [];
+          // Remove overlapping ranges first so repeated highlighting stays clean and non-nested.
+          const next = [];
+          prev.forEach((m) => {
+            if (m.end <= off.start || m.start >= off.end) { next.push(m); return; }
+            if (m.start < off.start) next.push({ start: m.start, end: off.start, style: m.style });
+            if (m.end > off.end) next.push({ start: off.end, end: m.end, style: m.style });
+          });
+          if (style) next.push({ start: off.start, end: off.end, style });
+          if (next.length) userState.textMarks[p.key] = next.slice(-120);
+          else delete userState.textMarks[p.key];
+          sel.removeAllRanges();
+          p.redraw();
+          persistUserState(false);
+          return;
+        }
+      };
+      ['hlYellowBtn', 'hlRedBtn', 'hlClearBtn'].forEach((id) => {
+        $(id).addEventListener('mousedown', (e) => e.preventDefault());
+      });
+      $('hlYellowBtn').onclick = () => applySelectionStyle('yellow');
+      $('hlRedBtn').onclick = () => applySelectionStyle('red');
+      $('hlClearBtn').onclick = () => {
+        const sel = window.getSelection && window.getSelection();
+        if (sel && sel.rangeCount && !sel.isCollapsed) {
+          applySelectionStyle('');
+          return;
+        }
+        if (Object.keys(userState.textMarks).length) {
+          userState.textMarks = {};
+          drawBefore();
+          drawAfter();
+          drawModel();
+          persistUserState(false);
+        }
+      };
+
+      // Method A: freehand SVG whiteboard overlay (mouse, touch, Apple Pencil; vector-crisp in PDF).
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const INK_STYLE = {
+        red: { stroke: '#c8372d', width: 3, opacity: 0.92 },
+        hl: { stroke: '#facc15', width: 15, opacity: 0.42 },
+        teal: { stroke: '#1b6b61', width: 3, opacity: 0.92 }
+      };
+      let drawingMode = false;
+      let inkHidden = false;
+      let activeInkTool = 'red';
+      let activeStroke = null;
+      let activePathEl = null;
+      const overlay = $('drawOverlay');
+      const wrapEl = $('reportWrap');
+      const pathD = (pts, sx, sy) => {
+        if (!pts.length) return '';
+        const x0 = Math.round(pts[0][0] * sx * 10) / 10;
+        const y0 = Math.round(pts[0][1] * sy * 10) / 10;
+        if (pts.length === 1) return `M ${x0} ${y0} L ${x0 + 0.1} ${y0}`;
+        let d = `M ${x0} ${y0}`;
+        for (let i = 1; i < pts.length; i++) {
+          d += ` L ${Math.round(pts[i][0] * sx * 10) / 10} ${Math.round(pts[i][1] * sy * 10) / 10}`;
+        }
+        return d;
+      };
+      const makeStrokePath = (st, curW, curH) => {
+        const cfg = INK_STYLE[st.tool] || INK_STYLE.red;
+        const p = document.createElementNS(SVG_NS, 'path');
+        p.setAttribute('fill', 'none');
+        p.setAttribute('stroke', cfg.stroke);
+        p.setAttribute('stroke-width', String(cfg.width));
+        p.setAttribute('stroke-opacity', String(cfg.opacity));
+        p.setAttribute('stroke-linecap', 'round');
+        p.setAttribute('stroke-linejoin', 'round');
+        const sx = st.w > 0 ? curW / st.w : 1;
+        const sy = st.h > 0 ? curH / st.h : 1;
+        p.setAttribute('d', pathD(st.pts, sx, sy));
+        return p;
+      };
+      const renderStrokes = () => {
+        const w = Math.max(1, Math.round(wrapEl.scrollWidth || wrapEl.clientWidth || 1000));
+        const h = Math.max(1, Math.round(wrapEl.scrollHeight || wrapEl.clientHeight || 1000));
+        overlay.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        overlay.replaceChildren();
+        let widthShifted = false;
+        userState.strokes.forEach((st) => {
+          if (st.w > 0 && Math.abs(w - st.w) / st.w > 0.15) widthShifted = true;
+          overlay.appendChild(makeStrokePath(st, w, h));
+        });
+        $('wbVisBtn').style.display = userState.strokes.length ? '' : 'none';
+        $('wbVisBtn').textContent = inkHidden ? t.wbShow : t.wbHide;
+        $('wbScaleNote').style.display = (!inkHidden && widthShifted && userState.strokes.length) ? 'block' : 'none';
+      };
+      const setInkTool = (tool) => {
+        activeInkTool = tool;
+        $('wbToolRed').classList.toggle('active', tool === 'red');
+        $('wbToolHl').classList.toggle('active', tool === 'hl');
+        $('wbToolTeal').classList.toggle('active', tool === 'teal');
+      };
+      $('wbToolRed').onclick = () => setInkTool('red');
+      $('wbToolHl').onclick = () => setInkTool('hl');
+      $('wbToolTeal').onclick = () => setInkTool('teal');
+      $('wbToggleBtn').onclick = () => {
+        drawingMode = !drawingMode;
+        if (drawingMode && inkHidden) { inkHidden = false; wrapEl.classList.remove('hide-strokes'); }
+        wrapEl.classList.toggle('drawing-mode', drawingMode);
+        $('wbBar').classList.toggle('drawing-on', drawingMode);
+        $('wbToggleBtn').textContent = drawingMode ? t.wbToggleOn : t.wbToggleOff;
+        $('wbToggleBtn').classList.toggle('btn-red', drawingMode);
+        renderStrokes();
+      };
+      $('wbUndoBtn').onclick = () => {
+        if (!userState.strokes.length) return;
+        userState.strokes.pop();
+        renderStrokes();
+        persistUserState(false);
+      };
+      $('wbClearBtn').onclick = () => {
+        if (!userState.strokes.length) return;
+        userState.strokes = [];
+        renderStrokes();
+        persistUserState(false);
+      };
+      $('wbVisBtn').onclick = () => {
+        inkHidden = !inkHidden;
+        wrapEl.classList.toggle('hide-strokes', inkHidden);
+        renderStrokes();
+      };
+      const pointInWrap = (e) => {
+        const rect = wrapEl.getBoundingClientRect();
+        return [
+          Math.round((e.clientX - rect.left) * 10) / 10,
+          Math.round((e.clientY - rect.top) * 10) / 10
+        ];
+      };
+      overlay.addEventListener('pointerdown', (e) => {
+        if (!drawingMode || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        e.preventDefault();
+        try { overlay.setPointerCapture(e.pointerId); } catch {}
+        const w = Math.max(1, Math.round(wrapEl.scrollWidth || wrapEl.clientWidth || 1000));
+        const h = Math.max(1, Math.round(wrapEl.scrollHeight || wrapEl.clientHeight || 1000));
+        overlay.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        activeStroke = { tool: activeInkTool, w, h, pts: [pointInWrap(e)] };
+        activePathEl = makeStrokePath(activeStroke, w, h);
+        overlay.appendChild(activePathEl);
+      });
+      overlay.addEventListener('pointermove', (e) => {
+        if (!activeStroke || !activePathEl) return;
+        e.preventDefault();
+        const pt = pointInWrap(e);
+        const last = activeStroke.pts[activeStroke.pts.length - 1];
+        if (Math.hypot(pt[0] - last[0], pt[1] - last[1]) < 2 || activeStroke.pts.length >= 800) return;
+        activeStroke.pts.push(pt);
+        activePathEl.setAttribute('d', pathD(activeStroke.pts, 1, 1));
+      });
+      const finishStroke = () => {
+        if (!activeStroke) return;
+        userState.strokes.push(activeStroke);
+        if (userState.strokes.length > 300) userState.strokes = userState.strokes.slice(-300);
+        activeStroke = null;
+        activePathEl = null;
+        renderStrokes();
+        persistUserState(false);
+      };
+      overlay.addEventListener('pointerup', finishStroke);
+      overlay.addEventListener('pointercancel', finishStroke);
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(() => { if (!activeStroke) renderStrokes(); }).observe(wrapEl);
+      }
+      window.addEventListener('resize', () => { if (!activeStroke) renderStrokes(); });
+      renderStrokes();
+
       const buildExportData = () => {
         const out = { ...data };
         if (hasStateContent(userState) || userState.updatedAt) {
@@ -1017,6 +1474,9 @@
             tryState: userState.tryState,
             quizAnswers: userState.quizAnswers,
             quizChecked: userState.quizChecked,
+            marks: userState.marks,
+            textMarks: userState.textMarks,
+            strokes: userState.strokes,
             updatedAt: userState.updatedAt || new Date().toISOString()
           };
         } else {
@@ -1026,16 +1486,20 @@
       };
 
       const triggerHtmlDownload = () => {
-        // Clone DOM, embed latest notes & quiz/try-first answers safely into JSON, and clear rendered nodes so reopening renders cleanly once.
+        // Clone DOM, embed latest notes, answers, marks, highlights, and freehand strokes safely into JSON, and clear rendered nodes so reopening renders cleanly once.
         const exportData = buildExportData();
         const clone = document.documentElement.cloneNode(true);
         const cloneBody = clone.querySelector('body');
         if (cloneBody) cloneBody.classList.remove('trying');
-        ['examPillsRow', 'dimsRow', 'dimNotes', 'tryList', 'improveWrap', 'beforeProse', 'afterProse', 'issuesList', 'upgradesList', 'modelProse', 'structureList', 'gapList', 'patternsList', 'quizList'].forEach((id) => {
+        const cloneWrap = clone.querySelector('#reportWrap');
+        if (cloneWrap) cloneWrap.classList.remove('drawing-mode', 'hide-strokes');
+        const cloneWb = clone.querySelector('#wbBar');
+        if (cloneWb) cloneWb.classList.remove('drawing-on');
+        ['examPillsRow', 'dimsRow', 'dimNotes', 'tryList', 'improveWrap', 'beforeProse', 'afterProse', 'issuesList', 'upgradesList', 'modelProse', 'structureList', 'gapList', 'patternsList', 'quizList', 'drawOverlay'].forEach((id) => {
           const el = clone.querySelector('#' + id);
           if (el) el.innerHTML = '';
         });
-        ['printNoticeBar', 'examSwitchNote'].forEach((id) => {
+        ['printNoticeBar', 'examSwitchNote', 'wbScaleNote'].forEach((id) => {
           const el = clone.querySelector('#' + id);
           if (el) { el.style.display = 'none'; el.textContent = ''; }
         });

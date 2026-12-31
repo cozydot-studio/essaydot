@@ -171,13 +171,16 @@
     },
     "userState": {
       "type": "object",
-      "description": "Optional student study notes and saved interactive answers embedded when re-saving a standalone HTML report",
+      "description": "Optional student study notes, interactive answers, review stamps, text highlights, and freehand strokes embedded when re-saving a standalone HTML report",
       "properties": {
         "notes": { "type": "string" },
         "tryAnswers": { "type": "array", "items": { "type": "string" } },
         "tryState": { "type": "string", "enum": ["open", "checked", "skipped"] },
         "quizAnswers": { "type": "object" },
         "quizChecked": { "type": "boolean" },
+        "marks": { "type": "object" },
+        "textMarks": { "type": "object" },
+        "strokes": { "type": "array", "items": { "type": "object" } },
         "updatedAt": { "type": "string" }
       }
     }
