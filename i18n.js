@@ -213,7 +213,47 @@ export const I18N = {
     secScoreReason: '各項得分',
     aiAccuracyNote: '⚠️ AI 可能判錯。有疑問時，請問老師或查字典。',
     noIssuesFound: '沒有發現必改的錯。',
-    skillUpdatedNote: '🆕 Skill 已更新（v9.8，2026-12-31）：先讓學生自己改再看答案、每項分數都附上原文依據，也會留意重複犯的錯。以前下載過的人，請重新下載並換掉舊檔。',
+    skillUpdatedNote: '🆕 Skill 已更新（v9.9，2026-12-31）：學測 gsat-en 新增子任務完整度、立場一致性、主旨句品質與論點展開檢核，內容或組織偏弱時還會保留 1 題結構選擇題。以前下載過的人，請重新下載並換掉舊檔。',
+    gsatMap: {
+      badge: '學測限定 · 30 秒看架構',
+      summary: '🧭 學測 30 秒起筆結構地圖（4 種常見寫法，先看架構再寫）',
+      sub: '動筆前先花 30 秒確認兩段分工與展開方向，寫完直接貼上或拍考卷給紅筆批改。',
+      p1Label: '第一段任務',
+      p2Label: '第二段與承接',
+      openLabel: '破題與展開',
+      ctaNote: '寫滿 120 字、分清楚兩段後，直接用 EssayDot 檢查子任務、主旨句與文法。',
+      ctaBtn: '📋 寫完立刻貼上／拍考卷批改 →',
+      cards: [
+        {
+          num: '01',
+          title: '雙圖對比＋看法經驗',
+          p1: '先抓兩張圖的共同主題與反差細節，說明現象帶來的影響，不要只照順序流水帳報圖。',
+          p2: '自然承接第一段，明確說出看法並舉一段親身經驗，故事結果要呼應自己的立場。',
+          open: '用「改寫題幹」或「點出畫面反差」破題；論點至少補齊「原因解釋・生活例子・實際結果」其中兩項。'
+        },
+        {
+          num: '02',
+          title: '同意與否',
+          p1: '第一句就亮明立場（同意或反對），用 1 到 2 個核心理由支撐，別中途搖擺。',
+          p2: '承接前段立場，可簡短讓步再拉回主線，或舉一個具體生活案例把理由講透。',
+          open: '用「改寫題幹」或「界定關鍵詞」破題；每個論點補齊「解釋原因・具體例子・造成影響」至少兩項。'
+        },
+        {
+          num: '03',
+          title: '二選一比較',
+          p1: '開頭直接選出你的選項，用清楚的比較基準說明這個選擇最關鍵的優勢。',
+          p2: '順著第一段承接，可簡短說明另一選項的限制，再補個人經驗或情境強化你的決定。',
+          open: '直接改寫題幹切入選擇；論點至少補上「為什麼成立・生活例子・長期結果」其中兩項。'
+        },
+        {
+          num: '04',
+          title: '原因分析與對策',
+          p1: '點出題目核心現象，集中寫 2 個主要原因，不要把所有細節都塞在第一句。',
+          p2: '承接第一段的原因，提出 2 個具體可行的做法或個人對策，結尾自然收束。',
+          open: '用「日常觀察」或「名詞定義」破題；對策補齊「怎麼做・生活實例・預期結果」至少兩項。'
+        }
+      ]
+    },
     secHowToImprove: '優先改善',
     btnReportDetails: '展開評語與細節 ▾',
     btnReportDetailsOpen: '收合細節 ▴',
@@ -515,7 +555,47 @@ export const I18N = {
     secScoreReason: 'Scores',
     aiAccuracyNote: '⚠️ AI can get corrections wrong. If one looks odd, ask a teacher or check a dictionary.',
     noIssuesFound: 'No must-fix errors found.',
-    skillUpdatedNote: '🆕 Skill updated (v9.8, 2026-12-31): students try fixing mistakes before they see the answers, each score comes with evidence from the essay, and repeated mistakes are pointed out. If you installed it before, download it again and replace the old files.',
+    skillUpdatedNote: '🆕 Skill updated (v9.9, 2026-12-31): Taiwan GSAT (gsat-en) now checks subtask coverage, stance consistency, topic sentences, paragraph links, and argument support, and reserves 1 structure MCQ when content or organization is weak. If you installed it before, download it again and replace the old files.',
+    gsatMap: {
+      badge: 'GSAT ONLY · 30s MAP',
+      summary: '🧭 GSAT 30-Second Essay Starter Map (4 Common Prompt Types)',
+      sub: 'Spend 30 seconds planning both paragraphs before you write, then paste or photograph your draft for red-pen grading.',
+      p1Label: 'Paragraph 1',
+      p2Label: 'Paragraph 2 & Link',
+      openLabel: 'Opening & Support',
+      ctaNote: 'Once you finish at least 120 words in 2 clear paragraphs, grade your draft in EssayDot.',
+      ctaBtn: '📋 Paste or Snap My Draft for Grading →',
+      cards: [
+        {
+          num: '01',
+          title: 'Two Pictures + Opinion & Experience',
+          p1: 'State the shared theme and key contrast between the two pictures, then explain the impact instead of listing details mechanically.',
+          p2: 'Connect smoothly from Paragraph 1, state your view clearly, and share a personal story whose outcome matches your stance.',
+          open: 'Open by paraphrasing the prompt or highlighting the contrast. Back up each point with at least two of: reason, concrete example, result.'
+        },
+        {
+          num: '02',
+          title: 'Agree or Disagree',
+          p1: 'State a clear position in your opening and support it with 1 or 2 focused reasons without wavering.',
+          p2: 'Build on Paragraph 1 with either a brief concession and rebuttal or one vivid everyday example that proves your reason.',
+          open: 'Open by paraphrasing the prompt or defining the key idea. Develop points with at least two of: explanation, example, effect.'
+        },
+        {
+          num: '03',
+          title: 'Choose Between Two Options',
+          p1: 'Pick your option right away and explain its strongest advantage using a clear basis for comparison.',
+          p2: 'Link back to Paragraph 1, note one limit of the other option if helpful, and add a personal experience that supports your choice.',
+          open: 'Open by paraphrasing the choice directly. Support each point with at least two of: reason, real example, lasting result.'
+        },
+        {
+          num: '04',
+          title: 'Causes & Solutions',
+          p1: 'Introduce the core issue and focus on 2 main causes without packing all the details into the first sentence.',
+          p2: 'Follow the causes from Paragraph 1 with 2 practical steps or personal actions, then close cleanly.',
+          open: 'Open with a short everyday observation or clear definition. Back up solutions with at least two of: how it works, example, expected result.'
+        }
+      ]
+    },
     secHowToImprove: 'Top Fixes',
     btnReportDetails: 'Score notes & details ▾',
     btnReportDetailsOpen: 'Hide details ▴',
@@ -817,7 +897,47 @@ export const I18N = {
     secScoreReason: '観点別スコア',
     aiAccuracyNote: '⚠️ AI の添削は間違うことがあります。疑問に思ったら、先生に聞くか辞書で確かめてください。',
     noIssuesFound: '必ず直すべき間違いは見つかりませんでした。',
-    skillUpdatedNote: '🆕 Skill を更新しました（v9.8、2026-12-31）：答えを見る前に自分で直すステップを加え、点数ごとに原文の根拠を示し、繰り返す間違いも指摘します。以前ダウンロードした方は、もう一度ダウンロードして古いファイルと入れ替えてください。',
+    skillUpdatedNote: '🆕 Skill を更新しました（v9.9、2026-12-31）：台湾学測（gsat-en）に設問要素の網羅、立場の一貫性、主題文と段落のつながり、論点展開の確認を加え、内容・構成が弱いときは構成の4択問題を1問出題します。以前ダウンロードした方は、もう一度ダウンロードして古いファイルと入れ替えてください。',
+    gsatMap: {
+      badge: '学測向け · 30秒マップ',
+      summary: '🧭 学測 30秒書き出し構成マップ（よく出る4つの型）',
+      sub: '書き始める前に30秒で2段落の役割を確認し、書き終えたらそのまま貼り付けるか写真を撮って赤ペン添削できます。',
+      p1Label: '第1段落の役割',
+      p2Label: '第2段落のつなぎ',
+      openLabel: '書き出しと展開',
+      ctaNote: '120語以上・2段落で書き上げたら、EssayDot で設問漏れや構成・文法をチェックしましょう。',
+      ctaBtn: '📋 書き終えたら貼る・撮って添削する →',
+      cards: [
+        {
+          num: '01',
+          title: '2枚の絵の対比＋意見と体験',
+          p1: '2枚の絵に共通するテーマと違いを押さえ、出来事を並べるだけでなく影響まで説明します。',
+          p2: '第1段落を自然に受けて自分の立場を示し、その立場と矛盾しない体験談を書きます。',
+          open: '設問の言い換えや絵の対比で書き出し、各論点に「理由・具体例・結果」のうち2つ以上を添えます。'
+        },
+        {
+          num: '02',
+          title: '賛成か反対か',
+          p1: '最初に賛成か反対かをはっきり示し、ぶれずに1〜2個の主な理由で支えます。',
+          p2: '第1段落を受けて、短い譲歩と反論を入れるか、身近な具体例1つで理由を掘り下げます。',
+          open: '設問の言い換えやキーワードの定義で始め、各論点に「理由・具体例・影響」のうち2つ以上を入れます。'
+        },
+        {
+          num: '03',
+          title: '二者択一の比較',
+          p1: '冒頭でどちらを選ぶか明言し、はっきりした比較の軸で選んだ側の強みを説明します。',
+          p2: '第1段落の流れを受けてもう一方の限界に触れ、自分の体験や場面で選択を裏づけます。',
+          open: '設問を言い換えてすぐ結論に入り、「なぜそう言えるか・具体例・結果」のうち2つ以上を補います。'
+        },
+        {
+          num: '04',
+          title: '原因分析と対策',
+          p1: '中心となる現象を示し、最初の1文に細部を詰め込まず主な原因を2つに絞って説明します。',
+          p2: '第1段落の原因に対応させ、現実的な対策や自分の行動を2つ挙げてきれいに結びます。',
+          open: '身近な観察や言葉の定義で始め、対策に「やり方・身近な例・期待できる結果」のうち2つ以上を添えます。'
+        }
+      ]
+    },
     secHowToImprove: '優先ポイント',
     btnReportDetails: '講評と詳細を開く ▾',
     btnReportDetailsOpen: '詳細を閉じる ▴',
@@ -1119,7 +1239,47 @@ export const I18N = {
     secScoreReason: '항목별 점수',
     aiAccuracyNote: '⚠️ AI 첨삭은 틀릴 수 있어요. 이상하다 싶으면 선생님께 여쭤보거나 사전을 확인하세요.',
     noIssuesFound: '꼭 고쳐야 할 오류를 찾지 못했어요.',
-    skillUpdatedNote: '🆕 Skill이 업데이트됐어요(v9.8, 2026-12-31). 답을 보기 전에 먼저 직접 고쳐 보고, 점수마다 글에서 찾은 근거를 보여 주며, 반복되는 실수도 짚어 줘요. 예전에 받은 분은 다시 내려받아 기존 파일을 바꿔 주세요.',
+    skillUpdatedNote: '🆕 Skill이 업데이트됐어요(v9.9, 2026-12-31). 대만 학측(gsat-en)에 세부 과제 확인, 입장 일관성, 주제문·문단 연결, 논점 전개 점검을 더했고, 내용·구성이 약할 때는 구조 객관식 1문제를 넣어 줘요. 예전에 받은 분은 다시 내려받아 기존 파일을 바꿔 주세요.',
+    gsatMap: {
+      badge: '학측 전용 · 30초 지도',
+      summary: '🧭 학측 30초 첫 문장 구조 지도 (자주 나오는 4가지 유형)',
+      sub: '쓰기 전에 30초만 투자해 두 문단 역할을 정해 보세요. 다 쓴 글은 바로 붙여 넣거나 사진 찍어 빨간펜 첨삭을 받을 수 있어요.',
+      p1Label: '첫째 문단 역할',
+      p2Label: '둘째 문단 연결',
+      openLabel: '도입과 전개',
+      ctaNote: '120단어 이상, 두 문단으로 완성했다면 바로 EssayDot에 넣어 과제 누락과 문법을 점검해 보세요.',
+      ctaBtn: '📋 다 썼다면 붙여 넣기 · 사진 첨삭 →',
+      cards: [
+        {
+          num: '01',
+          title: '두 그림 대비 + 의견과 경험',
+          p1: '두 그림의 공통 주제와 차이를 먼저 짚고, 장면을 단순 나열하지 말고 그 영향까지 설명해요.',
+          p2: '첫째 문단을 자연스럽게 이어 받아 내 입장을 분명히 말하고, 입장과 맞는 개인 경험을 써요.',
+          open: '문제 바꿔 말하기나 대비 포인트로 시작하고, 논점마다 이유·생활 예시·결과 중 두 가지 이상을 넣어요.'
+        },
+        {
+          num: '02',
+          title: '찬성과 반대',
+          p1: '첫 문장에서 찬성·반대를 확실히 밝히고, 흔들리지 않는 핵심 이유 1~2개로 뒷받침해요.',
+          p2: '앞 문단 입장을 이어 받아 짧게 양보한 뒤 반박하거나, 구체적인 생활 사례 하나로 이유를 풀어내요.',
+          open: '문제 바꿔 말하기나 핵심어 정의로 시작하고, 이유 설명·구체적 예시·영향 중 두 가지 이상을 채워요.'
+        },
+        {
+          num: '03',
+          title: '둘 중 하나 비교 선택',
+          p1: '처음부터 내 선택을 분명히 밝히고, 뚜렷한 비교 기준으로 그 선택의 강점을 설명해요.',
+          p2: '첫째 문단을 이어 다른 선택지의 한계를 짧게 짚은 뒤, 개인 경험이나 상황으로 선택을 굳혀요.',
+          open: '문제를 바꿔 말해 바로 선택을 드러내고, 이유·실제 예시·장기 결과 중 두 가지 이상을 보태요.'
+        },
+        {
+          num: '04',
+          title: '원인 분석과 대책',
+          p1: '핵심 현상을 짚고 첫 문장에 세부 내용을 다 몰아넣지 않은 채 주요 원인 2가지를 깊게 써요.',
+          p2: '첫째 문단의 원인에 맞춰 실천 가능한 대책이나 내 행동 2가지를 제안하고 깔끔하게 마무리해요.',
+          open: '일상 관찰이나 개념 정의로 시작하고, 대책마다 방법·생활 사례·기대 결과 중 두 가지 이상을 넣어요.'
+        }
+      ]
+    },
     secHowToImprove: '우선 고칠 점',
     btnReportDetails: '상세 총평 펼치기 ▾',
     btnReportDetailsOpen: '상세 접기 ▴',

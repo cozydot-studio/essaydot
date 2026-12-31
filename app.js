@@ -1,4 +1,4 @@
-// EssayDot v9.8 — Open Two-Tier Red-Pen English Writing Workbench (100% Static, Zero-Key)
+// EssayDot v9.9 — Open Two-Tier Red-Pen English Writing Workbench (100% Static, Zero-Key)
 // Tier 1 (Basic Grammar Fixes) + Tier 2 (Advanced Better Expressions) + Standalone Skill Hub
 
 import {
@@ -27,7 +27,7 @@ import {
   buildDefaultComment,
   buildGrammarPracticePrompt,
   buildImprovementCommentPrompt
-} from './skill-packs.js?v=9.14';
+} from './skill-packs.js?v=9.15';
 
 import {
   DEFAULT_MODEL_LIBRARY,
@@ -38,11 +38,11 @@ import {
   buildSameTopicModelPrompt,
   buildPatternCheckPrompt,
   assemblePatternSentence
-} from './model-patterns.js?v=9.14';
+} from './model-patterns.js?v=9.15';
 
-import { I18N, LOCALE_CARD_ORDER, getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.14';
-import { textHash, RETIRED_COMMENTS, RETIRED_UPGRADES } from './retired-samples.js?v=9.14';
-import { tr, trDeep, trHtml, translateTree, setTranslateLang, toSource, watchTranslations } from './translate.js?v=9.14';
+import { I18N, LOCALE_CARD_ORDER, getAiLanguageInstruction, localizePrompt } from './i18n.js?v=9.15';
+import { textHash, RETIRED_COMMENTS, RETIRED_UPGRADES } from './retired-samples.js?v=9.15';
+import { tr, trDeep, trHtml, translateTree, setTranslateLang, toSource, watchTranslations } from './translate.js?v=9.15';
 
 const STORAGE_KEY = 'muse_v05_real_exams';
 const SETTINGS_KEY = 'muse_v01_settings';
@@ -693,6 +693,94 @@ function renderLobbyAccordion() {
   if ($('lobbyGithubTitle') && t.lobbyGithubTitle) $('lobbyGithubTitle').textContent = t.lobbyGithubTitle;
   if ($('lobbyGithubSub') && t.lobbyGithubSub) $('lobbyGithubSub').textContent = t.lobbyGithubSub;
   if ($('lobbyStarFootLink') && t.lobbyStarFoot) $('lobbyStarFootLink').textContent = t.lobbyStarFoot;
+  renderGsatStarterMap($('lobbyGsatMap'), activePack.id);
+}
+
+function renderGsatStarterMap(el, packId) {
+  if (!el) return;
+  const pid = resolvePack(packId).id;
+  const m = getT().gsatMap;
+  if (pid !== 'gsat-en' || !m || !Array.isArray(m.cards)) {
+    el.hidden = true;
+    el.open = false;
+    return;
+  }
+  const wasOpen = el.open;
+  el.hidden = false;
+  el.replaceChildren();
+
+  const summary = document.createElement('summary');
+  summary.className = 'gsat-map-summary';
+  const sumText = document.createElement('span');
+  sumText.className = 'gsat-map-summary-text';
+  sumText.textContent = m.summary;
+  const badge = document.createElement('span');
+  badge.className = 'gsat-map-badge';
+  badge.textContent = m.badge;
+  summary.append(sumText, badge);
+
+  const body = document.createElement('div');
+  body.className = 'gsat-map-body';
+
+  const sub = document.createElement('p');
+  sub.className = 'gsat-map-sub';
+  sub.textContent = m.sub;
+
+  const grid = document.createElement('div');
+  grid.className = 'gsat-map-grid';
+  m.cards.forEach((cardData) => {
+    const card = document.createElement('article');
+    card.className = 'gsat-map-card';
+    const head = document.createElement('div');
+    head.className = 'gsat-map-card-head';
+    const num = document.createElement('span');
+    num.className = 'gsat-map-num';
+    num.textContent = cardData.num;
+    const title = document.createElement('span');
+    title.className = 'gsat-map-title';
+    title.textContent = cardData.title;
+    head.append(num, title);
+
+    const dl = document.createElement('dl');
+    dl.className = 'gsat-map-rows';
+    [
+      [m.p1Label, cardData.p1],
+      [m.p2Label, cardData.p2],
+      [m.openLabel, cardData.open]
+    ].forEach(([label, text]) => {
+      const row = document.createElement('div');
+      row.className = 'gsat-map-row';
+      const dt = document.createElement('dt');
+      dt.textContent = label;
+      const dd = document.createElement('dd');
+      dd.textContent = text;
+      row.append(dt, dd);
+      dl.appendChild(row);
+    });
+
+    card.append(head, dl);
+    grid.appendChild(card);
+  });
+
+  const foot = document.createElement('div');
+  foot.className = 'gsat-map-foot';
+  const note = document.createElement('span');
+  note.className = 'gsat-map-cta-note';
+  note.textContent = m.ctaNote;
+  const ctaBtn = document.createElement('button');
+  ctaBtn.type = 'button';
+  ctaBtn.className = 'btn btn-sm btn-accent gsat-map-cta-btn';
+  ctaBtn.textContent = m.ctaBtn;
+  ctaBtn.addEventListener('click', () => {
+    if (typeof window.openIntakeDialogForPack === 'function') {
+      window.openIntakeDialogForPack('gsat-en');
+    }
+  });
+  foot.append(note, ctaBtn);
+
+  body.append(sub, grid, foot);
+  el.append(summary, body);
+  el.open = wasOpen;
 }
 
 function applyViewUI() {
@@ -805,10 +893,10 @@ function applyLanguageUI() {
   setTranslateLang(state.lang);
   document.documentElement.lang = state.lang;
   document.title = {
-    'zh-TW': 'EssayDot. — 紅筆英文寫作教練 (v9.8)',
-    en: 'EssayDot — Red-Pen English Essay Coach (v9.8)',
-    ja: 'EssayDot — 赤ペン英作文コーチ (v9.8)',
-    ko: 'EssayDot — 빨간펜 영어 글쓰기 코치 (v9.8)'
+    'zh-TW': 'EssayDot. — 紅筆英文寫作教練 (v9.9)',
+    en: 'EssayDot — Red-Pen English Essay Coach (v9.9)',
+    ja: 'EssayDot — 赤ペン英作文コーチ (v9.9)',
+    ko: 'EssayDot — 빨간펜 영어 글쓰기 코치 (v9.9)'
   }[state.lang];
   if ($('lobbyLangSelect')) $('lobbyLangSelect').value = state.lang;
   if ($('deskLangSelect')) $('deskLangSelect').value = state.lang;
@@ -1929,6 +2017,7 @@ function renderAll() {
 
   renderBatchPills();
   renderBenchmarkSwitchBar(exam);
+  renderGsatStarterMap($('deskGsatMap'), exam.packId || state.activePackId);
   renderReport(exam);
   renderEssayIssueChips(exam);
   syncOcrEditor(exam);
@@ -4224,7 +4313,7 @@ function initEvents() {
     $('copySkillInstructionsBtn').addEventListener('click', () => {
       const langRule = getAiLanguageInstruction(state.lang);
       const activePack = resolvePack(state.activePackId);
-      const instructions = `# EssayDot (v9.8): Open Two-Tier Red-Pen English Essay Coach
+      const instructions = `# EssayDot (v9.9): Open Two-Tier Red-Pen English Essay Coach
 
 Use the uploaded 'essaydot-all-rubrics.txt' knowledge file (9 public 2026 exam scoring criteria: IELTS Task 1/2, TOEFL 2026, GRE Issue, Taiwan GSAT CEEC, GEPT, Eiken 2024, and Self-Study) whenever the user sends an English essay or handwritten exam photo.
 Disclaimer: Independent open-source synthesis of publicly available exam criteria; not affiliated with any exam board.
@@ -4242,7 +4331,7 @@ Disclaimer: Independent open-source synthesis of publicly available exam criteri
    - Give every Tier 1 item a hint that points to the rule without giving the corrected words.
    - Avoid false corrections: before flagging a Tier 1 error, name the rule it breaks and confirm that a native speaker would call it wrong in this context. If you are not sure, or it is only a matter of style, tone, simple wording, or US vs UK usage, it is not an error. List every real error, but never invent one: if there are none, say so and leave Tier 1 empty. Change only the wrong words in each fix, keep the score, comments, and Tier 1 list consistent, and recheck every Tier 1 item before you answer. Include one short line in the report, in the user's language: AI can get corrections wrong, so ask a teacher or check a dictionary when one looks odd.
 5. Write natural, human high-scoring English. Never use em dashes or AI-cliche phrases (delve, tapestry, beacon, testament, in today's fast-paced world).
-6. Teach this student: let them try before they see answers (see the try-first step in rule 7). If this chat or project holds earlier essays by the same student, say which weaknesses came back or are gone, and put the recurring ones first; never guess at a history you cannot see. Automatically include: (a) Before/After comparison, (b) one original same-topic high-scoring model essay + 3 paragraph-structure notes + 3 bespoke topic-matched sentence patterns, and (c) 4 fresh 4-option multiple-choice questions targeting this essay's errors, or its upgrades when there are no errors.
+6. Teach this student: let them try before they see answers (see the try-first step in rule 7). If this chat or project holds earlier essays by the same student, say which weaknesses came back or are gone, and put the recurring ones first; never guess at a history you cannot see. Automatically include: (a) Before/After comparison, (b) one original same-topic high-scoring model essay + 3 paragraph-structure notes + 3 bespoke topic-matched sentence patterns, and (c) 4 fresh 4-option multiple-choice questions targeting this essay's errors, or its upgrades when there are no errors (for gsat-en or argument essays with weak content/organization such as 3/5 or lower, reserve 1 of the 4 questions for choosing the best topic or paragraph-2 transition sentence with 4 options: too general, off topic, too detailed, and just right; strictly 1 correct answer).
 7. Standalone Visual Red-Pen Desk Web App (NO external website needed, NO plain-text Document Canvas, NO generated image, NO wall of plain Markdown): Keep chat text ultra-short (max 5 lines: score summary + top 3 fixes + 1-line reminder of the other 8 built-in exams: GSAT, IELTS Task 1/2, TOEFL 2026, GRE Issue, GEPT Int./High-Int., GEPT Elementary, Eiken 2024, Self-Study). NEVER dump the full OCR, Tier 1/2 lists, model essay, or quiz as plain chat Markdown, and NEVER open a plain-text Document editor or generate an image instead of HTML. ALWAYS immediately build ONE runnable, self-contained interactive <!DOCTYPE html>...</html> web app (in Gemini Canvas HTML/Code Preview, Claude Artifacts, or ChatGPT Canvas; in Gemini Web, if Canvas is not toggled on yet, put a 1-line reminder at the top and still emit the complete single-file HTML inside a \`\`\`html block) featuring:
    - Warm archival paper style (#FCFBF8 background, #FFFFFF cards, #C8372D red pen, #1B6B61 teal upgrades, #FEF9C3 amber fixes).
    - A compact 9-Exam Switcher Strip right below the header highlighting the active exam and listing the other 8 supported exams so the user can always see what else they can grade (clicking another exam copies or displays a 1-line switch prompt).
@@ -4284,7 +4373,7 @@ ${langRule}`;
         teacherNote: customNote,
         includeWorkbenchJson: true
       });
-      const skillMd = `---\nname: essaydot-${pack.id}\nversion: "9.8"\ndescription: Custom EssayDot red-pen grading skill for ${pack.name} (${RUBRIC_FRAMEWORK_VERSION}).\n---\n\n# EssayDot Custom Skill: ${pack.name}\n\nWhenever the user uploads an exam photo or pastes an English essay, follow the public 2026 scoring criteria below (independent open-source synthesis; not affiliated with any exam board):\n\n${basePrompt}\n\n## Standalone Same-Topic Model Essay & Visual Desk\nAlways include one natural same-topic high-scoring model essay (no em dashes, no AI cliches), 3 structure notes, 3 topic-matched sentence patterns, and 4 targeted 4-choice quiz questions, rendered as a self-contained HTML Artifact/Canvas with a Save Standalone HTML button for PDF printing.\n`;
+      const skillMd = `---\nname: essaydot-${pack.id}\nversion: "9.9"\ndescription: Custom EssayDot red-pen grading skill for ${pack.name} (${RUBRIC_FRAMEWORK_VERSION}).\n---\n\n# EssayDot Custom Skill: ${pack.name}\n\nWhenever the user uploads an exam photo or pastes an English essay, follow the public 2026 scoring criteria below (independent open-source synthesis; not affiliated with any exam board):\n\n${basePrompt}\n\n## Standalone Same-Topic Model Essay & Visual Desk\nAlways include one natural same-topic high-scoring model essay (no em dashes, no AI cliches), 3 structure notes, 3 topic-matched sentence patterns, and 4 targeted 4-choice quiz questions, rendered as a self-contained HTML Artifact/Canvas with a Save Standalone HTML button for PDF printing.\n`;
       const blob = new Blob([skillMd], { type: 'text/markdown;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');

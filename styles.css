@@ -2746,3 +2746,198 @@ dialog.muse-dialog::backdrop {
     grid-template-columns: 1fr;
   }
 }
+
+/* GSAT-Only Collapsible 30-Second Essay Starter Map (Kyoto Paper Style) */
+.gsat-map-disclosure {
+  background: #FFFDF9;
+  border: 1px solid var(--border-hair);
+  border-left: 3px solid var(--red-pen);
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 2px rgba(27, 54, 93, 0.04);
+  overflow: hidden;
+}
+.gsat-map-disclosure[hidden] {
+  display: none;
+}
+.gsat-map-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.45;
+  user-select: none;
+  transition: background-color 0.16s ease;
+}
+.gsat-map-summary::-webkit-details-marker {
+  display: none;
+}
+.gsat-map-summary::before {
+  content: "";
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  flex-shrink: 0;
+  border-right: 2px solid var(--red-pen);
+  border-bottom: 2px solid var(--red-pen);
+  transform: rotate(-45deg);
+  margin-right: 2px;
+}
+.gsat-map-disclosure[open] > .gsat-map-summary::before {
+  transform: rotate(45deg);
+}
+.gsat-map-summary:hover {
+  background: var(--bg-subtle);
+}
+.gsat-map-summary:focus-visible {
+  outline: 2px solid var(--accent-teal);
+  outline-offset: -2px;
+}
+.gsat-map-summary-text {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.gsat-map-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--red-pen);
+  background: var(--red-pen-soft);
+  border: 1px solid var(--red-pen-border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+.gsat-map-disclosure::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+.gsat-map-disclosure:not([open])::details-content {
+  block-size: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gsat-map-summary::before {
+    transition: transform 0.2s ease;
+  }
+  .gsat-map-disclosure::details-content {
+    transition: block-size 0.24s ease, content-visibility 0.24s ease;
+    transition-behavior: allow-discrete;
+  }
+}
+.gsat-map-body {
+  padding: 4px 14px 14px;
+  border-top: 1px dashed var(--border-hair);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gsat-map-sub {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+.gsat-map-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.gsat-map-card {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hair);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.gsat-map-card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border-hair);
+}
+.gsat-map-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--red-pen);
+  flex-shrink: 0;
+}
+.gsat-map-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+.gsat-map-rows {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.gsat-map-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px;
+  align-items: baseline;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.gsat-map-row dt {
+  font-weight: 700;
+  color: var(--accent-teal);
+  white-space: nowrap;
+}
+.gsat-map-row dd {
+  margin: 0;
+  color: var(--ink-secondary);
+  min-width: 0;
+}
+.gsat-map-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-hair);
+}
+.gsat-map-cta-note {
+  font-size: 0.77rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.gsat-map-cta-btn {
+  flex-shrink: 0;
+  font-weight: 700;
+}
+@media (max-width: 720px) {
+  .gsat-map-grid {
+    grid-template-columns: 1fr;
+  }
+  .gsat-map-summary {
+    padding: 9px 11px;
+    font-size: 0.83rem;
+  }
+  .gsat-map-body {
+    padding: 4px 11px 12px;
+  }
+  .gsat-map-row {
+    grid-template-columns: 1fr;
+    gap: 1px;
+  }
+  .gsat-map-cta-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

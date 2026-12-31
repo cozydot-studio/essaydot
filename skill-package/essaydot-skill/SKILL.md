@@ -1,10 +1,10 @@
 ---
 name: essaydot
-version: "9.8"
+version: "9.9"
 description: Load before you grade an English essay or handwritten exam photo ("grade my essay", "IELTS writing feedback", "幫我改英文作文", "學測英文作文批改", "英作文の添削", "영어 에세이 첨삭"). Open two-tier red-pen English essay coaching skill synthesized from public 2026 exam scoring criteria (IELTS Task 1/2, TOEFL iBT 2026, GRE Issue, Taiwan GSAT CEEC, GEPT, Eiken 2024, and Self-Study). Grades essays or handwritten exam photos, writes a same-topic high-scoring model essay + 3 bespoke patterns + 4 targeted MCQs, and ALWAYS renders a standalone visual Before/After Red-Pen Desk directly inside your own AI (Gemini Canvas, Claude Artifacts, ChatGPT Canvas, Meta Muse VM, Manus preview, or local offline HTML) with zero external website required.
 ---
 
-# EssayDot (v9.8): Open Two-Tier Red-Pen English Essay Coach
+# EssayDot (v9.9): Open Two-Tier Red-Pen English Essay Coach
 
 Grade English essays or handwritten exam photos with transparent, public criteria, and help the student fix their own mistakes.
 
@@ -46,7 +46,7 @@ A perfect rewrite teaches little if the student only reads it.
 ## 5. Teach this student, not an average one
 - Give every Tier 1 item a `ruleKey`, so the same weakness can be recognized next time: `tense`, `agreement`, `article`, `noun-number`, `preposition`, `word-form`, `verb-pattern`, `spelling`, `punctuation`, `sentence-structure`, `word-choice`, or `other`.
 - Look for earlier essays by the same student: run `scripts/render_report.py --recent` before grading if you can run scripts, or use earlier essays in this chat or project. If a weakness is back, make it the first tip in `howToImprove` and say how often it appeared. If an old weakness is gone, say that too. Never guess at a history you cannot see.
-- Write 4 four-option questions (`practiceQuestions`) with new sentences that test this student's actual errors, the recurring ones first, or their upgrades when there are no errors. Exactly one option is correct.
+- Write 4 four-option questions (`practiceQuestions`) with new sentences that test this student's actual errors, the recurring ones first, or their upgrades when there are no errors. For `gsat-en` or argument essays where content or organization is weak (for example, 3/5 or lower), reserve 1 of the 4 questions for choosing the best topic sentence or second-paragraph transition sentence (the 4 options show: too general, off topic, too detailed, and just right). Exactly one option is correct.
 - Write one original **same-topic model essay** (`modelPack`) that a strong student could realistically write under the exam's limits, with 3 structure notes, 3 gap checks against this draft, and 3 sentence patterns the student can reuse.
 - Write `upgradedText` and the model essay like a thoughtful person, not like an AI. No em dashes and no stock phrases. Keep the student's own ideas in `upgradedText`.
 

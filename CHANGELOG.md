@@ -1,5 +1,20 @@
 # Changelog
 
+## v9.9.0 (2026-12-31)
+
+**The Skill has changed. If you installed it before, download it again and replace the old files.**
+
+### Added
+- **Stronger Taiwan GSAT (`gsat-en`) structure checks.** Added 3 dedicated calibration rules to `gsat-en`: subtask completeness and stance consistency (so a personal story matches the writer's stance), topic sentence quality (flagging too general, off topic, or too detailed openings) and smooth paragraph 2 transitions, plus argument development (suggesting at least two of reason, concrete example, and result) and flagging forced memorized templates.
+- **Structure MCQ when content or organization is weak.** For `gsat-en` and argument essays with weak content or organization (such as 3/5 or lower), 1 of the 4 practice questions now tests choosing the best topic sentence or second-paragraph transition sentence (options cover too general, off topic, too detailed, and just right; strictly 1 correct answer).
+- **GSAT 30-Second Essay Starter Map on the web app.** Added a collapsible, GSAT-only starter map covering 4 common prompt types (two pictures + opinion/experience, agree/disagree, two-option comparison, causes and solutions) in Traditional Chinese, English, Japanese, and Korean. Hidden automatically for the other 8 exams.
+
+### 繁體中文
+**Skill 有更新。以前安裝過的人，請重新下載並換掉舊檔。**
+- 新增學測 `gsat-en` 專屬結構與任務檢核（3 條）：子任務完整度與立場一致性（避免經驗故事與立場矛盾）、主旨句品質（太籠統／離題／塞太細）與第二段自然承接、論點展開建議（原因解釋／具體例子／造成影響至少補齊兩項）與生硬背誦模板提醒。
+- 新增結構選擇題規則：針對 `gsat-en` 或議論文類考試，當內容／組織維度偏弱（例如 ≤ 3/5）時，4 題練習題保留 1 題「主旨句或第二段承接句結構選擇題」（四選項對應太籠統、離題、塞太細、剛好，嚴格 1 個正確答案）。
+- 官網新增「學測 30 秒起筆結構地圖」：僅在學測模式顯示、預設收合，涵蓋 4 種常見題型與四語完整翻譯，切到其他 8 種考試自動隱藏不干擾版面。
+
 ## v9.8.0 (2026-12-31)
 
 **The Skill has changed. If you installed it before, download it again and replace the old files.**

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * EssayDot Single-Source-of-Truth Build Script (v9.8)
+ * EssayDot Single-Source-of-Truth Build Script (v9.9)
  * Regenerates all 9 rubrics/*.json, essaydot-all-rubrics.txt (skill + root),
  * root SKILL.md (for Gemini Skills Upload), examples/sample-report.html, and essaydot-skill.zip.
  * Pass `--install` to also sync into ~/.claude/skills/essaydot/.
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'url';
 import { execFileSync } from 'child_process';
 import { SKILL_PACKS, ACCURACY_RULES, getOfficialMeta, RUBRIC_FRAMEWORK_VERSION } from './skill-packs.js';
 
-const VERSION = '9.8';
+const VERSION = '9.9';
 const SEMVER = `${VERSION}.0`;
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 const skillDir = path.join(rootDir, 'skill-package', 'essaydot-skill');

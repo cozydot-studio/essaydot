@@ -1,6 +1,6 @@
 {
   "name": "essaydot",
-  "version": "9.8.0",
+  "version": "9.9.0",
   "description": "Load before you grade an English essay or handwritten exam photo (\"grade my essay\", \"IELTS writing feedback\", \"幫我改英文作文\", \"學測英文作文批改\", \"英作文の添削\", \"영어 에세이 첨삭\"). Open two-tier red-pen English essay coaching skill synthesized from public 2026 exam scoring criteria (IELTS Task 1/2, TOEFL iBT 2026, GRE Issue, Taiwan GSAT CEEC, GEPT, Eiken 2024, and Self-Study). Grades essays or handwritten exam photos, writes a same-topic high-scoring model essay + 3 bespoke patterns + 4 targeted MCQs, and ALWAYS renders a standalone visual Before/After Red-Pen Desk directly inside your own AI (Gemini Canvas, Claude Artifacts, ChatGPT Canvas, Meta Muse VM, Manus preview, or local offline HTML) with zero external website required.",
   "contextFileName": "SKILL.md"
 }

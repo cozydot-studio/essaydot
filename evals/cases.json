@@ -1,5 +1,5 @@
 {
-  "version": "9.8",
+  "version": "9.9",
   "purpose": "Lightweight grading regression benchmark cases for EssayDot hard redlines (two-tier separation, verbatim substring match, deterministic word/paragraph penalties, zero em dashes, zero AI cliches, valid 4-option MCQs). mustNotFlag lists correct English (US, UK, casual, or unusual) that must never appear as a Tier 1 issue.",
   "cases": [
     {
@@ -15,6 +15,22 @@
       ],
       "prompt": "Write a two-paragraph Taiwan GSAT English essay (at least 120 words) comparing how modern families treat pets compared to the past, and explain why this shift happened.",
       "studentEssay": "In recent years, keeping pets have became very popular in Taiwan. In this scenerio, many young couples treat dogs like their own children instead of guard animals. You can see big smiles on peoples' face when they walk their puppies in the park on weekends. Because living costs are high and work hours are long, pets give people warm company after a tired day without the heavy pressure of raising kids."
+    },
+    {
+      "id": "gsat-structure-and-coherence",
+      "packId": "gsat-en",
+      "expectedMinWords": 120,
+      "mustTriggerUnderLength": false,
+      "mustTriggerSingleParagraph": false,
+      "expectedStructureChecks": [
+        "subtask-completeness",
+        "topic-sentence-quality",
+        "argument-development",
+        "template-cliche"
+      ],
+      "expectStructureMcqWhenWeak": true,
+      "prompt": "Look at the two pictures showing students studying with smartphones vs. paper notebooks. In the first paragraph, describe the contrast in the pictures and explain why this happens. In the second paragraph, state your view and share a personal experience.",
+      "studentEssay": "With the rapid development of modern society, technology plays an important role in our daily life. Everyone knows that phones are everywhere today. Students use phones and books to study, and both have good and bad sides. I think technology is very convenient for all of us.\n\nIn my opinion, studying with paper notebooks is much better than using phones. Last month, I used a tablet app to review vocabulary for my midterm exam, and I got my highest score ever because the app reminded me every evening. In conclusion, every coin has two sides, and we should use technology wisely in the future."
     },
     {
       "id": "ielts-t2-band-6-5",

@@ -1,6 +1,6 @@
-// EssayDot v9.8 — Tab ② Level-Matched Sentence Patterns + Optional Model Essay X-Ray (100% Zero-Key Friendly)
-import { resolvePack } from './skill-packs.js?v=9.14';
-import { localizePrompt } from './i18n.js?v=9.14';
+// EssayDot v9.9 — Tab ② Level-Matched Sentence Patterns + Optional Model Essay X-Ray (100% Zero-Key Friendly)
+import { resolvePack } from './skill-packs.js?v=9.15';
+import { localizePrompt } from './i18n.js?v=9.15';
 
 export function getProficiencyTier(exam) {
   const score = Number(exam?.result?.score || 0);

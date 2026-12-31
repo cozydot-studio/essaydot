@@ -1,8 +1,8 @@
-# EssayDot (v9.8): Full Skill Pack (`essaydot-skill`)
+# EssayDot (v9.9): Full Skill Pack (`essaydot-skill`)
 
 Bring EssayDot's open 2026 exam scoring framework directly into your own AI workspace. No API key input on any website, and no need to come back to an external site once installed.
 
-**New in v9.8 (2026-12-31):** students try first and see the answers after, every score quotes evidence from the essay, recurring mistakes are tracked on your own computer, and workarounds for current AI limits are now optional helper packs. If you installed an older version, replace all the old files with this folder.
+**New in v9.9 (2026-12-31):** stronger Taiwan GSAT (`gsat-en`) task-completeness, stance-consistency, topic-sentence, paragraph-link, and argument-development checks, plus a structure MCQ when content or organization is weak. Builds on v9.8's try-first step, score evidence, local recurring-mistake tracking, and optional helper packs. If you installed an older version, replace all the old files with this folder.
 
 ## What's Inside
 - `SKILL.md`: Two-tier red-pen grading rules, automatic same-topic model essay, 3 bespoke patterns, 4 targeted MCQs, and standalone visual Red-Pen Desk instructions.
