@@ -187,6 +187,15 @@ def main() -> int:
                 assert page2.locator('#beforeProse mark.hl-yellow').count() >= 1
                 assert page2.locator('#modelProse .hl-redline').count() >= 1
                 assert page2.locator('#drawOverlay path').count() == 2
+                # Reopened file must reset ink button state to red (matches default activeInkTool)
+                assert page2.evaluate("document.getElementById('wbToolRed').classList.contains('active')") is True
+                assert page2.evaluate("document.getElementById('wbToolHl').classList.contains('active')") is False
+                assert page2.evaluate("document.getElementById('wbToggleBtn').classList.contains('btn-red')") is False
+                # Print media preserves yellow highlight background color
+                page2.emulate_media(media='print')
+                print_adj = page2.evaluate("getComputedStyle(document.querySelector('#beforeProse mark.hl-yellow')).printColorAdjust")
+                assert print_adj == 'exact', f'Expected print-color-adjust: exact on mark.hl-yellow, got {print_adj!r}'
+                page2.emulate_media(media='screen')
                 # Hide & show ink toggle
                 page2.click('#wbVisBtn')
                 assert page2.evaluate("document.getElementById('reportWrap').classList.contains('hide-strokes')") is True

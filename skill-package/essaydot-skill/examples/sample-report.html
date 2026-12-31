@@ -113,7 +113,7 @@
     .dim-notes { margin: 10px 0 0; padding-left: 18px; font-size: 0.86rem; }
     @media screen { body.trying .after-try { display: none !important; } }
     .muted { color: var(--muted); font-size: 0.84rem; }
-    @media print { .actions, .no-print, .notice-bar, .notes-input, .wb-bar, .mark-btn:not(.active) { display: none !important; } .notes-print { display: block; } #notesSection.notes-empty { display: none !important; } body { background: #fff; } .card { box-shadow: none; break-inside: avoid; } }
+    @media print { .actions, .no-print, .notice-bar, .notes-input, .wb-bar, .mark-btn:not(.active) { display: none !important; } .notes-print { display: block; } #notesSection.notes-empty { display: none !important; } mark.hl-yellow, .mark-btn.active, .del, .fix, .upg { -webkit-print-color-adjust: exact; print-color-adjust: exact; } body { background: #fff; } .card { box-shadow: none; break-inside: avoid; } }
   </style>
 </head>
 <body>
@@ -1282,36 +1282,49 @@
         drawQuiz();
       }
 
-      // Method B: text highlight & red underline toolbar actions (keep selection alive on mousedown).
+      // Method B: text highlight & red underline toolbar actions (keep selection alive on desktop & mobile).
       const paneEntries = () => [
         { key: 'before', el: $('beforeProse'), redraw: drawBefore },
         { key: (afterMode === 'upg' && hasUpg) ? 'after-upg' : 'after-fix', el: $('afterProse'), redraw: drawAfter },
         { key: 'model', el: $('modelProse'), redraw: drawModel }
       ];
-      const applySelectionStyle = (style) => {
+      let lastSelection = null;
+      const captureSelection = () => {
         const sel = window.getSelection && window.getSelection();
-        if (!sel || !sel.rangeCount || sel.isCollapsed) return;
+        if (!sel || !sel.rangeCount || sel.isCollapsed) return null;
         const range = sel.getRangeAt(0);
         for (const p of paneEntries()) {
           if (!p.el) continue;
           const off = selectionOffsetsIn(p.el, range);
-          if (!off) continue;
-          const prev = Array.isArray(userState.textMarks[p.key]) ? userState.textMarks[p.key] : [];
-          // Remove overlapping ranges first so repeated highlighting stays clean and non-nested.
-          const next = [];
-          prev.forEach((m) => {
-            if (m.end <= off.start || m.start >= off.end) { next.push(m); return; }
-            if (m.start < off.start) next.push({ start: m.start, end: off.start, style: m.style });
-            if (m.end > off.end) next.push({ start: off.end, end: m.end, style: m.style });
-          });
-          if (style) next.push({ start: off.start, end: off.end, style });
-          if (next.length) userState.textMarks[p.key] = next.slice(-120);
-          else delete userState.textMarks[p.key];
-          sel.removeAllRanges();
-          p.redraw();
-          persistUserState(false);
-          return;
+          if (off) {
+            lastSelection = { key: p.key, start: off.start, end: off.end, at: Date.now() };
+            return lastSelection;
+          }
         }
+        return null;
+      };
+      document.addEventListener('selectionchange', () => { captureSelection(); });
+      const applySelectionStyle = (style) => {
+        const hit = captureSelection() || (lastSelection && Date.now() - lastSelection.at < 8000 ? lastSelection : null);
+        if (!hit) return false;
+        const p = paneEntries().find((x) => x.key === hit.key);
+        if (!p) return false;
+        const prev = Array.isArray(userState.textMarks[p.key]) ? userState.textMarks[p.key] : [];
+        // Remove overlapping ranges first so repeated highlighting stays clean and non-nested.
+        const next = [];
+        prev.forEach((m) => {
+          if (m.end <= hit.start || m.start >= hit.end) { next.push(m); return; }
+          if (m.start < hit.start) next.push({ start: m.start, end: hit.start, style: m.style });
+          if (m.end > hit.end) next.push({ start: hit.end, end: m.end, style: m.style });
+        });
+        if (style) next.push({ start: hit.start, end: hit.end, style });
+        if (next.length) userState.textMarks[p.key] = next.slice(-120);
+        else delete userState.textMarks[p.key];
+        lastSelection = null;
+        try { const sel = window.getSelection && window.getSelection(); if (sel) sel.removeAllRanges(); } catch {}
+        p.redraw();
+        persistUserState(false);
+        return true;
       };
       ['hlYellowBtn', 'hlRedBtn', 'hlClearBtn'].forEach((id) => {
         $(id).addEventListener('mousedown', (e) => e.preventDefault());
@@ -1319,11 +1332,7 @@
       $('hlYellowBtn').onclick = () => applySelectionStyle('yellow');
       $('hlRedBtn').onclick = () => applySelectionStyle('red');
       $('hlClearBtn').onclick = () => {
-        const sel = window.getSelection && window.getSelection();
-        if (sel && sel.rangeCount && !sel.isCollapsed) {
-          applySelectionStyle('');
-          return;
-        }
+        if (applySelectionStyle('')) return;
         if (Object.keys(userState.textMarks).length) {
           userState.textMarks = {};
           drawBefore();
@@ -1345,20 +1354,21 @@
       let activeInkTool = 'red';
       let activeStroke = null;
       let activePathEl = null;
+      let activePointerId = null;
       const overlay = $('drawOverlay');
       const wrapEl = $('reportWrap');
-      const pathD = (pts, sx, sy) => {
+      const pathD = (pts, scale) => {
         if (!pts.length) return '';
-        const x0 = Math.round(pts[0][0] * sx * 10) / 10;
-        const y0 = Math.round(pts[0][1] * sy * 10) / 10;
+        const x0 = Math.round(pts[0][0] * scale * 10) / 10;
+        const y0 = Math.round(pts[0][1] * scale * 10) / 10;
         if (pts.length === 1) return `M ${x0} ${y0} L ${x0 + 0.1} ${y0}`;
         let d = `M ${x0} ${y0}`;
         for (let i = 1; i < pts.length; i++) {
-          d += ` L ${Math.round(pts[i][0] * sx * 10) / 10} ${Math.round(pts[i][1] * sy * 10) / 10}`;
+          d += ` L ${Math.round(pts[i][0] * scale * 10) / 10} ${Math.round(pts[i][1] * scale * 10) / 10}`;
         }
         return d;
       };
-      const makeStrokePath = (st, curW, curH) => {
+      const makeStrokePath = (st, curW) => {
         const cfg = INK_STYLE[st.tool] || INK_STYLE.red;
         const p = document.createElementNS(SVG_NS, 'path');
         p.setAttribute('fill', 'none');
@@ -1367,9 +1377,8 @@
         p.setAttribute('stroke-opacity', String(cfg.opacity));
         p.setAttribute('stroke-linecap', 'round');
         p.setAttribute('stroke-linejoin', 'round');
-        const sx = st.w > 0 ? curW / st.w : 1;
-        const sy = st.h > 0 ? curH / st.h : 1;
-        p.setAttribute('d', pathD(st.pts, sx, sy));
+        const scale = st.w > 0 ? curW / st.w : 1;
+        p.setAttribute('d', pathD(st.pts, scale));
         return p;
       };
       const renderStrokes = () => {
@@ -1380,7 +1389,7 @@
         let widthShifted = false;
         userState.strokes.forEach((st) => {
           if (st.w > 0 && Math.abs(w - st.w) / st.w > 0.15) widthShifted = true;
-          overlay.appendChild(makeStrokePath(st, w, h));
+          overlay.appendChild(makeStrokePath(st, w));
         });
         $('wbVisBtn').style.display = userState.strokes.length ? '' : 'none';
         $('wbVisBtn').textContent = inkHidden ? t.wbShow : t.wbHide;
@@ -1392,6 +1401,7 @@
         $('wbToolHl').classList.toggle('active', tool === 'hl');
         $('wbToolTeal').classList.toggle('active', tool === 'teal');
       };
+      setInkTool('red');
       $('wbToolRed').onclick = () => setInkTool('red');
       $('wbToolHl').onclick = () => setInkTool('hl');
       $('wbToolTeal').onclick = () => setInkTool('teal');
@@ -1429,31 +1439,33 @@
         ];
       };
       overlay.addEventListener('pointerdown', (e) => {
-        if (!drawingMode || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        if (!drawingMode || activeStroke || (e.pointerType === 'mouse' && e.button !== 0)) return;
         e.preventDefault();
+        activePointerId = e.pointerId;
         try { overlay.setPointerCapture(e.pointerId); } catch {}
         const w = Math.max(1, Math.round(wrapEl.scrollWidth || wrapEl.clientWidth || 1000));
         const h = Math.max(1, Math.round(wrapEl.scrollHeight || wrapEl.clientHeight || 1000));
         overlay.setAttribute('viewBox', `0 0 ${w} ${h}`);
         activeStroke = { tool: activeInkTool, w, h, pts: [pointInWrap(e)] };
-        activePathEl = makeStrokePath(activeStroke, w, h);
+        activePathEl = makeStrokePath(activeStroke, w);
         overlay.appendChild(activePathEl);
       });
       overlay.addEventListener('pointermove', (e) => {
-        if (!activeStroke || !activePathEl) return;
+        if (!activeStroke || !activePathEl || e.pointerId !== activePointerId) return;
         e.preventDefault();
         const pt = pointInWrap(e);
         const last = activeStroke.pts[activeStroke.pts.length - 1];
         if (Math.hypot(pt[0] - last[0], pt[1] - last[1]) < 2 || activeStroke.pts.length >= 800) return;
         activeStroke.pts.push(pt);
-        activePathEl.setAttribute('d', pathD(activeStroke.pts, 1, 1));
+        activePathEl.setAttribute('d', pathD(activeStroke.pts, 1));
       });
-      const finishStroke = () => {
-        if (!activeStroke) return;
+      const finishStroke = (e) => {
+        if (!activeStroke || (e && e.pointerId !== activePointerId)) return;
         userState.strokes.push(activeStroke);
         if (userState.strokes.length > 300) userState.strokes = userState.strokes.slice(-300);
         activeStroke = null;
         activePathEl = null;
+        activePointerId = null;
         renderStrokes();
         persistUserState(false);
       };
@@ -1495,6 +1507,14 @@
         if (cloneWrap) cloneWrap.classList.remove('drawing-mode', 'hide-strokes');
         const cloneWb = clone.querySelector('#wbBar');
         if (cloneWb) cloneWb.classList.remove('drawing-on');
+        const cloneToggle = clone.querySelector('#wbToggleBtn');
+        if (cloneToggle) cloneToggle.classList.remove('btn-red');
+        const cloneRed = clone.querySelector('#wbToolRed');
+        const cloneHl = clone.querySelector('#wbToolHl');
+        const cloneTeal = clone.querySelector('#wbToolTeal');
+        if (cloneRed) cloneRed.classList.add('active');
+        if (cloneHl) cloneHl.classList.remove('active');
+        if (cloneTeal) cloneTeal.classList.remove('active');
         ['examPillsRow', 'dimsRow', 'dimNotes', 'tryList', 'improveWrap', 'beforeProse', 'afterProse', 'issuesList', 'upgradesList', 'modelProse', 'structureList', 'gapList', 'patternsList', 'quizList', 'drawOverlay'].forEach((id) => {
           const el = clone.querySelector('#' + id);
           if (el) el.innerHTML = '';
