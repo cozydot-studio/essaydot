@@ -16,7 +16,7 @@ EssayDot turns your existing free AI (Google Gemini, Claude, ChatGPT, Meta Muse,
 
 ![EssayDot Red-Pen Desk](./docs/images/red-pen-desk.png)
 
-> **🆕 Skill updated: v9.9 (2026-12-31).** Taiwan GSAT (`gsat-en`) now checks subtask completeness, stance consistency, topic sentence quality, paragraph transitions, argument development (reason, example, result), and boilerplate clichés, and reserves 1 of the 4 practice questions for a topic/transition sentence MCQ when content or organization is weak. The web showcase also adds a collapsible 30-second GSAT Essay Starter Map (4 prompt types, 4 languages). If you installed EssayDot before, download `SKILL.md` and `essaydot-all-rubrics.txt` (or the `.zip`) again and replace the old files. See the [Changelog](./CHANGELOG.md).
+> **🆕 Skill updated: v9.9 (2026-12-31).** Taiwan GSAT (`gsat-en`) adds two principle-based criteria for on-topic coherence and argument depth (flagging forced memorized templates while respecting varied natural styles), and lets the 4-question quiz include 1 tailored structure or paragraph-choice question when content or organization is the main weakness. The web showcase also adds a collapsible 30-second GSAT Essay Starter Map (4 thinking frameworks, 4 languages). If you installed EssayDot before, download `SKILL.md` and `essaydot-all-rubrics.txt` (or the `.zip`) again and replace the old files. See the [Changelog](./CHANGELOG.md).
 
 ## Two Ways to Use It
 

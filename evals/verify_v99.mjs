@@ -2,10 +2,10 @@
 /**
  * EssayDot v9.9 Automated Verification (zero external dependencies, Node 18+)
  * Verifies:
- *   1. gsat-en calibrationRules (3 new structure/task rules) + full 4-language content-i18n coverage
+ *   1. gsat-en calibrationRules (2 principle-driven rules, zero rigid template formulas) + full 4-lang content-i18n coverage
  *   2. SKILL.md, rubrics/gsat-en.json, essaydot-all-rubrics.txt, and .well-known SHA-256 sync
- *   3. buildGrammarPracticePrompt conditional structure MCQ trigger (weak vs strong dimensions)
- *   4. I18N.gsatMap completeness across zh-TW / en / ja / ko + zero em dashes in English
+ *   3. buildGrammarPracticePrompt flexible structure/expression question guidance (weak vs strong dimensions)
+ *   4. I18N.gsatMap completeness across zh-TW / en / ja / ko + anti-formula checks + zero em dashes in English
  *   5. index.html collapsible <details> GSAT map hooks (hidden by default, data-no-translate)
  */
 import assert from 'node:assert/strict';
@@ -19,19 +19,33 @@ import { CONTENT } from '../content-i18n.js';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HAN_RE = /\p{Script=Han}/u;
+const RIGID_FORMULA_PHRASES = [
+  'Too Detailed',
+  'Too General',
+  'Off Topic',
+  '至少兩項',
+  '其中兩項',
+  'at least two of'
+];
 
-// 1. gsat-en calibrationRules & 4-language translation completeness
+// 1. gsat-en calibrationRules (2 principle-driven rules) & 4-language translation completeness
 const gsatRules = SKILL_PACKS['gsat-en'].calibrationRules;
-assert(gsatRules.some((r) => r.includes('子任務完整度') && r.includes('立場一致性')), 'Missing subtask/stance rule in gsat-en');
-assert(gsatRules.some((r) => r.includes('Too General') && r.includes('Off Topic') && r.includes('Too Detailed') && r.includes('第二段')), 'Missing topic-sentence/transition rule in gsat-en');
-assert(gsatRules.some((r) => r.includes('howToImprove') && r.includes('萬用背誦模板')), 'Missing argument-development/template rule in gsat-en');
+assert.equal(gsatRules.length, 7, `Expected 7 gsat-en calibrationRules (5 base + 2 principles), got ${gsatRules.length}`);
+assert(gsatRules.some((r) => r.includes('切題與脈絡一致') && r.includes('萬用背誦模板')), 'Missing on-topic/coherence principle in gsat-en');
+assert(gsatRules.some((r) => r.includes('展開深度不空泛') && r.includes('不硬套單一八股公式')), 'Missing depth-beyond-grammar principle in gsat-en');
 
 for (const rule of gsatRules) {
+  for (const banned of RIGID_FORMULA_PHRASES) {
+    assert(!rule.includes(banned), `Rigid formula phrase "${banned}" found in gsat-en rule: ${rule}`);
+  }
   const row = CONTENT[rule];
   assert(Array.isArray(row) && row.length === 3, `Missing [en, ja, ko] translation in content-i18n.js for: ${rule.slice(0, 32)}`);
   assert(row[0].trim().length > 10 && !HAN_RE.test(row[0]) && !row[0].includes('—'), `Invalid EN translation for: ${rule.slice(0, 32)}`);
   assert(row[1].trim().length > 10, `Empty JA translation for: ${rule.slice(0, 32)}`);
   assert(row[2].trim().length > 10 && !HAN_RE.test(row[2]), `Invalid KO translation for: ${rule.slice(0, 32)}`);
+  for (const banned of RIGID_FORMULA_PHRASES) {
+    assert(!row.join(' ').includes(banned), `Rigid formula phrase "${banned}" leaked in content-i18n.js`);
+  }
 }
 
 // 2. Single-source Skill artifacts & SHA-256 sync
@@ -40,7 +54,11 @@ const skillMdPkg = fs.readFileSync(path.join(rootDir, 'skill-package', 'essaydot
 assert(skillMdRoot.equals(skillMdPkg), 'Root SKILL.md and skill-package SKILL.md diverged');
 const skillStr = skillMdRoot.toString('utf8');
 assert(skillStr.includes('version: "9.9"'), 'SKILL.md missing version 9.9');
-assert(skillStr.includes('gsat-en') && skillStr.includes('too general, off topic, too detailed, and just right'), 'SKILL.md missing structure MCQ rule');
+assert(skillStr.includes('structure or paragraph-choice question tailored to this draft'), 'SKILL.md missing flexible structure question principle');
+assert(!skillStr.includes('—'), 'SKILL.md must not contain em dashes');
+for (const banned of ['too detailed', 'Too Detailed', 'too general', 'off topic']) {
+  assert(!skillStr.includes(banned), `Rigid MCQ formula phrase "${banned}" found in SKILL.md`);
+}
 
 const digest = `sha256:${crypto.createHash('sha256').update(skillMdRoot).digest('hex')}`;
 const wellKnown = JSON.parse(fs.readFileSync(path.join(rootDir, '.well-known', 'agent-skills', 'index.json'), 'utf8'));
@@ -50,9 +68,9 @@ const gsatRubricJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'skill-pack
 assert.deepEqual(gsatRubricJson.calibrationRules, gsatRules, 'rubrics/gsat-en.json calibrationRules out of sync');
 
 const allRubricsTxt = fs.readFileSync(path.join(rootDir, 'essaydot-all-rubrics.txt'), 'utf8');
-assert(allRubricsTxt.includes('v9.9') && allRubricsTxt.includes('子任務完整度與立場一致性'), 'essaydot-all-rubrics.txt out of sync');
+assert(allRubricsTxt.includes('v9.9') && allRubricsTxt.includes('切題與脈絡一致') && allRubricsTxt.includes('展開深度不空泛'), 'essaydot-all-rubrics.txt out of sync');
 
-// 3. Conditional structure MCQ rule in buildGrammarPracticePrompt
+// 3. Conditional flexible structure question guidance in buildGrammarPracticePrompt
 const weakGsatPrompt = buildGrammarPracticePrompt({
   packId: 'gsat-en',
   result: {
@@ -63,7 +81,10 @@ const weakGsatPrompt = buildGrammarPracticePrompt({
     ]
   }
 }, 'zh-TW');
-assert(weakGsatPrompt.includes('結構題配額') && weakGsatPrompt.includes('Too General'), 'Weak GSAT prompt should include structure MCQ rule');
+assert(weakGsatPrompt.includes('結構與表達題彈性配額') && weakGsatPrompt.includes('不局限於文法題'), 'Weak GSAT prompt should include flexible structure question guidance');
+for (const banned of RIGID_FORMULA_PHRASES) {
+  assert(!weakGsatPrompt.includes(banned), `Rigid formula phrase "${banned}" found in weakGsatPrompt`);
+}
 
 const strongGsatPrompt = buildGrammarPracticePrompt({
   packId: 'gsat-en',
@@ -75,7 +96,7 @@ const strongGsatPrompt = buildGrammarPracticePrompt({
     ]
   }
 }, 'zh-TW');
-assert(!strongGsatPrompt.includes('結構題配額'), 'Strong GSAT prompt should not force structure MCQ rule');
+assert(!strongGsatPrompt.includes('結構與表達題彈性配額'), 'Strong GSAT prompt should not add structure question guidance');
 
 const weakDailyPrompt = buildGrammarPracticePrompt({
   packId: 'daily-en',
@@ -84,9 +105,9 @@ const weakDailyPrompt = buildGrammarPracticePrompt({
     dimensions: [{ key: 'content', label: '內容', score: 2, max: 5 }]
   }
 }, 'zh-TW');
-assert(!weakDailyPrompt.includes('結構題配額'), 'daily-en prompt should not force argument structure MCQ rule');
+assert(!weakDailyPrompt.includes('結構與表達題彈性配額'), 'daily-en prompt should not add argument structure guidance');
 
-// 4. 4-language GSAT 30-second starter map
+// 4. 4-language GSAT 30-second thinking framework (zero rigid formulas)
 for (const lang of ['zh-TW', 'en', 'ja', 'ko']) {
   const m = I18N[lang]?.gsatMap;
   assert(m, `Missing I18N[${lang}].gsatMap`);
@@ -97,6 +118,9 @@ for (const lang of ['zh-TW', 'en', 'ja', 'ko']) {
   for (const card of m.cards) {
     for (const k of ['num', 'title', 'p1', 'p2', 'open']) {
       assert(typeof card[k] === 'string' && card[k].trim().length > 0, `Missing card.${k} in ${lang}`);
+      for (const banned of RIGID_FORMULA_PHRASES) {
+        assert(!card[k].includes(banned), `Rigid formula phrase "${banned}" found in ${lang} gsatMap card: ${card[k]}`);
+      }
       if (lang === 'en') {
         assert(!card[k].includes('—'), `Em dash found in EN gsatMap card: ${card[k]}`);
         assert(!HAN_RE.test(card[k]), `Chinese character leaked in EN gsatMap card: ${card[k]}`);
@@ -113,8 +137,7 @@ for (const lang of ['zh-TW', 'en', 'ja', 'ko']) {
 
 // 5. HTML hooks
 const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
-assert(indexHtml.includes('id="lobbyGsatMap"') && indexHtml.includes('id="deskGsatMap"'), 'index.html missing GSAT map <details> containers');
 assert(indexHtml.includes('id="lobbyGsatMap" class="gsat-map-disclosure" data-no-translate hidden'), 'lobbyGsatMap must start hidden with data-no-translate');
 assert(indexHtml.includes('id="deskGsatMap" class="gsat-map-disclosure" data-no-translate hidden'), 'deskGsatMap must start hidden with data-no-translate');
 
-console.log('PASS evals/verify_v99.mjs (gsat-en 3 rules, 4-lang i18n, SHA-256 sync, conditional MCQ, HTML hooks)');
+console.log('PASS evals/verify_v99.mjs (2 principle rules, zero rigid formulas, 4-lang i18n, SHA-256 sync, flexible MCQ, HTML hooks)');

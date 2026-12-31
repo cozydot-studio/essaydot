@@ -2,7 +2,7 @@
 
 Bring EssayDot's open 2026 exam scoring framework directly into your own AI workspace. No API key input on any website, and no need to come back to an external site once installed.
 
-**New in v9.9 (2026-12-31):** stronger Taiwan GSAT (`gsat-en`) task-completeness, stance-consistency, topic-sentence, paragraph-link, and argument-development checks, plus a structure MCQ when content or organization is weak. Builds on v9.8's try-first step, score evidence, local recurring-mistake tracking, and optional helper packs. If you installed an older version, replace all the old files with this folder.
+**New in v9.9 (2026-12-31):** principle-driven Taiwan GSAT (`gsat-en`) checks for on-topic coherence and argument depth without forcing one rigid formula, plus flexible room to turn 1 of the 4 practice questions into a draft-specific structure or paragraph-choice question when content or organization is the main weakness. Builds on v9.8's try-first step, score evidence, local recurring-mistake tracking, and optional helper packs. If you installed an older version, replace all the old files with this folder.
 
 ## What's Inside
 - `SKILL.md`: Two-tier red-pen grading rules, automatic same-topic model essay, 3 bespoke patterns, 4 targeted MCQs, and standalone visual Red-Pen Desk instructions.

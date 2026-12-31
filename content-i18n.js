@@ -4270,20 +4270,15 @@ export const CONTENT = {
     "【語数と段落の減点ルール】課題で求められる120語に満たない場合、または指定どおり2段落に分けていない場合は、総点と講評で必ず明確に1点減点すること。",
     "[단어 수와 문단 감점 규칙] 글이 문제에서 요구한 120단어에 못 미치거나 규정대로 두 문단으로 나뉘지 않았다면 총점과 총평에서 명확히 1점을 감점한다."
   ],
-  "【子任務完整度與立場一致性】檢查是否漏答題幹要求的所有子任務（如雙圖描述、個人看法、生活經驗），並確認經驗故事的走向與結果是否呼應自身立場，不可前後矛盾。": [
-    "[Subtask completeness and stance consistency] Check whether every part of the prompt is answered (such as describing both pictures, stating a view, and sharing a personal experience), and make sure the personal story supports the writer's stance without contradicting it.",
-    "【設問要素の網羅と立場の一貫性】課題で求められた要素（2枚の絵の描写、自分の意見、個人的な体験など）に抜けがないか確認し、体験談の流れと結末が自分の立場と矛盾していないか確かめること。",
-    "[세부 과제 완결성과 입장 일관성] 문제에서 요구한 항목(두 그림 묘사, 개인 의견, 생활 경험 등)을 빠짐없이 다뤘는지 확인하고, 경험 이야기의 흐름과 결과가 자신의 입장과 모순되지 않는지 점검한다."
+  "【切題與脈絡一致】對照題幹確認各項要求（如看圖細節、看法、個人經驗等）都有回應，兩段自然承接、敘事與立場彼此呼應；若文章生硬套用萬用背誦模板導致與題目脫節，須於評語指出。": [
+    "[On-topic focus and coherent flow] Check that the essay addresses every part of the prompt (such as picture details, opinions, and personal experience), flows naturally from paragraph 1 to paragraph 2, and keeps the story aligned with the writer's stance. Point it out in the comments when memorized templates feel forced or disconnected from the prompt.",
+    "【課題への的確な応答と流れの一貫性】絵の細部や意見、実体験など、設問で求められた要素にきちんと答えているか確認します。2つの段落が自然につながり、体験談と立場が食い違っていないかも見ます。暗記した定型文を無理に当てはめて課題とずれているときは、講評で指摘します。",
+    "[주제 적합성과 맥락 일관성] 그림의 세부 내용, 의견, 개인 경험 등 문제에서 요구한 요소를 빠짐없이 다뤘는지 확인해요. 두 문단이 자연스럽게 이어지고 이야기와 입장이 서로 어긋나지 않는지도 살펴봐요. 외운 만능 문장을 억지로 끼워 넣어 문제와 동떨어졌다면 총평에서 짚어 줘요."
   ],
-  "【主旨句品質與兩段銜接】檢查段落開頭或主旨句是否太籠統（Too General）、離題（Off Topic），或塞太細把細節提前講完（Too Detailed）；同時檢查第二段開頭是否自然承接第一段，避免兩段斷裂。": [
-    "[Topic sentence quality and paragraph flow] Check whether the opening or topic sentence is too general, off topic, or too detailed (packing supporting details into the first line), and check whether paragraph 2 connects smoothly to paragraph 1 instead of feeling disconnected.",
-    "【トピックセンテンスと段落のつながり】段落の書き出しや主題文が広すぎる（Too General）、課題から外れている（Off Topic）、細部を詰め込みすぎている（Too Detailed）ことがないか確認し、第2段落の出だしが第1段落を自然に受けているかも見ること。",
-    "[주제문 품질과 두 문단 연결] 문단 첫 문장이나 주제문이 너무 포괄적이거나(Too General), 주제에서 벗어나거나(Off Topic), 세부 내용을 미리 다 넣었는지(Too Detailed) 확인하고, 둘째 문단 시작이 첫째 문단을 자연스럽게 이어 받는지 점검한다."
-  ],
-  "【論點展開與模板檢核】若論點只拋出一句立場就收尾，須在 howToImprove 明確建議補上「原因解釋、具體生活例子、造成的影響」至少兩項；若文章生硬套用萬用背誦模板導致與題幹脫節，應在組織評語中指出。": [
-    "[Argument development and template check] If a point states only a stance without support, recommend adding at least two of the following in howToImprove: a reason, a concrete everyday example, or a clear result. If memorized boilerplate feels forced and disconnected from the prompt, point it out in the organization note.",
-    "【論点の展開とテンプレートの確認】立場を1文述べただけで終わっている場合は、howToImprove で「理由の説明・身近な具体例・結果や影響」のうち2つ以上を補うよう提案すること。暗記した定型表現を無理に当てはめて課題とずれているときは、構成の講評で指摘すること。",
-    "[논점 전개와 암기 템플릿 점검] 입장만 한 문장 던지고 끝났다면 howToImprove에서 '이유 설명, 구체적인 생활 예시, 결과나 영향' 가운데 두 가지 이상을 보충하도록 제안한다. 외운 만능 문장을 억지로 끼워 넣어 문제와 동떨어졌다면 구성 평가에서 짚어 준다."
+  "【展開深度不空泛】好的學測作文不只文法正確，還要把想法寫出畫面與說服力；若開頭空泛或論點只丟結論就收尾，依該篇脈絡引導學生用更具體的原因、生活細節或影響把內容撐起來，同時尊重多元自然的敘事與論述風格，不硬套單一八股公式。": [
+    "[Depth beyond grammar] A strong GSAT essay needs more than clean grammar; it should feel vivid and convincing. If the opening is vague or a point ends right after a bare claim, guide the student to build it out with concrete reasons, everyday details, or real effects that fit the draft, while respecting varied natural writing styles instead of forcing one rigid formula.",
+    "【中身のある展開】良い学測エッセイは文法が正しいだけでなく、情景や説得力も伝わります。書き出しが漠然としていたり、結論だけ述べて終わっていたりするときは、その文章の流れに合わせて具体的な理由や身近な細部、影響で内容をふくらませるよう案内します。自然な書き方は多様なので、決まった型を無理に押し付けません。",
+    "[공허하지 않은 전개 깊이] 좋은 학측 영어 에세이는 문법만 맞는 글이 아니라 장면이 그려지고 설득력이 있어야 해요. 도입이 막연하거나 주장만 던지고 끝났다면 글의 흐름에 맞춰 구체적인 이유, 생활 속 디테일, 영향으로 내용을 채우도록 안내해요. 동시에 다양한 자연스러운 서사와 논술 방식을 존중하고 한 가지 틀을 억지로 강요하지 않아요."
   ],
   "【兩層式批改分離】嚴格區分「第一層 issues（文法錯、單複數、時態、拼字等必改錯誤）」與「第二層 upgrades（文法其實沒錯，但有更道地／更高分的改寫說法）」，兩者盡量標註在不重疊的原文片段。": [
     "[Two separate layers of feedback] Strictly separate layer one, issues (must-fix errors in grammar, singular/plural, tense, spelling, etc.), from layer two, upgrades (the grammar is fine, but there is a more natural or higher-scoring way to say it). Mark the two on parts of the original text that do not overlap whenever possible.",
