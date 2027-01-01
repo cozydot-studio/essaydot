@@ -27,7 +27,7 @@ EssayDot is one skill made of instructions, scoring guides, and an example. It c
 - **Sends:** EssayDot has no server, account, analytics, or ads, and the skill tells Claude to build a page that loads nothing from the network. Claude itself processes your essay under Anthropic's terms.
 - **Delete:** delete the conversation, the artifact, and any report file you saved.
 
-See [PRIVACY.md](PRIVACY.md) for the privacy policy.
+[Privacy Policy](https://github.com/cozydot-studio/essaydot/blob/main/claude-plugin/PRIVACY.md)
 
 ## Limits
 

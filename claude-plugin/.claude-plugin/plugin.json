@@ -17,5 +17,6 @@
     "education"
   ],
   "homepage": "https://essaydot.cozydot.app",
+  "privacyPolicyUrl": "https://github.com/cozydot-studio/essaydot/blob/main/claude-plugin/PRIVACY.md",
   "repository": "https://github.com/cozydot-studio/essaydot"
 }
