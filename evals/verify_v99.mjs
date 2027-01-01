@@ -62,10 +62,12 @@ for (const id of ['eiken-jp', 'toefl-en']) {
   const low = JSON.stringify(runDeterministicChecks(id, 'word '.repeat(20), 'en'));
   assert(!low.includes('Under word limit'), `${id} flags a 20-word answer as under length`);
 }
-const eikenGuide = SKILL_PACKS['eiken-jp'].calibrationRules.find((r) => r.includes('語數目安'));
+const eikenGuide = SKILL_PACKS['eiken-jp'].calibrationRules.find((r) => r.includes('建議字數'));
 for (const range of ['15–25', '25–35', '40–50', '50–60', '45–55', '80–100', '60–70', '120–150', '90–110', '200–240']) {
   assert([eikenGuide, ...CONTENT[eikenGuide]].every((t) => t.includes(range)), `Eiken word guide ${range} missing in a language`);
 }
+
+assert(eikenGuide.includes('明顯少於建議字數') && SKILL_PACKS['toefl-en'].calibrationRules.some((r) => r.includes('明顯不足')), 'Rules must still say what to do with clearly short answers');
 
 // 2. Single-source Skill artifacts & SHA-256 sync
 const skillMdRoot = fs.readFileSync(path.join(rootDir, 'SKILL.md'));

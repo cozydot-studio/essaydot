@@ -4605,10 +4605,10 @@ export const CONTENT = {
     "Academic Discussion は100語以上が目安です。Write an Email にはこの下限を当てはめず、指示された要点をすべて含み、適切なトーンで書けているかを見ます",
     "Academic Discussion은 100단어 이상을 권장해요. Write an Email에는 이 기준을 적용하지 않고, 요구된 내용을 모두 담았는지와 어조가 알맞은지를 봐요"
   ],
-  "【字數】Academic Discussion 建議至少 100 words。Write an Email 不套用這個下限：只要完整回應每個要點，就不因字數少而扣分。": [
-    "[Length] At least 100 words is recommended for Academic Discussion. This minimum does not apply to Write an Email: if the email fully answers every point, do not lower the score for being short.",
-    "【語数】Academic Discussion は100語以上が目安。Write an Email にはこの下限を当てはめず、すべての要点に十分答えていれば、短いことを理由に減点しないこと。",
-    "[단어 수] Academic Discussion은 100단어 이상을 권장한다. Write an Email에는 이 기준을 적용하지 않으며, 모든 요구 사항에 충분히 답했다면 짧다는 이유로 감점하지 않는다."
+  "【字數】Academic Discussion 建議至少 100 words；明顯不足且論點沒展開時，反映在「任務達成與觀點展開」。Write an Email 不套用這個下限：只要完整回應每個要點，就不因字數少而扣分。": [
+    "[Length] At least 100 words is recommended for Academic Discussion. If the answer is clearly shorter and the ideas are not developed, reflect it in \"Task Completion and Idea Development\". This minimum does not apply to Write an Email: if the email fully answers every point, do not lower the score for being short.",
+    "【語数】Academic Discussion は100語以上が目安。明らかに短く、意見が展開できていない場合は「課題達成と意見の展開」の点に反映させること。Write an Email にはこの下限を当てはめず、すべての要点に十分答えていれば、短いことを理由に減点しないこと。",
+    "[단어 수] Academic Discussion은 100단어 이상을 권장한다. 눈에 띄게 짧고 의견이 전개되지 않았다면 '과제 수행과 의견 전개' 점수에 반영한다. Write an Email에는 이 기준을 적용하지 않으며, 모든 요구 사항에 충분히 답했다면 짧다는 이유로 감점하지 않는다."
   ],
   "任務達成與觀點展開": [
     "Task Completion and Idea Development",
@@ -4745,15 +4745,15 @@ export const CONTENT = {
     "4観点（内容・構成・語彙・文法）各0–4点＝16点を CSE スコアに換算。準2級プラス以上には「要約問題（原文の丸写しは厳禁、必ず Paraphrase）」があります",
     "4관점(내용·구성·어휘·문법) 각 0–4점 = 16점, 이후 CSE로 환산해요. 준2급 플러스 이상에는 '요약 문제(원문 그대로 베끼기 금지, 반드시 Paraphrase)'가 있어요"
   ],
-  "語數目安依級別與題型而不同（最短是 3級 Email 15–25 字，最長是 1級意見論述 200–240 字），請對照評分規則裡的語數表": [
+  "建議字數依級別與題型而不同（最短是 3級 Email 15–25 字，最長是 1級意見論述 200–240 字），請對照評分規則裡的字數表": [
     "The word count guide depends on the grade and task (from 15–25 words for the Grade 3 email to 200–240 words for the Grade 1 essay). See the word count list in the scoring rules",
     "語数の目安は級と問題形式によって異なります（最短は3級Eメールの15–25語、最長は1級の意見論述の200–240語）。採点ルールの語数一覧を参照してください",
     "권장 단어 수는 급수와 문제 유형에 따라 달라요 (가장 짧은 3급 이메일 15–25단어부터 가장 긴 1급 의견 서술 200–240단어까지). 채점 규칙의 단어 수 목록을 확인하세요"
   ],
-  "【語數目安：依英檢 2026 年度第 1 回試題本】3級：Email 15–25、意見 25–35；準2級：Email 40–50、意見 50–60；準2級プラス：要約 25–35、意見 50–60；2級：要約 45–55、意見 80–100；準1級：要約 60–70、意見 120–150；1級：要約 90–110、意見 200–240。先確認級別與題型再對照；Email 只算考生自己寫的部分。看不出級別時，不要因字數扣分，並請使用者告知級別。": [
-    "[Word count guide, from the Eiken 2026 first-session test booklets] Grade 3: email 15–25, opinion 25–35. Grade Pre-2: email 40–50, opinion 50–60. Grade Pre-2 Plus: summary 25–35, opinion 50–60. Grade 2: summary 45–55, opinion 80–100. Grade Pre-1: summary 60–70, opinion 120–150. Grade 1: summary 90–110, opinion 200–240. Identify the grade and task first, then compare. For emails, count only the part the student wrote. If the grade is unclear, do not lower the score for length, and ask the user which grade it is.",
-    "【語数の目安：英検 2026年度第1回の問題冊子より】3級：Eメール 15–25語、意見 25–35語。準2級：Eメール 40–50語、意見 50–60語。準2級プラス：要約 25–35語、意見 50–60語。2級：要約 45–55語、意見 80–100語。準1級：要約 60–70語、意見 120–150語。1級：要約 90–110語、意見 200–240語。まず級と問題形式を確認してから照らし合わせること。Eメールは受験者自身が書いた部分だけを数える。級がわからない場合は語数を理由に減点せず、何級かをユーザーに尋ねること。",
-    "[권장 단어 수: 에이켄 2026년도 제1회 시험지 기준] 3급: 이메일 15–25, 의견 25–35. 준2급: 이메일 40–50, 의견 50–60. 준2급 플러스: 요약 25–35, 의견 50–60. 2급: 요약 45–55, 의견 80–100. 준1급: 요약 60–70, 의견 120–150. 1급: 요약 90–110, 의견 200–240. 먼저 급수와 문제 유형을 확인한 뒤 비교한다. 이메일은 응시자가 직접 쓴 부분만 센다. 급수를 알 수 없으면 단어 수를 이유로 감점하지 말고 사용자에게 몇 급인지 묻는다."
+  "【建議字數：依英檢 2026 年度第 1 回試題本】3級：Email 15–25、意見 25–35；準2級：Email 40–50、意見 50–60；準2級プラス：要約 25–35、意見 50–60；2級：要約 45–55、意見 80–100；準1級：要約 60–70、意見 120–150；1級：要約 90–110、意見 200–240。先確認級別與題型再對照；Email 只算考生自己寫的部分。明顯少於建議字數時，在評語指出，並反映在内容分數；只差幾個字不扣。看不出級別時，不要因字數扣分，並請使用者告知級別。": [
+    "[Word count guide, from the Eiken 2026 first-session test booklets] Grade 3: email 15–25, opinion 25–35. Grade Pre-2: email 40–50, opinion 50–60. Grade Pre-2 Plus: summary 25–35, opinion 50–60. Grade 2: summary 45–55, opinion 80–100. Grade Pre-1: summary 60–70, opinion 120–150. Grade 1: summary 90–110, opinion 200–240. Identify the grade and task first, then compare. For emails, count only the part the student wrote. If the answer is clearly shorter than the guide, say so and reflect it in the Content score; do not lower the score for being a few words short. If the grade is unclear, do not lower the score for length, and ask the user which grade it is.",
+    "【語数の目安：英検 2026年度第1回の問題冊子より】3級：Eメール 15–25語、意見 25–35語。準2級：Eメール 40–50語、意見 50–60語。準2級プラス：要約 25–35語、意見 50–60語。2級：要約 45–55語、意見 80–100語。準1級：要約 60–70語、意見 120–150語。1級：要約 90–110語、意見 200–240語。まず級と問題形式を確認してから照らし合わせること。Eメールは受験者自身が書いた部分だけを数える。目安より明らかに短い場合は講評で指摘し、内容の点に反映させること。数語足りないだけなら減点しない。級がわからない場合は語数を理由に減点せず、何級かをユーザーに尋ねること。",
+    "[권장 단어 수: 에이켄 2026년도 제1회 시험지 기준] 3급: 이메일 15–25, 의견 25–35. 준2급: 이메일 40–50, 의견 50–60. 준2급 플러스: 요약 25–35, 의견 50–60. 2급: 요약 45–55, 의견 80–100. 준1급: 요약 60–70, 의견 120–150. 1급: 요약 90–110, 의견 200–240. 먼저 급수와 문제 유형을 확인한 뒤 비교한다. 이메일은 응시자가 직접 쓴 부분만 센다. 권장 단어 수보다 눈에 띄게 짧으면 평가에서 알려 주고 내용 점수에 반영한다. 몇 단어 모자란 정도로는 감점하지 않는다. 급수를 알 수 없으면 단어 수를 이유로 감점하지 말고 사용자에게 몇 급인지 묻는다."
   ],
   "内容 Content": [
     "Content",

@@ -8,7 +8,7 @@
 
 ### 繁體中文
 - 新增 Claude 外掛目錄用的 `claude-plugin/`。裡面的 Skill 由 `build-skill.mjs` 從 `skill-package/essaydot-skill/` 自動產生，沒更新時 `evals/verify_v99.mjs` 會報錯。依目錄規定，這一版不含程式和 HTML 檔，報告頁由 Claude 當場製作；完整版 Skill 不受影響。
-- 英檢和托福不再用同一個字數下限套所有題型。英檢改列各級、各題型的官方語數目安（依 2026 年度第 1 回試題本）；托福的 100 字只用在 Academic Discussion。3 級和 Email 的短文不會再被誤判為字數不足。
+- 英檢和托福不再用同一個字數下限套所有題型。英檢改列各級、各題型的官方建議字數（依 2026 年度第 1 回試題本）；托福的 100 字只用在 Academic Discussion。3 級和 Email 的短文不會再被誤判為字數不足。
 - `SKILL.md`：縮短開頭說明，並補上在雲端執行時如何把報告交給使用者。
 
 ## v9.9.1 (2027-01-01)

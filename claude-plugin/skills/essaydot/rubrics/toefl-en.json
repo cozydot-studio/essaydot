@@ -54,7 +54,7 @@
   "calibrationRules": [
     "【公開基準參考：ETS TOEFL iBT 2026 新制】自動辨識本篇為「Write an Email（商務／校園實用書信）」或「Write for an Academic Discussion（線上課堂討論）」，單題依公開 0–5 分規準評分（並於評語換算對照 2026 新制 1–6 CEFR Band）。",
     "【高分 5 分關鍵】Email 題必須精準掌握收件人稱呼、禮貌語氣（register）與所有任務要求；Academic Discussion 必須提出鮮明新觀點並自然呼應討論串，嚴懲照抄題目或冗長罐頭模板。",
-    "【字數】Academic Discussion 建議至少 100 words。Write an Email 不套用這個下限：只要完整回應每個要點，就不因字數少而扣分。",
+    "【字數】Academic Discussion 建議至少 100 words；明顯不足且論點沒展開時，反映在「任務達成與觀點展開」。Write an Email 不套用這個下限：只要完整回應每個要點，就不因字數少而扣分。",
     "對限時作答的極少數輕微筆誤（first-draft typos）依 ETS 公開評分精神合理寬容，但不容忍阻礙理解的句構錯誤。"
   ],
   "accuracyRules": [
