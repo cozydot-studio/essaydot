@@ -66,6 +66,7 @@ for (const [id, pack] of Object.entries(SKILL_PACKS)) {
   if (pack.hardChecks?.minWords || pack.hardChecks?.minParagraphs) {
     txtLines.push(`Hard Checks: minWords=${pack.hardChecks.minWords || 'none'}, minParagraphs=${pack.hardChecks.minParagraphs || 'none'}`);
   }
+  for (const note of [pack.hardChecks?.wordPenaltyNote, pack.hardChecks?.paraPenaltyNote]) if (note) txtLines.push(`Length Note: ${note}`);
   txtLines.push(`Dimensions: ${(pack.dimensions || []).map((d) => `${d.label} (max ${d.max})`).join(', ')}`);
   txtLines.push('Band Anchors:');
   for (const a of meta.anchors || []) txtLines.push(`  - ${a.band}: ${a.desc}`);

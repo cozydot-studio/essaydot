@@ -16,6 +16,8 @@ EXAM ID: gsat-en | 台灣學測英文作文 (學測英文 (20分))
 Reference: 財團法人大學入學考試中心（CEEC） (https://www.ceec.edu.tw/) | Checked: 108 課綱現行制（2026 核實）
 Scale: 0-20 分 | 整體式 20 分（五等第：特優 19–20｜優 15–18｜可 10–14｜差 5–9｜劣 0–4）；未達題目要求之 120 字或未依規定分兩段各扣總分 1 分；四項各 5 分為 EssayDot 診斷拆分
 Hard Checks: minWords=120, minParagraphs=2
+Length Note: 依大考中心公開評分說明，未達題目要求之 120 單詞扣總分 1 分
+Length Note: 依大考中心公開評分說明，未依題目要求分兩段扣總分 1 分
 Dimensions: 內容 (Content・診斷參考) (max 5), 組織 (Organization・診斷參考) (max 5), 文法句構 (Grammar・診斷參考) (max 5), 字彙拼字 (Vocabulary・診斷參考) (max 5)
 Band Anchors:
   - 特優 19–20: 完全切題且細節充實、結構脈絡流暢、句構多變、幾乎無文法拼字錯誤（全國頂尖範文）
@@ -37,6 +39,8 @@ EXAM ID: ielts-t2 | IELTS Writing Task 2（議論文） (IELTS Task 2 (Band 9))
 Reference: IELTS Partners（British Council / IDP / Cambridge） (https://ielts.org/organisations/ielts-for-organisations/ielts-scoring-in-detail) | Checked: Public Band Descriptors（2023+ 現行）
 Scale: 0-9 Band | 四項標準等權（各 25%，依 IELTS 評分慣例採 0.5 Band 級距）；建議達 250 字以上並妥善分段
 Hard Checks: minWords=250, minParagraphs=none
+Length Note: IELTS Task 2 要求至少 250 words，字數不足會影響論點展開並壓低 Task Response 分數
+Length Note: 建議分 3–4 段（引言／主體段／結論，為寫作建議而非強制段數上限），分段不清會影響 Coherence & Cohesion
 Dimensions: Task Response (max 9), Coherence & Cohesion (max 9), Lexical Resource (max 9), Grammatical Range & Accuracy (max 9)
 Band Anchors:
   - Band 8.0+: 全面深入回應各子題、少見詞彙搭配精準、絕大多數句子 error-free
@@ -53,6 +57,8 @@ EXAM ID: ielts-t1 | IELTS Writing Task 1（圖表／書信） (IELTS Task 1 (Ban
 Reference: IELTS Partners（British Council / IDP / Cambridge） (https://ielts.org/organisations/ielts-for-organisations/ielts-scoring-in-detail) | Checked: Task 1 Public Band Descriptors（現行）
 Scale: 0-9 Band | 四項標準各佔 25%；Academic 必須有清楚 Overview（總覽趨勢）且禁主觀推測，至少 150 字
 Hard Checks: minWords=150, minParagraphs=2
+Length Note: IELTS Task 1 規定至少 150 words，字數不足會壓低 Task Achievement
+Length Note: 建議明確分段（改寫題目＋Overview 總覽＋細節數據比較）
 Dimensions: Task Achievement (max 9), Coherence & Cohesion (max 9), Lexical Resource (max 9), Grammatical Range & Accuracy (max 9)
 Band Anchors:
   - Band 7.0+: 具備清晰 Overview（總覽趨勢）、精準挑選關鍵數據比較、無主觀臆測
@@ -83,6 +89,7 @@ EXAM ID: gept-inter | 全民英檢 GEPT 中級／中高級寫作 (GEPT 中/中�
 Reference: 財團法人語言訓練測驗中心（LTTC GEPT） (https://www.gept.org.tw/) | Checked: 0–5 級分雙閱制（通過線 80 分 ≈ 4 級分）
 Scale: 0-5 級分 | 人工雙閱給 0–5 級分再換算 100 分；中級／中高級複試寫作通過標準為 80 分（約達 4 級分以上）
 Hard Checks: minWords=120, minParagraphs=1
+Length Note: GEPT 中級引導寫作建議約 120 字（中高級約 150–180 字），過短不易達 4 級分通過門檻
 Dimensions: 切題與內容完整 (max 5), 結構與連貫性 (max 5), 文法與句構穩定度 (max 5), 用字與拼寫準確度 (max 5)
 Band Anchors:
   - 5 級分: 內容切題完整、結構流暢、用字精準且幾乎無文法拼字錯誤
@@ -98,6 +105,7 @@ EXAM ID: gept-elem | 全民英檢 GEPT 初級寫作（看圖寫作） (GEPT 初�
 Reference: 財團法人語言訓練測驗中心（LTTC GEPT 初級） (https://www.gept.org.tw/) | Checked: 初級看圖寫作 0–5 級分（通過線 70 分）
 Scale: 0-5 級分 | 初級寫作通過標準為 70 分（滿分 100 分，約達 3.5–4 級分）；著重基本句型正確與清楚描述圖片情節
 Hard Checks: minWords=50, minParagraphs=1
+Length Note: GEPT 初級看圖寫作要求約 50 字，須完整交代圖片人物與事件經過
 Dimensions: 圖片情節完整度 (max 5), 故事連貫度 (max 5), 基礎文法（時態/三單） (max 5), 基礎字彙與拼字 (max 5)
 Band Anchors:
   - 4–5 級分: 完整描述圖片情節、基礎時態與單複數穩定、拼字正確
@@ -110,7 +118,8 @@ Calibration Rules:
 EXAM ID: toefl-en | TOEFL iBT Writing（2026 新制） (TOEFL 2026 (0-5分))
 Reference: ETS TOEFL iBT Official (https://www.ets.org/toefl/test-takers/ibt/scores/understand-scores.html) | Checked: 2026 新制（Email / Academic Discussion · 單題 0–5 分）
 Scale: 0-5 分 | 2026 新制取消舊版 Independent / Integrated 長文，改為 Write an Email（約 7 分鐘）與 Academic Discussion（約 10 分鐘），單題依 0–5 分評分
-Hard Checks: minWords=100, minParagraphs=1
+Hard Checks: minWords=none, minParagraphs=1
+Length Note: Academic Discussion 建議至少 100 words；Write an Email 不套用這個下限，改看是否涵蓋所有交辦要點、語氣是否合適
 Dimensions: 任務達成與觀點展開 (max 5), 互動銜接與語氣（Email禮儀/討論回應） (max 5), 句型多樣與詞彙精準 (max 5), 文法與拼寫控制度 (max 5)
 Band Anchors:
   - 5 分（約 Band 5.5–6）: 精準達成任務與語氣禮儀、觀點鮮明且句型多樣，幾無阻礙理解之錯誤
@@ -119,12 +128,14 @@ Band Anchors:
 Calibration Rules:
   1. 【公開基準參考：ETS TOEFL iBT 2026 新制】自動辨識本篇為「Write an Email（商務／校園實用書信）」或「Write for an Academic Discussion（線上課堂討論）」，單題依公開 0–5 分規準評分（並於評語換算對照 2026 新制 1–6 CEFR Band）。
   2. 【高分 5 分關鍵】Email 題必須精準掌握收件人稱呼、禮貌語氣（register）與所有任務要求；Academic Discussion 必須提出鮮明新觀點並自然呼應討論串，嚴懲照抄題目或冗長罐頭模板。
-  3. 對限時作答的極少數輕微筆誤（first-draft typos）依 ETS 公開評分精神合理寬容，但不容忍阻礙理解的句構錯誤。
+  3. 【字數】Academic Discussion 建議至少 100 words。Write an Email 不套用這個下限：只要完整回應每個要點，就不因字數少而扣分。
+  4. 對限時作答的極少數輕微筆誤（first-draft typos）依 ETS 公開評分精神合理寬容，但不容忍阻礙理解的句構錯誤。
 
 ============================================================
 EXAM ID: gre-en | GRE Analytical Writing（Analyze an Issue） (GRE AWA (6分制))
 Reference: ETS GRE General Test Official (https://www.ets.org/gre/test-takers/general-test/scores/score-descriptors.html) | Checked: Analyze an Issue（1 題 30 分鐘 · 0–6 分制）
 Scale: 0-6 分 | 現行 GRE 僅考 1 題 Analyze an Issue（30 分鐘），0–6 分（0.5 遞增）；4.0–4.5 為多數研究所具競爭力門檻
+Length Note: GRE Issue 無硬性字數下限，但 4.5+ 分論述通常需 350–500 words 才能深入展開正反讓步與具體例證
 Dimensions: 批判思考與立場深度 (max 6), 推論嚴密性與具體例證 (max 6), 長篇論證結構與讓步段 (max 6), 學術英文駕馭度 (max 6)
 Band Anchors:
   - 5.5–6.0: 深刻批判分析、具備反方讓步與界定前提、高階學術英文駕馭度
@@ -138,8 +149,9 @@ Calibration Rules:
 ============================================================
 EXAM ID: eiken-jp | 日本英檢 Eiken Writing（2024 新制） (日本英檢 (16分))
 Reference: 公益財團法人日本英語檢定協會（Eiken） (https://www.eiken.or.jp/eiken/) | Checked: 2024 改制 4 觀點採點（意見論述・要約・Email）
-Scale: 0-16 点 | 4 觀點（内容・構成・語彙・文法）各 0–4 分＝16 分再換算 CSE；2024 起 2 級以上新增「要約問題（嚴禁照抄原文、必須 Paraphrase）」
-Hard Checks: minWords=45, minParagraphs=1
+Scale: 0-16 点 | 4 觀點（内容・構成・語彙・文法）各 0–4 分＝16 分再換算 CSE；準2級プラス以上有「要約問題（嚴禁照抄原文、必須 Paraphrase）」
+Hard Checks: minWords=none, minParagraphs=1
+Length Note: 語數目安依級別與題型而不同（最短是 3級 Email 15–25 字，最長是 1級意見論述 200–240 字），請對照評分規則裡的語數表
 Dimensions: 内容 Content (max 4), 構成 Structure (max 4), 語彙 Vocabulary (max 4), 文法 Grammar (max 4)
 Band Anchors:
   - 14–16 点: 四觀點（内容・構成・語彙・文法）全面穩定，要約題精準改寫不照抄
@@ -147,8 +159,9 @@ Band Anchors:
   - 9 点↓: 偏題、漏點、嚴重照抄原文或字數明顯偏離目安
 Calibration Rules:
   1. 【公開基準參考：日本英檢 2024 改制 4 觀點】内容・構成・語彙・文法 各 0–4 分（滿分 16 分）。
-  2. 若為「要約問題（Summary）」：嚴格檢查是否涵蓋原段落核心重點、不摻入個人意見、並確實用自己的話改寫（Paraphrase，不得整句照抄原文）！
-  3. 若為「意見論述」：保留考生原本立場與理由數量，不可擅自刪改論點，只強化結構銜接與文法準確度。
+  2. 【語數目安：依英檢 2026 年度第 1 回試題本】3級：Email 15–25、意見 25–35；準2級：Email 40–50、意見 50–60；準2級プラス：要約 25–35、意見 50–60；2級：要約 45–55、意見 80–100；準1級：要約 60–70、意見 120–150；1級：要約 90–110、意見 200–240。先確認級別與題型再對照；Email 只算考生自己寫的部分。看不出級別時，不要因字數扣分，並請使用者告知級別。
+  3. 若為「要約問題（Summary）」：嚴格檢查是否涵蓋原段落核心重點、不摻入個人意見、並確實用自己的話改寫（Paraphrase，不得整句照抄原文）！
+  4. 若為「意見論述」：保留考生原本立場與理由數量，不可擅自刪改論點，只強化結構銜接與文法準確度。
 
 ============================================================
 # EssayDot Helper Packs (optional)

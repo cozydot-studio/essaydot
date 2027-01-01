@@ -244,9 +244,8 @@ export const SKILL_PACKS = {
     sourceCitation: 'ETS TOEFL iBT Official Writing Rubrics（2026 新制：單題 0–5 分，對應總成績 1–6 CEFR Band）',
     officialScaleNote: '2026 新制取消舊版 Independent / Integrated 長文，改為 Write an Email（約 7 分鐘）與 Academic Discussion（約 10 分鐘），單題依 0–5 分評分',
     hardChecks: {
-      minWords: 100,
       minParagraphs: 1,
-      wordPenaltyNote: 'Academic Discussion 公開建議至少 100 words（Write an Email 須完整涵蓋所有交辦要點並掌握正式／半正式禮貌語氣）'
+      wordPenaltyNote: 'Academic Discussion 建議至少 100 words；Write an Email 不套用這個下限，改看是否涵蓋所有交辦要點、語氣是否合適'
     },
     dimensions: [
       { key: 'relevance', label: '任務達成與觀點展開', max: 5 },
@@ -257,6 +256,7 @@ export const SKILL_PACKS = {
     calibrationRules: [
       '【公開基準參考：ETS TOEFL iBT 2026 新制】自動辨識本篇為「Write an Email（商務／校園實用書信）」或「Write for an Academic Discussion（線上課堂討論）」，單題依公開 0–5 分規準評分（並於評語換算對照 2026 新制 1–6 CEFR Band）。',
       '【高分 5 分關鍵】Email 題必須精準掌握收件人稱呼、禮貌語氣（register）與所有任務要求；Academic Discussion 必須提出鮮明新觀點並自然呼應討論串，嚴懲照抄題目或冗長罐頭模板。',
+      '【字數】Academic Discussion 建議至少 100 words。Write an Email 不套用這個下限：只要完整回應每個要點，就不因字數少而扣分。',
       '對限時作答的極少數輕微筆誤（first-draft typos）依 ETS 公開評分精神合理寬容，但不容忍阻礙理解的句構錯誤。'
     ]
   },
@@ -296,13 +296,12 @@ export const SKILL_PACKS = {
     shortName: '日本英檢 (16分)',
     maxScore: 16,
     unit: '点',
-    audience: '日本英檢 3級〜1級（意見論述・2級以上要約問題・準2/3級 Email 問題）',
+    audience: '日本英檢 3級〜1級（意見論述・準2級プラス以上要約問題・準2/3級 Email 問題）',
     sourceCitation: '公益財團法人日本英語檢定協會 2024 年度改制ライティング 4 観点採点基準',
-    officialScaleNote: '4 觀點（内容・構成・語彙・文法）各 0–4 分＝16 分再換算 CSE；2024 起 2 級以上新增「要約問題（嚴禁照抄原文、必須 Paraphrase）」',
+    officialScaleNote: '4 觀點（内容・構成・語彙・文法）各 0–4 分＝16 分再換算 CSE；準2級プラス以上有「要約問題（嚴禁照抄原文、必須 Paraphrase）」',
     hardChecks: {
-      minWords: 45,
       minParagraphs: 1,
-      wordPenaltyNote: 'Eiken 各級有嚴格語數目安（2級要約 45–55 字、準1級要約 60–70 字、2級意見 80–100 字），過短或大幅超標會扣分'
+      wordPenaltyNote: '語數目安依級別與題型而不同（最短是 3級 Email 15–25 字，最長是 1級意見論述 200–240 字），請對照評分規則裡的語數表'
     },
     dimensions: [
       { key: 'content', label: '内容 Content', max: 4 },
@@ -312,6 +311,7 @@ export const SKILL_PACKS = {
     ],
     calibrationRules: [
       '【公開基準參考：日本英檢 2024 改制 4 觀點】内容・構成・語彙・文法 各 0–4 分（滿分 16 分）。',
+      '【語數目安：依英檢 2026 年度第 1 回試題本】3級：Email 15–25、意見 25–35；準2級：Email 40–50、意見 50–60；準2級プラス：要約 25–35、意見 50–60；2級：要約 45–55、意見 80–100；準1級：要約 60–70、意見 120–150；1級：要約 90–110、意見 200–240。先確認級別與題型再對照；Email 只算考生自己寫的部分。看不出級別時，不要因字數扣分，並請使用者告知級別。',
       '若為「要約問題（Summary）」：嚴格檢查是否涵蓋原段落核心重點、不摻入個人意見、並確實用自己的話改寫（Paraphrase，不得整句照抄原文）！',
       '若為「意見論述」：保留考生原本立場與理由數量，不可擅自刪改論點，只強化結構銜接與文法準確度。'
     ]

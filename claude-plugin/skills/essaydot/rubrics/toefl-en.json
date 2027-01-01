@@ -12,9 +12,8 @@
   "disclaimer": "Independent open-source scoring guide synthesized from publicly available exam criteria. Not affiliated with or endorsed by CEEC, IELTS (British Council/IDP/Cambridge), ETS, LTTC, or the Eiken Foundation. See referenceUrl for official source documents.",
   "scaleSummary": "2026 新制取消舊版 Independent / Integrated 長文，改為 Write an Email（約 7 分鐘）與 Academic Discussion（約 10 分鐘），單題依 0–5 分評分",
   "hardChecks": {
-    "minWords": 100,
     "minParagraphs": 1,
-    "wordPenaltyNote": "Academic Discussion 公開建議至少 100 words（Write an Email 須完整涵蓋所有交辦要點並掌握正式／半正式禮貌語氣）"
+    "wordPenaltyNote": "Academic Discussion 建議至少 100 words；Write an Email 不套用這個下限，改看是否涵蓋所有交辦要點、語氣是否合適"
   },
   "dimensions": [
     {
@@ -55,6 +54,7 @@
   "calibrationRules": [
     "【公開基準參考：ETS TOEFL iBT 2026 新制】自動辨識本篇為「Write an Email（商務／校園實用書信）」或「Write for an Academic Discussion（線上課堂討論）」，單題依公開 0–5 分規準評分（並於評語換算對照 2026 新制 1–6 CEFR Band）。",
     "【高分 5 分關鍵】Email 題必須精準掌握收件人稱呼、禮貌語氣（register）與所有任務要求；Academic Discussion 必須提出鮮明新觀點並自然呼應討論串，嚴懲照抄題目或冗長罐頭模板。",
+    "【字數】Academic Discussion 建議至少 100 words。Write an Email 不套用這個下限：只要完整回應每個要點，就不因字數少而扣分。",
     "對限時作答的極少數輕微筆誤（first-draft typos）依 ETS 公開評分精神合理寬容，但不容忍阻礙理解的句構錯誤。"
   ],
   "accuracyRules": [

@@ -5,16 +5,15 @@
   "shortName": "日本英檢 (16分)",
   "maxScore": 16,
   "unit": "点",
-  "audience": "日本英檢 3級〜1級（意見論述・2級以上要約問題・準2/3級 Email 問題）",
+  "audience": "日本英檢 3級〜1級（意見論述・準2級プラス以上要約問題・準2/3級 Email 問題）",
   "referenceOrg": "公益財團法人日本英語檢定協會（Eiken）",
   "referenceUrl": "https://www.eiken.or.jp/eiken/",
   "verifiedYear": "2024 改制 4 觀點採點（意見論述・要約・Email）",
   "disclaimer": "Independent open-source scoring guide synthesized from publicly available exam criteria. Not affiliated with or endorsed by CEEC, IELTS (British Council/IDP/Cambridge), ETS, LTTC, or the Eiken Foundation. See referenceUrl for official source documents.",
-  "scaleSummary": "4 觀點（内容・構成・語彙・文法）各 0–4 分＝16 分再換算 CSE；2024 起 2 級以上新增「要約問題（嚴禁照抄原文、必須 Paraphrase）」",
+  "scaleSummary": "4 觀點（内容・構成・語彙・文法）各 0–4 分＝16 分再換算 CSE；準2級プラス以上有「要約問題（嚴禁照抄原文、必須 Paraphrase）」",
   "hardChecks": {
-    "minWords": 45,
     "minParagraphs": 1,
-    "wordPenaltyNote": "Eiken 各級有嚴格語數目安（2級要約 45–55 字、準1級要約 60–70 字、2級意見 80–100 字），過短或大幅超標會扣分"
+    "wordPenaltyNote": "語數目安依級別與題型而不同（最短是 3級 Email 15–25 字，最長是 1級意見論述 200–240 字），請對照評分規則裡的語數表"
   },
   "dimensions": [
     {
@@ -54,6 +53,7 @@
   ],
   "calibrationRules": [
     "【公開基準參考：日本英檢 2024 改制 4 觀點】内容・構成・語彙・文法 各 0–4 分（滿分 16 分）。",
+    "【語數目安：依英檢 2026 年度第 1 回試題本】3級：Email 15–25、意見 25–35；準2級：Email 40–50、意見 50–60；準2級プラス：要約 25–35、意見 50–60；2級：要約 45–55、意見 80–100；準1級：要約 60–70、意見 120–150；1級：要約 90–110、意見 200–240。先確認級別與題型再對照；Email 只算考生自己寫的部分。看不出級別時，不要因字數扣分，並請使用者告知級別。",
     "若為「要約問題（Summary）」：嚴格檢查是否涵蓋原段落核心重點、不摻入個人意見、並確實用自己的話改寫（Paraphrase，不得整句照抄原文）！",
     "若為「意見論述」：保留考生原本立場與理由數量，不可擅自刪改論點，只強化結構銜接與文法準確度。"
   ],

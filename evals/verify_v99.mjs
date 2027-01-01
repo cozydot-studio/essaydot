@@ -14,7 +14,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SKILL_PACKS, buildGrammarPracticePrompt } from '../skill-packs.js';
+import { SKILL_PACKS, buildGrammarPracticePrompt, runDeterministicChecks } from '../skill-packs.js';
 import { I18N } from '../i18n.js';
 import { inPluginEdition, toPluginEdition } from '../plugin-edition.js';
 import { CONTENT } from '../content-i18n.js';
@@ -48,6 +48,23 @@ for (const rule of gsatRules) {
   for (const banned of RIGID_FORMULA_PHRASES) {
     assert(!row.join(' ').includes(banned), `Rigid formula phrase "${banned}" leaked in content-i18n.js`);
   }
+}
+
+// 1b. Eiken and TOEFL have no single word minimum: short Grade 3 emails and TOEFL emails must not be flagged as too short
+for (const id of ['eiken-jp', 'toefl-en']) {
+  const pack = SKILL_PACKS[id];
+  assert.equal(pack.hardChecks.minWords, undefined, `${id} must not set one minWords for every task`);
+  for (const text of [pack.audience, pack.officialScaleNote, pack.hardChecks.wordPenaltyNote, ...pack.calibrationRules]) {
+    const row = CONTENT[text];
+    assert(row?.length === 3 && row.every((v) => v.trim()), `Missing translation in ${id}: ${text.slice(0, 40)}`);
+    assert(!HAN_RE.test(row[0]) && !HAN_RE.test(row[2]), `Chinese left in EN/KO translation in ${id}: ${text.slice(0, 40)}`);
+  }
+  const low = JSON.stringify(runDeterministicChecks(id, 'word '.repeat(20), 'en'));
+  assert(!low.includes('Under word limit'), `${id} flags a 20-word answer as under length`);
+}
+const eikenGuide = SKILL_PACKS['eiken-jp'].calibrationRules.find((r) => r.includes('語數目安'));
+for (const range of ['15–25', '25–35', '40–50', '50–60', '45–55', '80–100', '60–70', '120–150', '90–110', '200–240']) {
+  assert([eikenGuide, ...CONTENT[eikenGuide]].every((t) => t.includes(range)), `Eiken word guide ${range} missing in a language`);
 }
 
 // 2. Single-source Skill artifacts & SHA-256 sync
