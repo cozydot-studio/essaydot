@@ -73,7 +73,7 @@ mkdir -p ~/.codex/skills/essaydot && cp -R skill-package/essaydot-skill/* ~/.cod
 ## 資安、單一來源打包與回歸驗收
 
 - **零金鑰、零網路外連**：官網強制 CSP `connect-src 'none'`，程式碼內零 `fetch()` 呼叫。
-- **零外部套件 Python 腳本**：`scripts/render_report.py` 僅使用 Python 3.8+ 內建標準庫，輸出隔離在 `~/EssayDot/reports/`。
+- **零外部套件 Python 腳本**：`scripts/render_report.py` 僅使用 Python 3.8+ 內建標準庫，輸出存在 `~/EssayDot/reports/`，或你用 `--output-file` 指定的那一個檔案。
 - **本機驗證指令**：
 ```bash
 node build-skill.mjs

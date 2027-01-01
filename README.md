@@ -81,7 +81,7 @@ Then drop an essay or exam photo path and say `Grade this essay with essaydot`. 
 ## Privacy, Security & Verification
 
 - **Zero API keys, zero backend**: The static site enforces `Content-Security-Policy: connect-src 'none'` and has zero `fetch()` calls.
-- **Stdlib-only local script**: `scripts/render_report.py` runs on Python 3.8+ standard library modules with zero pip dependencies and writes only to `~/EssayDot/reports/`.
+- **Stdlib-only local script**: `scripts/render_report.py` runs on Python 3.8+ standard library modules with zero pip dependencies and writes to `~/EssayDot/reports/`, or to the one file you name with `--output-file`.
 - **Single-source build & regression check**:
 ```bash
 node build-skill.mjs

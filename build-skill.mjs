@@ -229,14 +229,14 @@ execFileSync('python3', [
 // Rebuild essaydot-skill.zip (excluding macOS metadata files)
 const zipPath = path.join(rootDir, 'essaydot-skill.zip');
 if (fs.existsSync(zipPath)) fs.unlinkSync(zipPath);
-execFileSync('zip', ['-rq', zipPath, 'essaydot-skill', '-x', '*.DS_Store', '*/__MACOSX/*'], { cwd: path.join(rootDir, 'skill-package'), stdio: 'inherit' });
+execFileSync('zip', ['-rq', zipPath, 'essaydot-skill', '-x', '*.DS_Store', '*/__MACOSX/*', '*/__pycache__/*'], { cwd: path.join(rootDir, 'skill-package'), stdio: 'inherit' });
 
 // Mirror the Skill into the Claude plugin directory package (README.md stays out: the plugin has its own)
 const pluginDir = path.join(rootDir, 'claude-plugin');
 const pluginSkillDir = path.join(pluginDir, 'skills', 'essaydot');
-const PLUGIN_SKIP = new Set(['README.md', '.DS_Store', '__pycache__']);
+const pluginSkip = (src) => src === path.join(skillDir, 'README.md') || ['.DS_Store', '__pycache__'].includes(path.basename(src));
 fs.rmSync(pluginSkillDir, { recursive: true, force: true });
-fs.cpSync(skillDir, pluginSkillDir, { recursive: true, filter: (src) => !PLUGIN_SKIP.has(path.basename(src)) });
+fs.cpSync(skillDir, pluginSkillDir, { recursive: true, filter: (src) => !pluginSkip(src) });
 const pluginJsonPath = path.join(pluginDir, '.claude-plugin', 'plugin.json');
 const pluginJson = JSON.parse(fs.readFileSync(pluginJsonPath, 'utf8'));
 pluginJson.version = SEMVER;

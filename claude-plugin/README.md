@@ -26,7 +26,8 @@ EssayDot has one skill and one Python script, `skills/essaydot/scripts/render_re
 - **Saves:** reports go to `~/EssayDot/reports/`. **Each report contains the full essay text.** The same folder holds `history.json`, which has the date, exam, score, report file name, error types, and a short fingerprint of the essay, but not its text. It is used to point out mistakes that keep coming back, and keeps the latest 200 entries. Essays marked as someone else's are not added to it.
 - **Saves in the browser:** notes, answers, and pen marks you add to a report stay in that browser's local storage.
 - **Sends:** the script and the report page make no network requests. EssayDot has no server, account, analytics, or ads. Claude itself processes your essay under Anthropic's terms.
-- **Delete:** remove the `~/EssayDot/reports/` folder, and clear the browser's site data for the notes.
+- **In a cloud workspace:** the report is saved as a file in that workspace and given to you in the conversation. It does not open by itself, and no history is kept.
+- **Delete:** remove the `~/EssayDot/reports/` folder and any report files you received from a cloud workspace, and clear the browser's site data for the notes.
 
 If Claude cannot run scripts, it builds the report page directly in the conversation.
 
