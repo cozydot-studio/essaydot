@@ -29,7 +29,7 @@
     },
     "forOthers": {
       "type": "boolean",
-      "description": "Set true when a teacher or parent grades someone else's essay: no try-first step, and the essay is left out of the user's own learning record."
+      "description": "Set true when a teacher or parent grades someone else's essay: no try-first step."
     },
     "createdAt": { "type": "string" },
     "dimensions": {

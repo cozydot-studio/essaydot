@@ -14,10 +14,14 @@ const HELPER_EDITS = [
 ];
 const EDITS = {
   'SKILL.md': [
+    ['then their saved default.', 'then the one they gave earlier in this chat or project.'],
     [' This also skips the step, and keeps the essay out of the user\'s own learning record.', ' This also skips the step.'],
     ['run `scripts/render_report.py --recent` before grading if you can run scripts, or use earlier essays in this chat or project.', 'use earlier essays in this chat or project.'],
     [/- \*\*If you can run scripts\*\*: [\s\S]*?- \*\*If you cannot\*\*: build one self-contained, working HTML page and show it in your own preview\./,
       '- Build one self-contained, working HTML page and show it as an HTML artifact, or give the user the file. The page must not load anything from the network. If you save it as a file, keep it outside any project or git repository.']
+  ],
+  'schema/grading.schema.json': [
+    [", and the essay is left out of the user's own learning record.", '.']
   ],
   'HELPERS.md': HELPER_EDITS,
   'essaydot-all-rubrics.txt': HELPER_EDITS

@@ -6,7 +6,7 @@ EssayDot is a plugin for Claude made by CozyDot Studio.
 
 **What we collect:** nothing. EssayDot has no server, account, analytics, or advertising, and CozyDot Studio does not receive your essays, scores, or any other data.
 
-**What is stored:** the plugin itself stores nothing. Claude builds a report page that contains the essay text. It stays in your conversation, in your artifacts, or in a file you save.
+**What is stored:** the plugin itself stores nothing. Claude builds a report page that contains the essay text, and may also hold the notes and answers you enter in it. It stays in your conversation, in your artifacts, or in a file you save.
 
 **How long it is kept:** until you delete the conversation, the artifact, or the file.
 
