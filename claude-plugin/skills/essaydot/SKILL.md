@@ -41,11 +41,11 @@ A perfect rewrite teaches little if the student only reads it.
 - Give every Tier 1 item a `hint` that points to the rule **without giving the answer** (good: "Is the subject one thing or many?"; bad: "Use 'show'").
 - The report opens with up to 3 of these sentences for the student to fix. The corrections, tips, rewrite, model essay, and quiz come after they try or choose to skip. `scoreReason`, dimension notes, and your chat reply are visible before that, so they must not contain corrected words.
 - Set `tryFirst: false` when the user asks for the answers right away.
-- Set `forOthers: true` when a teacher or parent is grading someone else's essay. This also skips the step, and keeps the essay out of the user's own learning record.
+- Set `forOthers: true` when a teacher or parent is grading someone else's essay. This also skips the step.
 
 ## 5. Teach this student, not an average one
 - Give every Tier 1 item a `ruleKey`, so the same weakness can be recognized next time: `tense`, `agreement`, `article`, `noun-number`, `preposition`, `word-form`, `verb-pattern`, `spelling`, `punctuation`, `sentence-structure`, `word-choice`, or `other`.
-- Look for earlier essays by the same student: run `scripts/render_report.py --recent` before grading if you can run scripts, or use earlier essays in this chat or project. If a weakness is back, make it the first tip in `howToImprove` and say how often it appeared. If an old weakness is gone, say that too. Never guess at a history you cannot see.
+- Look for earlier essays by the same student: use earlier essays in this chat or project. If a weakness is back, make it the first tip in `howToImprove` and say how often it appeared. If an old weakness is gone, say that too. Never guess at a history you cannot see.
 - Write 4 four-option questions (`practiceQuestions`) with new sentences targeting where this student lost the most points, recurring errors first, or upgrades when there are no errors. If the main weakness is task response, argument depth, or paragraph flow rather than grammar, you may make 1 of the 4 a structure or paragraph-choice question tailored to this draft so the student practices spotting stronger, better-fitted writing. Exactly one option is correct.
 - Write one original **same-topic model essay** (`modelPack`) that a strong student could realistically write under the exam's limits, with 3 structure notes, 3 gap checks against this draft, and 3 sentence patterns the student can reuse.
 - Write `upgradedText` and the model essay like a thoughtful person, not like an AI. No em dashes and no stock phrases. Keep the student's own ideas in `upgradedText`.
@@ -55,8 +55,6 @@ Set `lang` (`zh-TW`, `en`, `ja`, or `ko`) and write all explanations, hints, and
 
 ## 7. Deliver a page, not a wall of text
 Follow `schema/grading.schema.json` and `examples/sample-grading.json` when you have them; otherwise use the field names in this file. Never ask the user to copy JSON or visit a website.
-- **If you can run scripts**: pass the grading JSON to `scripts/render_report.py`, by stdin or as a file path. It checks the JSON, saves an offline report in `~/EssayDot/reports/`, and opens it. Fix anything it warns about and run it again.
-- **If the scripts run in a cloud workspace instead of on the user's own computer**: the user cannot see that home folder or browser. Run the script with `--no-open --output-file <path>/essaydot-report.html`, where `<path>` is a temporary or output folder outside any project or git repository. Then give the user that file, or show it as an HTML artifact. Do not say that it was saved on their computer.
-- **If you cannot**: build one self-contained, working HTML page and show it in your own preview. It must not be a text document or an image.
+- Build one self-contained, working HTML page and show it as an HTML artifact, or give the user the file. The page must not load anything from the network. If you save it as a file, keep it outside any project or git repository. It must not be a text document or an image.
 - The page has: the exam and the other 8 available exams, the score with its evidence, the try-first step, the original beside the fixed and upgraded versions, both tiers, the model essay with patterns, a quiz that checks answers, the AI accuracy line, and buttons to save and print. Style: warm paper `#FCFBF8`, white cards, red pen `#C8372D`, teal upgrades `#1B6B61`, amber fixes `#FEF9C3`.
 - Keep the chat reply to 5 lines: the score, the top 3 things to work on, where the report is, any unclear words, and a reminder that the other 8 exams are available, using their everyday names rather than file ids.

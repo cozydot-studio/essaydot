@@ -7,7 +7,7 @@
  *   3. buildGrammarPracticePrompt flexible structure/expression question guidance (weak vs strong dimensions)
  *   4. I18N.gsatMap completeness across zh-TW / en / ja / ko + anti-formula checks + zero em dashes in English
  *   5. index.html collapsible <details> GSAT map hooks (hidden by default, data-no-translate)
- *   6. claude-plugin/ Skill copy is identical to skill-package/essaydot-skill, with the same version
+ *   6. claude-plugin/ Skill edition is up to date with skill-package/essaydot-skill and keeps to the plugin directory file rules
  */
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
@@ -16,6 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SKILL_PACKS, buildGrammarPracticePrompt } from '../skill-packs.js';
 import { I18N } from '../i18n.js';
+import { inPluginEdition, toPluginEdition } from '../plugin-edition.js';
 import { CONTENT } from '../content-i18n.js';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -141,18 +142,28 @@ const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
 assert(indexHtml.includes('id="lobbyGsatMap" class="gsat-map-disclosure" data-no-translate hidden'), 'lobbyGsatMap must start hidden with data-no-translate');
 assert(indexHtml.includes('id="deskGsatMap" class="gsat-map-disclosure" data-no-translate hidden'), 'deskGsatMap must start hidden with data-no-translate');
 
-// 6. Claude plugin package mirrors the Skill source (run `node build-skill.mjs` to regenerate it)
-const listFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
-  e.isDirectory() ? listFiles(path.join(dir, e.name)).map((f) => path.join(e.name, f)) : [e.name]
-).filter((f) => !/(^|\/)(\.DS_Store|__pycache__)(\/|$)/.test(f)).sort();
+// 6. Claude plugin directory edition is generated from the Skill source (run `node build-skill.mjs`) and keeps to the directory's file rules
+const listFiles = (dir) => fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile())
+  .map((e) => path.relative(dir, path.join(e.parentPath, e.name)).split(path.sep).join('/'));
 const skillSrcDir = path.join(rootDir, 'skill-package', 'essaydot-skill');
-const pluginSkillDir = path.join(rootDir, 'claude-plugin', 'skills', 'essaydot');
-const sourceFiles = listFiles(skillSrcDir).filter((f) => f !== 'README.md');
-assert.deepEqual(listFiles(pluginSkillDir), sourceFiles, 'claude-plugin Skill file list differs from skill-package; run node build-skill.mjs');
-for (const f of sourceFiles) {
-  assert(fs.readFileSync(path.join(skillSrcDir, f)).equals(fs.readFileSync(path.join(pluginSkillDir, f))), `claude-plugin copy of ${f} differs from skill-package; run node build-skill.mjs`);
+const pluginDir = path.join(rootDir, 'claude-plugin');
+const pluginSkillDir = path.join(pluginDir, 'skills', 'essaydot');
+const expectedFiles = listFiles(skillSrcDir).filter(inPluginEdition).sort();
+assert.deepEqual(listFiles(pluginSkillDir).filter((f) => !f.endsWith('.DS_Store')).sort(), expectedFiles, 'claude-plugin Skill file list is out of date; run node build-skill.mjs');
+for (const f of expectedFiles) {
+  const expected = toPluginEdition(f, fs.readFileSync(path.join(skillSrcDir, f)));
+  assert(expected.equals(fs.readFileSync(path.join(pluginSkillDir, f))), `claude-plugin copy of ${f} is out of date; run node build-skill.mjs`);
 }
+let pluginTextBytes = 0;
+for (const f of listFiles(pluginDir).filter((f) => !f.endsWith('.DS_Store'))) {
+  assert(/\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$/i.test(f) || path.basename(f) === 'LICENSE', `File type not accepted by the plugin directory: ${f}`);
+  if (/\.(png|jpe?g|gif|webp|ico)$/i.test(f)) continue;
+  const text = fs.readFileSync(path.join(pluginDir, f), 'utf8');
+  pluginTextBytes += Buffer.byteLength(text);
+  assert(!text.startsWith('#!') && !/render_report|report-template|sample-report|python/i.test(text), `claude-plugin/${f} still refers to a script the directory edition does not have`);
+}
+assert(pluginTextBytes <= 500 * 1024, 'claude-plugin text files exceed 500 KiB');
 const readVersion = (...p) => JSON.parse(fs.readFileSync(path.join(rootDir, ...p), 'utf8')).version;
 assert.equal(readVersion('claude-plugin', '.claude-plugin', 'plugin.json'), readVersion('gemini-extension.json'), 'claude-plugin version differs; run node build-skill.mjs');
 
-console.log('PASS evals/verify_v99.mjs (plugin copy in sync, 2 principle rules, zero rigid formulas, 4-lang i18n, SHA-256 sync, flexible MCQ, HTML hooks)');
+console.log('PASS evals/verify_v99.mjs (plugin edition in sync, 2 principle rules, zero rigid formulas, 4-lang i18n, SHA-256 sync, flexible MCQ, HTML hooks)');

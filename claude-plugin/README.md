@@ -18,18 +18,14 @@ It includes nine scoring guides: IELTS Writing Task 1 and Task 2, TOEFL iBT, GRE
 3. `I'm a teacher. Grade this student's GEPT Intermediate essay and show the answers right away.`
 4. `この英検の英作文を添削してください` followed by your essay
 
-## What it runs and stores
+## What it stores and sends
 
-EssayDot has one skill and one Python script, `skills/essaydot/scripts/render_report.py`. The script uses only the Python standard library (3.8 or later).
+EssayDot is one skill made of instructions, scoring guides, and an example. It contains no scripts, hooks, or servers.
 
-- **Runs:** when Claude can run scripts, it runs this script to turn the grading result into an HTML report, then opens the report in your browser.
-- **Saves:** reports go to `~/EssayDot/reports/`. **Each report contains the full essay text.** The same folder holds `history.json`, which has the date, exam, score, report file name, error types, and a short fingerprint of the essay, but not its text. It is used to point out mistakes that keep coming back, and keeps the latest 200 entries. Essays marked as someone else's are not added to it.
-- **Saves in the browser:** notes, answers, and pen marks you add to a report stay in that browser's local storage.
-- **Sends:** the script and the report page make no network requests. EssayDot has no server, account, analytics, or ads. Claude itself processes your essay under Anthropic's terms.
-- **In a cloud workspace:** the report is saved as a file in that workspace and given to you in the conversation. It does not open by itself, and no history is kept.
-- **Delete:** remove the `~/EssayDot/reports/` folder and any report files you received from a cloud workspace, and clear the browser's site data for the notes.
-
-If Claude cannot run scripts, it builds the report page directly in the conversation.
+- **Report:** Claude builds the report page in the conversation, as an artifact or an HTML file. **The report contains the full essay text.**
+- **History:** EssayDot keeps no record of past essays. Claude can point out a mistake that keeps coming back only when earlier essays are in the same chat or project.
+- **Sends:** EssayDot has no server, account, analytics, or ads, and the skill tells Claude to build a page that loads nothing from the network. Claude itself processes your essay under Anthropic's terms.
+- **Delete:** delete the conversation, the artifact, and any report file you saved.
 
 See [PRIVACY.md](PRIVACY.md) for the privacy policy.
 

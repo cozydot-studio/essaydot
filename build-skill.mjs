@@ -3,7 +3,7 @@
  * EssayDot Single-Source-of-Truth Build Script (v9.9)
  * Regenerates all 9 rubrics/*.json, essaydot-all-rubrics.txt (skill + root),
  * root SKILL.md (for Gemini Skills Upload), examples/sample-report.html, essaydot-skill.zip,
- * and the Skill copy inside claude-plugin/. Edit skill-package/essaydot-skill/ only; the copy is overwritten.
+ * and the script-free Skill edition inside claude-plugin/. Edit skill-package/essaydot-skill/ only; that edition is overwritten.
  * Pass `--install` to also sync into ~/.claude/skills/essaydot/.
  */
 import fs from 'fs';
@@ -13,6 +13,7 @@ import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { execFileSync } from 'child_process';
 import { SKILL_PACKS, ACCURACY_RULES, getOfficialMeta, RUBRIC_FRAMEWORK_VERSION } from './skill-packs.js';
+import { inPluginEdition, toPluginEdition } from './plugin-edition.js';
 
 const VERSION = '9.9';
 const SEMVER = '9.9.1';
@@ -231,12 +232,18 @@ const zipPath = path.join(rootDir, 'essaydot-skill.zip');
 if (fs.existsSync(zipPath)) fs.unlinkSync(zipPath);
 execFileSync('zip', ['-rq', zipPath, 'essaydot-skill', '-x', '*.DS_Store', '*/__MACOSX/*', '*/__pycache__/*'], { cwd: path.join(rootDir, 'skill-package'), stdio: 'inherit' });
 
-// Mirror the Skill into the Claude plugin directory package (README.md stays out: the plugin has its own)
+// Generate the Claude plugin directory edition of the Skill (see plugin-edition.js for what differs)
 const pluginDir = path.join(rootDir, 'claude-plugin');
 const pluginSkillDir = path.join(pluginDir, 'skills', 'essaydot');
-const pluginSkip = (src) => src === path.join(skillDir, 'README.md') || ['.DS_Store', '__pycache__'].includes(path.basename(src));
 fs.rmSync(pluginSkillDir, { recursive: true, force: true });
-fs.cpSync(skillDir, pluginSkillDir, { recursive: true, filter: (src) => !pluginSkip(src) });
+for (const entry of fs.readdirSync(skillDir, { recursive: true, withFileTypes: true })) {
+  const src = path.join(entry.parentPath, entry.name);
+  const rel = path.relative(skillDir, src).split(path.sep).join('/');
+  if (!entry.isFile() || !inPluginEdition(rel)) continue;
+  const dest = path.join(pluginSkillDir, rel);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, toPluginEdition(rel, fs.readFileSync(src)));
+}
 const pluginJsonPath = path.join(pluginDir, '.claude-plugin', 'plugin.json');
 const pluginJson = JSON.parse(fs.readFileSync(pluginJsonPath, 'utf8'));
 pluginJson.version = SEMVER;
