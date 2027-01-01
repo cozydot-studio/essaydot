@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Added `claude-plugin/`, a package for the Claude plugin directory. `build-skill.mjs` now generates its Skill copy from `skill-package/essaydot-skill/`, and `evals/verify_v99.mjs` fails if the two differ.
+- `SKILL.md`: shorter description, and a rule for handing over the report when scripts run in a cloud workspace.
+
+### 繁體中文
+- 新增 Claude 外掛目錄用的 `claude-plugin/`。裡面的 Skill 由 `build-skill.mjs` 從 `skill-package/essaydot-skill/` 自動產生，兩份不一致時 `evals/verify_v99.mjs` 會報錯。
+- `SKILL.md`：縮短開頭說明，並補上在雲端執行時如何把報告交給使用者。
+
 ## v9.9.1 (2027-01-01)
 
 **Only the offline HTML report template changed. Download `essaydot-skill.zip` again if you want self-saving study notes and whiteboard tools inside saved HTML reports.**

@@ -1,7 +1,7 @@
 ---
 name: essaydot
 version: "9.9"
-description: Load before you grade an English essay or handwritten exam photo ("grade my essay", "IELTS writing feedback", "幫我改英文作文", "學測英文作文批改", "英作文の添削", "영어 에세이 첨삭"). Open two-tier red-pen English essay coaching skill synthesized from public 2026 exam scoring criteria (IELTS Task 1/2, TOEFL iBT 2026, GRE Issue, Taiwan GSAT CEEC, GEPT, Eiken 2024, and Self-Study). Grades essays or handwritten exam photos, writes a same-topic high-scoring model essay + 3 bespoke patterns + 4 targeted MCQs, and ALWAYS renders a standalone visual Before/After Red-Pen Desk directly inside your own AI (Gemini Canvas, Claude Artifacts, ChatGPT Canvas, Meta Muse VM, Manus preview, or local offline HTML) with zero external website required.
+description: Grades English essays, typed or in a photo of handwriting, and builds an interactive red-pen report. Use when the user asks to grade, correct, or give feedback on an English essay or exam writing task ("grade my essay", "IELTS writing feedback", "幫我改英文作文", "學測英文作文批改", "英作文の添削", "영어 에세이 첨삭"). Covers IELTS Task 1/2, TOEFL iBT, GRE Issue, Taiwan GSAT, GEPT, Eiken, and general self-study writing.
 ---
 
 # EssayDot (v9.9): Open Two-Tier Red-Pen English Essay Coach
@@ -56,6 +56,7 @@ Set `lang` (`zh-TW`, `en`, `ja`, or `ko`) and write all explanations, hints, and
 ## 7. Deliver a page, not a wall of text
 Follow `schema/grading.schema.json` and `examples/sample-grading.json` when you have them; otherwise use the field names in this file. Never ask the user to copy JSON or visit a website.
 - **If you can run scripts**: pass the grading JSON to `scripts/render_report.py`, by stdin or as a file path. It checks the JSON, saves an offline report in `~/EssayDot/reports/`, and opens it. Fix anything it warns about and run it again.
+- **If the scripts run in a cloud workspace instead of on the user's own computer**: the user cannot see that home folder or browser. Run the script with `--no-open --output-file essaydot-report.html`, then give the user that file, or show it as an HTML artifact. Do not say that it was saved on their computer.
 - **If you cannot**: build one self-contained, working HTML page and show it in your own preview. It must not be a text document or an image.
 - The page has: the exam and the other 8 available exams, the score with its evidence, the try-first step, the original beside the fixed and upgraded versions, both tiers, the model essay with patterns, a quiz that checks answers, the AI accuracy line, and buttons to save and print. Style: warm paper `#FCFBF8`, white cards, red pen `#C8372D`, teal upgrades `#1B6B61`, amber fixes `#FEF9C3`.
 - Keep the chat reply to 5 lines: the score, the top 3 things to work on, where the report is, any unclear words, and a reminder that the other 8 exams are available, using their everyday names rather than file ids.

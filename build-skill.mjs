@@ -2,7 +2,8 @@
 /**
  * EssayDot Single-Source-of-Truth Build Script (v9.9)
  * Regenerates all 9 rubrics/*.json, essaydot-all-rubrics.txt (skill + root),
- * root SKILL.md (for Gemini Skills Upload), examples/sample-report.html, and essaydot-skill.zip.
+ * root SKILL.md (for Gemini Skills Upload), examples/sample-report.html, essaydot-skill.zip,
+ * and the Skill copy inside claude-plugin/. Edit skill-package/essaydot-skill/ only; the copy is overwritten.
  * Pass `--install` to also sync into ~/.claude/skills/essaydot/.
  */
 import fs from 'fs';
@@ -229,6 +230,17 @@ execFileSync('python3', [
 const zipPath = path.join(rootDir, 'essaydot-skill.zip');
 if (fs.existsSync(zipPath)) fs.unlinkSync(zipPath);
 execFileSync('zip', ['-rq', zipPath, 'essaydot-skill', '-x', '*.DS_Store', '*/__MACOSX/*'], { cwd: path.join(rootDir, 'skill-package'), stdio: 'inherit' });
+
+// Mirror the Skill into the Claude plugin directory package (README.md stays out: the plugin has its own)
+const pluginDir = path.join(rootDir, 'claude-plugin');
+const pluginSkillDir = path.join(pluginDir, 'skills', 'essaydot');
+const PLUGIN_SKIP = new Set(['README.md', '.DS_Store', '__pycache__']);
+fs.rmSync(pluginSkillDir, { recursive: true, force: true });
+fs.cpSync(skillDir, pluginSkillDir, { recursive: true, filter: (src) => !PLUGIN_SKIP.has(path.basename(src)) });
+const pluginJsonPath = path.join(pluginDir, '.claude-plugin', 'plugin.json');
+const pluginJson = JSON.parse(fs.readFileSync(pluginJsonPath, 'utf8'));
+pluginJson.version = SEMVER;
+fs.writeFileSync(pluginJsonPath, JSON.stringify(pluginJson, null, 2) + '\n', 'utf8');
 
 // Opt-in sync into local Antigravity & Claude Code global skills only when --install is passed
 if (process.argv.includes('--install')) {

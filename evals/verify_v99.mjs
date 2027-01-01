@@ -7,6 +7,7 @@
  *   3. buildGrammarPracticePrompt flexible structure/expression question guidance (weak vs strong dimensions)
  *   4. I18N.gsatMap completeness across zh-TW / en / ja / ko + anti-formula checks + zero em dashes in English
  *   5. index.html collapsible <details> GSAT map hooks (hidden by default, data-no-translate)
+ *   6. claude-plugin/ Skill copy is identical to skill-package/essaydot-skill, with the same version
  */
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
@@ -140,4 +141,18 @@ const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
 assert(indexHtml.includes('id="lobbyGsatMap" class="gsat-map-disclosure" data-no-translate hidden'), 'lobbyGsatMap must start hidden with data-no-translate');
 assert(indexHtml.includes('id="deskGsatMap" class="gsat-map-disclosure" data-no-translate hidden'), 'deskGsatMap must start hidden with data-no-translate');
 
-console.log('PASS evals/verify_v99.mjs (2 principle rules, zero rigid formulas, 4-lang i18n, SHA-256 sync, flexible MCQ, HTML hooks)');
+// 6. Claude plugin package mirrors the Skill source (run `node build-skill.mjs` to regenerate it)
+const listFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+  e.isDirectory() ? listFiles(path.join(dir, e.name)).map((f) => path.join(e.name, f)) : [e.name]
+).filter((f) => !/(^|\/)(\.DS_Store|__pycache__)(\/|$)/.test(f)).sort();
+const skillSrcDir = path.join(rootDir, 'skill-package', 'essaydot-skill');
+const pluginSkillDir = path.join(rootDir, 'claude-plugin', 'skills', 'essaydot');
+const sourceFiles = listFiles(skillSrcDir).filter((f) => f !== 'README.md');
+assert.deepEqual(listFiles(pluginSkillDir), sourceFiles, 'claude-plugin Skill file list differs from skill-package; run node build-skill.mjs');
+for (const f of sourceFiles) {
+  assert(fs.readFileSync(path.join(skillSrcDir, f)).equals(fs.readFileSync(path.join(pluginSkillDir, f))), `claude-plugin copy of ${f} differs from skill-package; run node build-skill.mjs`);
+}
+const readVersion = (...p) => JSON.parse(fs.readFileSync(path.join(rootDir, ...p), 'utf8')).version;
+assert.equal(readVersion('claude-plugin', '.claude-plugin', 'plugin.json'), readVersion('gemini-extension.json'), 'claude-plugin version differs; run node build-skill.mjs');
+
+console.log('PASS evals/verify_v99.mjs (plugin copy in sync, 2 principle rules, zero rigid formulas, 4-lang i18n, SHA-256 sync, flexible MCQ, HTML hooks)');
