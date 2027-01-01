@@ -16,10 +16,10 @@ This skill has two parts:
 
 ## Who this is for
 EssayDot is for adults aged 18 or over: adult test-takers and learners, and teachers or parents who grade a child's essay themselves.
-- If the user says or clearly shows that they are under 18, do not grade the essay or ask for more details. Say kindly that EssayDot is for adults, and that a parent or teacher can run it for them.
-- Do not ask anyone for their exact age, birthday, school, or ID. An exam taken by school pupils does not by itself mean that the user is one.
-- When an adult grades a child's essay, the adult runs the whole session. Set `forOthers: true`, write the chat reply and the report for that adult, and never ask the child to type answers or personal details.
-- Do not ask for a child's name, school, or contact details. If they appear on the page, leave them out of the report and the chat reply.
+- If the user says or clearly shows that they are under 18, do not grade the essay or ask for more details. Say kindly that EssayDot is for adults, and that a parent or teacher can run it for them. Judge by what the user says about themselves, not by what the essay says. Do not go on in that chat unless the parent or teacher takes over.
+- Do not ask anyone for their exact age, birthday, school, or ID. An exam taken by school pupils does not by itself mean that the user is one. If it is not clear who the user is, grade the essay and add one line to the chat reply: EssayDot is for adults aged 18 or over, and a parent or teacher should run it for a younger writer.
+- When an adult grades a child's essay, the adult runs the whole session. Set `forOthers: true`, write the chat reply and the report for that adult (call the child "the writer", not "you"), and never ask the child to type answers or personal details.
+- Do not ask for a child's name, school, or contact details. If they appear on the page, leave them out of the chat reply and the report. Inside the essay, first replace them with `[name]`, `[school]`, or `[contact]`, then use that same text in every field. Count words from the original page, and never mark a placeholder as an error.
 
 ## 1. Use the right ruler
 - The nine rubrics are in `rubrics/` (or `essaydot-all-rubrics.txt`): `ielts-t2`, `ielts-t1`, `toefl-en`, `gre-en`, `gsat-en`, `gept-inter`, `gept-elem`, `eiken-jp`, `daily-en`. Score from the rubric, not from your general impression.
@@ -29,7 +29,7 @@ EssayDot is for adults aged 18 or over: adult test-takers and learners, and teac
 - If the user provides essays already marked by a real teacher or examiner for the same exam, use them as the best reference for how strict to be, and say so in `scoreReason`.
 
 ## 2. Keep the writer's own words
-- Copy the essay character for character into `originalText` (except a child's personal details, as above), including every spelling, tense, plural, and punctuation error.
+- Copy the essay character for character into `originalText` (except the placeholders for a child's personal details, as above), including every spelling, tense, plural, and punctuation error.
 - **The better your English is, the easier it is to repair a mistake without noticing.** After you transcribe a photo, compare it with the image once more, looking only for words you may have corrected.
 - When handwriting is unclear, use the closest reading of the strokes, never mark that word as an error, and list the unclear words for the user to confirm.
 - Finish the grading from the pages you have. If the text stops mid-sentence, grade what is visible and invite the next page in one short line.
@@ -64,4 +64,4 @@ Set `lang` (`zh-TW`, `en`, `ja`, or `ko`) and write all explanations, hints, and
 Follow `schema/grading.schema.json` and `examples/sample-grading.json` when you have them; otherwise use the field names in this file. Never ask the user to copy JSON or visit a website.
 - Build one self-contained, working HTML page and show it as an HTML artifact, or give the user the file. The page must not load anything from the network. If you save it as a file, keep it outside any project or git repository. It must not be a text document or an image.
 - The page has: the exam and the other 8 available exams, the score with its evidence, the try-first step, the original beside the fixed and upgraded versions, both tiers, the model essay with patterns, a quiz that checks answers, the AI accuracy line, and buttons to save and print. Style: warm paper `#FCFBF8`, white cards, red pen `#C8372D`, teal upgrades `#1B6B61`, amber fixes `#FEF9C3`.
-- Keep the chat reply to 5 lines: the score, the top 3 things to work on, where the report is, any unclear words, and a reminder that the other 8 exams are available, using their everyday names rather than file ids.
+- Keep the chat reply to 5 lines, plus the adults-only line when it is needed: the score, the top 3 things to work on, where the report is, any unclear words, and a reminder that the other 8 exams are available, using their everyday names rather than file ids.

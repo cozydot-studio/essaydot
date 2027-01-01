@@ -17,7 +17,7 @@ It includes nine scoring guides: IELTS Writing Task 1 and Task 2, TOEFL iBT, GRE
 
 1. `Grade this IELTS Task 2 essay and show me what to fix first:` followed by your essay
 2. `幫我批改這篇雅思作文，先不要給我答案` with a photo of your handwritten essay
-3. `I'm a teacher. Grade this student's GEPT Intermediate essay and show the answers right away.`
+3. `I'm a teacher. Grade this student's GEPT Intermediate essay and show the answers right away. I've covered the name.`
 4. `この英検の英作文を添削してください` followed by your essay
 
 ## What it stores and sends
@@ -27,7 +27,7 @@ EssayDot is one skill made of instructions, scoring guides, and an example. It c
 - **Report:** Claude builds the report page in the conversation, as an artifact or an HTML file. **The report contains the full essay text.**
 - **History:** EssayDot keeps no record of past essays. Claude can point out a mistake that keeps coming back only when earlier essays are in the same chat or project.
 - **Sends:** EssayDot has no server, account, analytics, or ads, and the skill tells Claude to build a page that loads nothing from the network. Claude itself processes your essay under Anthropic's terms.
-- **Children:** the plugin does not ask children for any data. When a teacher or parent grades a child's essay, the adult runs the session, and the skill tells Claude to leave the child's name, school, and contact details out of the report.
+- **Children:** the plugin does not ask children for any data. When a teacher or parent grades a child's essay, the adult runs the session. The essay is used only to grade it and build the report, and CozyDot Studio never receives it. The skill tells Claude to leave the child's name, school, and contact details out of the report.
 - **Delete:** delete the conversation, the artifact, and any report file you saved.
 
 [Privacy Policy](https://github.com/cozydot-studio/essaydot/blob/main/claude-plugin/PRIVACY.md)

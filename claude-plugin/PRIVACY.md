@@ -12,6 +12,6 @@ EssayDot is a plugin for Claude made by CozyDot Studio.
 
 **Anthropic:** Claude processes what you send it. That is covered by Anthropic's own terms and privacy policy, not this one.
 
-**Adults only:** EssayDot is for adults aged 18 or over. It is not for children to use directly, and it does not collect data from them. A parent or teacher may grade a child's essay, and that adult runs the whole session. The essay is used only to grade it and build the report, and only that adult can see the result unless they share it. Please cover or remove the child's name, school, and contact details first. If any remain, the skill tells Claude to leave them out of the report.
+**Adults only:** EssayDot is for adults aged 18 or over. It is not for children to use directly, and it does not collect data from children directly. A parent or teacher may grade a child's essay, and that adult runs the whole session. The essay is used only to grade it and build the report, and CozyDot Studio never receives it. The result stays in that adult's Claude account or saved file, under their own sharing settings. Please cover or remove the child's name, school, and contact details first. If any remain, the skill tells Claude to leave them out of the report.
 
 **Contact:** essaydot@cozydot.app

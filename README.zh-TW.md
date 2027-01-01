@@ -32,6 +32,8 @@ EssayDot 是一套開源的英文作文兩層式紅筆批改框架，支援 9 �
 | **路線 B1：裝進網頁 AI**（Gemini / Claude / ChatGPT） | 拍考卷直接丟給自己的 AI | 約 30–60 秒（AI 現場畫網頁） | 完全不用 |
 | **路線 B2：裝進代理工具**（Antigravity / Claude Code / Meta Muse / Manus / Cursor / Codex） | 0 次剪貼、又要最快速度 | **最快（Python 0.05 秒套版）** | 完全不用 |
 
+> Claude 外掛目錄版（[`claude-plugin/`](./claude-plugin/)）只給 18 歲以上的成人使用，包括親自替孩子批改的老師和家長。
+
 ## 30 秒安裝指引
 
 ### 1. Google Gemini 網頁版（自訂 → 技能）

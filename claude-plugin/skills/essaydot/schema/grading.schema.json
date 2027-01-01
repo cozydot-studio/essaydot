@@ -18,7 +18,7 @@
     "originalText": {
       "type": "string",
       "minLength": 1,
-      "description": "Verbatim writer essay preserving spelling and grammar errors"
+      "description": "The writer's essay, verbatim including errors, except that a child's personal details are replaced with placeholders such as [name]"
     },
     "score": { "type": "number" },
     "maxScore": { "type": "number" },

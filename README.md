@@ -26,6 +26,8 @@ EssayDot turns your existing free AI (Google Gemini, Claude, ChatGPT, Meta Muse,
 | **Path B1: Web AI Skill** (Gemini / Claude / ChatGPT) | Never coming back to our site | ~30-60s (AI draws full HTML) | No |
 | **Path B2: Agent Skill** (Antigravity / Claude Code / Meta Muse / Manus / Cursor / Codex) | Zero copy-paste and fast local HTML | **Fastest (0.05s template render)** | No |
 
+> The Claude plugin directory edition ([`claude-plugin/`](./claude-plugin/)) is for adults aged 18 or over, including teachers and parents who grade a child's essay themselves.
+
 ## Quick Setup (30 Seconds)
 
 ### 1. Google Gemini Web (Customize -> Skills)
