@@ -1,0 +1,69 @@
+{
+  "id": "eiken-jp",
+  "frameworkVersion": "EssayDot Open Rubric v2026.1",
+  "name": "日本英檢 Eiken Writing（2024 新制）",
+  "shortName": "日本英檢 (16分)",
+  "maxScore": 16,
+  "unit": "点",
+  "audience": "日本英檢 3級〜1級（意見論述・2級以上要約問題・準2/3級 Email 問題）",
+  "referenceOrg": "公益財團法人日本英語檢定協會（Eiken）",
+  "referenceUrl": "https://www.eiken.or.jp/eiken/",
+  "verifiedYear": "2024 改制 4 觀點採點（意見論述・要約・Email）",
+  "disclaimer": "Independent open-source scoring guide synthesized from publicly available exam criteria. Not affiliated with or endorsed by CEEC, IELTS (British Council/IDP/Cambridge), ETS, LTTC, or the Eiken Foundation. See referenceUrl for official source documents.",
+  "scaleSummary": "4 觀點（内容・構成・語彙・文法）各 0–4 分＝16 分再換算 CSE；2024 起 2 級以上新增「要約問題（嚴禁照抄原文、必須 Paraphrase）」",
+  "hardChecks": {
+    "minWords": 45,
+    "minParagraphs": 1,
+    "wordPenaltyNote": "Eiken 各級有嚴格語數目安（2級要約 45–55 字、準1級要約 60–70 字、2級意見 80–100 字），過短或大幅超標會扣分"
+  },
+  "dimensions": [
+    {
+      "key": "content",
+      "label": "内容 Content",
+      "max": 4
+    },
+    {
+      "key": "structure",
+      "label": "構成 Structure",
+      "max": 4
+    },
+    {
+      "key": "vocabulary",
+      "label": "語彙 Vocabulary",
+      "max": 4
+    },
+    {
+      "key": "grammar",
+      "label": "文法 Grammar",
+      "max": 4
+    }
+  ],
+  "bandAnchors": [
+    {
+      "band": "14–16 点",
+      "desc": "四觀點（内容・構成・語彙・文法）全面穩定，要約題精準改寫不照抄"
+    },
+    {
+      "band": "10–13 点",
+      "desc": "任務大致達成但語彙／文法有小錯或部分改寫幅度不足"
+    },
+    {
+      "band": "9 点↓",
+      "desc": "偏題、漏點、嚴重照抄原文或字數明顯偏離目安"
+    }
+  ],
+  "calibrationRules": [
+    "【公開基準參考：日本英檢 2024 改制 4 觀點】内容・構成・語彙・文法 各 0–4 分（滿分 16 分）。",
+    "若為「要約問題（Summary）」：嚴格檢查是否涵蓋原段落核心重點、不摻入個人意見、並確實用自己的話改寫（Paraphrase，不得整句照抄原文）！",
+    "若為「意見論述」：保留考生原本立場與理由數量，不可擅自刪改論點，只強化結構銜接與文法準確度。"
+  ],
+  "accuracyRules": [
+    "「語法必改」（issues）只放客觀錯誤：要說得出違反哪條文法、拼字或用法規則，而且母語者在同樣語境也會認為寫錯。真正的錯要全部列出；沒把握的不要判錯。",
+    "有更好的說法、用字簡單、語意稍微重複、偏口語或偏正式，都不算錯，最多放到「進階更好的說法」（upgrades），並說明原句沒有錯。文體或禮貌程度不合題目要求時，寫在評語裡，並依該考試的標準反映在分數上。",
+    "美式與英式的拼字、用字和文法都算正確（如 color / colour、on the weekend / at the weekend）；同一篇混用時只提醒統一。",
+    "看起來像直譯、但母語者真的會這樣說的句子不算錯。and、but 開頭的句子、句尾介系詞、單數 they、被動語態本身也不算錯。",
+    "沒有錯就不要硬湊：issues 留空陣列，minimalFixText 與原文相同，並直接說沒有發現必改的錯。",
+    "fix 只改真正錯的字，不順手換掉沒錯的字。評分、評語、建議和 issues 不可互相矛盾。",
+    "輸出前把每一條「語法必改」重看一次：說不出規則，或原句其實可以成立，就移到 upgrades 或刪掉，並同步更正 minimalFixText、評語和分數。"
+  ]
+}

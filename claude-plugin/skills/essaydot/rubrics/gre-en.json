@@ -1,0 +1,69 @@
+{
+  "id": "gre-en",
+  "frameworkVersion": "EssayDot Open Rubric v2026.1",
+  "name": "GRE Analytical Writing（Analyze an Issue）",
+  "shortName": "GRE AWA (6分制)",
+  "maxScore": 6,
+  "unit": "分",
+  "audience": "研究所／商學院申請（註：GMAT Focus 已取消作文，改用 GRE Issue 0–6 分標準）",
+  "referenceOrg": "ETS GRE General Test Official",
+  "referenceUrl": "https://www.ets.org/gre/test-takers/general-test/scores/score-descriptors.html",
+  "verifiedYear": "Analyze an Issue（1 題 30 分鐘 · 0–6 分制）",
+  "disclaimer": "Independent open-source scoring guide synthesized from publicly available exam criteria. Not affiliated with or endorsed by CEEC, IELTS (British Council/IDP/Cambridge), ETS, LTTC, or the Eiken Foundation. See referenceUrl for official source documents.",
+  "scaleSummary": "現行 GRE 僅考 1 題 Analyze an Issue（30 分鐘），0–6 分（0.5 遞增）；4.0–4.5 為多數研究所具競爭力門檻",
+  "hardChecks": {
+    "recommendedWords": 300,
+    "recommendedParagraphs": 4,
+    "wordPenaltyNote": "GRE Issue 無硬性字數下限，但 4.5+ 分論述通常需 350–500 words 才能深入展開正反讓步與具體例證"
+  },
+  "dimensions": [
+    {
+      "key": "insight",
+      "label": "批判思考與立場深度",
+      "max": 6
+    },
+    {
+      "key": "reasoning",
+      "label": "推論嚴密性與具體例證",
+      "max": 6
+    },
+    {
+      "key": "organization",
+      "label": "長篇論證結構與讓步段",
+      "max": 6
+    },
+    {
+      "key": "language",
+      "label": "學術英文駕馭度",
+      "max": 6
+    }
+  ],
+  "bandAnchors": [
+    {
+      "band": "5.5–6.0",
+      "desc": "深刻批判分析、具備反方讓步與界定前提、高階學術英文駕馭度"
+    },
+    {
+      "band": "4.0–4.5",
+      "desc": "立場清楚、論據具說服力、句構穩健（多數研究所具競爭力門檻）"
+    },
+    {
+      "band": "3.0↓",
+      "desc": "論點扁平或語言錯誤干擾複雜思考表達"
+    }
+  ],
+  "calibrationRules": [
+    "【公開基準參考：ETS GRE Analyze an Issue 0–6 整體評分】6.0/5.5 須展現細膩多面向批判（含反方讓步與界定前提條件）；4.0/4.5 為立場清楚、例證適切的穩健論證；3.0 以下為論點扁平或語言錯誤干擾思考表達。",
+    "特別提醒：因 GMAT Focus Edition 已全面取消 AWA 作文，本模式正式採用現行 GRE Issue 評分標準。",
+    "第二段 upgrades 專注強化讓步轉折、刪除贅字與精準學術動詞。"
+  ],
+  "accuracyRules": [
+    "「語法必改」（issues）只放客觀錯誤：要說得出違反哪條文法、拼字或用法規則，而且母語者在同樣語境也會認為寫錯。真正的錯要全部列出；沒把握的不要判錯。",
+    "有更好的說法、用字簡單、語意稍微重複、偏口語或偏正式，都不算錯，最多放到「進階更好的說法」（upgrades），並說明原句沒有錯。文體或禮貌程度不合題目要求時，寫在評語裡，並依該考試的標準反映在分數上。",
+    "美式與英式的拼字、用字和文法都算正確（如 color / colour、on the weekend / at the weekend）；同一篇混用時只提醒統一。",
+    "看起來像直譯、但母語者真的會這樣說的句子不算錯。and、but 開頭的句子、句尾介系詞、單數 they、被動語態本身也不算錯。",
+    "沒有錯就不要硬湊：issues 留空陣列，minimalFixText 與原文相同，並直接說沒有發現必改的錯。",
+    "fix 只改真正錯的字，不順手換掉沒錯的字。評分、評語、建議和 issues 不可互相矛盾。",
+    "輸出前把每一條「語法必改」重看一次：說不出規則，或原句其實可以成立，就移到 upgrades 或刪掉，並同步更正 minimalFixText、評語和分數。"
+  ]
+}

@@ -1,0 +1,192 @@
+# EssayDot Public Exam Scoring Reference (EssayDot Open Rubric v2026.1 · v9.9)
+Disclaimer: Independent open-source scoring guide synthesized from publicly available exam criteria. Not affiliated with or endorsed by CEEC, IELTS (British Council/IDP/Cambridge), ETS, LTTC, or the Eiken Foundation. See referenceUrl for official source documents.
+Upload this single file alongside SKILL.md in Gemini Skills (Customize -> Skills), Claude Projects, or ChatGPT Projects.
+
+Accuracy Rules for every exam (check before marking anything as an error):
+  1. 「語法必改」（issues）只放客觀錯誤：要說得出違反哪條文法、拼字或用法規則，而且母語者在同樣語境也會認為寫錯。真正的錯要全部列出；沒把握的不要判錯。
+  2. 有更好的說法、用字簡單、語意稍微重複、偏口語或偏正式，都不算錯，最多放到「進階更好的說法」（upgrades），並說明原句沒有錯。文體或禮貌程度不合題目要求時，寫在評語裡，並依該考試的標準反映在分數上。
+  3. 美式與英式的拼字、用字和文法都算正確（如 color / colour、on the weekend / at the weekend）；同一篇混用時只提醒統一。
+  4. 看起來像直譯、但母語者真的會這樣說的句子不算錯。and、but 開頭的句子、句尾介系詞、單數 they、被動語態本身也不算錯。
+  5. 沒有錯就不要硬湊：issues 留空陣列，minimalFixText 與原文相同，並直接說沒有發現必改的錯。
+  6. fix 只改真正錯的字，不順手換掉沒錯的字。評分、評語、建議和 issues 不可互相矛盾。
+  7. 輸出前把每一條「語法必改」重看一次：說不出規則，或原句其實可以成立，就移到 upgrades 或刪掉，並同步更正 minimalFixText、評語和分數。
+
+============================================================
+EXAM ID: gsat-en | 台灣學測英文作文 (學測英文 (20分))
+Reference: 財團法人大學入學考試中心（CEEC） (https://www.ceec.edu.tw/) | Checked: 108 課綱現行制（2026 核實）
+Scale: 0-20 分 | 整體式 20 分（五等第：特優 19–20｜優 15–18｜可 10–14｜差 5–9｜劣 0–4）；未達題目要求之 120 字或未依規定分兩段各扣總分 1 分；四項各 5 分為 EssayDot 診斷拆分
+Hard Checks: minWords=120, minParagraphs=2
+Dimensions: 內容 (Content・診斷參考) (max 5), 組織 (Organization・診斷參考) (max 5), 文法句構 (Grammar・診斷參考) (max 5), 字彙拼字 (Vocabulary・診斷參考) (max 5)
+Band Anchors:
+  - 特優 19–20: 完全切題且細節充實、結構脈絡流暢、句構多變、幾乎無文法拼字錯誤（全國頂尖範文）
+  - 優 15–18: 切題完整、分段清楚、句型有變化、僅極少數微瑕不影響整體閱讀
+  - 可 10–14: 大致切題但細節偏薄、句型略單調，或有明顯文法／拼字錯誤干擾流暢度
+  - 差 5–9: 內容殘缺、語意不清或基本文法錯誤頻仍影響理解
+  - 劣 0–4: 離題、零碎不成句或空白；未滿 120 字或未分兩段各扣總分 1 分
+Calibration Rules:
+  1. 【評分依據：依大考中心 CEEC 108 課綱公開評分原則整理】採「20 分整體式評分為主」，四大項目各 5 分為 EssayDot 教學診斷拆分（非 CEEC 獨立配分），總分須嚴格依五等第評定：
+  2. 【五等第分數說明（不隨意給高分）】特優 19–20（切題充實、脈絡流暢、句構多變、幾乎無誤，屬全國頂尖範文）；優 15–18（切題完整、分段明確、僅少數微瑕不影響理解）；可 10–14（大致切題但細節偏薄、句型單調或出現明顯文法／拼字錯誤干擾流暢度）；差 5–9（內容殘缺或錯誤頻仍影響理解）；劣 0–4（離題、零碎句子或空白）。
+  3. 【字數與分段扣分規則】若文章未達題目要求之 120 單詞或未依規定分兩段，須於總分與評語明確扣 1 分。
+  4. 【切題與脈絡一致】對照題幹確認各項要求（如看圖細節、看法、個人經驗等）都有回應，兩段自然承接、敘事與立場彼此呼應；若文章生硬套用萬用背誦模板導致與題目脫節，須於評語指出。
+  5. 【展開深度不空泛】好的學測作文不只文法正確，還要把想法寫出畫面與說服力；若開頭空泛或論點只丟結論就收尾，依該篇脈絡引導學生用更具體的原因、生活細節或影響把內容撐起來，同時尊重多元自然的敘事與論述風格，不硬套單一八股公式。
+  6. 【兩層式批改分離】嚴格區分「第一層 issues（文法錯、單複數、時態、拼字等必改錯誤）」與「第二層 upgrades（文法其實沒錯，但有更道地／更高分的改寫說法）」，兩者盡量標註在不重疊的原文片段。
+  7. 若輸入為手寫考卷照片，先忠實辨識原文（保留學生拼字錯，不偷偷修正），再進行批改。
+
+============================================================
+EXAM ID: ielts-t2 | IELTS Writing Task 2（議論文） (IELTS Task 2 (Band 9))
+Reference: IELTS Partners（British Council / IDP / Cambridge） (https://ielts.org/organisations/ielts-for-organisations/ielts-scoring-in-detail) | Checked: Public Band Descriptors（2023+ 現行）
+Scale: 0-9 Band | 四項標準等權（各 25%，依 IELTS 評分慣例採 0.5 Band 級距）；建議達 250 字以上並妥善分段
+Hard Checks: minWords=250, minParagraphs=none
+Dimensions: Task Response (max 9), Coherence & Cohesion (max 9), Lexical Resource (max 9), Grammatical Range & Accuracy (max 9)
+Band Anchors:
+  - Band 8.0+: 全面深入回應各子題、少見詞彙搭配精準、絕大多數句子 error-free
+  - Band 7.0: 立場明確且延伸完整、頻繁出現 error-free sentences，僅偶發小瑕疵
+  - Band 6.0: 回應題目但論點展開不均、轉折略顯機械、有明顯文法／用字錯但不阻礙理解
+  - Band 5.0↓: 子題遺漏、重複背誦模板或頻繁中式直譯干擾溝通；未滿 250 字嚴重受限
+Calibration Rules:
+  1. 【評分依據：依 IELTS Public Band Descriptors (Task 2) 公開說明整理】四項等權（各 25%），總分依 IELTS 評分慣例以 0.5 Band 級距呈現。
+  2. 【Band 分數說明（不隨意給高分）】Band 8+：立場完全展開、少見詞彙搭配精準、絕大多數句子無錯；Band 7：回應所有子題、邏輯清楚、多數句子正確（偶有小錯）；Band 6：立場大致清楚但延伸不均、轉折略顯機械、有明顯文法／用字錯但不阻礙溝通；Band 5 以下：子題漏答、中式直譯或頻繁文法錯干擾理解。
+  3. 嚴懲「考場萬用背誦模板」與空泛開場（如 Nowadays, with the rapid development of society...），並在第二層 upgrades 示範高一個 Band（如 6.0 → 7.0）的自然學術搭配。
+
+============================================================
+EXAM ID: ielts-t1 | IELTS Writing Task 1（圖表／書信） (IELTS Task 1 (Band 9))
+Reference: IELTS Partners（British Council / IDP / Cambridge） (https://ielts.org/organisations/ielts-for-organisations/ielts-scoring-in-detail) | Checked: Task 1 Public Band Descriptors（現行）
+Scale: 0-9 Band | 四項標準各佔 25%；Academic 必須有清楚 Overview（總覽趨勢）且禁主觀推測，至少 150 字
+Hard Checks: minWords=150, minParagraphs=2
+Dimensions: Task Achievement (max 9), Coherence & Cohesion (max 9), Lexical Resource (max 9), Grammatical Range & Accuracy (max 9)
+Band Anchors:
+  - Band 7.0+: 具備清晰 Overview（總覽趨勢）、精準挑選關鍵數據比較、無主觀臆測
+  - Band 6.0: 有 Overview 但細節略漏或數據描述略顯流水帳、語言偶有小錯
+  - Band 5.0↓: 缺少 Overview、數據錯誤或未滿 150 字，Task Achievement 受限
+Calibration Rules:
+  1. 【公開基準參考：IELTS Task 1 Band Descriptors】第一項為 Task Achievement（非 Task Response）：學術組必須給出清晰 Overview（主要趨勢／最高最低比較），不可對圖表背後原因做主觀推測。
+  2. 【Band 分水嶺】沒有明確 Overview 時 Task Achievement 通常無法上 Band 7；數據引用錯誤或只是流水帳列數字扣分明顯。
+  3. 第二段 upgrades 重點示範精準趨勢動詞（surge / plateau / overtake / account for）與對比句構。
+
+============================================================
+EXAM ID: daily-en | 自己學英文・日常短文與日記（≤ 3,000字） (自我精進寫作 (10分))
+Reference: EssayDot 自我精進寫作框架（CozyDot Studio） (https://cozydot.app/) | Checked: Open Framework v2026.1
+Scale: 0-10 分 | 無僵硬考試格式限制，重點看「是否自然像真人、文法不卡頓、戒掉中式直譯與偷懶詞」
+Hard Checks: minWords=30, minParagraphs=1
+Dimensions: 道地自然度 (max 3), 文法正確度 (max 3), 語意與節奏 (max 2), 用字精準度 (max 2)
+Band Anchors:
+  - 9–10 分: 自然像真實母語者、語氣鮮明、幾乎無文法或中式直譯痕跡
+  - 7–8 分: 語意清楚流暢，僅少數時態／搭配詞可升級得更道地
+  - 5–6 分: 可理解想法，但基礎文法錯誤或平淡中式直譯較明顯
+Calibration Rules:
+  1. 核心理念：使用者不是要你幫他代寫成 AI 公版文章，而是想保留自己的語氣並學會更道地的英文表達。
+  2. 第一段 issues 只抓真正卡頓或文法錯誤的地方；第二段 upgrades 挑選 3–5 句「文法全對，但母語者會說得更自然有感」做逐句示範，禁用僵硬考試模板詞與 AI 浮誇腔。
+  3. 若文章夾雜中文詞（寫到一半卡住），幫忙補上最道地的英文說法並說明生活使用情境。
+
+============================================================
+EXAM ID: gept-inter | 全民英檢 GEPT 中級／中高級寫作 (GEPT 中/中高級 (5級))
+Reference: 財團法人語言訓練測驗中心（LTTC GEPT） (https://www.gept.org.tw/) | Checked: 0–5 級分雙閱制（通過線 80 分 ≈ 4 級分）
+Scale: 0-5 級分 | 人工雙閱給 0–5 級分再換算 100 分；中級／中高級複試寫作通過標準為 80 分（約達 4 級分以上）
+Hard Checks: minWords=120, minParagraphs=1
+Dimensions: 切題與內容完整 (max 5), 結構與連貫性 (max 5), 文法與句構穩定度 (max 5), 用字與拼寫準確度 (max 5)
+Band Anchors:
+  - 5 級分: 內容切題完整、結構流暢、用字精準且幾乎無文法拼字錯誤
+  - 4 級分（通過）: 良好完成任務，偶有小瑕疵但不影響整體溝通（約對應 80 分通過門檻）
+  - 3 級分↓: 文法／用字錯誤偏多造成閱讀障礙，或字數內容不足
+Calibration Rules:
+  1. 【公開基準參考：LTTC GEPT 0–5 級分】5 級分＝切題完整、語意自然、幾乎無誤；4 級分（多數通過 80 分水準）＝良好完成任務、偶有小瑕疵但不影響溝通；3 級分＝勉強可懂但文法／用字錯誤偏多；2 級分以下＝不及格。
+  2. 註：台灣國中教育會考不考英文作文，本模式依照 LTTC 全民英檢中級／中高級標準評分。
+  3. 第二段 upgrades 示範高中／大學日常學得會的實用句型，不堆砌冷僻字。
+
+============================================================
+EXAM ID: gept-elem | 全民英檢 GEPT 初級寫作（看圖寫作） (GEPT 初級 (5級))
+Reference: 財團法人語言訓練測驗中心（LTTC GEPT 初級） (https://www.gept.org.tw/) | Checked: 初級看圖寫作 0–5 級分（通過線 70 分）
+Scale: 0-5 級分 | 初級寫作通過標準為 70 分（滿分 100 分，約達 3.5–4 級分）；著重基本句型正確與清楚描述圖片情節
+Hard Checks: minWords=50, minParagraphs=1
+Dimensions: 圖片情節完整度 (max 5), 故事連貫度 (max 5), 基礎文法（時態/三單） (max 5), 基礎字彙與拼字 (max 5)
+Band Anchors:
+  - 4–5 級分: 完整描述圖片情節、基礎時態與單複數穩定、拼字正確
+  - 3 級分↓: 遺漏圖片重點或基礎 be 動詞／時態錯誤影響理解
+Calibration Rules:
+  1. 【公開基準參考：LTTC GEPT 初級】著重基本語意清楚、過去式／現在進行式時態穩定、名詞單複數與拼字正確，不要求艱深詞彙。
+  2. 第一段 issues 聚焦國中小核心錯誤（be 動詞重複、三單 -s、過去式、漏主詞）；第二段 upgrades 僅用基礎 2,000 字範圍內示範更順暢的簡單句與連接詞。
+
+============================================================
+EXAM ID: toefl-en | TOEFL iBT Writing（2026 新制） (TOEFL 2026 (0-5分))
+Reference: ETS TOEFL iBT Official (https://www.ets.org/toefl/test-takers/ibt/scores/understand-scores.html) | Checked: 2026 新制（Email / Academic Discussion · 單題 0–5 分）
+Scale: 0-5 分 | 2026 新制取消舊版 Independent / Integrated 長文，改為 Write an Email（約 7 分鐘）與 Academic Discussion（約 10 分鐘），單題依 0–5 分評分
+Hard Checks: minWords=100, minParagraphs=1
+Dimensions: 任務達成與觀點展開 (max 5), 互動銜接與語氣（Email禮儀/討論回應） (max 5), 句型多樣與詞彙精準 (max 5), 文法與拼寫控制度 (max 5)
+Band Anchors:
+  - 5 分（約 Band 5.5–6）: 精準達成任務與語氣禮儀、觀點鮮明且句型多樣，幾無阻礙理解之錯誤
+  - 4 分: 清楚切題但展開略淺，偶有語言小錯但不影響流暢溝通
+  - 3 分↓: 過度依賴罐頭模板、照抄題目，或句構詞彙受限
+Calibration Rules:
+  1. 【公開基準參考：ETS TOEFL iBT 2026 新制】自動辨識本篇為「Write an Email（商務／校園實用書信）」或「Write for an Academic Discussion（線上課堂討論）」，單題依公開 0–5 分規準評分（並於評語換算對照 2026 新制 1–6 CEFR Band）。
+  2. 【高分 5 分關鍵】Email 題必須精準掌握收件人稱呼、禮貌語氣（register）與所有任務要求；Academic Discussion 必須提出鮮明新觀點並自然呼應討論串，嚴懲照抄題目或冗長罐頭模板。
+  3. 對限時作答的極少數輕微筆誤（first-draft typos）依 ETS 公開評分精神合理寬容，但不容忍阻礙理解的句構錯誤。
+
+============================================================
+EXAM ID: gre-en | GRE Analytical Writing（Analyze an Issue） (GRE AWA (6分制))
+Reference: ETS GRE General Test Official (https://www.ets.org/gre/test-takers/general-test/scores/score-descriptors.html) | Checked: Analyze an Issue（1 題 30 分鐘 · 0–6 分制）
+Scale: 0-6 分 | 現行 GRE 僅考 1 題 Analyze an Issue（30 分鐘），0–6 分（0.5 遞增）；4.0–4.5 為多數研究所具競爭力門檻
+Dimensions: 批判思考與立場深度 (max 6), 推論嚴密性與具體例證 (max 6), 長篇論證結構與讓步段 (max 6), 學術英文駕馭度 (max 6)
+Band Anchors:
+  - 5.5–6.0: 深刻批判分析、具備反方讓步與界定前提、高階學術英文駕馭度
+  - 4.0–4.5: 立場清楚、論據具說服力、句構穩健（多數研究所具競爭力門檻）
+  - 3.0↓: 論點扁平或語言錯誤干擾複雜思考表達
+Calibration Rules:
+  1. 【公開基準參考：ETS GRE Analyze an Issue 0–6 整體評分】6.0/5.5 須展現細膩多面向批判（含反方讓步與界定前提條件）；4.0/4.5 為立場清楚、例證適切的穩健論證；3.0 以下為論點扁平或語言錯誤干擾思考表達。
+  2. 特別提醒：因 GMAT Focus Edition 已全面取消 AWA 作文，本模式正式採用現行 GRE Issue 評分標準。
+  3. 第二段 upgrades 專注強化讓步轉折、刪除贅字與精準學術動詞。
+
+============================================================
+EXAM ID: eiken-jp | 日本英檢 Eiken Writing（2024 新制） (日本英檢 (16分))
+Reference: 公益財團法人日本英語檢定協會（Eiken） (https://www.eiken.or.jp/eiken/) | Checked: 2024 改制 4 觀點採點（意見論述・要約・Email）
+Scale: 0-16 点 | 4 觀點（内容・構成・語彙・文法）各 0–4 分＝16 分再換算 CSE；2024 起 2 級以上新增「要約問題（嚴禁照抄原文、必須 Paraphrase）」
+Hard Checks: minWords=45, minParagraphs=1
+Dimensions: 内容 Content (max 4), 構成 Structure (max 4), 語彙 Vocabulary (max 4), 文法 Grammar (max 4)
+Band Anchors:
+  - 14–16 点: 四觀點（内容・構成・語彙・文法）全面穩定，要約題精準改寫不照抄
+  - 10–13 点: 任務大致達成但語彙／文法有小錯或部分改寫幅度不足
+  - 9 点↓: 偏題、漏點、嚴重照抄原文或字數明顯偏離目安
+Calibration Rules:
+  1. 【公開基準參考：日本英檢 2024 改制 4 觀點】内容・構成・語彙・文法 各 0–4 分（滿分 16 分）。
+  2. 若為「要約問題（Summary）」：嚴格檢查是否涵蓋原段落核心重點、不摻入個人意見、並確實用自己的話改寫（Paraphrase，不得整句照抄原文）！
+  3. 若為「意見論述」：保留考生原本立場與理由數量，不可擅自刪改論點，只強化結構銜接與文法準確度。
+
+============================================================
+# EssayDot Helper Packs (optional)
+
+These packs work around limits of current AI tools. They are **not** grading rules: the core in `SKILL.md` is complete without them.
+
+How to use them:
+- Check each pack's "Skip when" test by what you can really do here, not by your model name or version. Test packs one by one: you may skip some and need others.
+- If the test fails, or you are not sure, load the pack.
+- If a pack ever disagrees with `SKILL.md`, follow `SKILL.md`.
+- Users can say "skip the helper packs", or delete this file. The grading works without it.
+
+## Pack A: Showing a web page inside a chat app
+**Skip when:** the page you build already opens as a live preview in this app, with working buttons, without the user changing any setting. Also skip it when you can run `scripts/render_report.py`.
+
+- Output ONE runnable `<!DOCTYPE html>` file with inline `<style>` and `<script>`, and no external files.
+- **Gemini Canvas**: do not open the plain-text document editor, and do not generate an image. Use the HTML/code preview. If Canvas is off, make the first line of your reply, in the user's language: "Please turn on Canvas under the prompt box, then reply: open the red-pen desk as an interactive HTML page." Still output the full page in an `html` code block.
+- **Claude**: use an HTML Artifact. **ChatGPT**: use Canvas, and tell the user to click Preview if they see code.
+- Do not paste the full transcription, both tiers, the model essay, or the quiz as chat text.
+- Printing is often blocked inside a preview. Include a button that downloads the HTML file, so the user can open it and print from there.
+- For the try-first step, show the sentence with the wrong part marked, the hint, an input box, and a button that reveals the answers. Hide the parts with answers until the student finishes or chooses to skip.
+
+## Pack B: Running the report script
+**Skip when:** you already know how to pass JSON to a Python script safely in this shell.
+
+- `<SKILL_DIR>` is the folder that contains `SKILL.md`, for example `~/.claude/skills/essaydot`.
+- macOS or Linux: use a quoted heredoc, so the shell does not change the essay.
+  ```bash
+  python3 "<SKILL_DIR>/scripts/render_report.py" <<'ESSAYDOT_JSON'
+  { ...valid JSON... }
+  ESSAYDOT_JSON
+  ```
+- Windows PowerShell or cmd: write the JSON to a temporary UTF-8 file, then run `python "<SKILL_DIR>\scripts\render_report.py" grading.json`.
+- If the script reports a validation error, fix the JSON and run it again. Do not save reports inside the user's project folder.
+
+## Pack C: English that does not sound like AI
+**Skip when:** you can reread your `upgradedText` and model essay and find no phrase that a teacher would call typical AI writing.
+
+- Avoid: delve, tapestry, beacon, testament, "in today's fast-paced world", "plays a pivotal role", "it is important to note that".
+- Avoid three-item lists in every sentence, a summary line at the end of every paragraph, and the same sentence length throughout.
+- Prefer concrete people, places, and details that fit the prompt over general claims. Never invent statistics or studies.

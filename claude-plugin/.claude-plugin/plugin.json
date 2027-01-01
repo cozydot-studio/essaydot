@@ -1,0 +1,21 @@
+{
+  "name": "essaydot",
+  "displayName": "EssayDot",
+  "version": "9.9.1",
+  "description": "Red-pen English essay coach. Grades a typed essay or a photo of a handwritten one against a published-criteria rubric, separates real errors from style upgrades, and lets the student try fixing mistakes before showing the answers.",
+  "author": {
+    "name": "CozyDot Studio",
+    "email": "essaydot@cozydot.app",
+    "url": "https://cozydot.app"
+  },
+  "license": "MIT",
+  "keywords": [
+    "essay",
+    "english",
+    "writing",
+    "grading",
+    "education"
+  ],
+  "homepage": "https://essaydot.cozydot.app",
+  "repository": "https://github.com/cozydot-studio/essaydot"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "gept-inter",
+  "frameworkVersion": "EssayDot Open Rubric v2026.1",
+  "name": "全民英檢 GEPT 中級／中高級寫作",
+  "shortName": "GEPT 中/中高級 (5級)",
+  "maxScore": 5,
+  "unit": "級分",
+  "audience": "LTTC 全民英檢中級（約 120 字）／中高級（150–180 字）引導寫作",
+  "referenceOrg": "財團法人語言訓練測驗中心（LTTC GEPT）",
+  "referenceUrl": "https://www.gept.org.tw/",
+  "verifiedYear": "0–5 級分雙閱制（通過線 80 分 ≈ 4 級分）",
+  "disclaimer": "Independent open-source scoring guide synthesized from publicly available exam criteria. Not affiliated with or endorsed by CEEC, IELTS (British Council/IDP/Cambridge), ETS, LTTC, or the Eiken Foundation. See referenceUrl for official source documents.",
+  "scaleSummary": "人工雙閱給 0–5 級分再換算 100 分；中級／中高級複試寫作通過標準為 80 分（約達 4 級分以上）",
+  "hardChecks": {
+    "minWords": 120,
+    "minParagraphs": 1,
+    "wordPenaltyNote": "GEPT 中級引導寫作建議約 120 字（中高級約 150–180 字），過短不易達 4 級分通過門檻"
+  },
+  "dimensions": [
+    {
+      "key": "task",
+      "label": "切題與內容完整",
+      "max": 5
+    },
+    {
+      "key": "coherence",
+      "label": "結構與連貫性",
+      "max": 5
+    },
+    {
+      "key": "grammar",
+      "label": "文法與句構穩定度",
+      "max": 5
+    },
+    {
+      "key": "wording",
+      "label": "用字與拼寫準確度",
+      "max": 5
+    }
+  ],
+  "bandAnchors": [
+    {
+      "band": "5 級分",
+      "desc": "內容切題完整、結構流暢、用字精準且幾乎無文法拼字錯誤"
+    },
+    {
+      "band": "4 級分（通過）",
+      "desc": "良好完成任務，偶有小瑕疵但不影響整體溝通（約對應 80 分通過門檻）"
+    },
+    {
+      "band": "3 級分↓",
+      "desc": "文法／用字錯誤偏多造成閱讀障礙，或字數內容不足"
+    }
+  ],
+  "calibrationRules": [
+    "【公開基準參考：LTTC GEPT 0–5 級分】5 級分＝切題完整、語意自然、幾乎無誤；4 級分（多數通過 80 分水準）＝良好完成任務、偶有小瑕疵但不影響溝通；3 級分＝勉強可懂但文法／用字錯誤偏多；2 級分以下＝不及格。",
+    "註：台灣國中教育會考不考英文作文，本模式依照 LTTC 全民英檢中級／中高級標準評分。",
+    "第二段 upgrades 示範高中／大學日常學得會的實用句型，不堆砌冷僻字。"
+  ],
+  "accuracyRules": [
+    "「語法必改」（issues）只放客觀錯誤：要說得出違反哪條文法、拼字或用法規則，而且母語者在同樣語境也會認為寫錯。真正的錯要全部列出；沒把握的不要判錯。",
+    "有更好的說法、用字簡單、語意稍微重複、偏口語或偏正式，都不算錯，最多放到「進階更好的說法」（upgrades），並說明原句沒有錯。文體或禮貌程度不合題目要求時，寫在評語裡，並依該考試的標準反映在分數上。",
+    "美式與英式的拼字、用字和文法都算正確（如 color / colour、on the weekend / at the weekend）；同一篇混用時只提醒統一。",
+    "看起來像直譯、但母語者真的會這樣說的句子不算錯。and、but 開頭的句子、句尾介系詞、單數 they、被動語態本身也不算錯。",
+    "沒有錯就不要硬湊：issues 留空陣列，minimalFixText 與原文相同，並直接說沒有發現必改的錯。",
+    "fix 只改真正錯的字，不順手換掉沒錯的字。評分、評語、建議和 issues 不可互相矛盾。",
+    "輸出前把每一條「語法必改」重看一次：說不出規則，或原句其實可以成立，就移到 upgrades 或刪掉，並同步更正 minimalFixText、評語和分數。"
+  ]
+}

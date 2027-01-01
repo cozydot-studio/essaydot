@@ -1,0 +1,70 @@
+{
+  "id": "ielts-t1",
+  "frameworkVersion": "EssayDot Open Rubric v2026.1",
+  "name": "IELTS Writing Task 1（圖表／書信）",
+  "shortName": "IELTS Task 1 (Band 9)",
+  "maxScore": 9,
+  "unit": "Band",
+  "audience": "雅思學術圖表描述 / 一般組書信（≥150 字）・Task Achievement 標準",
+  "referenceOrg": "IELTS Partners（British Council / IDP / Cambridge）",
+  "referenceUrl": "https://ielts.org/organisations/ielts-for-organisations/ielts-scoring-in-detail",
+  "verifiedYear": "Task 1 Public Band Descriptors（現行）",
+  "disclaimer": "Independent open-source scoring guide synthesized from publicly available exam criteria. Not affiliated with or endorsed by CEEC, IELTS (British Council/IDP/Cambridge), ETS, LTTC, or the Eiken Foundation. See referenceUrl for official source documents.",
+  "scaleSummary": "四項標準各佔 25%；Academic 必須有清楚 Overview（總覽趨勢）且禁主觀推測，至少 150 字",
+  "hardChecks": {
+    "minWords": 150,
+    "minParagraphs": 2,
+    "wordPenaltyNote": "IELTS Task 1 規定至少 150 words，字數不足會壓低 Task Achievement",
+    "paraPenaltyNote": "建議明確分段（改寫題目＋Overview 總覽＋細節數據比較）"
+  },
+  "dimensions": [
+    {
+      "key": "ta",
+      "label": "Task Achievement",
+      "max": 9
+    },
+    {
+      "key": "cc",
+      "label": "Coherence & Cohesion",
+      "max": 9
+    },
+    {
+      "key": "lr",
+      "label": "Lexical Resource",
+      "max": 9
+    },
+    {
+      "key": "gra",
+      "label": "Grammatical Range & Accuracy",
+      "max": 9
+    }
+  ],
+  "bandAnchors": [
+    {
+      "band": "Band 7.0+",
+      "desc": "具備清晰 Overview（總覽趨勢）、精準挑選關鍵數據比較、無主觀臆測"
+    },
+    {
+      "band": "Band 6.0",
+      "desc": "有 Overview 但細節略漏或數據描述略顯流水帳、語言偶有小錯"
+    },
+    {
+      "band": "Band 5.0↓",
+      "desc": "缺少 Overview、數據錯誤或未滿 150 字，Task Achievement 受限"
+    }
+  ],
+  "calibrationRules": [
+    "【公開基準參考：IELTS Task 1 Band Descriptors】第一項為 Task Achievement（非 Task Response）：學術組必須給出清晰 Overview（主要趨勢／最高最低比較），不可對圖表背後原因做主觀推測。",
+    "【Band 分水嶺】沒有明確 Overview 時 Task Achievement 通常無法上 Band 7；數據引用錯誤或只是流水帳列數字扣分明顯。",
+    "第二段 upgrades 重點示範精準趨勢動詞（surge / plateau / overtake / account for）與對比句構。"
+  ],
+  "accuracyRules": [
+    "「語法必改」（issues）只放客觀錯誤：要說得出違反哪條文法、拼字或用法規則，而且母語者在同樣語境也會認為寫錯。真正的錯要全部列出；沒把握的不要判錯。",
+    "有更好的說法、用字簡單、語意稍微重複、偏口語或偏正式，都不算錯，最多放到「進階更好的說法」（upgrades），並說明原句沒有錯。文體或禮貌程度不合題目要求時，寫在評語裡，並依該考試的標準反映在分數上。",
+    "美式與英式的拼字、用字和文法都算正確（如 color / colour、on the weekend / at the weekend）；同一篇混用時只提醒統一。",
+    "看起來像直譯、但母語者真的會這樣說的句子不算錯。and、but 開頭的句子、句尾介系詞、單數 they、被動語態本身也不算錯。",
+    "沒有錯就不要硬湊：issues 留空陣列，minimalFixText 與原文相同，並直接說沒有發現必改的錯。",
+    "fix 只改真正錯的字，不順手換掉沒錯的字。評分、評語、建議和 issues 不可互相矛盾。",
+    "輸出前把每一條「語法必改」重看一次：說不出規則，或原句其實可以成立，就移到 upgrades 或刪掉，並同步更正 minimalFixText、評語和分數。"
+  ]
+}
