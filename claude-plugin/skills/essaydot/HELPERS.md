@@ -16,7 +16,7 @@ How to use them:
 - **Claude**: use an HTML Artifact. **ChatGPT**: use Canvas, and tell the user to click Preview if they see code.
 - Do not paste the full transcription, both tiers, the model essay, or the quiz as chat text.
 - Printing is often blocked inside a preview. Include a button that downloads the HTML file, so the user can open it and print from there.
-- For the try-first step, show the sentence with the wrong part marked, the hint, an input box, and a button that reveals the answers. Hide the parts with answers until the student finishes or chooses to skip.
+- For the try-first step, show the sentence with the wrong part marked, the hint, an input box, and a button that reveals the answers. Hide the parts with answers until the writer finishes or chooses to skip.
 
 ## Pack C: English that does not sound like AI
 **Skip when:** you can reread your `upgradedText` and model essay and find no phrase that a teacher would call typical AI writing.

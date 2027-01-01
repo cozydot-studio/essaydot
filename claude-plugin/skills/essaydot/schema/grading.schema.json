@@ -18,14 +18,14 @@
     "originalText": {
       "type": "string",
       "minLength": 1,
-      "description": "Verbatim student essay preserving spelling and grammar errors"
+      "description": "Verbatim writer essay preserving spelling and grammar errors"
     },
     "score": { "type": "number" },
     "maxScore": { "type": "number" },
-    "scoreReason": { "type": "string", "minLength": 1, "description": "Shown before the student tries, so it must not contain corrected words" },
+    "scoreReason": { "type": "string", "minLength": 1, "description": "Shown before the writer tries, so it must not contain corrected words" },
     "tryFirst": {
       "type": "boolean",
-      "description": "Default true: the report asks the student to fix up to 3 sentences before it shows the answers. Set false when the user wants the answers right away."
+      "description": "Default true: the report asks the writer to fix up to 3 sentences before it shows the answers. Set false when the user wants the answers right away."
     },
     "forOthers": {
       "type": "boolean",
@@ -171,7 +171,7 @@
     },
     "userState": {
       "type": "object",
-      "description": "Optional student study notes, interactive answers, review stamps, text highlights, and freehand strokes embedded when re-saving a standalone HTML report",
+      "description": "Optional writer study notes, interactive answers, review stamps, text highlights, and freehand strokes embedded when re-saving a standalone HTML report",
       "properties": {
         "notes": { "type": "string" },
         "tryAnswers": { "type": "array", "items": { "type": "string" } },

@@ -1,30 +1,49 @@
 /**
  * Claude plugin directory edition of the Skill (claude-plugin/skills/essaydot/).
  * The directory takes no scripts or HTML files from unverified organizations, so this edition
- * leaves them out and has Claude build the report page itself. Used by build-skill.mjs and evals/verify_v99.mjs.
+ * leaves them out and has Claude build the report page itself. It also lists only products whose user is an adult,
+ * so this edition is for adults aged 18 or over, including teachers and parents who grade a child's essay. Used by build-skill.mjs and evals/verify_v99.mjs.
  */
 const SKIP = [/^README\.md$/, /^scripts(\/|$)/, /^templates(\/|$)/, /^examples\/sample-report\.html$/, /(^|\/)(\.DS_Store|__pycache__)(\/|$)/];
 
 /** `rel` is the path inside skill-package/essaydot-skill, with forward slashes. */
 export const inPluginEdition = (rel) => !SKIP.some((re) => re.test(rel));
 
+// The person using this edition is an adult, so the wording is about "the writer", not "the student".
+const ADULT_WORDS = [[/\bstudent\b/g, 'writer']];
+const ADULTS_ONLY = `## Who this is for
+EssayDot is for adults aged 18 or over: adult test-takers and learners, and teachers or parents who grade a child's essay themselves.
+- If the user says or clearly shows that they are under 18, do not grade the essay or ask for more details. Say kindly that EssayDot is for adults, and that a parent or teacher can run it for them.
+- Do not ask anyone for their exact age, birthday, school, or ID. An exam taken by school pupils does not by itself mean that the user is one.
+- When an adult grades a child's essay, the adult runs the whole session. Set \`forOthers: true\`, write the chat reply and the report for that adult, and never ask the child to type answers or personal details.
+- Do not ask for a child's name, school, or contact details. If they appear on the page, leave them out of the report and the chat reply.
+
+`;
 const HELPER_EDITS = [
   [' Also skip it when you can run `scripts/render_report.py`.', ''],
-  [/## Pack B: Running the report script\n[\s\S]*?(?=## Pack C: )/, '']
+  [/## Pack B: Running the report script\n[\s\S]*?(?=## Pack C: )/, ''],
+  ...ADULT_WORDS
 ];
 const EDITS = {
   'SKILL.md': [
+    ['and general self-study writing.\n---', 'and general self-study writing. For adults aged 18 or over, including teachers and parents.\n---'],
+    ['## 1. Use the right ruler\n', `${ADULTS_ONLY}## 1. Use the right ruler\n`],
+    ['into `originalText`, including', 'into `originalText` (except a child\'s personal details, as above), including'],
     ['then their saved default.', 'then the one they gave earlier in this chat or project.'],
     [' This also skips the step, and keeps the essay out of the user\'s own learning record.', ' This also skips the step.'],
     ['run `scripts/render_report.py --recent` before grading if you can run scripts, or use earlier essays in this chat or project.', 'use earlier essays in this chat or project.'],
     [/- \*\*If you can run scripts\*\*: [\s\S]*?- \*\*If you cannot\*\*: build one self-contained, working HTML page and show it in your own preview\./,
-      '- Build one self-contained, working HTML page and show it as an HTML artifact, or give the user the file. The page must not load anything from the network. If you save it as a file, keep it outside any project or git repository.']
+      '- Build one self-contained, working HTML page and show it as an HTML artifact, or give the user the file. The page must not load anything from the network. If you save it as a file, keep it outside any project or git repository.'],
+    ...ADULT_WORDS
   ],
   'schema/grading.schema.json': [
-    [", and the essay is left out of the user's own learning record.", '.']
+    [", and the essay is left out of the user's own learning record.", '.'],
+    ...ADULT_WORDS
   ],
+  'rubrics/gsat-en.json': [['台灣高中生・依', '成人考生，以及親自批改的老師或家長・依']],
+  'rubrics/gept-elem.json': [['國中小核心錯誤', '初級核心錯誤']],
   'HELPERS.md': HELPER_EDITS,
-  'essaydot-all-rubrics.txt': HELPER_EDITS
+  'essaydot-all-rubrics.txt': [...HELPER_EDITS, ['國中小核心錯誤', '初級核心錯誤']]
 };
 
 /** Returns the directory edition of a file. Throws when the source wording moved, so an edit is never skipped silently. */

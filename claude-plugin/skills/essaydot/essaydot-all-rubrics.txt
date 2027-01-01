@@ -112,7 +112,7 @@ Band Anchors:
   - 3 級分↓: 遺漏圖片重點或基礎 be 動詞／時態錯誤影響理解
 Calibration Rules:
   1. 【公開基準參考：LTTC GEPT 初級】著重基本語意清楚、過去式／現在進行式時態穩定、名詞單複數與拼字正確，不要求艱深詞彙。
-  2. 第一段 issues 聚焦國中小核心錯誤（be 動詞重複、三單 -s、過去式、漏主詞）；第二段 upgrades 僅用基礎 2,000 字範圍內示範更順暢的簡單句與連接詞。
+  2. 第一段 issues 聚焦初級核心錯誤（be 動詞重複、三單 -s、過去式、漏主詞）；第二段 upgrades 僅用基礎 2,000 字範圍內示範更順暢的簡單句與連接詞。
 
 ============================================================
 EXAM ID: toefl-en | TOEFL iBT Writing（2026 新制） (TOEFL 2026 (0-5分))
@@ -182,7 +182,7 @@ How to use them:
 - **Claude**: use an HTML Artifact. **ChatGPT**: use Canvas, and tell the user to click Preview if they see code.
 - Do not paste the full transcription, both tiers, the model essay, or the quiz as chat text.
 - Printing is often blocked inside a preview. Include a button that downloads the HTML file, so the user can open it and print from there.
-- For the try-first step, show the sentence with the wrong part marked, the hint, an input box, and a button that reveals the answers. Hide the parts with answers until the student finishes or chooses to skip.
+- For the try-first step, show the sentence with the wrong part marked, the hint, an input box, and a button that reveals the answers. Hide the parts with answers until the writer finishes or chooses to skip.
 
 ## Pack C: English that does not sound like AI
 **Skip when:** you can reread your `upgradedText` and model essay and find no phrase that a teacher would call typical AI writing.

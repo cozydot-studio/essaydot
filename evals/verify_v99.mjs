@@ -181,6 +181,12 @@ for (const f of listFiles(pluginDir).filter((f) => !f.endsWith('.DS_Store'))) {
   pluginTextBytes += Buffer.byteLength(text);
   assert(!text.startsWith('#!') && !/render_report|report-template|sample-report|python/i.test(text), `claude-plugin/${f} still refers to a script the directory edition does not have`);
 }
+// The directory lists only products whose user is an adult.
+for (const f of ['README.md', 'PRIVACY.md', '.claude-plugin/plugin.json', 'skills/essaydot/SKILL.md']) {
+  const text = fs.readFileSync(path.join(pluginDir, f), 'utf8');
+  assert(/adults aged 18 or over/.test(text), `claude-plugin/${f} must say that it is for adults aged 18 or over`);
+}
+assert(!/\bstudents?\b/i.test(fs.readFileSync(path.join(pluginSkillDir, 'SKILL.md'), 'utf8')), 'claude-plugin SKILL.md must address an adult writer, not a student');
 assert(pluginTextBytes <= 500 * 1024, 'claude-plugin text files exceed 500 KiB');
 const readVersion = (...p) => JSON.parse(fs.readFileSync(path.join(rootDir, ...p), 'utf8')).version;
 assert.equal(readVersion('claude-plugin', '.claude-plugin', 'plugin.json'), readVersion('gemini-extension.json'), 'claude-plugin version differs; run node build-skill.mjs');
