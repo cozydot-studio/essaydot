@@ -62,7 +62,7 @@ for (const [id, pack] of Object.entries(SKILL_PACKS)) {
   txtLines.push('============================================================');
   txtLines.push(`EXAM ID: ${id} | ${pack.name} (${pack.shortName})`);
   txtLines.push(`Reference: ${meta.org} (${meta.url}) | Checked: ${meta.verifiedYear}`);
-  txtLines.push(`Scale: 0-${pack.maxScore} ${pack.unit} | ${pack.officialScaleNote}`);
+  txtLines.push(`Scale: ${pack.taskScaleRule ? 'depends on grade and task' : `0-${pack.maxScore} ${pack.unit}`} | ${pack.officialScaleNote}`);
   if (pack.hardChecks?.minWords || pack.hardChecks?.minParagraphs) {
     txtLines.push(`Hard Checks: minWords=${pack.hardChecks.minWords || 'none'}, minParagraphs=${pack.hardChecks.minParagraphs || 'none'}`);
   }

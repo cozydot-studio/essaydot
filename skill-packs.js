@@ -59,7 +59,7 @@ export const TEACHER_FOCUS_PRESETS = [
 
 // Eiken raw scores differ by grade and task, so one fixed maxScore is only the default.
 const EIKEN_TASK_SCALE_RULE =
-  '【滿分依級別與題型】3級 Email 9 分（内容・語彙・文法各 0–3，不評構成）；準2級 Email 12 分（内容・語彙・文法各 0–4，不評構成）；1級 要約與意見論述各 32 分（4 觀點各 0–8）；其他題型 16 分（4 觀點各 0–4）。先確認級別與題型，再照這裡填 maxScore 和每個觀點的 max，不評的觀點整項拿掉；格式範例裡的 16 和 4 只是預設值。分數級距以 16 分為準，其他滿分按比例換算。一次批改多題時，每題分開給分。看不出級別或題型時先用 16 分，並請使用者告知。';
+  '【滿分依級別與題型】3級 Email 9 分（内容・語彙・文法各 0–3，不評構成）；準2級 Email 12 分（内容・語彙・文法各 0–4，不評構成）；1級 要約與意見論述各 32 分（4 觀點各 0–8）；其他題型 16 分（4 觀點各 0–4）。先確認級別與題型，再照這裡填 maxScore 和每個觀點的 max，不評的觀點整項拿掉；格式範例和評分檔欄位裡的 16 和 4 都只是預設值。分數級距以 16 分為準，其他滿分按比例換算：9 分制為 8–9／6–7／5 以下，12 分制為 11–12／8–10／7 以下，32 分制為 28–32／20–27／19 以下。一次批改多題時，每題分開給分。只知道是 Email、看不出級別時，先照準2級 Email 用 12 分；其他看不出級別或題型的情況先用 16 分。兩種情況都要請使用者告知。';
 
 export const SKILL_PACKS = {
   'gsat-en': {
@@ -302,7 +302,7 @@ export const SKILL_PACKS = {
     unit: '点',
     audience: '日本英檢 3級〜1級（意見論述・準2級プラス以上要約問題・準2/3級 Email 問題）',
     sourceCitation: '公益財團法人日本英語檢定協會 2024 年度改制ライティング 4 観点採点基準',
-    officialScaleNote: '依級別與題型：大多 16 分（内容・構成・語彙・文法各 0–4）；3級 Email 9 分、準2級 Email 12 分（都不評構成）；1級每題 32 分。素點再換算 CSE。準2級プラス以上有「要約問題（嚴禁照抄原文、必須 Paraphrase）」',
+    officialScaleNote: '依級別與題型：大多 16 分（内容・構成・語彙・文法各 0–4）；3級 Email 9 分、準2級 Email 12 分（都不評構成）；1級每題 32 分。原始分數再換算成 CSE 分數。準2級プラス以上有「要約問題（嚴禁照抄原文、必須 Paraphrase）」',
     taskScaleRule: EIKEN_TASK_SCALE_RULE,
     hardChecks: {
       minParagraphs: 1,
@@ -796,7 +796,7 @@ ${
     }
   ]
 }
-注意：請嚴格遵守上方【輸出語言要求】；評分項目為 ${dimSpec}。`;
+注意：請嚴格遵守上方【輸出語言要求】；評分項目為 ${dimSpec}${pack.taskScaleRule ? '。以上是 16 分題型的預設值，其他題型的項目和滿分請依【滿分依級別與題型】調整' : ''}。`;
 }
 
 export function buildStyleRewritePrompt(exam, styleMeta, teacherTags = [], teacherNote = '', essayIssueTags = [], lang = 'zh-TW') {

@@ -74,6 +74,7 @@ for (const t of [eikenScale, ...CONTENT[eikenScale]]) {
   for (const n of ['9', '12', '32', '16', '0–3', '0–4', '0–8', 'maxScore']) assert(t.includes(n), `Eiken task score ${n} missing in a language`);
 }
 assert(buildQuickHumanPrompt('eiken-jp', 'Dear Tom, thank you.').includes(eikenScale) && buildGradingPrompt('eiken-jp', 'Dear Tom, thank you.').includes(eikenScale), 'Eiken task scores missing from a prompt');
+assert(buildGradingPrompt('eiken-jp', 'Dear Tom, thank you.').includes('以上是 16 分題型的預設值'), 'Grading prompt ends with fixed Eiken dimensions');
 assert(!buildQuickHumanPrompt('gsat-en', 'I like dogs.').includes('滿分依'), 'Eiken task scores leaked into another exam');
 
 assert(eikenGuide.includes('明顯少於建議字數') && SKILL_PACKS['toefl-en'].calibrationRules.some((r) => r.includes('明顯不足')), 'Rules must still say what to do with clearly short answers');
