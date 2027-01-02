@@ -8,13 +8,13 @@
   },
   "metadata": {
     "description": "Grades English essays, typed or in a photo of handwriting, and builds an interactive red-pen report. Use when the user asks to grade, correct, or give feedback on an English essay or exam writing task (\"grade my essay\", \"IELTS writing feedback\", \"幫我改英文作文\", \"學測英文作文批改\", \"英作文の添削\", \"영어 에세이 첨삭\"). Covers IELTS Task 1/2, TOEFL iBT, GRE Issue, Taiwan GSAT, GEPT, Eiken, and general self-study writing.",
-    "version": "9.9.1"
+    "version": "9.9.2"
   },
   "plugins": [
     {
       "name": "essaydot",
       "description": "Grades English essays, typed or in a photo of handwriting, and builds an interactive red-pen report. Use when the user asks to grade, correct, or give feedback on an English essay or exam writing task (\"grade my essay\", \"IELTS writing feedback\", \"幫我改英文作文\", \"學測英文作文批改\", \"英作文の添削\", \"영어 에세이 첨삭\"). Covers IELTS Task 1/2, TOEFL iBT, GRE Issue, Taiwan GSAT, GEPT, Eiken, and general self-study writing.",
-      "version": "9.9.1",
+      "version": "9.9.2",
       "author": {
         "name": "CozyDot Studio",
         "url": "https://essaydot.cozydot.app"

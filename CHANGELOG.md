@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v9.9.2 (2027-01-02)
 
 - Added `claude-plugin/`, a package for the Claude plugin directory. `build-skill.mjs` generates its Skill from `skill-package/essaydot-skill/`, and `evals/verify_v99.mjs` fails if it is out of date. This edition has no scripts or HTML files, as the directory requires, so Claude builds the report page itself. The full Skill is unchanged.
 - Eiken and TOEFL no longer use one minimum word count for every task. Eiken now lists the official guide for each grade and task (from the 2026 first-session booklets), and the TOEFL 100-word guide applies only to Academic Discussion. Short Grade 3 and email answers are no longer marked as too short.
