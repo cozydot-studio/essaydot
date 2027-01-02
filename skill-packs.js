@@ -57,6 +57,10 @@ export const TEACHER_FOCUS_PRESETS = [
   '加強論點具體例子與結尾共鳴'
 ];
 
+// Eiken raw scores differ by grade and task, so one fixed maxScore is only the default.
+const EIKEN_TASK_SCALE_RULE =
+  '【滿分依級別與題型】3級 Email 9 分（内容・語彙・文法各 0–3，不評構成）；準2級 Email 12 分（内容・語彙・文法各 0–4，不評構成）；1級 要約與意見論述各 32 分（4 觀點各 0–8）；其他題型 16 分（4 觀點各 0–4）。先確認級別與題型，再照這裡填 maxScore 和每個觀點的 max，不評的觀點整項拿掉；格式範例裡的 16 和 4 只是預設值。分數級距以 16 分為準，其他滿分按比例換算。一次批改多題時，每題分開給分。看不出級別或題型時先用 16 分，並請使用者告知。';
+
 export const SKILL_PACKS = {
   'gsat-en': {
     id: 'gsat-en',
@@ -293,12 +297,13 @@ export const SKILL_PACKS = {
     tier: 'standard',
     group: '日本檢定 · 2024 改制最新',
     name: '日本英檢 Eiken Writing（2024 新制）',
-    shortName: '日本英檢 (16分)',
+    shortName: '日本英檢 (9–32分)',
     maxScore: 16,
     unit: '点',
     audience: '日本英檢 3級〜1級（意見論述・準2級プラス以上要約問題・準2/3級 Email 問題）',
     sourceCitation: '公益財團法人日本英語檢定協會 2024 年度改制ライティング 4 観点採点基準',
-    officialScaleNote: '4 觀點（内容・構成・語彙・文法）各 0–4 分＝16 分再換算 CSE；準2級プラス以上有「要約問題（嚴禁照抄原文、必須 Paraphrase）」',
+    officialScaleNote: '依級別與題型：大多 16 分（内容・構成・語彙・文法各 0–4）；3級 Email 9 分、準2級 Email 12 分（都不評構成）；1級每題 32 分。素點再換算 CSE。準2級プラス以上有「要約問題（嚴禁照抄原文、必須 Paraphrase）」',
+    taskScaleRule: EIKEN_TASK_SCALE_RULE,
     hardChecks: {
       minParagraphs: 1,
       wordPenaltyNote: '建議字數依級別與題型而不同（最短是 3級 Email 15–25 字，最長是 1級意見論述 200–240 字），請對照評分規則裡的字數表'
@@ -310,7 +315,8 @@ export const SKILL_PACKS = {
       { key: 'grammar', label: '文法 Grammar', max: 4 }
     ],
     calibrationRules: [
-      '【公開基準參考：日本英檢 2024 改制 4 觀點】内容・構成・語彙・文法 各 0–4 分（滿分 16 分）。',
+      EIKEN_TASK_SCALE_RULE,
+      '【配分來源】英檢官網寫明 3級、準2級意見論述是 16 分；兩種 Email、2級與準1級的配分整理自旺文社；1級的 32 分只有民間教學網站的資料；準2級プラス沒有找到公開配分，暫用 16 分。',
       '【建議字數：依英檢 2026 年度第 1 回試題本】3級：Email 15–25、意見 25–35；準2級：Email 40–50、意見 50–60；準2級プラス：要約 25–35、意見 50–60；2級：要約 45–55、意見 80–100；準1級：要約 60–70、意見 120–150；1級：要約 90–110、意見 200–240。先確認級別與題型再對照；Email 只算考生自己寫的部分。明顯少於建議字數時，在評語指出，並反映在内容分數；只差幾個字不扣。看不出級別時，不要因字數扣分，並請使用者告知級別。',
       '若為「要約問題（Summary）」：嚴格檢查是否涵蓋原段落核心重點、不摻入個人意見、並確實用自己的話改寫（Paraphrase，不得整句照抄原文）！',
       '若為「意見論述」：保留考生原本立場與理由數量，不可擅自刪改論點，只強化結構銜接與文法準確度。'
@@ -660,7 +666,7 @@ ${includeWorkbenchJson ? '【排版規定】前 5 段請直接用乾淨好讀的
 【公開標準來源與分數尺規】
 - 主辦單位：${meta.org}（${meta.verifiedYear}）
 - 滿分尺規：${pack.officialScaleNote}
-${anchorLines}
+${anchorLines}${pack.taskScaleRule ? `\n- ${pack.taskScaleRule}` : ''}
 
 【批改重點】
 - 嚴格依照上方分數標準給分，不隨意給高分；先參考字數與分段規定。
@@ -674,7 +680,7 @@ ${hcBlock}${styleBlock}${noteBlock}
 ${langRule}
 
 【請依這 5 段清楚回覆】
-1. 總分（/ ${pack.maxScore} ${pack.unit}）＋ 各項得分 ＋ 簡明扣分原因
+1. 總分（/ ${pack.taskScaleRule ? '滿分依上方級別與題型' : `${pack.maxScore} ${pack.unit}`}）＋ 各項得分 ＋ 簡明扣分原因
 2. Before（原文）v.s. After（最小語法修正版 ＋ 自然高分版）對照
 3. 最優先改善的 3 個重點
 4. 🔴 語法必改（逐條列出：原句錯處 → 修正版 ＋ 一句白話原因）

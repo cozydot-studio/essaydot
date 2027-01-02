@@ -4,11 +4,13 @@
 
 - Added `claude-plugin/`, a package for the Claude plugin directory. `build-skill.mjs` generates its Skill from `skill-package/essaydot-skill/`, and `evals/verify_v99.mjs` fails if it is out of date. This edition has no scripts or HTML files, as the directory requires, so Claude builds the report page itself. The full Skill is unchanged.
 - Eiken and TOEFL no longer use one minimum word count for every task. Eiken now lists the official guide for each grade and task (from the 2026 first-session booklets), and the TOEFL 100-word guide applies only to Academic Discussion. Short Grade 3 and email answers are no longer marked as too short.
+- Eiken scores now follow the grade and task instead of always using 16: Grade 3 Email is out of 9, Grade Pre-2 Email is out of 12 (neither scores Structure), and each Grade 1 task is out of 32. The rubric says where each number comes from; the Grade 1 figure is not from an official source.
 - `SKILL.md`: shorter description, and a rule for handing over the report when scripts run in a cloud workspace.
 
 ### 繁體中文
 - 新增 Claude 外掛目錄用的 `claude-plugin/`。裡面的 Skill 由 `build-skill.mjs` 從 `skill-package/essaydot-skill/` 自動產生，沒更新時 `evals/verify_v99.mjs` 會報錯。依目錄規定，這一版不含程式和 HTML 檔，報告頁由 Claude 當場製作；完整版 Skill 不受影響。
 - 英檢和托福不再用同一個字數下限套所有題型。英檢改列各級、各題型的官方建議字數（依 2026 年度第 1 回試題本）；托福的 100 字只用在 Academic Discussion。3 級和 Email 的短文不會再被誤判為字數不足。
+- 英檢滿分改依級別與題型，不再一律 16 分：3級 Email 9 分、準2級 Email 12 分（都不評構成），1級每題 32 分。評分檔有註明每個數字的來源；1級的配分不是官方資料。
 - `SKILL.md`：縮短開頭說明，並補上在雲端執行時如何把報告交給使用者。
 
 ## v9.9.1 (2027-01-01)

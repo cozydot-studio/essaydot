@@ -718,7 +718,7 @@ export const I18N = {
         sampleUpg: 'Upgrade: By leaving my phone on the desk, I fall asleep far more easily.'
       },
       'eiken-jp': {
-        spine: '01 · Eiken 2024 (16)',
+        spine: '01 · Eiken 2024',
         meta: 'Official 4 Criteria · Opinion, Summary & Email',
         checks: '✅ Paraphrase check · eiken.or.jp',
         sampleErrTag: 'vocab',

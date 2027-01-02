@@ -14,7 +14,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SKILL_PACKS, buildGrammarPracticePrompt, runDeterministicChecks } from '../skill-packs.js';
+import { SKILL_PACKS, buildGradingPrompt, buildGrammarPracticePrompt, buildQuickHumanPrompt, runDeterministicChecks } from '../skill-packs.js';
 import { I18N } from '../i18n.js';
 import { inPluginEdition, toPluginEdition } from '../plugin-edition.js';
 import { CONTENT } from '../content-i18n.js';
@@ -66,6 +66,15 @@ const eikenGuide = SKILL_PACKS['eiken-jp'].calibrationRules.find((r) => r.includ
 for (const range of ['15–25', '25–35', '40–50', '50–60', '45–55', '80–100', '60–70', '120–150', '90–110', '200–240']) {
   assert([eikenGuide, ...CONTENT[eikenGuide]].every((t) => t.includes(range)), `Eiken word guide ${range} missing in a language`);
 }
+
+// Eiken full marks depend on the grade and task; the rule must reach both prompts and every language
+const eikenScale = SKILL_PACKS['eiken-jp'].taskScaleRule;
+assert(SKILL_PACKS['eiken-jp'].calibrationRules.includes(eikenScale), 'Eiken task scores missing from calibrationRules');
+for (const t of [eikenScale, ...CONTENT[eikenScale]]) {
+  for (const n of ['9', '12', '32', '16', '0–3', '0–4', '0–8', 'maxScore']) assert(t.includes(n), `Eiken task score ${n} missing in a language`);
+}
+assert(buildQuickHumanPrompt('eiken-jp', 'Dear Tom, thank you.').includes(eikenScale) && buildGradingPrompt('eiken-jp', 'Dear Tom, thank you.').includes(eikenScale), 'Eiken task scores missing from a prompt');
+assert(!buildQuickHumanPrompt('gsat-en', 'I like dogs.').includes('滿分依'), 'Eiken task scores leaked into another exam');
 
 assert(eikenGuide.includes('明顯少於建議字數') && SKILL_PACKS['toefl-en'].calibrationRules.some((r) => r.includes('明顯不足')), 'Rules must still say what to do with clearly short answers');
 

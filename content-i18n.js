@@ -4720,10 +4720,10 @@ export const CONTENT = {
     "英検 Eiken ライティング（2024 新形式）",
     "일본 에이켄 Eiken Writing (2024 개편)"
   ],
-  "日本英檢 (16分)": [
-    "Eiken, Japan (16)",
-    "英検 (16点)",
-    "일본 에이켄 (16점)"
+  "日本英檢 (9–32分)": [
+    "Eiken, Japan (9–32)",
+    "英検 (9〜32点)",
+    "일본 에이켄 (9~32점)"
   ],
   "点": [
     "pts",
@@ -4740,10 +4740,10 @@ export const CONTENT = {
     "公益財団法人日本英語検定協会 2024年度改定 ライティング 4観点採点基準",
     "공익재단법인 일본영어검정협회 2024년도 개편 라이팅 4관점 채점 기준"
   ],
-  "4 觀點（内容・構成・語彙・文法）各 0–4 分＝16 分再換算 CSE；準2級プラス以上有「要約問題（嚴禁照抄原文、必須 Paraphrase）」": [
-    "4 criteria (Content, Structure, Vocabulary, Grammar) at 0–4 each = 16, then converted to CSE. Grade Pre-2 Plus and above include a Summary task (do not copy the original; you must Paraphrase)",
-    "4観点（内容・構成・語彙・文法）各0–4点＝16点を CSE スコアに換算。準2級プラス以上には「要約問題（原文の丸写しは厳禁、必ず Paraphrase）」があります",
-    "4관점(내용·구성·어휘·문법) 각 0–4점 = 16점, 이후 CSE로 환산해요. 준2급 플러스 이상에는 '요약 문제(원문 그대로 베끼기 금지, 반드시 Paraphrase)'가 있어요"
+  "依級別與題型：大多 16 分（内容・構成・語彙・文法各 0–4）；3級 Email 9 分、準2級 Email 12 分（都不評構成）；1級每題 32 分。素點再換算 CSE。準2級プラス以上有「要約問題（嚴禁照抄原文、必須 Paraphrase）」": [
+    "Depends on the grade and task: most are out of 16 (Content, Structure, Vocabulary and Grammar, 0–4 each). Grade 3 Email is out of 9 and Grade Pre-2 Email is out of 12 (neither scores Structure). Each Grade 1 task is out of 32. Raw scores are then converted to CSE. Grade Pre-2 Plus and above include a Summary task (do not copy the original; you must Paraphrase)",
+    "級と問題によって異なります。多くは16点（内容・構成・語彙・文法 各0–4点）、3級Eメールは9点、準2級Eメールは12点（どちらも構成は評価しません）、1級は各問32点です。素点は CSE スコアに換算されます。準2級プラス以上には「要約問題（原文の丸写しは厳禁、必ず Paraphrase）」があります",
+    "급수와 문제 유형에 따라 달라요. 대부분 16점(내용·구성·어휘·문법 각 0–4점)이고, 3급 Email은 9점, 준2급 Email은 12점(둘 다 구성은 평가하지 않음), 1급은 문제당 32점이에요. 원점수는 CSE로 환산해요. 준2급 플러스 이상에는 '요약 문제(원문 그대로 베끼기 금지, 반드시 Paraphrase)'가 있어요"
   ],
   "建議字數依級別與題型而不同（最短是 3級 Email 15–25 字，最長是 1級意見論述 200–240 字），請對照評分規則裡的字數表": [
     "The word count guide depends on the grade and task (from 15–25 words for the Grade 3 email to 200–240 words for the Grade 1 essay). See the word count list in the scoring rules",
@@ -4775,10 +4775,15 @@ export const CONTENT = {
     "文法 Grammar",
     "문법 Grammar"
   ],
-  "【公開基準參考：日本英檢 2024 改制 4 觀點】内容・構成・語彙・文法 各 0–4 分（滿分 16 分）。": [
-    "[Public reference: Eiken 2024 revision, 4 criteria] Content, Structure, Vocabulary and Grammar, 0–4 each (16 in total).",
-    "【公開基準の参照：英検 2024 改定 4観点】内容・構成・語彙・文法 各0–4点（満点16点）。",
-    "[공개 기준 참고: 일본 에이켄 2024 개편 4관점] 내용·구성·어휘·문법 각 0–4점(16점 만점)."
+  "【滿分依級別與題型】3級 Email 9 分（内容・語彙・文法各 0–3，不評構成）；準2級 Email 12 分（内容・語彙・文法各 0–4，不評構成）；1級 要約與意見論述各 32 分（4 觀點各 0–8）；其他題型 16 分（4 觀點各 0–4）。先確認級別與題型，再照這裡填 maxScore 和每個觀點的 max，不評的觀點整項拿掉；格式範例裡的 16 和 4 只是預設值。分數級距以 16 分為準，其他滿分按比例換算。一次批改多題時，每題分開給分。看不出級別或題型時先用 16 分，並請使用者告知。": [
+    "[Full marks by grade and task] Grade 3 Email: 9 (Content, Vocabulary and Grammar, 0–3 each; Structure is not scored). Grade Pre-2 Email: 12 (Content, Vocabulary and Grammar, 0–4 each; Structure is not scored). Grade 1 Summary and Opinion: 32 each (four criteria, 0–8 each). All other tasks: 16 (four criteria, 0–4 each). Confirm the grade and task first, then set maxScore and the max of each criterion from this list, and leave out any criterion that is not scored. The 16 and 4 in the format example are only defaults. The score bands are based on 16, so scale them in proportion for other totals. When grading several tasks at once, score each one separately. If the grade or task is unclear, use 16 for now and ask the user.",
+    "【級・問題別の満点】3級Eメールは9点（内容・語彙・文法 各0–3点、構成は評価しない）。準2級Eメールは12点（内容・語彙・文法 各0–4点、構成は評価しない）。1級は要約・意見論述とも各32点（4観点 各0–8点）。その他の問題は16点（4観点 各0–4点）。まず級と問題を確かめ、maxScore と各観点の max をこの表に合わせ、評価しない観点は項目ごと外すこと。出力例の16と4は初期値にすぎない。得点帯は16点満点が基準なので、ほかの満点では比例換算する。複数の問題を一度に添削するときは、問題ごとに点を付ける。級や問題が分からないときは、ひとまず16点満点とし、利用者に確認する。",
+    "[급수·문제별 만점] 3급 Email은 9점(내용·어휘·문법 각 0–3점, 구성은 평가하지 않음). 준2급 Email은 12점(내용·어휘·문법 각 0–4점, 구성은 평가하지 않음). 1급은 요약과 의견 서술 모두 각 32점(4관점 각 0–8점). 그 밖의 문제는 16점(4관점 각 0–4점). 먼저 급수와 문제 유형을 확인한 뒤 maxScore와 각 관점의 max를 여기에 맞추고, 평가하지 않는 관점은 항목째 뺀다. 출력 예시의 16과 4는 기본값일 뿐이다. 점수 구간은 16점 기준이므로 만점이 다르면 비율로 환산한다. 여러 문제를 한꺼번에 첨삭할 때는 문제마다 따로 채점한다. 급수나 문제 유형을 알 수 없으면 우선 16점 만점으로 채점하고 사용자에게 확인한다."
+  ],
+  "【配分來源】英檢官網寫明 3級、準2級意見論述是 16 分；兩種 Email、2級與準1級的配分整理自旺文社；1級的 32 分只有民間教學網站的資料；準2級プラス沒有找到公開配分，暫用 16 分。": [
+    "[Score sources] The official Eiken site states 16 points for the Grade 3 and Grade Pre-2 opinion tasks. Scores for both Email tasks, Grade 2 and Grade Pre-1 come from Obunsha. The 32 points for Grade 1 come only from an independent teaching site. No published score was found for Grade Pre-2 Plus, so 16 is used for now.",
+    "【配点の出典】英検公式サイトに明記されているのは、3級と準2級の意見論述の16点です。両級のEメール、2級、準1級の配点は旺文社の情報に基づきます。1級の32点は民間の学習サイトの情報のみです。準2級プラスは公開された配点が見つからないため、ひとまず16点としています。",
+    "[배점 출처] 에이켄 공식 사이트에는 3급과 준2급 의견 서술이 16점이라고 나와 있다. 두 급수의 Email, 2급, 준1급 배점은 오분샤(Obunsha) 자료를 따랐다. 1급의 32점은 민간 학습 사이트 자료뿐이다. 준2급 플러스는 공개된 배점을 찾지 못해 우선 16점을 쓴다."
   ],
   "若為「要約問題（Summary）」：嚴格檢查是否涵蓋原段落核心重點、不摻入個人意見、並確實用自己的話改寫（Paraphrase，不得整句照抄原文）！": [
     "For a Summary task: check strictly that it covers the key points of the original passage, adds no personal opinion, and truly uses the writer's own words (Paraphrase, no copying whole sentences)!",
